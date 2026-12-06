@@ -636,3 +636,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 
 ## 2026-11-27 (thread 50, test 5 playtest)
 - **Parked:** pop-up scenes for big non-battle events, to decide after Jacob's test 5 (`docs/later.md`). Nothing built.
+
+## 2026-12-06 (polish pass)
+- **Two new switches, on in `secondIslandTest` only:** `plotsBreak` (a plot that stalls for three seasons breaks: betrayal, desperation or fade) and `truerWhispers` (below Named, warn only on news). Why: the story metrics rerun found most plots sat at Whispers all game and their warnings never came true. Numbers: `docs/playtests/2026-12-06-polish/report.md`. Cost: the careful ruler dies about twice as often over 30 seasons; left for Jacob to decide.
+- **First tries dropped:** a faded plot exiling its leader (raised deaths more), and a desperate strike by a leader who had fled or been taken (he struck from outside at strength 2 and made Survivor rivals).
+- **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
+- **Not done:** CSS polish of the screens, because no browser was available to look at them.
+

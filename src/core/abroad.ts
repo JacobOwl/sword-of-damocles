@@ -7,6 +7,7 @@
 // The league sleeps until you attack Rhegium or hold the Strait a year (Here I Stand: war on a minor power brings in
 // its patron). Numbers: data/abroad.json. Inspired also by EU4's and Old World's envoys, CK3 marriage alliances, Rome II's
 // call to arms and Imperator's mercenaries (all named in the council file).
+import { pronoun } from "./pronouns.ts";
 import abroadJson from "../../data/abroad.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { HOOKS } from "./hooks.ts";
@@ -62,7 +63,7 @@ export function envoyMen(s: GameState) {
 export function sendEnvoyAbroad(s: GameState, to: string, pid: string) {
   const a = abroadState(s);
   a.envoys.push({ pid, to, back: s.season + K.envoySeasons });
-  event(s, PLAYER, `${capital(nameOf(s, pid))} sails as your envoy to ${powerDef(to).name}. He will be away a season.`, `as Polyxenus was sent "to the Greeks in Italy and to the Lacedaemonians, as well as the Corinthians" (Diodorus 14.62.1)`);
+  event(s, PLAYER, `${capital(nameOf(s, pid))} sails as your envoy to ${powerDef(to).name}. ${pronoun(s, pid, "He")} will be away a season.`, `as Polyxenus was sent "to the Greeks in Italy and to the Lacedaemonians, as well as the Corinthians" (Diodorus 14.62.1)`);
   count(s, "abroadEnvoys");
 }
 export function marriageTargets(s: GameState) {
@@ -153,7 +154,7 @@ export function abroadSeason(s: GameState) {
     const die = d6(s);
     const ok = die + m >= K.envoyNeed;
     a.at[e.to] = s.season;
-    log(s, { actor: e.pid, text: `${capital(p.name)} comes back from ${def.name}: rolled ${die}${m ? ` + ${m} his gifts as an envoy` : ""}, needs ${K.envoyNeed}. ${ok ? "He brings a warmer answer." : "He was heard politely and sent home."}`, why: "the envoy's reply", visible: true, kind: "roll", roll: { die, mods: m ? [{ label: "his gifts as an envoy", value: m }] : [], total: die + m, need: K.envoyNeed, ok } });
+    log(s, { actor: e.pid, text: `${capital(p.name)} comes back from ${def.name}: rolled ${die}${m ? ` + ${m} ${pronoun(s, e.pid, "his")} gifts as an envoy` : ""}, needs ${K.envoyNeed}. ${pronoun(s, e.pid, "He")} ${ok ? "brings a warmer answer." : "was heard politely and sent home."}`, why: "the envoy's reply", visible: true, kind: "roll", roll: { die, mods: m ? [{ label: "his gifts as an envoy", value: m }] : [], total: die + m, need: K.envoyNeed, ok } });
     if (ok && e.to !== "league") moveMood(s, e.to, 1, `${p.name}'s embassy`);
     if (ok && e.to === "league") moveMood(s, "league", -1, `${p.name} spoke for you in the league's council`);
   }

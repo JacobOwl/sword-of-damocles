@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+<style>
+  .bg{fill:#ffffff} .t1{fill:#191919} .t2{fill:#666666} .grid{stroke:#e7e7e7} .axis{stroke:#c2c2c2}
+  .s1{fill:#257de0} .s2{fill:#f47230} .l1{stroke:#257de0} .l2{stroke:#f47230} .hit{fill:transparent}
+  @media (prefers-color-scheme: dark){ .bg{fill:#191919} .t1{fill:#efefef} .t2{fill:#9c9c9c} .grid{stroke:#303030} .axis{stroke:#474747}
+    .s1{fill:#338ced} .s2{fill:#e76624} .l1{stroke:#338ced} .l2{stroke:#e76624} }
+</style>
+<title id="t">Beats per season: lively games against dull ones</title>
+<desc id="d">Average beats in each of the 30 seasons, among the games still being played that season. Lively quarter: 0.03, 0.13, 0.95, 0.73, 0.97, 0.86, 1.03, 0.93, 0.91, 0.72, 0.97, 0.84, 0.88, 0.76, 0.95, 0.84, 0.74, 0.81, 1.04, 0.83, 0.99, 0.90, 0.97, 0.93, 0.79, 0.72, 0.88, 0.73, 0.56, 0.57. Dull quarter: 0.02, 0.07, 0.61, 0.61, 0.74, 0.78, 0.82, 0.81, 0.62, 0.50, 0.50, 0.37, 0.47, 0.39, 0.38, 0.46, 0.36, 0.36, 0.39, 0.38, 0.33, 0.32, 0.42, 0.32, 0.37, 0.33, 0.28, 0.34, 0.32, 0.25.</desc>
+<rect class="bg" width="760" height="430"/>
+<text class="t1" x="24" y="32" font-size="17" font-weight="600">Beats per season: lively games against dull ones</text>
+<text class="t2" x="24" y="54" font-size="13">Average beats in each season, among the games still being played then.</text>
+<text class="t2" x="24" y="71" font-size="13">The same two quarters as the chart of beats by kind.</text>
+<line class="l1" x1="24" x2="40" y1="92" y2="92" stroke-width="2" stroke-linecap="round"/><text class="t1" x="46" y="96" font-size="13">Lively quarter</text>
+<line class="l2" x1="150" x2="166" y1="92" y2="92" stroke-width="2" stroke-linecap="round"/><text class="t1" x="172" y="96" font-size="13">Dull quarter</text>
+<line class="axis" x1="64" x2="640" y1="374.0" y2="374.0" stroke-width="1"/>
+<text class="t2" x="56" y="378.0" font-size="12" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="640" y1="290.7" y2="290.7" stroke-width="1"/>
+<text class="t2" x="56" y="294.7" font-size="12" text-anchor="end">0.5</text>
+<line class="grid" x1="64" x2="640" y1="207.3" y2="207.3" stroke-width="1"/>
+<text class="t2" x="56" y="211.3" font-size="12" text-anchor="end">1</text>
+<line class="grid" x1="64" x2="640" y1="124.0" y2="124.0" stroke-width="1"/>
+<text class="t2" x="56" y="128.0" font-size="12" text-anchor="end">1.5</text>
+<text class="t2" x="64.0" y="392" font-size="12" text-anchor="middle">1</text>
+<text class="t2" x="143.4" y="392" font-size="12" text-anchor="middle">5</text>
+<text class="t2" x="242.8" y="392" font-size="12" text-anchor="middle">10</text>
+<text class="t2" x="342.1" y="392" font-size="12" text-anchor="middle">15</text>
+<text class="t2" x="441.4" y="392" font-size="12" text-anchor="middle">20</text>
+<text class="t2" x="540.7" y="392" font-size="12" text-anchor="middle">25</text>
+<text class="t2" x="640.0" y="392" font-size="12" text-anchor="middle">30</text>
+<text class="t2" x="352" y="412" font-size="12" text-anchor="middle">season</text>
+<text class="t2" x="56" y="110" font-size="12" text-anchor="end">beats</text>
+<path class="l1" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M64.0,369.6L83.9,351.8L103.7,215.1L123.6,252.9L143.4,212.9L163.3,230.7L183.2,202.9L203.0,219.6L222.9,221.8L242.8,254.0L262.6,212.9L282.5,234.0L302.3,227.3L322.2,247.3L342.1,215.1L361.9,234.0L381.8,250.7L401.7,238.7L421.5,200.6L441.4,235.3L461.2,209.6L481.1,224.3L501.0,211.9L520.8,218.9L540.7,242.3L560.6,254.3L580.4,226.5L600.3,251.8L620.1,280.6L640.0,279.7"/>
+<path class="l2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M64.0,370.7L83.9,362.9L103.7,272.9L123.6,272.9L143.4,250.1L163.3,244.1L183.2,236.9L203.0,239.2L222.9,271.2L242.8,290.7L262.6,290.7L282.5,312.2L302.3,295.4L322.2,309.6L342.1,310.8L361.9,296.5L381.8,313.4L401.7,313.8L421.5,308.9L441.4,310.3L461.2,318.4L481.1,321.3L501.0,303.6L520.8,320.8L540.7,312.4L560.6,318.4L580.4,327.7L600.3,316.6L620.1,320.3L640.0,332.8"/>
+<text class="t1" x="648" y="283.7" font-size="13">Lively quarter</text>
+<text class="t1" x="648" y="336.8" font-size="13">Dull quarter</text>
+<g><title>Season 1: lively 0.03 beats (150 games still going), dull 0.02 (150 games still going)</title><rect class="hit" x="64.0" y="124" width="9.9" height="250"/></g>
+<g><title>Season 2: lively 0.13 beats (150 games still going), dull 0.07 (150 games still going)</title><rect class="hit" x="73.9" y="124" width="19.9" height="250"/></g>
+<g><title>Season 3: lively 0.95 beats (150 games still going), dull 0.61 (150 games still going)</title><rect class="hit" x="93.8" y="124" width="19.9" height="250"/></g>
+<g><title>Season 4: lively 0.73 beats (150 games still going), dull 0.61 (150 games still going)</title><rect class="hit" x="113.7" y="124" width="19.9" height="250"/></g>
+<g><title>Season 5: lively 0.97 beats (150 games still going), dull 0.74 (148 games still going)</title><rect class="hit" x="133.5" y="124" width="19.9" height="250"/></g>
+<g><title>Season 6: lively 0.86 beats (150 games still going), dull 0.78 (145 games still going)</title><rect class="hit" x="153.4" y="124" width="19.9" height="250"/></g>
+<g><title>Season 7: lively 1.03 beats (150 games still going), dull 0.82 (141 games still going)</title><rect class="hit" x="173.2" y="124" width="19.9" height="250"/></g>
+<g><title>Season 8: lively 0.93 beats (150 games still going), dull 0.81 (136 games still going)</title><rect class="hit" x="193.1" y="124" width="19.9" height="250"/></g>
+<g><title>Season 9: lively 0.91 beats (150 games still going), dull 0.62 (133 games still going)</title><rect class="hit" x="213.0" y="124" width="19.9" height="250"/></g>
+<g><title>Season 10: lively 0.72 beats (150 games still going), dull 0.50 (130 games still going)</title><rect class="hit" x="232.8" y="124" width="19.9" height="250"/></g>
+<g><title>Season 11: lively 0.97 beats (150 games still going), dull 0.50 (128 games still going)</title><rect class="hit" x="252.7" y="124" width="19.9" height="250"/></g>
+<g><title>Season 12: lively 0.84 beats (150 games still going), dull 0.37 (124 games still going)</title><rect class="hit" x="272.6" y="124" width="19.9" height="250"/></g>
+<g><title>Season 13: lively 0.88 beats (150 games still going), dull 0.47 (123 games still going)</title><rect class="hit" x="292.4" y="124" width="19.9" height="250"/></g>
+<g><title>Season 14: lively 0.76 beats (150 games still going), dull 0.39 (119 games still going)</title><rect class="hit" x="312.3" y="124" width="19.9" height="250"/></g>
+<g><title>Season 15: lively 0.95 beats (150 games still going), dull 0.38 (116 games still going)</title><rect class="hit" x="332.1" y="124" width="19.9" height="250"/></g>
+<g><title>Season 16: lively 0.84 beats (150 games still going), dull 0.46 (114 games still going)</title><rect class="hit" x="352.0" y="124" width="19.9" height="250"/></g>
+<g><title>Season 17: lively 0.74 beats (150 games still going), dull 0.36 (110 games still going)</title><rect class="hit" x="371.9" y="124" width="19.9" height="250"/></g>
+<g><title>Season 18: lively 0.81 beats (149 games still going), dull 0.36 (108 games still going)</title><rect class="hit" x="391.7" y="124" width="19.9" height="250"/></g>
+<g><title>Season 19: lively 1.04 beats (149 games still going), dull 0.39 (105 games still going)</title><rect class="hit" x="411.6" y="124" width="19.9" height="250"/></g>
+<g><title>Season 20: lively 0.83 beats (149 games still going), dull 0.38 (102 games still going)</title><rect class="hit" x="431.4" y="124" width="19.9" height="250"/></g>
+<g><title>Season 21: lively 0.99 beats (147 games still going), dull 0.33 (99 games still going)</title><rect class="hit" x="451.3" y="124" width="19.9" height="250"/></g>
+<g><title>Season 22: lively 0.90 beats (147 games still going), dull 0.32 (98 games still going)</title><rect class="hit" x="471.2" y="124" width="19.9" height="250"/></g>
+<g><title>Season 23: lively 0.97 beats (145 games still going), dull 0.42 (97 games still going)</title><rect class="hit" x="491.0" y="124" width="19.9" height="250"/></g>
+<g><title>Season 24: lively 0.93 beats (144 games still going), dull 0.32 (94 games still going)</title><rect class="hit" x="510.9" y="124" width="19.9" height="250"/></g>
+<g><title>Season 25: lively 0.79 beats (143 games still going), dull 0.37 (92 games still going)</title><rect class="hit" x="530.8" y="124" width="19.9" height="250"/></g>
+<g><title>Season 26: lively 0.72 beats (142 games still going), dull 0.33 (90 games still going)</title><rect class="hit" x="550.6" y="124" width="19.9" height="250"/></g>
+<g><title>Season 27: lively 0.88 beats (139 games still going), dull 0.28 (90 games still going)</title><rect class="hit" x="570.5" y="124" width="19.9" height="250"/></g>
+<g><title>Season 28: lively 0.73 beats (135 games still going), dull 0.34 (90 games still going)</title><rect class="hit" x="590.3" y="124" width="19.9" height="250"/></g>
+<g><title>Season 29: lively 0.56 beats (132 games still going), dull 0.32 (90 games still going)</title><rect class="hit" x="610.2" y="124" width="19.9" height="250"/></g>
+<g><title>Season 30: lively 0.57 beats (129 games still going), dull 0.25 (89 games still going)</title><rect class="hit" x="630.1" y="124" width="9.9" height="250"/></g>
+</svg>

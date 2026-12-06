@@ -219,11 +219,11 @@ function theirAccusation(s: GameState, q: Quarrel) {
   s.counters.accusations = (s.counters.accusations ?? 0) + 1;
   const r = roll(s, p.id, `${capital(p.name)} accuses you before the assembly`, theirMods(s, q), accuseNeed(q), true);
   if (!r.ok) {
-    event(s, p.id, `The assembly hears ${p.name} out and does nothing.${q.due > s.season ? ` He has until ${seasonName(q.due)}.` : ""}`, "his accusation failed");
+    event(s, p.id, `The assembly hears ${p.name} out and does nothing.${q.due > s.season ? ` ${pronoun(s, p.id, "He")} has until ${seasonName(q.due)}.` : ""}`, `${pronoun(s, p.id, "his")} accusation failed`);
     return;
   }
   if (q.aim === "office" && q.office && holds(s, PLAYER, q.office)) {
-    event(s, p.id, `The assembly finds for ${p.name} and takes ${officeName(q.office)} from you. He holds it now.`, "his accusation carried");
+    event(s, p.id, `The assembly finds for ${p.name} and takes ${officeName(q.office)} from you. ${pronoun(s, p.id, "He")} holds it now.`, `${pronoun(s, p.id, "his")} accusation carried`);
     setOffice(s, q.office, p.id, `the assembly took it from you at ${p.name}'s accusation`);
   } else {
     event(s, p.id, `${capital(p.name)} shames you before the assembly, and the city laughs with him.`, "his accusation carried");
@@ -315,5 +315,5 @@ export function quarrelLine(s: GameState, q: Quarrel): string {
   const left = q.due - s.season;
   const when = left <= 0 ? "this season is the last" : `until ${seasonName(q.due)}`;
   if (q.by === PLAYER) return `You swore to ${fill(s, aimById(q.aim).oath, q)}, ${when}. You need ${accuseNeed(q)} or more to convict him.`;
-  return `${capital(nameOf(s, q.by))} swore to ${fill(s, aimById(q.aim).theirOath!, q)}, ${when}. He needs ${accuseNeed(q)} or more.`;
+  return `${capital(nameOf(s, q.by))} swore to ${fill(s, aimById(q.aim).theirOath!, q)}, ${when}. ${pronoun(s, q.by, "He")} needs ${accuseNeed(q)} or more.`;
 }

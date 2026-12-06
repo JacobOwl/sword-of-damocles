@@ -1,5 +1,5 @@
 // The dangers column: plots against you, rivals, and who is who.
-import { DATA, leaderOf, openQuarrels, quarrelLine, agendaById, capital, defense, influence, officeName, officesOf, others, playerInfluence, plotStrength, rankTitle, seasonName, stageName, knobsFor, switchById, switchOn, signsOf, crisisOn, risingOf, CRISES } from "../../src/core/index.ts";
+import { DATA, leaderOf, openQuarrels, quarrelLine, agendaById, capital, defense, influence, officeName, officesOf, others, playerInfluence, plotStrength, rankTitle, seasonName, stageName, knobsFor, switchById, switchOn, signsOf, crisisOn, risingOf, CRISES, stallLimit } from "../../src/core/index.ts";
 import type { FactionId, GameState, Plot } from "../../src/core/index.ts";
 import { tipAttr } from "./help.ts";
 import { flags } from "./people.ts";
@@ -64,7 +64,14 @@ function quietCard(g: GameState, qs: Plot[]) {
   </div>`;
 }
 
+// Switch "plotsBreak": how long a plot that has stopped growing has left before it breaks.
+function stallLine(g: GameState, pl: Plot) {
+  const left = stallLimit(g, pl) - (g.season - pl.stageSince);
+  return left <= 1 ? "It has stopped growing, and it may break any season now: someone betrays it, its leader strikes with what he has, or it fades." : `If it does not grow in ${left} seasons, it may break.`;
+}
+
 function plots(g: GameState) {
+  const breakOn = switchOn(g, "plotsBreak");
   const all = g.plots.filter((p) => ui.designer || p.stage >= 1);
   const quiet = ui.designer ? [] : all.filter((p) => p.stage === 1 && !p.heard?.length && !p.informer && !p.known.length);
   const ps = quiet.length >= 2 ? all.filter((p) => !quiet.includes(p)) : all;
@@ -77,7 +84,8 @@ function plots(g: GameState) {
     const showStr = !!pl.informer || ui.designer;
     const track = ["Whispers", "Rumors", "Named", "Strike"].map((n, i) => `<span class="${i < pl.stage ? "done" : ""} ${i === pl.stage ? "next" : ""}">${n}</span>`).join("");
     let when: string;
-    if (pl.stage < 3) when = `Earliest blow: ${3 - pl.stage + 1} seasons from now, if it keeps growing.`;
+    if (pl.stage < 3) when = `Earliest blow: ${3 - pl.stage + 1} seasons from now, if it keeps growing.${breakOn ? ` ${stallLine(g, pl)}` : ""}`;
+    else if (pl.desperate !== undefined) when = pl.desperate < g.season ? `<b class="warn">Its leader means to strike at the end of this season</b>, whatever its strength.` : `Its leader means to strike at the end of next season, whatever its strength.`;
     else if (pl.namedSince < g.season) when = `<b class="warn">It can strike at the end of this season</b> if its strength is ${knobsFor(g.tuning).minStrike} or more.`;
     else when = `It can strike from next season, if its strength is ${knobsFor(g.tuning).minStrike} or more.`;
     const what = pl.stage === 1 ? "Something is off. You don't know who." : pl.stage === 2 ? "You know the faction, not the leader." : "You have a name.";
@@ -92,7 +100,7 @@ function plots(g: GameState) {
       <div class="small">${when}</div>
     </div>`;
   }).join("") + (quiet.length >= 2 ? quietCard(g, quiet) : "") : quiet.length >= 2 ? quietCard(g, quiet) : `<p class="small muted">No warnings. That you know of.</p>`;
-  const advice = all.length ? `<details class="howto small muted"><summary>What you can do</summary> <b>Watch</b> a suspect to see whether he is in it. <b>Turn an informer</b> to learn its size. <b>Imprison</b> a named plotter to take him out. Keep the guard paid: it is most of your defense.${switchOn(g, "partialBlows") ? ` A blow that beats your defense by ${partialKnobs().wound} or less only wounds you; by ${partialKnobs().seize} or less it costs you an office; it must beat it by ${partialKnobs().seize + 1} or more to kill you.` : ""}</details>` : "";
+  const advice = all.length ? `<details class="howto small muted"><summary>What you can do</summary> <b>Watch</b> a suspect to see whether he is in it. <b>Turn an informer</b> to learn its size. <b>Imprison</b> a named plotter to take him out. Keep the guard paid: it is most of your defense.${switchOn(g, "plotsBreak") ? " A plot that stops growing for three seasons may break: a plotter who likes you, or your kin, may come to you and name them all; a bold leader strikes with what he has, after one season's warning; anyone else gives it up, for now." : ""}${switchOn(g, "partialBlows") ? ` A blow that beats your defense by ${partialKnobs().wound} or less only wounds you; by ${partialKnobs().seize} or less it costs you an office; it must beat it by ${partialKnobs().seize + 1} or more to kill you.` : ""}</details>` : "";
   return `<div><h2>Dangers: plots against you</h2>${body}${advice}</div>`;
 }
 
