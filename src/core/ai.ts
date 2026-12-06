@@ -108,7 +108,7 @@ function request(s: GameState, p: Person, kind: GameState["requests"][number]["k
     if (a && a.stage === 1) {
       demand = true;
       const f = factionOf(s, p.id);
-      text = `${capital(p.name)} ${kind === "office" ? `demands ${officeName(extra.office!)}` : "demands the silver you owe his loyalty"}, in front of ${f ? s.factions[f].short : "the court"}. He asked once already.`;
+      text = `${capital(p.name)} ${kind === "office" ? `demands ${officeName(extra.office!)}` : `demands the silver you owe ${pronoun(s, p.id, "his")} loyalty`}, in front of ${f ? s.factions[f].short : "the court"}. ${pronoun(s, p.id, "He")} asked once already.`;
       why = `${why}; refused once, he comes back with a demand`;
     }
   }
@@ -522,7 +522,7 @@ export function updatePolitical(s: GameState) {
     if (s.people && Object.values(s.people).filter((x) => x.political && alive(x)).length >= max) continue;
     p.political = { type: (p as any).politicalType ?? DATA.people.find((x) => x.id === p.id)?.politicalType ?? DATA.politicalTypeByFaction[p.faction] ?? "Climber", rank: 1, since: s.season, outSeasons: 0 };
     s.counters.politicalRivals = (s.counters.politicalRivals ?? 0) + 1;
-    event(s, p.id, `${capital(p.name)} becomes a political rival (${p.political.type}). He wants your place, not your life.`, `Ambition: ${p.ambition}; his influence ${inf} is within ${T(s).politicalRange} of yours (${you})`);
+    event(s, p.id, `${capital(p.name)} becomes a political rival (${p.political.type}). ${pronoun(s, p.id, "He")} wants your place, not your life.`, `Ambition: ${p.ambition}; his influence ${inf} is within ${T(s).politicalRange} of yours (${you})`);
   }
 }
 

@@ -156,6 +156,7 @@ export function leaveAllPlots(s: GameState, pid: string, why: string) {
     change(s, pid, `${capital(s.people[pid].name)} is out of a plot.`, why, pl.known.includes(pid));
     if (pl.leader === pid && pl.members.length) {
       pl.leader = pl.members[0];
+      delete pl.desperate; // switch "plotsBreak": the man who would not wait is gone; the rest wait as before
       change(s, pl.leader, `${capital(s.people[pl.leader].name)} takes over the plot.`, "its leader is gone", false);
     }
   }

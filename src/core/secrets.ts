@@ -59,7 +59,7 @@ export const about = (s: GameState, who: string) => (s.secrets?.list ?? []).filt
 export const knownBy = (s: GameState, holder: string) => (s.secrets?.list ?? []).filter((x) => x.known.includes(holder) && x.publicSince === undefined);
 export const secretName = (s: GameState, x: Secret) => (x.census ? censusPersonName(s, x.about, true) : nameOf(s, x.about));
 // "Philistus has married one of Leptines' daughters" / "you staged the night alarm".
-export const secretLine = (s: GameState, x: Secret) => (x.about === PLAYER ? x.text : `${capital(secretName(s, x))} ${x.text}`);
+export const secretLine = (s: GameState, x: Secret) => (x.about === PLAYER ? x.text : `${secretName(s, x)} ${x.text}`);
 
 // Your secret as the man it is about tells it: "you held his secret over him", not "you held Nicoteles' secret over him".
 export function toHolder(s: GameState, x: Secret, pid: string) {
@@ -261,8 +261,8 @@ export function useOnYou(s: GameState, p: Person, why: string, request: (kind: "
   if (x.weight === 2 || p.political) {
     const want = (p.wants && s.offices[p.wants] === PLAYER ? p.wants : (["treasury", "mint", "fleet", "assembly"] as const).find((o) => s.offices[o] === PLAYER));
     const text = want
-      ? `${capital(p.name)} comes to you alone. He knows that ${toHolder(s, x, p.id)}. He asks for ${officeName(want)}, or the assembly hears of it.`
-      : `${capital(p.name)} comes to you alone. He knows that ${toHolder(s, x, p.id)}. He asks for silver, or the assembly hears of it.`;
+      ? `${capital(p.name)} comes to you alone. ${pronoun(s, p.id, "He")} knows that ${toHolder(s, x, p.id)}. ${pronoun(s, p.id, "He")} asks for ${officeName(want)}, or the assembly hears of it.`
+      : `${capital(p.name)} comes to you alone. ${pronoun(s, p.id, "He")} knows that ${toHolder(s, x, p.id)}. ${pronoun(s, p.id, "He")} asks for silver, or the assembly hears of it.`;
     const ok = request(want ? "office" : "silver", { ...(want ? { office: want } : {}), blackmail: x.id }, text, `${why}; he holds a secret over you`);
     if (ok) {
       s.counters.blackmailDemands = (s.counters.blackmailDemands ?? 0) + 1;
@@ -289,7 +289,7 @@ export function blackmailGranted(s: GameState, pid: string, secretId: string) {
   if (!x) return;
   x.rest[pid] = s.season + K.demandRest;
   s.counters.blackmailPaid = (s.counters.blackmailPaid ?? 0) + 1;
-  event(s, pid, `${capital(nameOf(s, pid))} has what he asked for, and keeps quiet for now.`, "you paid for his silence", true);
+  event(s, pid, `${capital(nameOf(s, pid))} has what ${pronoun(s, pid, "he")} asked for, and keeps quiet for now.`, `you paid for ${pronoun(s, pid, "his")} silence`, true);
 }
 
 // Influence from what a man knows (counted in place of the old tokens).

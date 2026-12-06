@@ -19,6 +19,7 @@ import { botAnswer, chooseEvent, drawEvents, settleEvents } from "./events.ts";
 import { T } from "./tuning.ts";
 import { on, switchById } from "./switches.ts";
 import { clueWarning } from "./clues.ts";
+import { breakStalled, desperateTaken, plotsBreakOn, stalled } from "./stalled.ts";
 import { feudOn, feudSurvive } from "./feud.ts";
 import { botById, botRandom, playSeason } from "./bots.ts";
 import { councilBrief, councilSeasonEnd } from "./council.ts";
@@ -183,32 +184,41 @@ function swordStep(s: GameState) {
   for (const pl of s.plots.slice()) {
     if (!s.plots.includes(pl)) continue;
     if (pl.informer && pl.members.includes(pl.informer)) pl.known = [...pl.members];
+    // Switch "plotsBreak": only a leader free in the city strikes in desperation. Once he is taken or has fled,
+    // the plot waits for its strength again like any other.
+    if (pl.desperate !== undefined && s.people[pl.leader].status !== "free") delete pl.desperate;
     const str = plotStrength(s, pl).total;
     const target = stageFor(s, str);
     const before = pl.stage;
     if (target > pl.stage && pl.stageSince < s.season) { pl.stage += 1; pl.stageSince = s.season; }
-    else if (target < pl.stage) { pl.stage = target; pl.stageSince = s.season; }
+    else if (target < pl.stage && pl.desperate === undefined) { pl.stage = target; pl.stageSince = s.season; }
     if (pl.stage === 3 && before < 3) {
       pl.namedSince = s.season;
       const names = [pl.leader, ...pl.members.filter((m) => m !== pl.leader)].slice(0, pl.members.length > 2 ? 2 : 1);
       for (const n of names) if (!pl.known.includes(n)) pl.known.push(n);
     }
     if (pl.stage < 3) pl.namedSince = -1;
-    warn(s, pl);
+    // Switch "plotsBreak": a plot that has stopped growing is betrayed, strikes in desperation, or is given up.
+    const broke = plotsBreakOn(s) && stalled(s, pl) ? breakStalled(s, pl) : "waits";
+    if (broke === true) continue;
+    if (broke === "waits") warn(s, pl);
     // Does it strike?
     const def = defense(s).total;
     const leader = s.people[pl.leader];
     const patient = leader.traits.includes("patient");
     const k = T(s);
-    const canStrike = pl.stage === 3 && pl.namedSince >= 0 && pl.namedSince < s.season && str >= k.minStrike;
-    const keen = str + (patient ? k.strikeMargin - 1 : k.strikeMargin) > def || s.season - pl.namedSince >= (patient ? k.namedWait + 1 : k.namedWait);
+    const canStrike = pl.stage === 3 && pl.namedSince >= 0 && pl.namedSince < s.season && (str >= k.minStrike || pl.desperate !== undefined);
+    const keen = pl.desperate !== undefined || str + (patient ? k.strikeMargin - 1 : k.strikeMargin) > def || s.season - pl.namedSince >= (patient ? k.namedWait + 1 : k.namedWait);
     if (canStrike && keen) strike(s, pl);
     if (s.over) return;
   }
 }
 
-function warn(s: GameState, pl: Plot) {
+export function warn(s: GameState, pl: Plot) {
   const w = DATA.warnings;
+  // Switch "truerWhispers": a plot that did nothing new and did not change its stage sends no warning this season.
+  // Its card under Dangers still stands. Named plots always warn: they can strike.
+  if (on(s, "truerWhispers") && pl.stage < 3 && pl.stageSince !== s.season && !pl.informer && !(pl.deeds ?? []).some((d) => !d.told)) return;
   const lf = s.people[pl.leader].faction;
   const fname = lf === "ruler" ? "your own household" : s.factions[lf as FactionId].short;
   let text: string;
@@ -259,6 +269,14 @@ function strike(s: GameState, pl: Plot) {
   event(s, pl.leader, `The plot fails. Every plotter is named: ${pl.members.map((m) => s.people[m].name).join(", ")}.`, "your defense held");
   for (const m of pl.members) s.people[m].exposed = true;
   for (const f of pl.backers) { powerChange(s, f, -2, "its plot was exposed"); s.factions[f].backing = undefined; }
+  // Switch "plotsBreak": a desperate blow that fails leaves its leader in the guard's hands, not free to try again.
+  if (pl.desperate !== undefined && leader.status === "free") {
+    s.plots = s.plots.filter((p) => p !== pl);
+    s.flags.plotBroken = s.season;
+    desperateTaken(s, pl);
+    scene("failed");
+    return;
+  }
   const hadRank = leader.rival?.rank;
   makeRival(s, pl.leader, "Survivor", "his plot failed and he lived");
   feudSurvive(s, pl.leader, "lived through his own failed blow", "the Survivor");
@@ -293,11 +311,19 @@ export function partialBlow(s: GameState, pl: Plot, margin: number): boolean {
   // Seizing an office needs the leader inside the walls; a blow led from outside can only wound.
   if (margin <= k.wound || !takeable.length || leader.status !== "free") {
     s.counters.blowsWounded = (s.counters.blowsWounded ?? 0) + 1;
-    event(s, pl.leader, `The blade finds you, but not deep enough. You live, wounded. ${lead} flees the city, and every plotter is named: ${pl.members.map((m) => s.people[m].name).join(", ")}.`, woundWhy(margin, k, takeable.length > 0, leader.status === "free"));
+    // Switch "plotsBreak": a desperate blow has no men to cover its leader's escape.
+    const taken = pl.desperate !== undefined && leader.status === "free";
+    event(s, pl.leader, `The blade finds you, but not deep enough. You live, wounded. ${taken ? "" : `${lead} flees the city, and `}${taken ? "Every" : "every"} plotter is named: ${pl.members.map((m) => s.people[m].name).join(", ")}.`, woundWhy(margin, k, takeable.length > 0, leader.status === "free"));
     s.blockedSlots += 1;
     event(s, PLAYER, "Your wound keeps you to your bed. You lose an action next season.", "wounded in the strike");
     for (const m of pl.members) s.people[m].exposed = true;
     backersHit(-1);
+    if (taken) {
+      s.plots = s.plots.filter((p) => p !== pl);
+      s.flags.plotBroken = s.season;
+      desperateTaken(s, pl);
+      return true;
+    }
     for (const o of officesOf(s, pl.leader)) setOffice(s, o, PLAYER, `${leader.name} fled the city`);
     if (leader.status === "free") setStatus(s, pl.leader, "outside", "he fled after his blow failed to kill");
     makeRival(s, pl.leader, "Survivor", "his blow wounded you, and he got away");

@@ -2,6 +2,14 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Polish pass: plots that break, truer whispers (2026-12-06)
+**Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
+- **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.
+- **Changed (all games, wording only):** "his master" for a mistress, he/his for women in several lines, a stray capital, "You let the matter lie", Carthage's trade line shown less often. Both pinned digests re-pinned; same game states move for move.
+- **Measured:** no broken states on main (12,600 + 12,200 games). After: warnings come true in 47% of the careful ruler's games (was 33%), quiet stretches of 8+ seasons 14% (was 25%).
+- **Broke / known limits:** rulers die more often (careful ruler 6% to 14% over 30 seasons, 1,000 games). Three gentler settings did not help. No browser, so no screen was looked at and no CSS was changed; a private build preview was published instead.
+- **Questions for Jacob:** keep both rules, only the truer whispers, or both with a cooling-off after a fade? Is one dead careful ruler in seven too many?
+
 ## Test 5, the deeper war, built (thread 49, 2026-11-27)
 **Built and merged (PRs #122 to #128).** Jacob: "ok do it", then "everything from all three councils", "I will wait if needed", "make sure council plays before me". Preset `test5` ("Test 5: the deeper war", 20 seasons from autumn 400 BC) turns on every switch below. Old presets replay as before.
 - **Built:** `test5Fixes`, `evenBattles`, `battleScenes`, `groundChoice`, `contingents` (stage 1); `carthageReturns` (stage 2); `fleets` (stage 3); `friendsAbroad` (stage 4); `crisisScenes`, `assemblyDebates` (stage 5); `libyaCrossing`, a what-if after Agathocles (stage 6). Details in `docs/decisions.md` (six entries dated 2026-11-27, thread 49).

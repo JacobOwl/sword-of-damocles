@@ -706,11 +706,11 @@
     {
       "id": "slaveStory", "kind": "invention", "art": "mask", "name": "A slave with a story", "weight": 3,
       "roles": { "master": { "inPlot": true } },
-      "text": "A slave from the household of {master} asks to speak with you alone. His master has guests at night, he says, and the doors are barred.",
+      "text": "A slave from the household of {master} asks to speak with you alone. The house has guests at night, he says, and the doors are barred.",
       "why": "slaves see everything in a house",
       "choices": [
         { "id": "free", "label": "Free him, and hear it all", "cost": { "silver": 1 }, "effects": [ { "revealPlotOf": "master" }, { "reveal": "master", "seasons": 2 } ] },
-        { "id": "back", "label": "Send him back to his master", "default": true, "effects": [ { "opinion": "master", "by": 1 } ] }
+        { "id": "back", "label": "Send him back to {master}", "default": true, "effects": [ { "opinion": "master", "by": 1 } ] }
       ]
     },
     {
