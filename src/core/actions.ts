@@ -719,7 +719,7 @@ export const IMPL: Record<string, Impl> = {
       const p = s.people[a.target!];
       spendLeverage(s, PLAYER, p.id, "Force a favor");
       const f = factionOf(s, p.id);
-      event(s, PLAYER, `You remind ${p.name} what you know. He speaks for you.`, "Force a favor");
+      event(s, PLAYER, `You remind ${p.name} what you know. ${pronoun(s, p.id, "He")} speaks for you.`, "Force a favor");
       if (f) { mood(s, f, 1, `${p.name} spoke for you`); s.flags[`vote_${f}`] = 1; }
     },
   },
@@ -880,12 +880,12 @@ const SECRET_IMPL: Record<string, Impl> = {
     },
     run: (s, a, ok) => {
       const p = s.people[a.target!];
-      if (!ok) { event(s, PLAYER, `${capital(p.name)} will not sell what he knows. He keeps it, and keeps your offer in mind.`, "Buy back a secret failed"); opinion(s, p.id, -1, "you tried to buy his silence"); return; }
+      if (!ok) { event(s, PLAYER, `${capital(p.name)} will not sell what ${pronoun(s, p.id, "he")} knows. ${pronoun(s, p.id, "He")} keeps it, and keeps your offer in mind.`, "Buy back a secret failed"); opinion(s, p.id, -1, "you tried to buy his silence"); return; }
       const cost = silenceCost(s, p.id);
       silver(s, -cost, `the price of ${p.name}'s silence`);
       forget(s, p.id);
       s.counters.silenceBought = (s.counters.silenceBought ?? 0) + 1;
-      event(s, PLAYER, `${capital(p.name)} takes ${cost} silver and swears he knows nothing about you. He keeps his word, unless he goes digging again.`, "Buy back a secret");
+      event(s, PLAYER, `${capital(p.name)} takes ${cost} silver and swears ${pronoun(s, p.id, "he")} knows nothing about you. ${pronoun(s, p.id, "He")} keeps ${pronoun(s, p.id, "his")} word, unless ${pronoun(s, p.id, "he")} goes digging again.`, "Buy back a secret");
     },
   },
   spyTown: {

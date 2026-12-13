@@ -234,6 +234,9 @@ function castRoles(s: GameState, def: EventDef, given: Record<string, string> = 
 
 // ---------- Text ----------
 
+// A choice read back mid-sentence: only its first letter drops, so the names later in it keep their capitals.
+const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
 // {role} is the person's name; {Role} the same, capitalised for the start of a sentence.
 export function fill(s: GameState, text: string, cast: Record<string, string>): string {
   return text.replace(/\{([A-Za-z]+)(?::([A-Za-z]+))?\}/g, (m, key: string, of?: string) => {
@@ -519,7 +522,7 @@ export function resolveEvent(s: GameState, uid: string, choiceId: string, auto =
   if (k.grain) grain(s, -k.grain, why);
   if (k.land) land(s, -k.land, why);
   if (k.slots) s.slots -= k.slots;
-  event(s, PLAYER, auto ? `You let the matter lie: ${fill(s, c.label, inst.roles).toLowerCase()}.` : `${def.name}. You choose: ${fill(s, c.label, inst.roles)}.`, auto ? "you gave no answer before the season ended" : "your choice");
+  event(s, PLAYER, auto ? `You let the matter lie: ${lowerFirst(fill(s, c.label, inst.roles))}.` : `${def.name}. You choose: ${fill(s, c.label, inst.roles)}.`, auto ? "you gave no answer before the season ended" : "your choice");
   if (c.text) event(s, PLAYER, fill(s, c.text, inst.roles), why);
   apply(s, inst, c.effects ?? [], why);
   if (c.roll) {

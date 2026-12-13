@@ -187,7 +187,13 @@ function doAct(s: GameState, id: string, goalName: string) {
       const v = s.island!.war ? N.tradeAtWar : d.silver;
       c.silver += v;
       const ft = flavored(s, "carthageTrade", d.text);
-      withStock(say(s, `${ft.text} (+${v} silver to Carthage's treasury.)`, why), `${d.text} (+${v} silver to Carthage's treasury.)`);
+      // Carthage trades almost every quiet season. The news says so the first time, when the take changes (war or
+      // peace), and every fourth season after, not every season: the line was the commonest news in the game (story
+      // metrics, 2026-11-27). Every season's trade stays in the full log, and Carthage's card shows its treasury.
+      const shown = s.flags.carthageTradeShown;
+      const visible = shown === undefined || s.flags.carthageTradeTake !== v || s.season - shown >= 4;
+      if (visible) { s.flags.carthageTradeShown = s.season; s.flags.carthageTradeTake = v; }
+      withStock(say(s, `${ft.text} (+${v} silver to Carthage's treasury.)`, why, visible), `${d.text} (+${v} silver to Carthage's treasury.)`);
       bloc(s, "elders", d.mood.elders, "trade pays");
       break;
     }

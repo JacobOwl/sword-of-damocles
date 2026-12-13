@@ -94,6 +94,7 @@ export interface Plot {
   guardBacking: boolean;
   deeds?: Deed[]; // switch "clues": what the plotters did, so warnings can come from it
   heard?: string[]; // switch "clues": the clues you were told, in order
+  desperate?: number; // switch "plotsBreak": the season its leader stopped waiting; it strikes next season, whatever its strength
 }
 
 // Something a plot did, kept so a warning can tell of it (switch "clues").

@@ -7,7 +7,8 @@ import { DATA, SWITCHES, startGame, replay, runBotGame, storyBook, act, endSeaso
 import type { GameState } from "../src/core/index.ts";
 import { brokenState } from "../scripts/sim-check.ts";
 import { startPlot } from "../src/core/ai.ts";
-import { partialBlow } from "../src/core/season.ts";
+import { partialBlow, warn } from "../src/core/season.ts";
+import { breakStalled, stallLimit } from "../src/core/stalled.ts";
 import { ui } from "../ui/lib/text.ts";
 import { chronicleBook } from "../ui/views/story.ts";
 
@@ -134,4 +135,98 @@ test("feud: one record per person, a grievance starts at most one feud, executio
     }
   }
   assert.ok(paused > 0 && survived > 0 && inherited > 0, `paused ${paused}, survived ${survived}, inherited ${inherited}`);
+});
+
+// Switch "plotsBreak" (polish pass, 2026-12-06): a plot that stops growing is betrayed, strikes in desperation, or fades.
+test("plots break: a stalled plot is betrayed, strikes in desperation or fades, and a desperate plot never waits", () => {
+  let betrayed = 0, desperate = 0, faded = 0, taken = 0;
+  for (const s of games(["plotsBreak"], ["simple", "careful", "patron", "tyrant"], 20)) {
+    betrayed += s.counters.plotsBetrayed ?? 0; desperate += s.counters.plotsDesperate ?? 0; faded += s.counters.plotsFaded ?? 0; taken += s.counters.desperateTaken ?? 0;
+    // A desperate plot strikes at the end of the season after its leader stops waiting: none is ever older than that.
+    for (const pl of s.plots) if (pl.desperate !== undefined) assert.ok(s.season - pl.desperate <= 1, `seed ${s.seed}: a desperate plot from ${pl.desperate} still waits in ${s.season}`);
+    for (const e of s.log.filter((e) => (e.kind === "event" || e.kind === "warning") && /comes to you in secret|is done waiting|have stopped\. Whoever/.test(e.text))) {
+      assert.ok(!/undefined|NaN|\{|\}/.test(e.text), e.text);
+      assert.ok(e.why, `no reason given: ${e.text}`);
+    }
+  }
+  assert.ok(betrayed > 0 && desperate > 0 && faded > 0 && taken > 0, `betrayed ${betrayed}, desperate ${desperate}, faded ${faded}, taken alive ${taken}`);
+});
+
+test("plots break: a bold leader who stops waiting is Named at once and strikes the season after", () => {
+  const g = startGame(4, "reapWhatYouSow", { switches: ["plotsBreak"] });
+  const leader = Object.values(g.people).find((p) => p.status === "free" && p.faction !== "ruler" && p.traits.includes("bold") && !p.traits.includes("patient"))!;
+  assert.ok(leader, "a bold man to lead the plot");
+  const pl = startPlot(g, leader, "test");
+  pl.stageSince = g.season - stallLimit(g, pl);
+  let r: boolean | "waits" = "waits";
+  for (let i = 0; i < 40 && r === "waits"; i++) r = breakStalled(g, pl);
+  assert.equal(r, false, "a lone bold leader neither betrays himself nor gives up");
+  assert.equal(pl.desperate, g.season);
+  assert.equal(pl.stage, 3);
+  assert.ok(pl.known.includes(leader.id), "his name is spoken");
+  assert.match(g.log.at(-1)!.text, /^Named: .* is done waiting\./);
+  endSeason(g); // the season he stopped waiting: no blow yet
+  assert.ok(g.plots.includes(pl) || g.over, "it does not strike in the season it was Named");
+  if (g.plots.includes(pl)) assert.equal(pl.stage, 3, "a desperate plot is never pushed back down");
+  if (!g.over && g.plots.includes(pl) && pl.leader === leader.id) {
+    endSeason(g);
+    assert.ok(!g.plots.includes(pl) || g.over, "it strikes at the end of the next season");
+    assert.ok(g.log.some((e) => /The plot strikes|blade finds you|struck before/.test(e.text)) || g.over);
+  }
+});
+
+test("plots break: a desperate leader who has fled or been taken no longer strikes in desperation", () => {
+  const g = startGame(4, "reapWhatYouSow", { switches: ["plotsBreak"] });
+  const leader = Object.values(g.people).find((p) => p.status === "free" && p.faction !== "ruler" && p.traits.includes("bold") && !p.traits.includes("patient"))!;
+  const pl = startPlot(g, leader, "test");
+  pl.stageSince = g.season - stallLimit(g, pl);
+  for (let i = 0; i < 40 && pl.desperate === undefined; i++) breakStalled(g, pl);
+  assert.ok(pl.desperate !== undefined);
+  leader.status = "outside";
+  const strikes = g.counters.strikes ?? 0;
+  endSeason(g);
+  if (g.plots.includes(pl)) assert.equal(pl.desperate, undefined, "the plot waits like any other");
+  endSeason(g);
+  assert.ok((g.counters.strikes ?? 0) === strikes || !g.plots.includes(pl) || g.over, "no strike from a weak plot whose leader fled");
+});
+
+test("plots break: a plotter who likes you can betray a stalled plot, and the rest are named", () => {
+  const g = startGame(6, "reapWhatYouSow", { switches: ["plotsBreak"] });
+  const free = Object.values(g.people).filter((p) => p.status === "free" && p.faction !== "ruler");
+  const leader = free[0], friend = free[1], third = free[2];
+  friend.opinion = 2;
+  const pl = startPlot(g, leader, "test");
+  pl.members.push(friend.id, third.id);
+  pl.stageSince = g.season - stallLimit(g, pl);
+  let r: boolean | "waits" = "waits", tries = 0;
+  while (r !== true && tries++ < 60 && g.plots.includes(pl)) r = breakStalled(g, pl);
+  assert.equal(r, true);
+  assert.ok(!g.plots.includes(pl));
+  const e = [...g.log].reverse().find((x) => /comes to you in secret/.test(x.text))!;
+  assert.ok(e, "the betrayal is told");
+  assert.ok(e.text.includes(capitalised(friend.name)) && e.text.includes(leader.name) && e.text.includes(third.name), e.text);
+  assert.ok(leader.exposed && third.exposed && !friend.exposed);
+});
+const capitalised = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+
+// Switch "truerWhispers" (polish pass, 2026-12-06): a quiet plot below Named sends no warning.
+test("truer whispers: a quiet season sends no warning, a new deed or a new stage does, and Named always does", () => {
+  const g = startGame(2, "reapWhatYouSow", { switches: ["truerWhispers"] });
+  assert.ok(g.switches!.includes("clues"), "it brings clues with it");
+  const leader = Object.values(g.people).find((p) => p.status === "free" && p.faction !== "ruler")!;
+  const pl = startPlot(g, leader, "test");
+  const warnings = () => g.log.filter((e) => e.kind === "warning").length;
+  const told = () => { for (const d of pl.deeds ?? []) d.told = true; };
+  warn(g, pl); // the start is news
+  const first = warnings();
+  assert.equal(first, 1);
+  told(); pl.stageSince = g.season - 2;
+  warn(g, pl);
+  assert.equal(warnings(), first, "a quiet season says nothing");
+  pl.stageSince = g.season; pl.stage = 2;
+  warn(g, pl);
+  assert.equal(warnings(), first + 1, "a plot that rose a stage this season warns");
+  told(); pl.stage = 3; pl.stageSince = g.season - 2; pl.namedSince = g.season - 2; pl.known = [leader.id];
+  warn(g, pl);
+  assert.equal(warnings(), first + 2, "a Named plot always warns");
 });
