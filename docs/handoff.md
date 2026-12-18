@@ -2,6 +2,13 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Conquest council: resettlement, fates of towns, sieges (thread 54, 2026-12-18)
+**Spec only, no code.** Jacob, after reading Romm's *Plato and the Tyrant*: "do we have the population resettlement mechanics ... you take over a city and then you move all the people back to Syracuse?" Answer: no (spare or sack before the march only). Council: `docs/council/2026-12-18-conquest.md`; seats in `docs/council/2026-12-18-conquest/`; card `docs/research/conquest-aftermath.md`.
+- **Proposed switches:** `townFates` (a verdict card when a town falls: spare, bring to Syracuse, sell, ransom, give the land away, raze), `newcomers` (named groups in Syracuse that wait outside the walls with a walkout clock until settled), `payInLand` (mercenary colonies, unparked from later.md), `cityBread` (bread counts both sides; who goes hungry when Syracuse is besieged; the city seized while you are away, 405), `scarredMap` + `theodorusMirror` (marks that stay, the island flips, Theodorus' speech with your own list).
+- **Hooks handed to sibling threads:** the household mark when the city is seized (Plutarch, *Dion* 3), grudges carried by moved families, one chronicle line per fate.
+- **Broke:** nothing (docs only).
+- **Questions for Jacob:** choose a fate after the fall or before the march? Outrage by kind (Arcs) in or out? Can the 405 seizure happen in test games? Build, and in which order?
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.

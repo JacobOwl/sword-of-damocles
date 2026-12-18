@@ -643,3 +643,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+
+## 2026-12-18 (thread 54, conquest council)
+
+- Answered Jacob: the game has no population resettlement. Taking a town offers only spare or sack, chosen before the march; nothing moves people to Syracuse.
+- Council (three seats: strategy video-game designer, board and tabletop-RPG designer, historian card) on conquest and its aftermath: `docs/council/2026-12-18-conquest.md`, seats in `docs/council/2026-12-18-conquest/`, card `docs/research/conquest-aftermath.md`. Proposed five switches, all off, none built: `townFates`, `newcomers`, `payInLand`, `cityBread`, `scarredMap` (with `theodorusMirror`). Why: Jacob's ask for resettlement and a visible cost of tyranny, with every rule from a game or a passage.
+- Calls made by the council (Jacob can overturn): a town's fate is chosen after it falls unless terms were promised; newcomers are named groups with a walkout clock, not a population number; no morality meter.
+- Open for Jacob: the three questions at the end of the council doc; whether to build, and in which order.
