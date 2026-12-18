@@ -648,3 +648,9 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done:** a two-seat council (games, history) on Jacob's ask that tyranny cost the ruler, his house and the city, with the philosopher-king axis, the chronicle as a verdict and fewer, heavier choices. Proposal `docs/council/2026-12-18-cost-of-tyranny.md`, games seat in its folder, history card `docs/research/cost-of-tyranny.md`. No code.
 - **Decided (small, here):** proposals are eight optional switches, off by default; the wife's end is shown with both sources (Diodorus 14.44.5, Plutarch *Dion* 3) and never decided; Archytas is a yardstick, not a player, in Phase 2, because his years in charge fall after 395.
 - **Open:** Jacob's pick of build order and the four questions in the doc. Nothing moves into `scope.md` until he says go.
+
+## 2026-12-18 (thread 52, the cost of tyranny, part one built)
+- **Decided by Jacob:** "This all sounds promising begin". Build order taken from the council's advice: the ruler first. `scope.md` gains the line for part one.
+- **Built:** switches `twoBonds`, `strain`, `scars` (data in `data/tyranny.json`, rules in `src/core/tyranny.ts`, the Yourself card in `ui/components/ruler.ts`), actions "Choose where you carry the strain" (free) and "Renounce the harsh road" (once, in war), preset `costOfTyranny`. Tests in `tests/tyranny.test.ts`. Default game and pinned digests unchanged.
+- **Decided (small, here):** the starting bonds are fear 2, goodwill 3; a harsh act after the vow adds no fear but costs goodwill 2 and strain 2; a virtue clears all strain; scars without the strain switch do nothing (scars requires strain).
+- **Open:** Jacob's play of the preset; parts 3 to 6 next.

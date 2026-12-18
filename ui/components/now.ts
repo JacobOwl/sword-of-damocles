@@ -1,7 +1,7 @@
 // "What matters this season": one plain line at the top of the season and island screens, naming the most
 // pressing thing in order: a blow that can fall, Carthage at your walls, an army or a city about to go hungry,
 // the guard unpaid, a war, Carthage's anger near war. It reads the state and changes nothing.
-import { CARTHAGE, PLAYER, presetById, quarrelsAgainstYou, yourQuarrels, armyName, capital, carthageArmy, nodeName, path, yourArmy, menWords, isLibya } from "../../src/core/index.ts";
+import { strainOn, strainTotal, strainWarnAt, CARTHAGE, PLAYER, presetById, quarrelsAgainstYou, yourQuarrels, armyName, capital, carthageArmy, nodeName, path, yourArmy, menWords, isLibya } from "../../src/core/index.ts";
 import type { GameState } from "../../src/core/index.ts";
 import { esc } from "../lib/text.ts";
 import { knownDanger } from "./ambient.ts";
@@ -30,6 +30,7 @@ export function whatMatters(g: GameState): { text: string; level: "danger" | "wa
   const after = g.grain - ration + (next === 3 ? 6 : 0);
   if (g.grain < 3) out.push({ text: `Syracuse has ${g.grain} months of grain. The hungry may riot.`, level: "danger" });
   else if (after < 3) out.push({ text: `Grain runs low next season (${Math.max(0, after)} months after rations${next === 3 ? " and the harvest" : ""}).`, level: "warn" });
+  if (strainOn(g) && strainTotal(g) >= strainWarnAt()) out.push({ text: `Your strain is ${strainTotal(g)}. Something in you may give at the end of this season. A feast or a dinner eases it.`, level: "warn" }); // switch "strain"
   if (g.guard.arrearsSeasons) out.push({ text: "The guard is unpaid and will not defend you.", level: "danger" });
   else if (g.offices.treasury === PLAYER && g.silver < g.guard.upkeep) out.push({ text: `The guard's pay (${g.guard.upkeep} silver) is due at the end of this season and you have ${g.silver}. Raise silver (a levy, striking coin) or the guard goes unpaid.`, level: "danger" });
   if (g.island?.war && !ca) out.push({ text: "You are at war with Carthage, though its army is not on the island.", level: "warn" });

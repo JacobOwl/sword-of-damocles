@@ -13,6 +13,12 @@ export function brokenState(s: GameState): string[] {
   for (const pl of s.plots) for (const m of pl.members) if (!s.people[m] || ["dead", "held"].includes(s.people[m].status)) bad.push(`plot member ${m} is ${s.people[m]?.status}`);
   const nem = others(s).filter((p) => p.rival && p.rival.rank >= 4 && p.status !== "dead").length;
   if (nem > 1) bad.push(`${nem} Nemeses at once`);
+  if (s.ruler) { // switches "twoBonds", "strain", "scars"
+    num(s.ruler.adamant, 0, 10, "adamant"); num(s.ruler.goodwill, 0, 10, "goodwill");
+    for (const [c, v] of Object.entries(s.ruler.strain)) num(v, 0, 99, `strain in ${c}`);
+    if (new Set(s.ruler.scars).size !== s.ruler.scars.length) bad.push("a scar twice");
+    if (s.ruler.turned !== undefined && s.ruler.turned > s.season) bad.push("renounced the harsh road in the future");
+  }
   if (s.island) {
     for (const c of Object.values(s.island.cities)) { num(c.grain, 0, 10, `${c.id} grain`); num(c.men, 0, 10, `${c.id} men`); num(c.lean, -3, 3, `${c.id} lean`); num(c.fear, 0, 3, `${c.id} fear`); }
     const sides = new Set(["syracuse", "ally", "free", "tributary", "carthage", "exiles"]);

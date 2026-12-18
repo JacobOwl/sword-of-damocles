@@ -31,6 +31,7 @@ import { boardSeason, initBoard } from "./board.ts";
 import { settleScenes } from "./scenes.ts";
 import { escorting } from "./fleets.ts";
 import { HOOKS } from "./hooks.ts";
+import { strainStruck, tyrannySeasonEnd } from "./tyranny.ts";
 import { countSign, risingSeason, settleChoices } from "./crises.ts";
 import { beginFallen, exileBeginSeason, exileDecadeEnd, exileEndSeason, exileOn, inExile, maybeExile } from "./exile.ts";
 
@@ -253,7 +254,7 @@ function strike(s: GameState, pl: Plot) {
   s.counters.strikeDeathChance = (s.counters.strikeDeathChance ?? 0) + [1, 2, 3, 4, 5, 6].filter((d) => d + add > def.total + worst).length / 6;
   event(s, pl.leader, `The plot strikes. Rolled ${die}${mods.map((m) => ` +${m.value} ${m.label}`).join("")} = ${total}, against your defense of ${def.total} (${def.parts.map((p) => `${p.value} ${p.label}`).join(", ")}). It must beat your defense.`, "the sword check");
   const scene = (out: string) => HOOKS.strikeScene?.(s, pl, { die, total, def, chance, out }); // switch "crisisScenes"
-  if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { scene("wounded"); return; }
+  if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { strainStruck(s, pl, "wounded"); scene("wounded"); return; }
   if (total > def.total) {
     const fate = d6(s);
     s.counters.blows = (s.counters.blows ?? 0) + 1;
@@ -266,6 +267,7 @@ function strike(s: GameState, pl: Plot) {
     return;
   }
   s.counters.plotsFailed = (s.counters.plotsFailed ?? 0) + 1;
+  strainStruck(s, pl, "failed"); // switch "strain": men tried to kill you, and some may have been close to you
   event(s, pl.leader, `The plot fails. Every plotter is named: ${pl.members.map((m) => s.people[m].name).join(", ")}.`, "your defense held");
   for (const m of pl.members) s.people[m].exposed = true;
   for (const f of pl.backers) { powerChange(s, f, -2, "its plot was exposed"); s.factions[f].backing = undefined; }
@@ -382,6 +384,7 @@ export function endSeason(s: GameState) {
   if (s.campaign) campaignCheck(s); // switch "commission": the homecoming, before the plots are weighed
   powerStep(s);
   if (!s.over) swordStep(s);
+  if (!s.over) tyrannySeasonEnd(s); // switches "twoBonds", "strain", "scars": goodwill fades, strain is checked
   if (!s.over && s.council) councilSeasonEnd(s);
   finish(s);
 }

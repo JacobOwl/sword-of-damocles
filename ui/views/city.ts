@@ -4,6 +4,7 @@ import type { FactionId, GameState } from "../../src/core/index.ts";
 import { tipAttr } from "./help.ts";
 import { esc, who } from "../lib/text.ts";
 import { FACTION_ICON, OFFICE_ICON, icon } from "../components/icons.ts";
+import { rulerBlock } from "../components/ruler.ts";
 
 // Switch "contestedBoard": seven seats, each with its holder, how dug in, what he did with it, and how it changes hands.
 const SEAT_ICON: Record<string, string> = { ...OFFICE_ICON, captain: FACTION_ICON.guard };
@@ -35,7 +36,7 @@ function seatsBlock(g: GameState) {
 }
 
 export function cityCol(g: GameState) {
-  if (g.board) return seatsTail(g, seatsBlock(g));
+  if (g.board) return rulerBlock(g) + seatsTail(g, seatsBlock(g)); // switches "twoBonds", "strain", "scars": yourself first
   const offices = OFFICES.map((o) => {
     const h = g.offices[o];
     const text = o === "citadel" && !g.citadelBuilt ? `<span class="muted">not yet built${g.building?.what === "citadel" ? " (work has begun)" : ""}</span>` : h ? (h === PLAYER ? "<b>You</b>" : who(h)) : `<span class="muted">empty</span>`;
@@ -45,7 +46,7 @@ export function cityCol(g: GameState) {
   const facs = FACTIONS.map((f) => faction(g, f)).join("");
   const laws = g.laws.length ? `<p class="small">Laws in force: ${g.laws.map((l) => esc(DATA.laws.find((x) => x.id === l)!.name)).join("; ")}.</p>` : "";
   const extra = [g.granary ? "a granary" : "", g.walls ? "new walls" : "", g.factions.citizens.disarmed ? "the citizens are disarmed" : ""].filter(Boolean);
-  return `<div><h2>The six offices</h2><dl class="offices">${offices}</dl>${laws}${extra.length ? `<p class="small">The city has ${extra.join(", ")}.</p>` : ""}</div>
+  return `${rulerBlock(g)}<div><h2>The six offices</h2><dl class="offices">${offices}</dl>${laws}${extra.length ? `<p class="small">The city has ${extra.join(", ")}.</p>` : ""}</div>
     <div><h2>The factions</h2>${facs}</div>`;
 }
 function seatsTail(g: GameState, seats: string) {

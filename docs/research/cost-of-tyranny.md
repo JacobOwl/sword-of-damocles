@@ -224,3 +224,20 @@ Quoted in `big-scenes-history.md` and `dionysius-405-403.md` (14.7.6 to 14.9.8).
 
 ## On Romm, *Plato and the Tyrant* (not quoted; unverified)
 We do not have the book. From general knowledge, **unverified**: it is a narrative history (published about 2025) of Plato's three visits to Syracuse and his dealings with Dionysius I, Dion and Dionysius II, framed around whether philosophy can reform a tyrant. Everything Jacob recalled from it that we could check (Hermocrates' failed return, the reported death, the marriage, the wife's fate, the two sieges) matches Diodorus and Plutarch, with the timing correction in 1.3.
+
+---
+
+## Scars and virtues in the game (build 1, `data/tyranny.json`)
+
+Each scar or virtue is named after one passage above. The gains and costs in the game are invention; the names and stories are history.
+
+- **The trench round the bed**: Cicero, *Tusculans* 5.59 (Part 2.3).
+- **Stripped at the door**: Plutarch, *Dion* 9, brother and son stripped before they could see him (Part 2.3).
+- **Trusts no man of sense**: Plutarch, *Dion* 9, "on his guard against his friends who were men of sense" (Part 2.3).
+- **His own prisoner**: Cicero, *Tusculans* 5.58, "in carcerem quodam modo ipse se incluserat" (Part 2.3).
+- **Anger kept alive**: Diodorus 13.112.4, the riders meant to keep "the tyrant's anger fiercely alive" (Part 2.1).
+- **Cannot bear laughter**: Diodorus 14.109, the Olympia crowd "laughed Dionysius to scorn", and his flatterers (Part 5.1).
+- **Drinks deep**: Diodorus 15.74, he "applied himself overzealously to drink" (Part 8).
+- **The third friend** (virtue): Cicero, *Tusculans* 5.63, the two Pythagoreans (Part 2.5).
+- **Shares the labour** (virtue): Diodorus 14.18.7, he "reduced himself to the ranks" at the Epipolae wall (Part 3.6).
+- **The turn of 398** (virtue): Diodorus 14.45.1, he "renounced the oppressive aspect of his tyranny" (Part 4).
