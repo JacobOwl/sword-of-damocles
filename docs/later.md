@@ -114,3 +114,4 @@ New ideas land here, not in the build. Tag each with the phase it might belong t
 - [Phase 2?, polish pass 2026-12-06] Quarrels that close as a beat ("the assembly finds for you, and X leaves the city"), so the end story can tell them.
 - [Phase 2?, from the story metrics report 2026-11-27, still open after the polish pass] Carthage stirring before season 10 (a raid, an envoy, a hired band), so the first ten seasons hold an outside threat.
 - [Phase 2?, from the story metrics report 2026-11-27, still open after the polish pass] New people arriving after season 8 (an exile home, a son come of age, a mercenary captain), so the middle of a game has fresh threads.
+- [Phase 3, campaign 3] "The follower": an opening from 408 as Hermocrates' man, through the gate, the climb and the revolt, joining the 405 game (thread 55, `docs/council/2026-12-18-story-plato-and-the-tyrant.md`). Jacob decides.

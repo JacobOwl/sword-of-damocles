@@ -643,3 +643,9 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+
+## 2026-12-18 (thread 55, story from *Plato and the Tyrant*)
+- **Done:** a story proposal, nothing built: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`, with a new card `docs/research/rise-408-405.md` (quotes opened in Diodorus 13 to 16, Plutarch *Dion*, Plato *Letter* 7, Aristotle *Politics* 5). Jacob: "this book honestly has a better story."
+- **Found:** every beat Jacob named (Hermocrates, playing dead, the marriage, the revolt and the wife) happens before the game's start in autumn 405.
+- **Proposed:** a new opening "The follower" (408 to 405, three acts, about 12 seasons, behind a switch, joins the 405 game); eleven story hooks that can happen to anyone; a life in chapters with passions (Wildermyth, Pendragon). Romm's book was not opened; only reviews, so the game cites the ancient passages.
+- **Open:** Jacob's three questions at the end of the proposal.

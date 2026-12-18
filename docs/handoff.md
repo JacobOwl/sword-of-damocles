@@ -2,6 +2,11 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Story from *Plato and the Tyrant* (thread 55, 2026-12-18)
+**Docs only, nothing built.** Proposal: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`; facts: `docs/research/rise-408-405.md`.
+- **Built:** nothing in code. **Changed:** nothing in play. **Broke:** nothing.
+- **Questions for Jacob:** build "The follower" opening (408 to 405) as a switch? End it at autumn 405 or run through the 404 revolt? How much of the wife's story to show (proposed: one line, both versions)?
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.
