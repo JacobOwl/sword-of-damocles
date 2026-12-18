@@ -2,6 +2,13 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Making the game look better, a proposal (thread 56, 2026-12-18)
+**Proposal only, no game change.** Jacob: "what can we do to make our game look better?" (like xQc's vibe-coded games), then "can I have you or ChatGPT or another AI... work in Blender, work in Photoshop". Doc: `docs/look/2026-12-18-look-better.md`; mockups in `docs/look/2026-12-18-mockups/`.
+- **Built:** two mockups. A: the island map shaded from real elevation tiles (AWS Terrain Tiles) in the parchment palette, towns and roads on top. B: a WebGL mosaic shader that lays any picture as stones with grout and light.
+- **Found:** xQc's look comes from Unreal Engine 5 and Roblox, not from the AI; for a reading-and-choosing game the gains are light, depth and motion. Tiers cheap / medium / costly; Blender (via Blender MCP or headless scripts), Photoshop or Photopea MCPs and image models covered with limits.
+- **Broke:** nothing. Mockup A uses the modern coastline; town positions there are hand-placed and unverified.
+- **Questions for Jacob:** which starred pick first (relief map, mosaic shader, living scenes)? Modern coastline OK with ancient harbours drawn on top? Try image-model art at all? Graphics card and Blender on his PC?
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.

@@ -643,3 +643,7 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+## 2026-12-18 (thread 56, making the game look better)
+- **Done:** proposal `docs/look/2026-12-18-look-better.md` with two mockups (relief map from elevation data, mosaic shader). No game code, data or rules changed.
+- **Decided (small, here):** recommend art direction, light and motion over a 3D or photoreal route; scripts over driving Photoshop; anything from image models goes through our own mosaic or tondo filter and is labelled invention.
+- **Open:** Jacob picks what, if anything, gets built; tiers 3 and 4 would need a scope change.

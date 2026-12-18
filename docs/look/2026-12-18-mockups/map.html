@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efe4c8;font-family:'IM Fell DW Pica',serif;color:#2a1d14;padding:24px 36px}
+h1{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.12em;margin:0 0 4px;font-size:26px}
+p.sub{margin:0 0 14px;font-style:italic;color:#6b5540}
+.map{position:relative;width:1200px;height:821px;box-shadow:0 0 0 1px #8a6a48,0 0 0 6px #efe4c8,0 0 0 7px #8a6a48,0 10px 30px rgba(60,40,20,.35)}
+.map img{width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 50%,rgba(0,0,0,0) 55%,rgba(70,45,20,.28) 100%);pointer-events:none}
+svg{position:absolute;inset:0}
+.town{font-family:'IM Fell English SC',serif;font-size:17px;letter-spacing:.08em;fill:#2a1d14;paint-order:stroke;stroke:#efe4c8;stroke-width:4px}
+.punic{fill:#4a2a5c}
+.sea{font-family:'IM Fell DW Pica',serif;font-style:italic;font-size:20px;letter-spacing:.3em;fill:#4c6763;opacity:.8}
+.mt{font-family:'IM Fell DW Pica';font-style:italic;font-size:14px;letter-spacing:.15em;fill:#5a4128}
+.cart{position:absolute;left:28px;top:26px;background:#f3e9cf;border:1px solid #8a6a48;padding:10px 22px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cart b{font-family:'IM Fell English SC';font-weight:400;font-size:28px;letter-spacing:.25em;display:block}
+.cart i{font-size:13px}
+</style></head><body>
+<h1>Mockup A: the island from real elevation data</h1>
+<p class="sub">The same map, but the hills, Etna and the coast come from open elevation data (modern coastline), shaded in the parchment palette. Towns and roads drawn on top as now.</p>
+<div class="map"><img src="relief.jpg"><div class="vig"></div>
+<svg viewBox="0 0 1200 821" id="ov"></svg>
+<div class="cart"><b>Sicily</b><i>405 to 395 BC</i></div></div>
+<script>
+const W=1200,H=821,x0=12.25,x1=15.75,y0=38.45,y1=36.55;
+const my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360));
+const P=(lon,lat)=>[(lon-x0)/(x1-x0)*W,(my(y0)-my(lat))/(my(y0)-my(y1))*H];
+const T=[["Syracuse",15.29,37.07,0,"r"],["Messana",15.55,38.19,0,"l"],["Catana",15.09,37.50,0,"r"],["Leontini",15.00,37.29,0,"l"],["Gela",14.25,37.07,0,"r"],["Acragas",13.58,37.31,0,"r"],["Panormus",13.36,38.12,1,"r"],["Motya",12.47,37.87,1,"r"],["Aetna?",14.85,37.62,0,"l"],["Selinus",12.82,37.58,0,"r"],["Himera",13.82,37.97,0,"r"],["Camarina",14.45,36.87,0,"r"]];
+const R=[["Syracuse","Leontini"],["Leontini","Catana"],["Catana","Aetna"],["Catana","Messana"],["Syracuse","Camarina"],["Camarina","Gela"],["Gela","Acragas"],["Acragas","Selinus"],["Selinus","Motya"],["Motya","Panormus"],["Panormus","Himera"],["Himera","Messana"],["Acragas","Himera"]];
+const g=Object.fromEntries(T.map(t=>[t[0],P(t[1],t[2])]));
+let s='';
+for(const [a,b] of R){const [ax,ay]=g[a],[bx,by]=g[b];const mx=(ax+bx)/2+(ay-by)*.06,my_=(ay+by)/2+(bx-ax)*.06;s+=`<path d="M${ax},${ay} Q${mx},${my_} ${bx},${by}" fill="none" stroke="#5a3e26" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity=".75"/>`}
+for(const [n,lo,la,p,side] of T){const [x,y]=P(lo,la);const c=p?'#4a2a5c':(n=='Syracuse'?'#7a2e24':'#3a2a1c');
+s+=`<g transform="translate(${x},${y})"><ellipse cx="1" cy="5" rx="10" ry="3.5" fill="rgba(40,25,10,.35)"/><path d="M-8,4 V-6 L-5,-6 V-9 L-2,-9 V-6 L2,-6 V-9 L5,-9 V-6 L8,-6 V4 Z" fill="${c}" stroke="#efe4c8" stroke-width="1.2"/></g>`;
+s+=`<text class="town ${p?'punic':''}" x="${x+(side=='r'?14:-14)}" y="${y+5}" text-anchor="${side=='r'?'start':'end'}">${n}</text>`}
+const [ex,ey]=P(14.99,37.75);s+=`<text class="mt" x="${ex-150}" y="${ey-70}">Mount Aetna</text>`;
+// smoke plume
+s+=`<path d="M${ex},${ey-6} c-6,-14 10,-20 2,-34 c-6,-10 8,-16 4,-26" fill="none" stroke="#6a5a4a" stroke-width="5" stroke-linecap="round" opacity=".25"/>`;
+s+=`<text class="sea" x="380" y="60">Tyrrhenian Sea</text><text class="sea" x="1150" y="420" transform="rotate(80 1150 420)">Ionian Sea</text><text class="sea" x="300" y="780">The sea toward Libya</text>`;
+// army token near Gela
+const [ax,ay]=P(14.5,37.2);s+=`<g transform="translate(${ax},${ay})"><ellipse cx="2" cy="16" rx="18" ry="5" fill="rgba(40,25,10,.35)"/><circle r="15" fill="#b9b6ad" stroke="#5a5048" stroke-width="2"/><circle r="11" fill="#7a2e24"/><path d="M0,-7 V6 M-4,-3 H4" stroke="#efe4c8" stroke-width="2"/></g>`;
+const [sx,sy]=g["Syracuse"];const [tx,ty]=[ax,ay];s+=`<path d="M${sx-6},${sy-4} Q${(sx+tx)/2},${sy-60} ${tx+16},${ty+2}" fill="none" stroke="#7a2e24" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#7a2e24"/></marker></defs>`;
+document.getElementById('ov').innerHTML=s;
+</script></body></html>
