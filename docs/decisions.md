@@ -643,3 +643,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+
+## 2026-12-18 (thread 52, the cost of tyranny, design council)
+- **Done:** a two-seat council (games, history) on Jacob's ask that tyranny cost the ruler, his house and the city, with the philosopher-king axis, the chronicle as a verdict and fewer, heavier choices. Proposal `docs/council/2026-12-18-cost-of-tyranny.md`, games seat in its folder, history card `docs/research/cost-of-tyranny.md`. No code.
+- **Decided (small, here):** proposals are eight optional switches, off by default; the wife's end is shown with both sources (Diodorus 14.44.5, Plutarch *Dion* 3) and never decided; Archytas is a yardstick, not a player, in Phase 2, because his years in charge fall after 395.
+- **Open:** Jacob's pick of build order and the four questions in the doc. Nothing moves into `scope.md` until he says go.

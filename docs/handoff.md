@@ -2,6 +2,13 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## The cost of tyranny, a design council (thread 52, 2026-12-18)
+**Proposal only, no code.** Jacob, reading Romm's *Plato and the Tyrant*: "I want the cost of tyranny to be evident", "our character is boring", Darkest Dungeon, Spire and Frostpunk as models, then the philosopher king against the despot, then yes to "the chronicle as a verdict" and "fewer, heavier choices". Doc: `docs/council/2026-12-18-cost-of-tyranny.md`; games seat `docs/council/2026-12-18-cost-of-tyranny/games.md`; history card `docs/research/cost-of-tyranny.md`.
+- **Built:** nothing in the game. Eight proposed switches, all off: `twoBonds` (Adamant and Goodwill, Plutarch *Dion* 10 and Aristotle's two roads), `strain`, `scars` (Spire's fallout check, CK3 coping, Darkest Dungeon's virtue), `householdPays` (Papers, Please; the first wife in 405), `tyrantsBook` (Frostpunk's laws from Aristotle's list), `cityLife` (Republic of Rome's roll), `rosyReports` (petitions dry up, advisers flatter), `reckoning` (Theodorus' speech built from your ledger, two historians at the end).
+- **Changed:** `docs/later.md` (the proposal, Archytas, *Hiero*, four sources to save).
+- **Corrected from the book as Jacob remembered it:** the marriage to Hermocrates' daughter came right after Dionysius took power (406/405), and was his first; the sources split on her end (Diodorus "slain", Plutarch suicide).
+- **Questions for Jacob:** which build first (the council says the ruler); four strain columns or three; can the first wife's fate happen in the 405 start; Archytas only as a yardstick in the ending, or a card abroad?
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.
