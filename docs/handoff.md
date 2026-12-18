@@ -2,6 +2,13 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## City politics council (thread 53, 2026-12-18)
+**Design only, doc PR.** Jacob (reading Romm's *Plato and the Tyrant*): deeper internal politics and relationships without "20 different characters whose names you don't remember"; then "all 5 are good" to succession and rival heirs, a nemesis who remembers, and Plato at court. Doc: `docs/council/2026-12-18-city-politics.md`; card `docs/research/city-politics.md`.
+- **Built:** nothing. Ten proposals as switches, top five: nemesis made visible, marriage that swallows a faction (the Hermocrates arc), patrons and the debt that sours, the circle (seven portraits on the season screen instead of the Court page), ties as objects.
+- **Changed:** `docs/later.md` (grown heirs, Plato, a pre-405 prologue parked).
+- **Broke:** nothing. Measured on main: 200 test-5 games, careful bot, 0 crashes, 0 broken states, nemeses 0.28 a game.
+- **Questions for Jacob:** which starred proposals first, and into the next test? Seven circle seats or five? Plato as a what-if now or Phase 3? Wives' lines every season or only in scenes?
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.

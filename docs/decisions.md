@@ -643,3 +643,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+## 2026-12-18 (city politics council, thread 53)
+
+- Design only, nothing built: `docs/council/2026-12-18-city-politics.md`, card `docs/research/city-politics.md`. Ten proposals, each a switch, off by default: the circle, ties as objects, marriage that swallows a faction, the spouse and sister as people, patrons, the nemesis made visible, heirs by two wives, Philoxenus now and Plato later, passions, suspicion. Top five starred; Jacob picks.
+- Found: the nemesis exists (`feud`) but appears 0.28 times in a 40-season test-5 game (200 games, careful bot), because a man must survive you twice; it shows as one news line. "The brother of Demarchus" is the commonest killer and has no name.
+- Scope: grown heirs, Plato's own visit (about 388) and a pre-405 prologue are outside Phase 2 and parked in `docs/later.md`. The rest fits scope's "about 25 people with ... relationships and grudges".
