@@ -104,7 +104,7 @@ A short, fixed list of ties, each with a reason line and a strength (weak or str
 
 **At the 405 start.** You begin already married to Hermocrates' daughter, with "Hermocrates' men" as a strong tie through her. This is cheap: data in `people.json` plus a group on the faction card.
 
-**Optional prologue (out of scope now).** A short scene before 405 where you are Hermocrates' partisan at the gate of Achradina and must choose to fight, flee or play dead (13.75.7 to 13.75.9). Start dates are out of Phase 2, so this is parked in `docs/later.md` unless Jacob changes scope.
+**Optional prologue (out of scope now).** A short scene before 405 where you are Hermocrates' partisan at the gate of Achradina and must choose to fight, flee or play dead (13.75.7 to 13.75.9). Start dates are out of Phase 2, so this is parked in `docs/later.md` unless Jacob changes scope; thread 55 (PR #132) designs it in full as "The follower" opening, 408 to 405.
 
 ### 4. The spouse and the sister as people (part of `circle`), cheap once the circle exists
 
