@@ -649,3 +649,5 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Found:** every beat Jacob named (Hermocrates, playing dead, the marriage, the revolt and the wife) happens before the game's start in autumn 405.
 - **Proposed:** a new opening "The follower" (408 to 405, three acts, about 12 seasons, behind a switch, joins the 405 game); eleven story hooks that can happen to anyone; a life in chapters with passions (Wildermyth, Pendragon). Romm's book was not opened; only reviews, so the game cites the ancient passages.
 - **Open:** Jacob's three questions at the end of the proposal.
+- **Decided (Jacob, same day):** "The follower" is parked as a definite later item, a guided prologue and tutorial: "I don't want that right now. Save that as a for sure later thing" (`docs/later.md`).
+- **Done:** later story beats, `docs/research/later-beats-397-354.md`: six arcs (Leptines; the snow night at Tauromenium, 14.88; Olympia, the oracle and the death, 14.109 and 15.74; the two families and the succession; the heir and Plato; Dion and Callippus), each with a hook. What is already in the game is listed so it is not redone.

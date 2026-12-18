@@ -33,6 +33,8 @@ What the game has now, beat by beat:
 
 ## Proposal A: a new opening, "The follower" (408 to 405)
 
+**Parked for sure (Jacob, 2026-12-18):** "a great guided prologue tutorial but I don't want that right now. Save that as a for sure later thing." Kept here as the design; not to be built now (`docs/later.md`).
+
 **The idea.** A start before the start: you are a young clerk in Hermocrates' following. Three short acts, about 12 seasons, then the game you already have continues from autumn 405, but now with a wife who is alive at the start of the revolt, a faction you married into, and enemies who remember the night at the gate. A start plus pressures, never a script (the rule from `full-game.md`): Hermocrates can win, you can die at the gate, you can never become tyrant.
 
 **Inspired by.** CK3's start-as-a-courtier and marrying into a house for its claim and its friends; the Gelon campaign in `full-game.md` (take power by bringing exiles home); King of Dragon Pass, where events come out of your clan's real situation. Every beat below is a defined choice with set effects, as all events are.
@@ -95,7 +97,9 @@ Jacob: "our character is boring ... he doesn't change or evolve." Thread 52 owns
 - **Passions with a name.** Two or three strong ties on the player, each tied to a person or a wound: loyalty to Hermocrates' memory, hatred of the cavalry, love of a wife. They help when acted on and can break. *From:* Pendragon, where a Passion is a "deeply-held belief" that can inspire a knight or, failed, bring melancholy or madness (Chaosium Pendragon wiki). The hatred of the cavalry is Diodorus' own reading of the outrage: done "to ensure the tyrant's keeping his anger fiercely alive" (13.112.4).
 - **A face that ages.** The mosaic portrait changes at each chapter (older, scarred, the beard singed rather than cut). Art only.
 
-## Later chapters (park for Phase 3 and campaign 4)
+## Later chapters
+
+Jacob asked for these next (2026-12-18). Six arcs from 397 on, each with quotes and a hook, are in `docs/research/later-beats-397-354.md`: the brother Leptines, the night in the snow, the poet who wanted glory (Olympia, the oracle, the death), two families under one roof, the heir and the philosopher, and the liberator who becomes the master.
 
 Plato's three visits, Dion and the two lines of children, the heir who makes little wagons, Dion's return and murder are the second half of Romm's book and the strongest material for campaign 4 ("The heir") in `full-game.md`. Nothing to build now; the card has the quotes.
 
