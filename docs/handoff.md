@@ -2,6 +2,14 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## The new look, step 1: relief map and movement (thread 56, 2026-12-18)
+**Built.** Jacob: "Build it" (to the look proposal below). Display only: no rule, data or log change; replays unchanged.
+- **Relief map:** the island map's hills, ridges and Etna now come from real elevation data (AWS Terrain Tiles, SRTM), shaded in the parchment palette by `scripts/make-relief.py` into `ui/art/relief.json` (a 1604x988 JPEG, 86 KB). Clipped to the Natural Earth coast already drawn; the hand-drawn hill strokes and Etna's cone are gone, its smoke and name stay. Rerun-safe (same bytes twice); tiles cached in `.cache/terrain/` (git-ignored).
+- **Movement:** `ui/components/motion.ts` remembers keyed values between draws (`data-m`) and animates what changed: ledger numbers count and flash (green up, red down), action coins flip, Carthage's anger track shudders, a plot that moves up a step shudders and its newest step pulses, a seat that changes hands gets an ink wash and one you lost is struck through in red, faction power and mood flash, armies slide to their new place on the map (also when you open the map after the season). All off for reduced motion; the first draw of a game only remembers.
+- **Checked:** browser at 1280 and 390 wide, no page errors; counts, flips and flashes seen firing. Army slides not seen live (no army in the field in the first seasons of the quick runs).
+- **Broke / known limits:** the relief is today's land (Motya's lagoon and Syracuse's harbours are not ancient). The army slide uses the shield's position including its stacking offset, so two armies swapping order nudge a little.
+- **Questions for Jacob:** relief strong enough, or too strong behind the labels? Any movement too much?
+
 ## Making the game look better, a proposal (thread 56, 2026-12-18)
 **Proposal only, no game change.** Jacob: "what can we do to make our game look better?" (like xQc's vibe-coded games), then "can I have you or ChatGPT or another AI... work in Blender, work in Photoshop". Doc: `docs/look/2026-12-18-look-better.md`; mockups in `docs/look/2026-12-18-mockups/`.
 - **Built:** two mockups. A: the island map shaded from real elevation tiles (AWS Terrain Tiles) in the parchment palette, towns and roads on top. B: a WebGL mosaic shader that lays any picture as stones with grout and light.

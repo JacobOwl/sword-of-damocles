@@ -50,11 +50,11 @@ function mapSvg(g: GameState): string {
   const burnt = NODES.filter((n) => ravaged(g, n.id)).map((n) => { const [x, y] = P(n.id); return `<circle cx="${x.toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="17" class="ravaged-ring"><title>${esc(n.name)}: its fields were burnt</title></circle>`; }).join("");
   const armies = isl.armies.map((a, i) => {
     // Switch "libyaCrossing": an army in Libya is drawn off the map, on the lane to Carthage.
-    if (isLibya(a.at)) return A.armyMark(40, A.Y(37.2) + 100, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: `${armyName(g, a)}, in Libya at ${nodeName(a.at)}`, dir: 1 });
+    if (isLibya(a.at)) return A.armyMark(40, A.Y(37.2) + 100, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: `${armyName(g, a)}, in Libya at ${nodeName(a.at)}`, dir: 1, key: `army-${a.id}` });
     const [x, y] = P(a.at);
     const dir = a.side === "syracuse" && !ABROAD_NODES.some((n) => n.id === a.at) ? 1 : -1; // at Rhegium, on the map's edge, the shield stands to the left
     const edge = ABROAD_NODES.some((n) => n.id === a.at);
-    const mark = A.armyMark(x + dir * 22, edge ? y + 26 : y - 20 - i * 4, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: armyName(g, a), dir });
+    const mark = A.armyMark(x + dir * 22, edge ? y + 26 : y - 20 - i * 4, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: armyName(g, a), dir, key: `army-${a.id}` });
     return a.side === "syracuse" && supplyOn(g) && !g.over ? `<g class="drag-army" data-drag-army><title>Drag to a town to see the route and the towns that might go over</title>${mark}</g>` : mark;
   }).join("");
   // War focus: Carthage's hired men waiting at home, drawn on the sea lane, so a landing is never a surprise.
@@ -359,7 +359,7 @@ export function islandView(g: GameState): string {
       <h2>Sicily</h2>
       <figure class="mapfig">${mapSvg(g)}
         ${mapKey()}
-        <figcaption class="small muted">The helmet is your army, the palm Carthage's. Aetna's site is uncertain. Coast and rivers: Natural Earth (today's); the hills are drawn by eye.</figcaption></figure>
+        <figcaption class="small muted">The helmet is your army, the palm Carthage's. Aetna's site is uncertain. Coast and rivers: Natural Earth; hills from SRTM elevation data (both today's land, not the ancient one).</figcaption></figure>
       ${ui.city && isl.cities[ui.city] ? citySheet(g, ui.city) : ""}
       <h3>Armies</h3>${armies}${battlePlate(g)}${fleetCard(g)}${libyaPanel(g)}
       ${abroad.length ? `<h3>This season abroad</h3><ul class="small">${abroad.map((e) => `<li>${linkNames(e.text)}${e.why ? ` <span class="muted">(${esc(e.why)})</span>` : ""}</li>`).join("")}</ul>` : ""}

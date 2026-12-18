@@ -12,6 +12,7 @@ import { chronicleBook } from "../views/story.ts";
 import { esc, ui } from "../lib/text.ts";
 import { seasonCount, showSeasonCard, swordOverhead } from "../components/ambient.ts";
 import { showScenes } from "../components/scene.ts";
+import { motion, resetMotion } from "../components/motion.ts";
 import { icon } from "../components/icons.ts";
 import { startScreen } from "../views/start.ts";
 import * as sound from "../lib/sound.ts";
@@ -37,6 +38,7 @@ export function splash() {
   const saved = load();
   const seed = Math.floor(Math.random() * 1_000_000);
   closeSheet();
+  resetMotion();
   app.innerHTML = startScreen(saved, seed);
   document.getElementById("new")!.onclick = () => {
     const v = Number((document.getElementById("seed") as HTMLInputElement).value) || seed;
@@ -94,6 +96,7 @@ export function render() {
       <button id="restart">New game</button>
     </div>
     ${ui.copyOpen ? copyBox() : ""}`;
+  motion(app); // thread 56: what changed moves (counts, flips, slides); display only
   paintCensusFaces(g); // the invented families' portraits, laid in tiles while the page is idle
   sound.update(g);
   if (g.over && !endedSound) { endedSound = true; sound.ending(g.over.reason); }
@@ -116,7 +119,7 @@ function masthead(g: GameState) {
     <span class="muted small">${seasonCount(g)}</span>
     <span class="grow"></span>
     <button type="button" id="sound" class="sound-btn" aria-pressed="${sound.soundOn()}" data-tip="${sound.soundOn() ? "Sound is on: a lyre each season, the harbour, a drone while a plot has a name. Click to turn it off." : "Sound is off. Click to hear a lyre each season, the harbour, and a drone while a plot has a name."}">${icon(sound.soundOn() ? "lyre" : "mute")}<span class="sr">${sound.soundOn() ? "Sound on" : "Sound off"}</span></button>
-    ${g.over ? "" : `<span class="label" ${tipAttr("actions")}>Actions</span><span class="slots" aria-label="${g.slots} actions left">${Array.from({ length: slots }, (_, i) => `<i class="slot ${i < g.slots ? "full" : ""}"></i>`).join("")}</span>
+    ${g.over ? "" : `<span class="label" ${tipAttr("actions")}>Actions</span><span class="slots" aria-label="${g.slots} actions left">${Array.from({ length: slots }, (_, i) => `<i class="slot ${i < g.slots ? "full" : ""}" data-m="slot-${i}" data-mv="${i < g.slots ? 1 : 0}"></i>`).join("")}</span>
     ${verdictDue(g) ? "" : `<button class="primary" id="end">End the season</button>`}`}
   </header><div class="meander mast-rule" aria-hidden="true"></div>`;
 }
@@ -129,14 +132,14 @@ function ledger(g: GameState) {
   const L = (k: string, t: string, extra = "") => `<span class="label tipped" ${tipAttr(k)}${extra ? ` data-tip-text="${esc(extra)}"` : ""}>${icon(MARK[k], k === "carthage" ? "f-carthage" : "")}${t}</span>`;
   const fc = storesForecast(g);
   return `<div class="ledger">
-    <div>${L("silver", "Silver", breakdown(g, "Silver", fc.silver))}<span class="v">${g.silver} <small>talents</small></span>${net(fc.silver)}</div>
-    <div>${L("grain", "Grain", breakdown(g, "Grain", fc.grain))}<span class="v ${g.grain < 3 ? "warn" : ""}">${g.grain} <small>months</small></span>${net(fc.grain)}</div>
-    <div>${g.island ? L("anger", "Carthage's anger") : L("carthage", "Carthage")}<span class="clock">${Array.from({ length: 10 }, (_, i) => `<i class="${i < g.clock ? "on" : ""}${g.island && WAR_AT.includes(i + 1) ? " war" : ""}"></i>`).join("")}</span><span class="small muted">${g.clock} of 10${g.island && !g.island.war ? `; war talk from ${Math.min(...WAR_AT)}` : ""}</span></div>
-    <div>${L("land", "Land to give")}<span class="v">${g.land}</span></div>
-    <div>${L("guard", "The guard")}<span class="v">${g.guard.strength} <small>strong, ${guardPay}</small></span></div>
-    <div>${L("defense", "Your defense")}<span class="v">${d.total}</span><span class="small muted">${esc(d.parts.map((p) => `${p.value} ${p.label}`).join(" + "))}</span></div>
-    <div>${L("influence", "Your influence")}<span class="v">${playerInfluence(g)}</span><span class="small muted">${officesOf(g, PLAYER).length} offices${bf ? `, backed by ${esc(g.factions[bf].short)}` : ", no faction backs you"}</span></div>
-    <div>${L("government", "Government", governmentTip(g))}<span class="v gov">${esc(government(g))}</span></div>
+    <div>${L("silver", "Silver", breakdown(g, "Silver", fc.silver))}<span class="v"><span data-m="silver" data-mk="num">${g.silver}</span> <small>talents</small></span>${net(fc.silver)}</div>
+    <div>${L("grain", "Grain", breakdown(g, "Grain", fc.grain))}<span class="v ${g.grain < 3 ? "warn" : ""}"><span data-m="grain" data-mk="num">${g.grain}</span> <small>months</small></span>${net(fc.grain)}</div>
+    <div>${g.island ? L("anger", "Carthage's anger") : L("carthage", "Carthage")}<span class="clock" data-m="clock" data-mv="${g.clock}">${Array.from({ length: 10 }, (_, i) => `<i class="${i < g.clock ? "on" : ""}${g.island && WAR_AT.includes(i + 1) ? " war" : ""}"></i>`).join("")}</span><span class="small muted">${g.clock} of 10${g.island && !g.island.war ? `; war talk from ${Math.min(...WAR_AT)}` : ""}</span></div>
+    <div>${L("land", "Land to give")}<span class="v" data-m="land" data-mk="num">${g.land}</span></div>
+    <div>${L("guard", "The guard")}<span class="v"><span data-m="guard" data-mk="num">${g.guard.strength}</span> <small>strong, ${guardPay}</small></span></div>
+    <div>${L("defense", "Your defense")}<span class="v" data-m="defense" data-mk="num">${d.total}</span><span class="small muted">${esc(d.parts.map((p) => `${p.value} ${p.label}`).join(" + "))}</span></div>
+    <div>${L("influence", "Your influence")}<span class="v" data-m="influence" data-mk="num">${playerInfluence(g)}</span><span class="small muted">${officesOf(g, PLAYER).length} offices${bf ? `, backed by ${esc(g.factions[bf].short)}` : ", no faction backs you"}</span></div>
+    <div>${L("government", "Government", governmentTip(g))}<span class="v gov" data-m="gov">${esc(government(g))}</span></div>
   </div><div class="meander ledger-rule" aria-hidden="true"></div>`;
 }
 

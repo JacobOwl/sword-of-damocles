@@ -119,3 +119,8 @@ Sound (parked), animated figures, a 3D anything, dark mode (never), real coin ph
 
 - **The city's coin of these years.** ANS 2015.1.1, a Syracusan tetradrachm dated 405 to 400 BC: "ΣYPAKOΣIΩ[N] in exergue: Charioteer ... driving fast quadriga left; above, Nike flying right, crowning charioteer" and "Head of Arethousa left, wearing wreath of grain ears ... four swimming dolphins around." Saved in the Phoenician-Punic World project, `sources/sicily-places/ans-mantis-syracuse-tetradrachm-all.tsv`. Research card: `docs/research/art-motifs.md`.
 - **The title epigraph.** Diodorus 14.8.5: Heloris "declared to him, 'Tyranny is a fair winding-sheet'". Same card.
+
+## Changed 2026-12-18 (thread 56, Jacob: "Build it")
+
+- **The map's relief** is now shaded from real elevation data (`scripts/make-relief.py`) instead of hill strokes placed by eye. Same palette; Etna keeps its drawn smoke and name.
+- **Motion** is a fifth thread alongside the materials: what changed since the last draw moves briefly (counts, a coin's flip, an ink wash, a red strike). Rules in `ui/components/motion.ts`; never on reduced motion.

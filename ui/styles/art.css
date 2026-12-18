@@ -250,11 +250,9 @@ button.primary:active:not(:disabled) { transform: translateY(1px); box-shadow: n
 .island-map .land-fill { fill: #e2d1a4; }
 .island-map .speck { fill: rgba(120, 85, 40, .22); }
 .island-map .coast { fill: none; stroke: #6f5c3c; stroke-width: 1.3; stroke-linejoin: round; }
-.island-map .hills { fill: none; stroke: #9a8358; stroke-width: 1; stroke-linecap: round; opacity: .8; }
+.island-map .relief { image-rendering: auto; }
 .island-map .river { fill: none; stroke: #7d9a92; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .island-map .river-name { font-family: var(--body); font-style: italic; font-size: 10px; fill: #5d7a74; }
-.island-map .etna .cone { fill: #cdb78a; stroke: #6f5c3c; stroke-width: 1; }
-.island-map .etna .hatch { stroke: #8a7550; stroke-width: .8; fill: none; }
 .island-map .etna .smoke { fill: none; stroke: #8a7f74; stroke-width: 2; stroke-linecap: round; opacity: .55; }
 .island-map .geo { font-family: var(--display); font-size: 11px; letter-spacing: .14em; fill: #6f5c3c; paint-order: stroke; stroke: #e2d1a4; stroke-width: 3px; }
 .island-map .geo.n { text-anchor: middle; font-size: 12px; stroke: #dfe5d8; }
@@ -368,3 +366,40 @@ button.primary:active:not(:disabled) { transform: translateY(1px); box-shadow: n
 .abroad { margin-top: 18px; }
 .powercards { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 8px; }
 .powercard { border-left: 3px solid var(--rule); padding: 4px 0 4px 10px; }
+
+/* ---------- What changed moves (thread 56, ui/components/motion.ts) ----------
+   Short and quiet: a wash of ink behind a changed value, a coin that flips when spent or returned, a plot's newest
+   step that pulses, a seat you lost struck through in red. Nothing here plays with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-m].m-up, [data-m].m-down, [data-m].m-changed { animation: m-wash 1.8s ease-out; border-radius: 3px; }
+  [data-m].m-up { --m-tint: color-mix(in srgb, #5a7a3a 30%, transparent); }
+  [data-m].m-down { --m-tint: color-mix(in srgb, var(--blood) 26%, transparent); }
+  [data-m].m-changed { --m-tint: color-mix(in srgb, var(--accent) 32%, transparent); }
+  @keyframes m-wash { 0%, 25% { background-color: var(--m-tint); } 100% { background-color: transparent; } }
+  .ledger [data-mk="num"].m-up, .ledger [data-mk="num"].m-down, .faction [data-mk="num"].m-up, .faction [data-mk="num"].m-down { display: inline-block; animation: m-wash 1.8s ease-out, m-pop .5s var(--ease); }
+  @keyframes m-pop { 40% { transform: scale(1.25); } }
+
+  /* Action coins: a coin spent flips away; at a new season they flip back. */
+  .slot.m-up, .slot.m-down { animation: m-flip .6s var(--ease); background-color: transparent; }
+  @keyframes m-flip { 0% { transform: rotateY(0) translateY(0); } 45% { transform: rotateY(90deg) translateY(-6px); } 100% { transform: rotateY(0) translateY(0); } }
+
+  /* Carthage's anger: the track shudders when it rises. */
+  .clock.m-up { animation: m-shake .5s ease-in-out 2; background: none; }
+  @keyframes m-shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+  /* A plot moves up a step: the card shudders and its newest step pulses red. */
+  .plot.m-up { animation: m-shake .45s ease-in-out 2; background: none; }
+  .plot.m-up .plottrack .latest { animation: m-pulse 1.2s ease-out 2; }
+  @keyframes m-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blood) 60%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+  .plot.m-down { animation: m-wash 1.8s ease-out; }
+
+  /* A seat changes hands: ink wash; a seat you lost is struck through in red. */
+  dd.m-lost { position: relative; }
+  dd.m-lost::after { content: ""; position: absolute; left: 0; top: .72em; height: 2px; width: 0; background: var(--blood); animation: m-strike .6s .2s var(--ease) forwards, m-fade 1s 2.6s forwards; }
+  @keyframes m-strike { to { width: 100%; } }
+  @keyframes m-fade { to { opacity: 0; } }
+
+  /* Mood: the lit step glows when it moves. */
+  .moodtrack.m-up .on, .moodtrack.m-down .on { animation: m-pulse 1.2s ease-out 2; }
+  .moodtrack.m-up, .moodtrack.m-down { animation: none; }
+}

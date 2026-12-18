@@ -647,3 +647,5 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done:** proposal `docs/look/2026-12-18-look-better.md` with two mockups (relief map from elevation data, mosaic shader). No game code, data or rules changed.
 - **Decided (small, here):** recommend art direction, light and motion over a 3D or photoreal route; scripts over driving Photoshop; anything from image models goes through our own mosaic or tondo filter and is labelled invention.
 - **Open:** Jacob picks what, if anything, gets built; tiers 3 and 4 would need a scope change.
+- **Built (Jacob: "Build it"):** step 1 of the look proposal, display only: the relief map from elevation data (`scripts/make-relief.py`, `ui/art/relief.json`) replaces the hand-drawn hills, and `ui/components/motion.ts` animates what changed between draws. Treated as polish on the existing map and screens, so no scope change. Next: the mosaic look on the big scenes.
+- **Jacob (2026-12-18):** has "a decent graphics card" and will install any free art tool, "don't limit yourself to just" Blender.
