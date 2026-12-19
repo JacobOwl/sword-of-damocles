@@ -644,6 +644,14 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
 
+## 2026-12-18 (thread 55, story from *Plato and the Tyrant*)
+- **Done:** a story proposal, nothing built: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`, with a new card `docs/research/rise-408-405.md` (quotes opened in Diodorus 13 to 16, Plutarch *Dion*, Plato *Letter* 7, Aristotle *Politics* 5). Jacob: "this book honestly has a better story."
+- **Found:** every beat Jacob named (Hermocrates, playing dead, the marriage, the revolt and the wife) happens before the game's start in autumn 405.
+- **Proposed:** a new opening "The follower" (408 to 405, three acts, about 12 seasons, behind a switch, joins the 405 game); eleven story hooks that can happen to anyone; a life in chapters with passions (Wildermyth, Pendragon). Romm's book was not opened; only reviews, so the game cites the ancient passages.
+- **Open:** Jacob's three questions at the end of the proposal.
+- **Decided (Jacob, same day):** "The follower" is parked as a definite later item, a guided prologue and tutorial: "I don't want that right now. Save that as a for sure later thing" (`docs/later.md`).
+- **Done:** later story beats, `docs/research/later-beats-397-354.md`: six arcs (Leptines; the snow night at Tauromenium, 14.88; Olympia, the oracle and the death, 14.109 and 15.74; the two families and the succession; the heir and Plato; Dion and Callippus), each with a hook. What is already in the game is listed so it is not redone.
+
 ## 2026-12-19 (thread 57, Duet round 3)
 - **Planned:** 14 Duet jobs for Jacob's spare Duet credit, with a paste order, in `docs/duet-prompts.md` (copy in the project's `duet/` folder). New: 15 bug hunt over every switch, 16 story metrics on Test 5 switch by switch, 17 a library of game mechanics for councils, 18 fill the source gaps, 19 Syracuse the city, 20 coins with usable photos. Updated to Test 5: 6, 8 to 14.
 - **Retired:** job 7 (court and dynasty), now covered by the city politics (PR #133) and cost of tyranny (PR #136) councils.
