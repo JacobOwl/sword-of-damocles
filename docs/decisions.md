@@ -663,3 +663,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built:** switches `tyrantsBook`, `cityLife`, `rosyReports` (needs `cityLife`, `twoBonds`), `reckoning`; action "Sign a measure"; all added to preset `costOfTyranny`. Data `data/measures.json`, card `docs/research/cost-of-tyranny.md` (measure names and their passages).
 - **Decided (small, here):** measures open by crisis and by count signed (0, 0, 1, 1, 2, 3, 4, 5), not strictly in a line, so a game without a citadel is not stuck; the State of the City uses unrest = 3 − the city's word; Theodorus needs the tyrant's title when the two bonds are on; the ledger stores charges in the third person, so his speech and the enemy historian read the same lines.
 - **Open:** whether tyrant-most-of-the-game and Theodorus-in-most-games are too common after Jacob plays.
+
+## 2026-12-19 (thread 57, Duet round 3)
+- **Planned:** 14 Duet jobs for Jacob's spare Duet credit, with a paste order, in `docs/duet-prompts.md` (copy in the project's `duet/` folder). New: 15 bug hunt over every switch, 16 story metrics on Test 5 switch by switch, 17 a library of game mechanics for councils, 18 fill the source gaps, 19 Syracuse the city, 20 coins with usable photos. Updated to Test 5: 6, 8 to 14.
+- **Retired:** job 7 (court and dynasty), now covered by the city politics (PR #133) and cost of tyranny (PR #136) councils.
+- **Rule for Duet jobs from now on:** new files only, and no edits to `docs/handoff.md`, `decisions.md`, `later.md` or `scope.md`, because the live threads edit them; each job's report carries its own notes, and the merging thread copies what matters. Handoff not rewritten by this thread for the same reason (docs only, no game change).
