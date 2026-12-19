@@ -72,3 +72,5 @@ export { LIBYA, libyaOn, libyaState, inLibya, armyInLibya, landingOpen } from ".
 export { LIBYA_NODES, isLibya } from "./island.ts";
 export { ABROAD_NODES } from "./island.ts";
 export { pendingChoice, signsOf, crisisOn, risingOf, CRISES } from "./crises.ts";
+export { CONQUEST, townMarks, groups as newcomerGroups, conquest as conquestState, fatesOn } from "./conquest.ts";
+export type { Group as NewcomerGroup, ConquestState } from "./conquest.ts";

@@ -31,6 +31,7 @@ import { boardSeason, initBoard } from "./board.ts";
 import { settleScenes } from "./scenes.ts";
 import { escorting } from "./fleets.ts";
 import { HOOKS } from "./hooks.ts";
+import { conquestWorld } from "./conquest.ts";
 import { countSign, risingSeason, settleChoices } from "./crises.ts";
 import { beginFallen, exileBeginSeason, exileDecadeEnd, exileEndSeason, exileOn, inExile, maybeExile } from "./exile.ts";
 
@@ -78,6 +79,7 @@ function worldStep(s: GameState) {
   if (q === 3) clock(s, 1, "a year passes and Carthage rebuilds");
   if (s.island) convoysArrive(s); // switch "convoys": what was at sea lands (or doesn't) before the armies eat
   if (s.island) islandWorld(s); // the island game: cities, armies, sieges (Carthage's own council acts later)
+  if (s.island && !s.over) conquestWorld(s); // the conquest switches (thread 54): newcomers, the sold come home, sieges of Syracuse, the seizure
   if (s.island) convoysSail(s); // switch "convoys": the fleet's grain, allies' surplus, Carthage's grain and pay sail
   if (s.campaign) campaignCheck(s); // switch "commission": an army lost or home since last season
   if (s.works) worksSeason(s); // switch "greatWorks": a season of work on each great work under way

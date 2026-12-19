@@ -105,7 +105,7 @@ export function islandBase(id = "isl") {
     ${compass(W - 40, H - 44)}${cartouche(LEFT + 6, 8)}`;
 }
 
-export type CityOpts = { name: string; side: string; walled?: boolean; besieged?: boolean; capital?: boolean; fort?: boolean; approx?: boolean; label?: [number, number, "start" | "middle" | "end"] };
+export type CityOpts = { name: string; side: string; walled?: boolean; besieged?: boolean; capital?: boolean; fort?: boolean; approx?: boolean; scar?: "empty" | "ruin"; label?: [number, number, "start" | "middle" | "end"] };
 
 /** A city: a walled town (towers), an open town (roofs) or a fort on a hill, in its side's colour. */
 export function cityMark(x: number, y: number, o: CityOpts) {
@@ -129,7 +129,10 @@ export function cityMark(x: number, y: number, o: CityOpts) {
     siege = `<circle cx="${f(x)}" cy="${f(y - 2)}" r="19.5" class="siege-line"/><path d="${d}" class="siege-ticks"/>`;
   }
   const [dx, dy, an] = o.label ?? [0, 22, "middle"];
-  return `<g class="city side-${esc(o.side)}">${siege}${ring}${glyph}<text x="${f(x + dx)}" y="${f(y + dy)}" class="place" style="text-anchor:${an}">${esc(o.name)}${o.approx ? "?" : ""}</text></g>`;
+  // The conquest switches: an emptied town is drawn faded, a razed one faded and struck through (they never come back by themselves).
+  const scar = o.scar === "ruin" ? `<path d="M${f(x - 9)},${f(y - 9)} L${f(x + 9)},${f(y + 5)} M${f(x + 9)},${f(y - 9)} L${f(x - 9)},${f(y + 5)}" class="ruin-cross"/>` : "";
+  const tag = o.scar === "ruin" ? " (ruins)" : o.scar === "empty" ? " (empty)" : "";
+  return `<g class="city side-${esc(o.side)}${o.scar ? ` scar-${o.scar}` : ""}">${siege}${ring}${o.scar ? `<g class="scarred">${glyph}</g>` : glyph}${scar}<text x="${f(x + dx)}" y="${f(y + dy)}" class="place" style="text-anchor:${an}">${esc(o.name)}${o.approx ? "?" : ""}${tag}</text></g>`;
 }
 
 /** An army: a round shield in its side's colour carrying its emblem (a helmet for Syracuse, a palm for Carthage), and its men. */

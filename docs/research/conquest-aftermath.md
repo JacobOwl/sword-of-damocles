@@ -48,3 +48,7 @@ Theodorus in the assembly, 396. 14.66.4 "we have been enclosed in one city and a
 ## Not opened for this card
 
 The siege of 396 in full (14.62 to 14.76); modern numbers for Syracuse's size after the resettlements (none saved; do not give one).
+
+## In the game (thread 54 switches)
+
+Decide the town's fate (14.15.2 to 14.15.4, 14.106.3, 14.111.4); Answer the charge (14.65 to 14.69); Take your city back and Judge the rebels (13.112.3 to 13.113.3); Settle the newcomers (14.106.3, 14.7.4); Free the slaves (14.58.1); Send the freed slaves back (14.96.3); Pay the mercenaries in land (14.78.2 to 14.78.3); Offer terms (14.15.4). The rules and every number are invention; see `docs/council/2026-12-18-conquest.md`.
