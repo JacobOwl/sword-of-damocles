@@ -85,5 +85,32 @@
   "friend": {
     "press": "{name}, who knows the oracle, says: \"Press on. The god meant someone else.\"",
     "hold": "{name}, who knows the oracle, says: \"Let them go. Do not tempt it.\""
+  },
+  "belief": {
+    "note": "How the ruler takes the oracle, and who around him fears or scorns it. Trait lists and numbers are invention. The oracle's power over a man came from what he believed: Diodorus says Dionysius feared his enough to hold back in the hour of victory (15.74.3).",
+    "fears": [
+      "suspicious",
+      "cautious",
+      "grim",
+      "dutiful"
+    ],
+    "scorns": [
+      "bold",
+      "proud",
+      "fiery",
+      "brave"
+    ],
+    "defyStrain": 2,
+    "heedEase": 1,
+    "heldText": "You believe it. Holding back from what it warns of eases you; doing it weighs on you.",
+    "scornedText": "You have put it out of your mind. It costs you nothing, but men who fear the gods watch what you do.",
+    "fearfulRuler": "You are {trait}: you cannot put it out of your mind.",
+    "defy": "You did what the oracle warned of",
+    "heed": "You held back, as the oracle warned",
+    "fearfulMen": "{name} fears the gods' warning and sees you defy it",
+    "boldMenHeed": "{name} thinks you let the enemy go for a priest's riddle",
+    "boldMenDefy": "{name} admires a man who laughs at oracles",
+    "fearfulMenHeed": "{name} is glad you listened to the god",
+    "citizens": "the city hears you defied the oracle"
   }
 }

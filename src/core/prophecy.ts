@@ -8,7 +8,8 @@
 import prophecyJson from "../../data/prophecy.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { PLAYER, capital } from "./state.ts";
-import { event, log } from "./ops.ts";
+import { event, log, mood, opinion } from "./ops.ts";
+import { addStrain, easeStrain } from "./tyranny.ts";
 import type { Args, GameState, Person } from "./types.ts";
 
 export const PROPHECY = prophecyJson as any;
@@ -17,6 +18,8 @@ export interface ProphecyState {
   saying: string; // id in data/prophecy.json
   marks: { reading: string; season: number; where: string }[]; // the last time each reading was fulfilled
   told?: string; // the friend you told
+  believed: boolean; // you take it to heart (traits decide, or you choose); scorned, it costs nothing but others watch
+  reacted?: number; // the last season the people around you reacted, at most once a season
 }
 
 export const prophecyOn = (s: GameState) => on(s, "prophecy");
@@ -24,7 +27,7 @@ export const sayingDef = (id: string) => PROPHECY.sayings.find((x: any) => x.id 
 
 // The saying is drawn once, from the seed (no die), the first time it is asked for.
 export function prophecy(s: GameState): ProphecyState {
-  if (!s.prophecy) s.prophecy = { saying: PROPHECY.sayings[Math.abs(s.seed) % PROPHECY.sayings.length].id, marks: [] };
+  if (!s.prophecy) s.prophecy = { saying: PROPHECY.sayings[Math.abs(s.seed) % PROPHECY.sayings.length].id, marks: [], believed: !rulerScorns(s) };
   return s.prophecy;
 }
 export const prophecyIf = (s: GameState): ProphecyState | undefined => (prophecyOn(s) ? prophecy(s) : undefined);
@@ -42,6 +45,7 @@ export function oracleMark(s: GameState, key: string, where: string) {
   for (const r of sayingDef(st.saying).readings.filter((x: any) => x.mark === key)) {
     st.marks = st.marks.filter((m) => m.reading !== r.id);
     st.marks.push({ reading: r.id, season: s.season, where });
+    if (r.remind) defied(s, st); // a deed you chose (a reminder was shown for it), not one done to you
     log(s, { actor: PLAYER, text: `What you have done fits one reading of the oracle (${r.id}).`, why: "switch \"prophecy\"", visible: false, kind: "change" });
   }
 }
@@ -52,13 +56,13 @@ export function oracleRemind(s: GameState, key: string): string[] {
   if (!st) return [];
   const r = sayingDef(st.saying).readings.find((x: any) => x.mark === key && x.remind);
   if (!r) return [];
-  const out = [r.remind as string];
+  const out = [st.believed ? (r.remind as string) : `${r.remind} You have put it out of your mind.`];
   const f = st.told ? s.people[st.told] : undefined;
   if (f && f.status === "free") out.push(PROPHECY.friend[friendPresses(f) ? "press" : "hold"].replace("{name}", capital(f.name)));
   return out;
 }
-// A bold or ambitious man tells you to press on; a man who loves you, or a careful one, to hold back.
-const friendPresses = (f: Person) => (f.traits.includes("bold") || f.traits.includes("ambitious")) && !f.traits.includes("cautious");
+// A man who scorns oracles (or an ambitious one) tells you to press on; a man who fears the gods, or anyone else, to hold back.
+const friendPresses = (f: Person) => scorns(f) || (!fears(f) && f.traits.includes("ambitious"));
 
 // ---------- Telling a friend ----------
 export function tellCheck(s: GameState, a: Args): string | null {
@@ -76,6 +80,10 @@ export function tellFriend(s: GameState, a: Args) {
   event(s, PLAYER, `You tell ${p.name} what the oracle said. From now on he will give you his reading of it.`, "a secret shared with one friend");
 }
 export const PROPHECY_IMPL = {
+  scornOracle: {
+    check: (s: GameState) => scornCheck(s),
+    run: (s: GameState) => scornOracle(s),
+  },
   tellOracle: {
     target: (s: GameState) => Object.values(s.people).filter((p) => !p.player && p.status === "free" && p.opinion >= 1).map((p) => ({ value: p.id, label: capital(p.name) })),
     check: (s: GameState, a: Args) => tellCheck(s, a),
@@ -102,4 +110,53 @@ const PUNISH: Record<string, string> = { execute: "put {n} to death", imprison: 
 export function oracleAfterAct(s: GameState, action: string, args: Args, ok: boolean) {
   if (!ok || !PUNISH[action] || !args.target || !isKin(s, args.target) || !prophecyOn(s)) return;
   oracleMark(s, "punish:kin", `he ${PUNISH[action].replace("{n}", s.people[args.target].name)}`);
+}
+
+// ---------- Belief: traits decide how the oracle is taken ----------
+// The ruler: a fearful trait means he cannot put it out of his mind; a scornful one means he never took it in;
+// anyone else believes it until he chooses to put it out of his mind. Others react by their own traits.
+const BEL = () => PROPHECY.belief;
+const has = (p: Person | undefined, list: string[]) => !!p && p.traits.some((t) => list.includes(t));
+export const fears = (p: Person | undefined) => has(p, BEL().fears);
+export const scorns = (p: Person | undefined) => has(p, BEL().scorns) && !fears(p);
+const rulerScorns = (s: GameState) => scorns(s.people[PLAYER]);
+export const fearfulTrait = (s: GameState) => s.people[PLAYER]?.traits.find((t) => BEL().fears.includes(t));
+
+export function scornCheck(s: GameState): string | null {
+  if (!prophecyOn(s)) return "needs the prophecy switch";
+  if (!prophecy(s).believed) return "you have already put it out of your mind";
+  const t = fearfulTrait(s);
+  if (t) return `you are ${t}: you cannot put it out of your mind`;
+  return null;
+}
+export function scornOracle(s: GameState) {
+  prophecy(s).believed = false;
+  event(s, PLAYER, "You put the oracle out of your mind. It will cost you nothing now, but men who fear the gods will watch what you do.", "you chose to scorn it");
+}
+
+// Others react, at most once a season: who fears the gods, who laughs at them.
+function react(s: GameState, st: ProphecyState, how: "defy" | "heed") {
+  if (st.reacted === s.season) return;
+  st.reacted = s.season;
+  const men = Object.values(s.people).filter((p) => !p.player && p.status === "free");
+  for (const p of men) {
+    const nm = capital(p.name);
+    if (how === "defy" && fears(p)) opinion(s, p.id, -1, BEL().fearfulMen.replace("{name}", nm));
+    else if (how === "defy" && scorns(p)) opinion(s, p.id, 1, BEL().boldMenDefy.replace("{name}", nm));
+    else if (how === "heed" && scorns(p)) opinion(s, p.id, -1, BEL().boldMenHeed.replace("{name}", nm));
+    else if (how === "heed" && fears(p)) opinion(s, p.id, 1, BEL().fearfulMenHeed.replace("{name}", nm));
+  }
+  if (how === "defy" && !st.believed && !st.marks.slice(0, -1).length) mood(s, "citizens", -1, BEL().citizens); // the first open defiance
+}
+function defied(s: GameState, st: ProphecyState) {
+  if (st.believed) addStrain(s, BEL().defyStrain, BEL().defy);
+  react(s, st, "defy");
+}
+// You held back where the oracle warned: a pursuit stopped, terms offered, kin spared.
+export function oracleHeed(s: GameState, key: string) {
+  const st = prophecyIf(s);
+  if (!st || !sayingDef(st.saying).readings.some((x: any) => x.mark === key && x.remind)) return;
+  if (st.believed) easeStrain(s, BEL().heedEase, BEL().heed);
+  react(s, st, "heed");
+  log(s, { actor: PLAYER, text: "You held back, as the oracle warned.", why: "switch \"prophecy\"", visible: false, kind: "change" });
 }

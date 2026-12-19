@@ -2,7 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { startGame, runBotGame, act, presetOpts } from "../src/core/index.ts";
-import { prophecy, oracleMark, oracleRemind, oracleVerdict, PROPHECY, isKin } from "../src/core/prophecy.ts";
+import { prophecy, oracleMark, oracleRemind, oracleHeed, oracleVerdict, PROPHECY, isKin } from "../src/core/prophecy.ts";
+import { strainTotal } from "../src/core/tyranny.ts";
+import { PLAYER } from "../src/core/state.ts";
 import { brokenState } from "../scripts/sim-check.ts";
 import { rulerBlock } from "../ui/components/ruler.ts";
 
@@ -15,15 +17,52 @@ test("off by default: no saying, nothing on the card", () => {
   assert.ok(!rulerBlock(s).includes("oracle"));
 });
 
-test("the saying comes from the seed, throws no die, and the game plays the same", () => {
+test("the saying comes from the seed and throws no die", () => {
   const ids = new Set([0, 1, 2].map((n) => startGame(n, undefined, { switches: P }).prophecy!.saying));
   assert.equal(ids.size, PROPHECY.sayings.length);
   for (const seed of [5, 6, 7]) {
-    const a = runBotGame(seed, { bot: "careful", tuning: "reapWhatYouSow", scenario: "island" });
-    const b = runBotGame(seed, { bot: "careful", tuning: "reapWhatYouSow", scenario: "island", switches: P });
-    assert.equal(b.rng, a.rng, `seed ${seed}: same dice`);
-    assert.deepEqual(b.over, a.over, `seed ${seed}: same end`);
+    const a = startGame(seed, undefined, { scenario: "island" });
+    const b = startGame(seed, undefined, { scenario: "island", switches: P });
+    assert.equal(b.rng, a.rng, `seed ${seed}: same dice at the start`);
   }
+});
+
+test("traits decide how the oracle is taken: Dionysius is suspicious and cannot put it out of his mind", () => {
+  const s = startGame(1, undefined, { switches: P });
+  assert.equal(s.prophecy!.believed, true);
+  assert.equal(act(s, "scornOracle", {}).ok, false);
+  s.people[PLAYER].traits = ["silverTongued"];
+  assert.deepEqual(act(s, "scornOracle", {}), { ok: true });
+  assert.equal(s.prophecy!.believed, false);
+  const t = startGame(2, undefined, { switches: P });
+  t.people[PLAYER].traits = ["bold"];
+  delete t.prophecy;
+  assert.equal(prophecy(t).believed, false, "a bold ruler never took it in");
+});
+
+test("believed, defying it weighs on you and heeding it eases you; others react by their traits", () => {
+  const s = startGame(seedFor("betters"), undefined, { switches: [...P, "strain"], scenario: "island" });
+  const scorner = Object.values(s.people).find((p) => !p.player && p.status === "free")!;
+  const fearer = Object.values(s.people).find((p) => !p.player && p.status === "free" && p !== scorner)!;
+  scorner.traits = ["bold"]; fearer.traits = ["cautious"];
+  const [o1, o2] = [scorner.opinion, fearer.opinion];
+  oracleMark(s, "beat:carthage", "Acragas");
+  assert.equal(strainTotal(s), PROPHECY.belief.defyStrain);
+  assert.equal(scorner.opinion, Math.min(3, o1 + 1));
+  assert.equal(fearer.opinion, Math.max(-3, o2 - 1));
+  s.season += 1;
+  oracleHeed(s, "beat:carthage");
+  assert.equal(strainTotal(s), PROPHECY.belief.defyStrain - PROPHECY.belief.heedEase);
+  assert.equal(scorner.opinion, Math.min(3, o1 + 1) - 1);
+});
+
+test("scorned, defying it costs no strain, but the first open defiance angers the citizens", () => {
+  const s = startGame(seedFor("betters"), undefined, { switches: [...P, "strain"], scenario: "island" });
+  s.prophecy!.believed = false;
+  const m = s.factions.citizens.mood;
+  oracleMark(s, "beat:carthage", "Acragas");
+  assert.equal(strainTotal(s), 0);
+  assert.equal(s.factions.citizens.mood, Math.max(0, m - 1));
 });
 
 test("a reminder only for a choice that fits a reading; a friend who was told gives his reading", () => {

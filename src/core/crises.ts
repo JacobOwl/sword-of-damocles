@@ -8,7 +8,7 @@
 //   eases back when the conditions ease. The council is the winding-sheet council of 404 (14.8.4-6), once a game.
 // - The assembly debate: a vote on a seat you hold or seek is a debate of up to three rounds; you answer with the
 //   levers the sources show, each with a price (Griftlands' resolve, Republic of Rome's vote, Disco Elysium's checks).
-import { oracleMark, oracleRemind, isKin } from "./prophecy.ts";
+import { oracleMark, oracleRemind, oracleHeed, isKin } from "./prophecy.ts";
 import crisesJson from "../../data/crises.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { HOOKS } from "./hooks.ts";
@@ -76,6 +76,7 @@ export function plotChoice(s: GameState, id: string, sceneId?: string) {
     s.counters.executions = (s.counters.executions ?? 0) + alive.length;
     sc.beats.push(`The guilty die: ${alive.map((m) => s.people[m].name).join(", ")}.`);
   } else if (id === "spare") {
+    if (alive.some((m) => isKin(s, m))) oracleHeed(s, "punish:kin"); // switch "prophecy": you spared your own blood
     if (s.people[p.leader]?.status !== "dead") setStatus(s, p.leader, "outside", "spared, and sent into exile");
     silver(s, alive.length, "the spared plotters pay for their lives");
     for (const f of facs) mood(s, f, 1, "you spared their men");

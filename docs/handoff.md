@@ -7,6 +7,8 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Built:** a saying on the Yourself card (from the seed, no die), reminders in three scenes, a friend you can tell, and "The oracle" on the ending page. 7 tests.
 - **Changed:** nothing in games without the switch; with it, the same dice and the same end (tested on three seeds).
 - **Broke:** nothing found. 260 tests pass, typecheck clean, 100 seeds default and on Test 6 plus the oracle with no crash or broken state. Screens checked at 1280 and 390 wide; the ending's oracle part is unit-tested, not looked at in a browser.
+- **Then, with teeth (Jacob: option 1):** traits decide whether the ruler believes it; believed, defying adds strain and heeding eases it; people react by their traits. A game with the oracle no longer plays move for move like one without (opinions move). 263 tests pass; 100 seeds default and Test 6 plus the oracle: 0 crashes, 0 broken states.
+- **Next:** fold the oracle into thread 63's beliefs (PR 161) once it exposes a hook; asked.
 - **Questions for Jacob:** add the oracle to Test 6 by default? Should the friend you tell be able to leak it?
 
 ## Duet's round-2 PRs merged; Test 6 is this build (thread 62, 2026-12-19)
