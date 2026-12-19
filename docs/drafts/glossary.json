@@ -1,0 +1,2245 @@
+{
+  "note": "Draft glossary of the words a new player meets, sorted by where the player first meets them. Not wired into the game. Fields: term; also (other spellings or names shown in the game); firstMet (the stage of play, and for terms found in the season log, how many of 40 bot games showed it and the median season it first appeared: the citadel game is npm run sim's default, the island game is preset test5, which starts in autumn 400 BC); short (what it was, in plain words; null for game-only terms); game (what it does in the game; mechanics are invention); kind (history: the thing is in the sources, quoted; invention: the game's own word); source and quote (one passage, copied exactly); file and repo (where the quote is saved: phoenician-punic-world, read-only, or this repo's PR #138 branch for docs/research/saved-texts/); differs (where the game uses the word differently from the sources, side by side); note (disagreements and caveats). Card: docs/drafts/glossary.md.",
+  "stages": {
+    "1": "Title and start screen",
+    "2": "First season: the ledger, the offices and the factions",
+    "3": "First season: dangers, petitions and the season's log",
+    "4": "First years of play (both games)",
+    "5": "The island game: the map and its first season",
+    "6": "The island game: its first years",
+    "7": "The island game: war with Carthage",
+    "8": "Rare: some games only, or only with a rule switch"
+  },
+  "terms": [
+    {
+      "n": 1,
+      "id": "damocles",
+      "term": "The Sword of Damocles",
+      "also": [
+        "the sword",
+        "sword check"
+      ],
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The title page and the start screen"
+      },
+      "short": "A story told by Cicero: a tyrant of Syracuse let a flatterer, Damocles, enjoy his luxury, with a sword hung over him by one horsehair, to show what a tyrant's happiness is worth.",
+      "game": "The game's title. The sword over the title hangs lower as a plot you know of ripens, and the sword check each season tests every plot (invention).",
+      "kind": "history",
+      "source": "Cicero, Tusculan Disputations 5.61",
+      "quote": "Dionysius ordered a bright sword to be let down from the ceiling, suspended by a single horse-hair",
+      "file": "docs/research/saved-texts/cicero-tusculan-disputations-5-57-63.yonge.txt",
+      "repo": "sword-of-damocles, PR #138 branch",
+      "note": "Cicero puts the story at the court of Dionysius the elder. A modern guide page saved in the Phoenician-Punic World (Livius, Syracuse page 3) ties it to Dionysius II instead. The game follows Cicero."
+    },
+    {
+      "n": 2,
+      "id": "syracuse",
+      "term": "Syracuse",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The title page",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The great Greek city on Sicily's east coast. Diodorus calls it the largest city in the Greek world when Dionysius took it over.",
+      "game": "Your city. You lose if a plot, a rival or Carthage takes it from you.",
+      "kind": "history",
+      "source": "Diodorus 13.96.4",
+      "quote": "had become tyrant of the largest city in the Greek world",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 3,
+      "id": "sicily",
+      "term": "Sicily",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen (the island game's name)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": "The big island south of Italy, shared in these years between Greek cities, native peoples and Carthage.",
+      "game": "The island game's map: eight cities, the armies, and what Carthage wants.",
+      "kind": "history",
+      "source": "Diodorus 13.114.1",
+      "quote": "To the Carthaginians shall belong, together with their original colonists, the Elymi and Sicani",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 4,
+      "id": "tyrant",
+      "term": "Tyrant",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen (a preset's aim: the three pillars of a tyranny)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": "A Greek name for a man who ruled a city alone, outside its laws. Diodorus calls Dionysius tyrant from the start, while he was still living in the naval station.",
+      "game": "Your ruler is called general at the start. The game calls you tyrant once you hold the citadel, the generalship and the treasury at once (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.96.2",
+      "quote": "he took up his quarters in the naval station, having openly proclaimed himself tyrant",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "Dionysius was tyrant from his first year, before the citadel existed, ruling through the guard and the generalship.",
+        "game": "Tyranny is a state you reach by holding three offices at once (the citadel, the generalship and the treasury)."
+      }
+    },
+    {
+      "n": 5,
+      "id": "supremeGeneral",
+      "term": "General with supreme power",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line"
+      },
+      "short": "The emergency office the Syracusan assembly gave Dionysius in 406/405 BC: one general above the rest, with full command in the war.",
+      "game": "Who you are at the start: Dionysius, holding the generalship and the treasury.",
+      "kind": "history",
+      "source": "Diodorus 13.95.1",
+      "quote": "Dionysius was appointed general with supreme power",
+      "file": "sources/diodorus/english/book13-1-42-91-96.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 6,
+      "id": "scribe",
+      "term": "Scribe",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line"
+      },
+      "short": "A clerk. Diodorus stresses that Dionysius rose from scribe and private citizen to tyrant.",
+      "game": "The opening line of the start screen and of How to play.",
+      "kind": "history",
+      "source": "Diodorus 13.96.4",
+      "quote": "Dionysius, from a scribe and ordinary private citizen, had become tyrant",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 7,
+      "id": "season",
+      "term": "Season",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen and every season heading",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Three months of the year. Diodorus counts by years and campaigns, not by seasons.",
+      "game": "The game's turn: three months, forty seasons from autumn 405 to summer 395 BC. Each season runs world, people, factions, you, power, the sword, the chronicle (invention).",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 8,
+      "id": "richFamilies",
+      "term": "The rich families",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Syracuse's wealthy citizens, who opposed Dionysius. Aristotle says he won trust by attacking Daphnaeus and the rich.",
+      "game": "One of the four factions. Their cavalry sacked your house and fled to Aetna before the game begins.",
+      "kind": "history",
+      "source": "Aristotle, Politics 5.1305a",
+      "quote": "Dionysius established a claim to become tyrant when he accused Daphnaeus and the rich",
+      "file": "sources/sicily-tyrants/aristotle-politics-5.rackham.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 9,
+      "id": "cavalry",
+      "term": "The cavalry",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 40 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "Syracuse's horsemen, men rich enough to keep a horse. In 405 they rode home from Gela ahead of Dionysius and plundered his house.",
+      "game": "The rich families' riders, now exiles at Aetna. Their agenda The cavalry come home is a step-by-step scheme (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.112.3",
+      "quote": "the Syracusan cavalry at first kept watch in the hope that they might be able to slay the tyrant along the road",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 10,
+      "id": "aetna",
+      "term": "Aetna",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "A strong fort near the volcano, north of Syracuse. The cavalry who fled Dionysius held it, and he later moved the Campanians there.",
+      "game": "The fortress at Aetna, where the exiles hold out. Their leader is one of your first enemies; you can march on it or offer terms.",
+      "kind": "history",
+      "source": "Diodorus 13.113.3",
+      "quote": "The main body of the cavalry which was left fled from the city and occupied Aetnê, as it is now called",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 11,
+      "id": "carthage",
+      "term": "Carthage",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 40 of 40 games, first in Summer 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The great Phoenician city in North Africa (modern Tunisia), Syracuse's rival for Sicily. Dionysius thought it the most powerful people of Europe.",
+      "game": "The other great power on the map. It acts by its own council's goals, and it lands an army when its clock reaches 10 (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.41.2",
+      "quote": "he was entering a struggle with the most powerful people of Europe",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 12,
+      "id": "plague",
+      "term": "Plague",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 13 of 40 games, first in Summer 397 BC at the median"
+      },
+      "short": "A deadly epidemic. It struck Carthage's army in Sicily in 405 BC and spread to Libya, which is why Carthage made peace.",
+      "game": "Carthage is plague-struck at the start. Plague can break out in a siege camp or in Carthage (invention timing).",
+      "kind": "history",
+      "source": "Diodorus 13.114.2",
+      "quote": "having lost more than half their soldiers from the plague",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 13,
+      "id": "peace405",
+      "term": "The peace with Carthage",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The treaty of 405 BC. Carthage kept its west; five Greek towns paid it tribute; Leontini, Messana and the Sicels were left free; Syracuse was left to Dionysius.",
+      "game": "The starting situation. Taking Leontini breaks the treaty and angers Carthage (invention rule).",
+      "kind": "history",
+      "source": "Diodorus 13.114.1",
+      "quote": "the Syracusans shall be subject to Dionysius",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 14,
+      "id": "dockyards",
+      "term": "The naval dockyards",
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 32 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 14 of 40 games, first in Summer 397 BC at the median"
+      },
+      "short": "The harbour yards where warships were kept. Dionysius first lived in the naval station; the rebel cavalry got in because the dockyard guards knew nothing.",
+      "game": "Where you sleep at the start, before the citadel. Plots whisper about which nights you spend there.",
+      "kind": "history",
+      "source": "Diodorus 13.112.4",
+      "quote": "finding the guards of the dockyards knew nothing of the events at Gela, they entered these without hindrance",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 15,
+      "id": "citadel",
+      "term": "The citadel",
+      "also": [
+        "acropolis",
+        "fortress"
+      ],
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 12 of 40 games, first in Winter 403/402 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The fortified stronghold Dionysius built on the Island after the peace, walled off from the city, with the dockyards inside.",
+      "game": "One of the six offices. You must build it; once built and held it adds 2 to your defense against plots (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.7.3",
+      "quote": "He also constructed on the Island at great expense a fortified acropolis as a place of refuge",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 16,
+      "id": "island",
+      "term": "The Island",
+      "also": [
+        "Ortygia"
+      ],
+      "firstMet": {
+        "where": "Title and start screen",
+        "screen": "The start screen's opening line",
+        "citadelGame": "in 37 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The island at the heart of Syracuse (modern Ortygia), the strongest part of the city. Diodorus simply calls it the Island; the game never uses the name Ortygia.",
+      "game": "Where the citadel stands. Houses there go to your friends and the guard.",
+      "kind": "history",
+      "source": "Diodorus 14.7.2",
+      "quote": "perceiving that the Island was the strongest section of the city and could be easily defended",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 17,
+      "id": "silver",
+      "term": "Silver",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger and its tooltip",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Money, weighed out or struck as coin. Rebels found Dionysius' house filled with silver and gold.",
+      "game": "Your purse, counted in talents. Feasts, bribes, mercenaries, envoys and building cost it; the guard's pay comes out each season (invention numbers).",
+      "kind": "history",
+      "source": "Diodorus 13.112.4",
+      "quote": "plundered the house of Dionysius which was filled with silver and gold",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 18,
+      "id": "talent",
+      "term": "Talent",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger's silver tooltip",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 21 of 40 games, first in Winter 397/396 BC at the median"
+      },
+      "short": "A large weight of silver, the unit for big sums. When Carthage's general bought his escape in 396 he paid Dionysius three hundred talents.",
+      "game": "The unit of your silver. You start with 6 (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.75.4",
+      "quote": "Himilcon during the night conveyed the three hundred talents to the acropolis",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "A talent was a big sum. Bribes and treaty payments run to hundreds or a thousand talents.",
+        "game": "Your whole purse is a handful of talents (you start with 6), so one game talent stands for much less."
+      }
+    },
+    {
+      "n": 19,
+      "id": "grain",
+      "term": "Grain",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger and its tooltip",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The city's food. Dionysius stored harvests in forts and bought grain from Sardinia and Libya in the war.",
+      "game": "Months of grain in the stores. It falls 2 each season; harvest adds 6. Under 3 the hungry may riot (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.63.4",
+      "quote": "He also dispatched merchant ships to Sardinia and Libya to secure grain and every kind of food",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 20,
+      "id": "harvest",
+      "term": "Harvest",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger's grain tooltip",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 21 of 40 games, first in Spring 397 BC at the median"
+      },
+      "short": "Bringing in the crops. Dionysius once sent the Syracusans out to harvest and took their weapons from their homes while they were gone.",
+      "game": "The summer harvest adds 6 months of grain. Disarm the citizens is an action, and a measure takes their arms at harvest (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.10.4",
+      "quote": "sending the Syracusans out to harvest their crops, entered their homes and carried off the arms of them all",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 21,
+      "id": "anger",
+      "term": "Carthage's anger and the Carthage clock",
+      "also": [
+        "the Carthage clock"
+      ],
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger and its tooltip",
+        "citadelGame": "in 19 of 40 games, first in Spring 403 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "Two counts from 0 to 10. In the citadel game the clock rises each summer and for riots or attacks on Carthage's towns; at 10 an army lands. In the island game Carthage's anger at Syracuse is what its council reads when it chooses war.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 22,
+      "id": "land",
+      "term": "Land",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger and its tooltip",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Farmland. After the peace Dionysius gave the best of Syracuse's land to his friends and officers and shared the rest out in equal lots.",
+      "game": "Portions of land you hand out to a faction or to the guard (invention numbers).",
+      "kind": "history",
+      "source": "Diodorus 14.7.4",
+      "quote": "divided the rest of it in equal portions both to aliens and to citizens",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 23,
+      "id": "guard",
+      "term": "The guard",
+      "also": [
+        "the mercenary guard"
+      ],
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger and its tooltip",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The bodyguard of armed men Dionysius won at the start of his rule, the step that made his tyranny possible.",
+      "game": "The mercenary guard: a faction and your shield. Paid and not too angry, its strength adds to your defense; unpaid, it can sell itself to a plot (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.95.3",
+      "quote": "he could ask for a guard for his person, for if this were granted him he would easily establish himself in the tyranny",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 24,
+      "id": "mercenaries",
+      "term": "Mercenaries",
+      "also": [
+        "hired men",
+        "companies of hired men"
+      ],
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The War actions",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Soldiers who fought for pay. Dionysius' first act as sole general was to double their pay.",
+      "game": "Hire mercenaries is an action; hired men and companies join your guard or army. Carthage hires them too (invention costs).",
+      "kind": "history",
+      "source": "Diodorus 13.95.1",
+      "quote": "he proposed a decree that the pay of the mercenaries be doubled",
+      "file": "sources/diodorus/english/book13-1-42-91-96.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 25,
+      "id": "offices",
+      "term": "The offices",
+      "also": [
+        "seats of power",
+        "power objects"
+      ],
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The six offices panel (The seats of power)",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 39 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": null,
+      "game": "The six seats of power: the citadel, the treasury, the mint, the fleet, the generalship and the assembly, plus the captain of the guard with some rules. Each is held by one person, and who holds them decides the government.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 26,
+      "id": "treasury",
+      "term": "The treasury",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The six offices panel",
+        "citadelGame": "in 30 of 40 games, first in Autumn 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The ruler's store of money. When Dionysius campaigned abroad he left a trusted man in charge of the fortress and the treasury.",
+      "game": "An office one person holds. Whoever holds it decides who is paid; you start holding it (invention).",
+      "kind": "history",
+      "source": "Polyaenus, Stratagems 5.2.4",
+      "quote": "he left Andron in charge of the fortress and the treasury",
+      "file": "sources/sicily-tyrants/polyaenus-book5.shepherd.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "The treasury is the tyrant's own store, kept for him by men he trusts.",
+        "game": "The treasury is a seat that another man can hold and use against you."
+      }
+    },
+    {
+      "n": 27,
+      "id": "mint",
+      "term": "The mint",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The six offices panel",
+        "citadelGame": "in 38 of 40 games, first in Autumn 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Where coins were struck. Dionysius once struck coins of tin when short of silver and made the assembly vote to count them as silver.",
+      "game": "An office. Whoever holds it can Strike coin; at the start Hipparinus holds it (invention).",
+      "kind": "history",
+      "source": "Pseudo-Aristotle, Oeconomica 2.2.20",
+      "quote": "being in straits for silver he minted a coinage of tin",
+      "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "Coining is something the tyrant himself orders.",
+        "game": "The mint is a seat held by another man, Hipparinus at the start."
+      }
+    },
+    {
+      "n": 28,
+      "id": "fleet",
+      "term": "The fleet",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The six offices panel",
+        "citadelGame": "in 26 of 40 games, first in Summer 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Syracuse's warships. Before the war of 397 Dionysius built more than two hundred new ships and refitted the rest.",
+      "game": "An office. Its holder brings grain each winter if friendly; needed for raids by sea. In the island game it is also a counted navy (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.42.5",
+      "quote": "he began at one and the same time to build more than two hundred ships and to refit the one hundred and ten he already had",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 29,
+      "id": "generalship",
+      "term": "The generalship",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The six offices panel",
+        "citadelGame": "in 40 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Syracuse elected a board of generals. In 406 the assembly sacked some and chose others, Dionysius among them; later he was made sole general.",
+      "game": "An office one person holds. It commands the army; you need it to march or raid by land (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.92.1",
+      "quote": "immediately dismissed some of them from office and chose other generals, among whom was also Dionysius",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "Several generals at once, chosen by the assembly.",
+        "game": "One seat, held by one man, fought over each spring."
+      }
+    },
+    {
+      "n": 30,
+      "id": "assembly",
+      "term": "The assembly",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The six offices panel",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The meeting of the citizens, where speeches were made and votes taken. Dionysius started his rise by stirring up the assembly against the generals.",
+      "game": "An office one person holds: the leadership of the assembly. It passes laws and levies and gives +1 on your votes; the assembly also votes on seats each spring (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.91.3",
+      "quote": "even though an assembly of the people was held in Syracuse and great fears hung over them, not a man would venture to offer any counsel respecting the war",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "The assembly is the gathered citizens, not a post.",
+        "game": "Leading the assembly is a seat that one man holds and passes on."
+      }
+    },
+    {
+      "n": 31,
+      "id": "captain",
+      "term": "The captain of the guard",
+      "also": [
+        "captaincy of the guard"
+      ],
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The six offices panel (contested-board rules)",
+        "citadelGame": "in 30 of 40 games, first in Summer 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The officer over the mercenaries. Soon after the peace the soldiers killed their commander, Doricus, and called the citizens to rise.",
+      "game": "A seat. With the contested-board rules you appoint the captain of the guard yourself (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.7.7",
+      "quote": "The soldiers, in anger at this, slew the commander, whose name was Doricus",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 32,
+      "id": "citizens",
+      "term": "The common citizens",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The factions panel",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Syracuse's ordinary free people. Dionysius gave them the city's houses, except those on the Island.",
+      "game": "One of the four factions, with power, a mood and an agenda: The people's assembly (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.7.5",
+      "quote": "He also distributed the dwellings among the common people, except those on the island",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 33,
+      "id": "rulersFamily",
+      "term": "The ruler's family",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The factions panel",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Dionysius tied himself to great houses by marriage: he married Hermocrates' daughter and gave his sister to Polyxenus.",
+      "game": "One of the four factions. Its agenda is to name an heir (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.96.3",
+      "quote": "This he did out of a desire to draw a distinguished house into relation ship with him in order to make firm the tyranny",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 34,
+      "id": "factionPower",
+      "term": "Faction power",
+      "also": [
+        "Marginal",
+        "Active",
+        "Dominant"
+      ],
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The factions panel and its tooltip",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "A faction's strength, 0 to 10: Marginal (0 to 2), Active (3 to 7), Dominant (8 to 10). A Dominant faction behind a plot makes it far stronger.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 35,
+      "id": "mood",
+      "term": "Mood",
+      "also": [
+        "Rebellious",
+        "Angry",
+        "Uneasy",
+        "Content",
+        "Loyal"
+      ],
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The factions panel and its tooltip",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "How a faction feels about you, from Rebellious through Angry, Uneasy, Content to Loyal. At Angry or worse it may back a plot.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 36,
+      "id": "agenda",
+      "term": "Agenda",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The factions panel (What they want, and how to slow them)",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "A faction's scheme over several seasons, such as The cavalry come home. It moves a step each season whether you act or not.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 37,
+      "id": "defense",
+      "term": "Defense",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger tooltip and How to play",
+        "citadelGame": "in 23 of 40 games, first in Spring 403 BC at the median",
+        "islandGame": "in 18 of 40 games, first in Autumn 397 BC at the median"
+      },
+      "short": null,
+      "game": "What a striking plot must beat: a base of 4, plus the guard if it defends you, plus the citadel, plus watches on plotters.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 38,
+      "id": "influence",
+      "term": "Influence",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "The ledger tooltip and How to play",
+        "citadelGame": "in 22 of 40 games, first in Winter 403/402 BC at the median",
+        "islandGame": "in 30 of 40 games, first in Spring 397 BC at the median"
+      },
+      "short": null,
+      "game": "Your political weight: one for each office you hold, plus half the power of your strongest backing faction. Anyone who comes within 3 may become a rival.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 39,
+      "id": "actions",
+      "term": "Actions",
+      "firstMet": {
+        "where": "First season: the ledger, the offices and the factions",
+        "screen": "Your actions, every season"
+      },
+      "short": null,
+      "game": "You take three each season from a fixed menu in six groups: Court, City, War, Spies, Embassy and Scheming. Most roll one die plus modifiers; 4 or more succeeds.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 40,
+      "id": "plot",
+      "term": "Plot",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "A secret plan to kill or overthrow a ruler. Dionysius himself faked a plot against his life to get a bodyguard.",
+      "game": "Plots form from grudges and anger, grow in strength, and warn you three times before they can strike (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.95.4",
+      "quote": "he pretended that he was the object of a plot and had his personal servants raise a tumult and uproar",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 41,
+      "id": "whispers",
+      "term": "Whispers",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "screen": "The Dangers column",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "A plot's first warning: something is off, but you do not know who. Whispers come only when a plot does something new.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 42,
+      "id": "petition",
+      "term": "Petition",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "A request from a person, such as Theodorus asking for the generalship. Granting uses an action; refusing in public costs goodwill, and a second refusal makes an enemy.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 43,
+      "id": "opinion",
+      "term": "Opinion",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "What one person thinks of you, from -3 (hates you) to +3 (devoted). Gifts, offices and favours raise it; refusals and arrests lower it.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 44,
+      "id": "rival",
+      "term": "Political rival",
+      "also": [
+        "Contender",
+        "Pretender"
+      ],
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "Someone who wants your place, not your life. Rivals rise from Contender to Pretender, and a Pretender can depose you without a blow.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 45,
+      "id": "exiles",
+      "term": "Exile",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Driving a man out of the city. After crushing the revolt of 404 Dionysius asked the exiles at Aetna to come home on his word.",
+      "game": "An action against a person, and your own fate if you lose Syracuse with the exile switch: you fight to come back (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.9.6",
+      "quote": "dispatched ambassadors to Aetnê, asking the exiles to accept terms and return to their native land",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 46,
+      "id": "marketPlace",
+      "term": "The market-place",
+      "also": [
+        "agora"
+      ],
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 14 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 27 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The open square at the centre of a Greek city. The cavalry who fought Dionysius in 405 were cornered there and shot down.",
+      "game": "Named in the exiles' grudge, and where crowds gather in events.",
+      "kind": "history",
+      "source": "Diodorus 13.113.2",
+      "quote": "They were gathered in the market-place, and there they were surrounded by the mercenaries and shot down to a man",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 47,
+      "id": "dinner",
+      "term": "Feasts and dinners",
+      "also": [
+        "feast"
+      ],
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 37 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Dionysius gave public dinners after his double wedding and turned to milder rule.",
+      "game": "Host a feast is an action; with the dinners switch you seat guests and watch friendships and quarrels (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.45.1",
+      "quote": "he gave a series of public dinners for the soldiers and the larger part of the citizens",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 48,
+      "id": "achradina",
+      "term": "Achradina",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 36 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 37 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "The big district of Syracuse on the mainland next to the Island. In 405 Dionysius burned its gate and forced his way in.",
+      "game": "Its burned gate is the exiles' oldest grudge; fires and whispers happen there.",
+      "kind": "history",
+      "source": "Diodorus 13.113.1",
+      "quote": "arrived at the gates of Achradinê about the middle of the night",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 49,
+      "id": "grudge",
+      "term": "Grudge",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 40 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": null,
+      "game": "A remembered wrong, with its date, such as the gate of Achradina burned in 405. Grudges feed plots and can be let go.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 50,
+      "id": "enemyRanks",
+      "term": "Enemy ranks",
+      "also": [
+        "Malcontent",
+        "Schemer",
+        "Faction leader",
+        "Nemesis"
+      ],
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 39 of 40 games, first in Spring 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": null,
+      "game": "An enemy is made by a wound and rises Malcontent, Schemer, Faction leader, Nemesis. A Nemesis adds 3 to a plot and works openly for your fall.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 51,
+      "id": "chronicle",
+      "term": "The chronicle",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": "A year-by-year history. Philistus, who paid Dionysius' fine in the assembly, later wrote one.",
+      "game": "The game's history of your campaign, written from the season's log of what was seen (invention).",
+      "kind": "invention",
+      "source": "Diodorus 13.91.4",
+      "quote": "Philistus, who later composed his History",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 52,
+      "id": "rumors",
+      "term": "Rumors",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "screen": "The Dangers column",
+        "citadelGame": "in 40 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 39 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": null,
+      "game": "A plot's second warning: you learn which faction is behind it.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 53,
+      "id": "omen",
+      "term": "Omens and seers",
+      "also": [
+        "seers",
+        "liver"
+      ],
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "citadelGame": "in 25 of 40 games, first in Winter 404/403 BC at the median",
+        "islandGame": "in 30 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": "Signs read by seers, often from the liver of a sacrificed animal. Diodorus tells of soothsayers in Carthage's camp at Acragas warning before a plague.",
+      "game": "An event: the liver of the victim is misshapen, and you choose how to read it (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.86.2",
+      "quote": "certain soothsayers, presaging what might happen, forbade it, and at once a plague broke out in the army",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 54,
+      "id": "named",
+      "term": "Named",
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "screen": "The Dangers column",
+        "citadelGame": "in 36 of 40 games, first in Autumn 404 BC at the median",
+        "islandGame": "in 35 of 40 games, first in Spring 397 BC at the median"
+      },
+      "short": null,
+      "game": "A plot's third warning: you learn a name. A plot can strike only after a season at Named.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 55,
+      "id": "matters",
+      "term": "Matters",
+      "also": [
+        "Matters before you"
+      ],
+      "firstMet": {
+        "where": "First season: dangers, petitions and the season's log",
+        "screen": "Matters before you, every season"
+      },
+      "short": null,
+      "game": "Events that need your answer before you act, often with a choice. Some come from the sources and are marked so.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 56,
+      "id": "sparta",
+      "term": "Sparta",
+      "also": [
+        "Spartans",
+        "Lacedaemonians"
+      ],
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The leading Greek power after 404. It sent Aristus, who claimed he would free Syracuse but strengthened the tyranny.",
+      "game": "A friend abroad. Sparta can send silver, ships and men while it likes you (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 14.10.2",
+      "quote": "they dispatched Aristus, one of their distinguished men, to Syracuse, ostensibly pretending that they would overthrow the government",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 57,
+      "id": "watch",
+      "term": "Watch",
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "citadelGame": "in 39 of 40 games, first in Spring 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "Watch a person is an action: it shows whether he is in a plot, and a watch on a plotter adds to your defense.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 58,
+      "id": "envoy",
+      "term": "Envoy",
+      "also": [
+        "embassy",
+        "ambassador",
+        "herald"
+      ],
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "citadelGame": "in 33 of 40 games, first in Summer 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "An ambassador sent to speak for a city. Dionysius sent envoys to Aetna, to Italy, to Sparta and to Corinth.",
+      "game": "Envoy to Carthage and Send an envoy abroad are actions; some depend on the envoy's gifts (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.62.1",
+      "quote": "sent his brother-in-law Polyxenus as ambassador both to the Greeks in Italy and to the Lacedaemonians",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 59,
+      "id": "lawsLevies",
+      "term": "Laws and levies",
+      "also": [
+        "levy"
+      ],
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "citadelGame": "in 37 of 40 games, first in Winter 405/404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "Votes in the assembly on money. Dionysius once called an assembly to ask each citizen for two staters, then returned them to win trust.",
+      "game": "Propose a law or levy: a tax on the people, harbour dues, a levy on the rich, public grain (invention).",
+      "kind": "history",
+      "source": "Pseudo-Aristotle, Oeconomica 2.2.20",
+      "quote": "In this way he won the confidence of the citizens",
+      "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 60,
+      "id": "depose",
+      "term": "Depose",
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "citadelGame": "in 1 of 40 games, first in Summer 403 BC at the median",
+        "islandGame": "in 24 of 40 games, first in Spring 399 BC at the median"
+      },
+      "short": "To remove a ruler. In 396 Syracusans who had been given arms for the war talked of deposing Dionysius.",
+      "game": "A Pretender can depose you and end the game without a blow (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.64.4",
+      "quote": "even though they had an opportunity to depose him",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 61,
+      "id": "informer",
+      "term": "Informer",
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "citadelGame": "in 25 of 40 games, first in Winter 404/403 BC at the median",
+        "islandGame": "in 37 of 40 games, first in Summer 398 BC at the median"
+      },
+      "short": "A paid spy. Aristotle says tyrants kept spies, like the women informers of Syracuse, so men would guard their tongues.",
+      "game": "Turn an informer is an action: you learn a plot's size (invention).",
+      "kind": "history",
+      "source": "Aristotle, Politics 5.1313b",
+      "quote": "to have spies like the women called provocatrices at Syracuse",
+      "file": "sources/sicily-tyrants/aristotle-politics-5.rackham.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 62,
+      "id": "corinth",
+      "term": "Corinth",
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "citadelGame": "in 24 of 40 games, first in Spring 404 BC at the median",
+        "islandGame": "in 25 of 40 games, first in Spring 397 BC at the median"
+      },
+      "short": "A Greek city on the Isthmus. Dionysius asked the Corinthians for help in 396; Corinthian ships were in the harbour when Himilcon fled.",
+      "game": "A friend abroad that can send ships (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 14.62.1",
+      "quote": "as well as the Corinthians, begging them to come to his aid",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 63,
+      "id": "imprison",
+      "term": "Imprison",
+      "firstMet": {
+        "where": "First years of play (both games)",
+        "screen": "A Court action (the test bot never uses it)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 0 of 40 games"
+      },
+      "short": null,
+      "game": "A Court action: a named plotter who is held is removed from any plot, and his faction's mood drops. If it fails he flees and becomes a rival.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 64,
+      "id": "aetnaExiles",
+      "term": "The exiles at Aetna",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 40 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The Syracusans, chiefly the cavalry, who held Aetna against Dionysius and would not trust his terms.",
+      "game": "Their leader plots against you; you can offer terms, and the cavalry agenda tries to bring them home.",
+      "kind": "history",
+      "source": "Diodorus 14.9.8",
+      "quote": "These men accordingly, who would by no means put any trust in the tyrant, remained in Aetnê, watching for an opportunity against him",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 65,
+      "id": "epipolae",
+      "term": "Epipolae",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 5 of 40 games, first in Winter 402/401 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The plateau above Syracuse. Dionysius walled its edge in twenty days, at the Wall with the Six Gates.",
+      "game": "The Epipolae wall is a great work; the heights are a battle ground (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.18.3",
+      "quote": "he decided that he must fortify Epipolae at the point where there stands now the Wall with the Six Gates",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 66,
+      "id": "leontini",
+      "term": "Leontini",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "A Greek city north-west of Syracuse, left free by the peace of 405. It had been a Syracusan outpost full of exiles; in 396 Dionysius gave it to his mercenaries.",
+      "game": "One of the eight cities. Free under the treaty: taking it breaks the peace (invention rule).",
+      "kind": "history",
+      "source": "Diodorus 13.95.3",
+      "quote": "This city was at that time an outpost of the Syracusans, being full of exiles and foreigners",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 67,
+      "id": "catana",
+      "term": "Catana",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "A Chalcidian Greek city north of Syracuse. Its general betrayed it to Dionysius; he sold its people and gave the city to the Campanians.",
+      "game": "One of the eight cities; its houses lean to you, Carthage or themselves.",
+      "kind": "history",
+      "source": "Diodorus 14.15.1",
+      "quote": "for Arcesilaüs, the general of the Catanians, had offered to betray the city to him",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 68,
+      "id": "messana",
+      "term": "Messana",
+      "also": [
+        "Messene",
+        "Messenê"
+      ],
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The Greek city on the strait to Italy, with a fine harbour. Himilcon took it in 396 to block help from Italy and Greece.",
+      "game": "One of the eight cities, free at the start; it can go over to you or to Carthage.",
+      "kind": "history",
+      "source": "Diodorus 14.56.1",
+      "quote": "by getting possession of the straits he would be able to bar any aid from the Italian Greeks",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 69,
+      "id": "acragas",
+      "term": "Acragas",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "A rich Greek city on the south coast (modern Agrigento), sacked by Carthage in 406 and a tribute town after 405.",
+      "game": "One of the eight cities, a tribute town at the start.",
+      "kind": "history",
+      "source": "Diodorus 13.114.1",
+      "quote": "the inhabitants of Selinus, Acragas, and Himera",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 70,
+      "id": "elders",
+      "term": "The Elders",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "screen": "The island tab (The council)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Carthage's council of Elders. Aristotle compares it to Sparta's; with the kings it decided what went before the people.",
+      "game": "A voting bloc in Carthage, the great merchant houses, with a mood toward you; they fear for trade (invention).",
+      "kind": "history",
+      "source": "Aristotle, Politics 2.11, 1272b",
+      "quote": "the kings and the council of Elders correspond to the kings and Elders at Sparta",
+      "file": "sources/governance/aristotle-politics-2.11.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "A council of state with a fixed part in Carthage's government.",
+        "game": "A faction with a mood and wants, voting on war and peace."
+      }
+    },
+    {
+      "n": 71,
+      "id": "warships",
+      "term": "Warships",
+      "also": [
+        "trireme"
+      ],
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Oared fighting ships, mostly triremes in these years. Carthage's general fled in 396 on forty triremes with only the citizens of Carthage.",
+      "game": "Carthage's yards build warships and transports; your fleet counts ships by squadrons (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.75.4",
+      "quote": "manned forty triremes during the night with the citizens of Carthage and began his flight",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 72,
+      "id": "transports",
+      "term": "Transports",
+      "also": [
+        "merchantmen",
+        "convoys"
+      ],
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "Cargo ships that carried an army's food and siege engines. Dionysius took hundreds of merchantmen to Motya.",
+      "game": "Ships that carry grain to an army; convoys can be caught at sea with the convoys switch (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.47.7",
+      "quote": "he was accompanied by not less than five hundred merchantmen loaded with great numbers of engines of war",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 73,
+      "id": "locri",
+      "term": "Locri",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "A Greek city in southern Italy. It agreed to the marriage of Doris, daughter of Xenetus, to Dionysius.",
+      "game": "A friend abroad; an event offers a marriage there (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 14.44.6",
+      "quote": "Dionysius sued for the hand of Doris, the daughter of Xenetus, who at that time was their most esteemed citizen",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 74,
+      "id": "naxos",
+      "term": "Naxos",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "A Greek city beyond Catana. Its commander sold it to Dionysius, who razed it and gave its land to the Sicels.",
+      "game": "A place you can raid or march on in the citadel game; in the island game the Sicels claim its old land.",
+      "kind": "history",
+      "source": "Diodorus 14.15.2",
+      "quote": "Procles, the commander of the Naxians, on being won over by great promises, delivered over his native city to Dionysius",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 75,
+      "id": "gela",
+      "term": "Gela",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "A Greek city on the south coast, unwalled and paying tribute to Carthage after 405. It sent its levy to Dionysius in 397.",
+      "game": "One of the eight cities, a tribute town at the start.",
+      "kind": "history",
+      "source": "Diodorus 14.47.6",
+      "quote": "He received first the levy from Camarina, then those of Gela and Acragas",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 76,
+      "id": "panormus",
+      "term": "Panormus",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "A Carthaginian city on the north coast (modern Palermo). Himilcon landed his army there in 396.",
+      "game": "One of the eight cities, Carthage's at the start.",
+      "kind": "history",
+      "source": "Diodorus 14.55.4",
+      "quote": "After Himilcon had put in at Panormus and disembarked his army",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 77,
+      "id": "rhegium",
+      "term": "Rhegium",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "A Greek city on the Italian side of the strait. Its assembly refused Dionysius a bride.",
+      "game": "A city abroad: hired men wait there for work, and it can turn friend or foe (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 14.44.5",
+      "quote": "the Rhegians voted not to accept the marriage connection",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 78,
+      "id": "herbita",
+      "term": "Herbita and Halaesa",
+      "also": [
+        "Halaesa",
+        "Archonides"
+      ],
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "Herbita was a town in the interior. Its leader Archonides made peace with Dionysius and founded a new city, Halaesa.",
+      "game": "An event: Archonides founds Halaesa with mercenaries and refugees.",
+      "kind": "history",
+      "source": "Diodorus 14.16.1",
+      "quote": "Archonides, the leader of Herbitê, after the citizen-body of the Herbitaeans had concluded peace with Dionysius, determined to found a city",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 79,
+      "id": "motya",
+      "term": "Motya",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Spring 399 BC at the median"
+      },
+      "short": "A Carthaginian island town off Sicily's west coast, Carthage's chief base. Dionysius besieged and stormed it in 397.",
+      "game": "One of the eight cities: Carthage's, and a Punic town whose fall drives Carthage to war (invention rule).",
+      "kind": "history",
+      "source": "Diodorus 14.47.4",
+      "quote": "the city of Motyê , a Carthaginian colony, which they used as their chief base of operations against Sicily",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 80,
+      "id": "tributeTowns",
+      "term": "Carthage's tribute towns",
+      "also": [
+        "tribute",
+        "Selinus",
+        "Himera",
+        "Camarina"
+      ],
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": "Under the peace of 405, Selinus, Acragas, Himera, Gela and Camarina kept their people but had no walls and paid tribute to Carthage.",
+      "game": "Towns you can raid; their tribute reaching Carthage is reported each season (invention).",
+      "kind": "history",
+      "source": "Diodorus 13.114.1",
+      "quote": "may dwell in their cities, which shall be unfortified, but shall pay tribute to the Carthaginians",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 81,
+      "id": "council",
+      "term": "Carthage's council",
+      "also": [
+        "senate"
+      ],
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "screen": "The island tab (The council)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": "Carthage's governing council (Diodorus also says senate). Dionysius' declaration of war was read in the council and then before the people.",
+      "game": "Carthage's blocs vote on its goal: Rebuild, Guard the tribute, War on the tyrant, Peace at a price, Quiet Libya (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.47.2",
+      "quote": "When it had been read in the council and subsequently before the people",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 82,
+      "id": "carthageGoals",
+      "term": "Carthage's goals",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "screen": "The island tab (Its goal)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": null,
+      "game": "What Carthage's council aims at now: Rebuild, Guard the tribute, War on the tyrant, Peace at a price, or Quiet Libya. Its acts follow the goal.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 83,
+      "id": "peopleOfCarthage",
+      "term": "The people of Carthage",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "screen": "The island tab (The council)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 38 of 40 games, first in Autumn 398 BC at the median"
+      },
+      "short": "Carthage's citizen assembly. When the kings and Elders disagreed, the people decided, and anyone could speak against a proposal.",
+      "game": "A voting bloc that wants to rebuild after the plague (invention).",
+      "kind": "history",
+      "source": "Aristotle, Politics 2.11, 1273a",
+      "quote": "the people have the sovereign decision, and anybody who wishes may speak against the proposals introduced",
+      "file": "sources/governance/aristotle-politics-2.11.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 84,
+      "id": "hundred",
+      "term": "The Hundred",
+      "firstMet": {
+        "where": "The island game: the map and its first season",
+        "screen": "The island tab (The council)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 27 of 40 games, first in Winter 398/397 BC at the median"
+      },
+      "short": "A Carthaginian magistracy, the Hundred and Four, which Aristotle compares to Sparta's ephors; boards of five elected it. No text of the game's years names it.",
+      "game": "A voting bloc that guards Carthage's hold on Sicily and its tribute (invention).",
+      "kind": "history",
+      "source": "Aristotle, Politics 2.11, 1273a",
+      "quote": "the election by these boards of the supreme magistracy of the Hundred",
+      "file": "sources/governance/aristotle-politics-2.11.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "A board of magistrates or judges, attested only later (Aristotle's time).",
+        "game": "A political bloc in Carthage's council, eager to keep the tribute."
+      }
+    },
+    {
+      "n": 85,
+      "id": "army",
+      "term": "The army",
+      "also": [
+        "muster",
+        "levy"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 39 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": "The citizen levy plus hired men. Before the war of 397 Dionysius enrolled fit Syracusans in companies and summoned men from his subject cities.",
+      "game": "Muster the army, send it, storm a wall, disband it: actions in the island game (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.44.2",
+      "quote": "From the Syracusans he enrolled those who were fit for military service in companies",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 86,
+      "id": "towns",
+      "term": "A town's leading houses",
+      "also": [
+        "Court a house"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "screen": "The island tab (Its leading houses)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 400 BC at the median"
+      },
+      "short": null,
+      "game": "Each town's three leading houses lean to you, to Carthage or to the town alone. Court a house is an action (invention).",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 87,
+      "id": "admiral",
+      "term": "Admiral",
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 1 of 40 games, first in Summer 402 BC at the median",
+        "islandGame": "in 35 of 40 games, first in Winter 400/399 BC at the median"
+      },
+      "short": "The commander of a fleet. Leptines served as Dionysius' admiral; Sparta sent Pharacidas as admiral of the allied ships.",
+      "game": "The fleet's holder acts as admiral; Leptines wants to take the best ships ahead (invention event).",
+      "kind": "history",
+      "source": "Diodorus 14.48.4",
+      "quote": "he left Leptines his admiral in command of the works",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 88,
+      "id": "greatHarbour",
+      "term": "The Great Harbour",
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 7 of 40 games, first in Spring 403 BC at the median",
+        "islandGame": "in 37 of 40 games, first in Spring 399 BC at the median"
+      },
+      "short": "Syracuse's big bay south of the Island, where the fleets fought and Carthage camped in 396.",
+      "game": "A place in events; the marsh by the harbour is a battle ground.",
+      "kind": "history",
+      "source": "Diodorus 14.42.5",
+      "quote": "he also constructed about the Great Harbour, as it is now called",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 89,
+      "id": "shipSheds",
+      "term": "Ship-sheds",
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 30 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": "Covered slipways where warships were hauled up and kept dry. Dionysius built 160 new ones round the Great Harbour.",
+      "game": "A new squadron is launched from the ship-sheds when you build one (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.42.5",
+      "quote": "he also constructed about the Great Harbour, as it is now called, one hundred and sixty costly ship-sheds",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 90,
+      "id": "squadron",
+      "term": "Squadron",
+      "also": [
+        "Pharacidas and his squadrons"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 39 of 40 games, first in Summer 399 BC at the median"
+      },
+      "short": "A group of warships under one commander. Pharacidas brought thirty warships from Sparta's allies in 396.",
+      "game": "The unit your fleet is counted in (the fleet has 5 now). Build a squadron is an action (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.63.4",
+      "quote": "bringing thirty warships from his allies, with Pharacidas the Lacedaemonian as admiral",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "Fleets are counted ship by ship, often in the hundreds.",
+        "game": "Fleets are counted in squadrons, a handful at a time."
+      }
+    },
+    {
+      "n": 91,
+      "id": "libya",
+      "term": "Libya",
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": "The Greek name for North Africa, home of Carthage and its farming subjects. Plague swept it after 405.",
+      "game": "Carthage's home ground; with the Libya crossing rules you can carry the war there (see Megalepolis).",
+      "kind": "history",
+      "source": "Diodorus 13.114.2",
+      "quote": "the pestilence continued to rage no less in Libya also",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 92,
+      "id": "libyans",
+      "term": "The Libyans",
+      "also": [
+        "the Libyan subjects",
+        "the Libyan levy"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 40 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": "Carthage's African subjects, who filled its levies. The plague of 396 hit them first.",
+      "game": "The Libyan subjects: a bloc with no vote. Each levy sours them; if they rebel, Carthage must turn home (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.54.5",
+      "quote": "they gathered armaments from all Libya as well as from Iberia",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 93,
+      "id": "punic",
+      "term": "Punic",
+      "also": [
+        "Phoenician"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 39 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": "Punic means Carthaginian (the Romans' word). Greek writers said Phoenicians; Theodorus called the war of 396 the Phoenician war.",
+      "game": "Punic towns are Carthage's own towns in Sicily; Punic names are given to its people (invention picks).",
+      "kind": "history",
+      "source": "Diodorus 14.65.3",
+      "quote": "to put an end not only to the Phoenician war but to the tyrant within our walls",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 94,
+      "id": "sicels",
+      "term": "The Sicels",
+      "also": [
+        "Siceli"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 37 of 40 games, first in Summer 398 BC at the median"
+      },
+      "short": "The native people of eastern and inland Sicily, older than the Greeks there. They hated Dionysius and went over to Carthage in 396.",
+      "game": "A people with their own towns and wants; they claim the hill of Taurus (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 14.58.1",
+      "quote": "The Siceli, who had hated Dionysius from of old and now had an opportunity to revolt, went over in a body",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 95,
+      "id": "cgeneral",
+      "term": "Carthage's general (king by law)",
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 28 of 40 games, first in Autumn 398 BC at the median"
+      },
+      "short": "In 396 Carthage made its general Himilcon king, according to law, for the war. That is Diodorus' Greek; the Loeb English says he was lawfully given sovereign power.",
+      "game": "Name a general is one of Carthage's acts; its chronicle says the council made him king by law, with sole command (invention wording).",
+      "kind": "history",
+      "source": "Diodorus 14.54.5 (Greek)",
+      "quote": "Ἰμίλκωνα βασιλέα κατὰ νόμον καταστήσαντες",
+      "file": "sources/diodorus/sicilian-wars.greek.txt",
+      "repo": "phoenician-punic-world",
+      "note": "The game follows Diodorus' Greek word for word. Aristotle, writing later, keeps Carthage's kings and its generals apart, and scholars disagree about who Diodorus' 'king' was (docs/research/carthage-government.md)."
+    },
+    {
+      "n": 96,
+      "id": "arsenal",
+      "term": "The arms workshops",
+      "also": [
+        "catapult"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 21 of 40 games, first in Autumn 398 BC at the median"
+      },
+      "short": "The workshops Dionysius filled with skilled men before the war of 397. Diodorus says the catapult was invented there.",
+      "game": "A great work you can begin; it readies the war (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.42.1",
+      "quote": "In fact the catapult was invented at this time in Syracuse",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 97,
+      "id": "taurus",
+      "term": "Taurus",
+      "also": [
+        "Tauromenium"
+      ],
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 24 of 40 games, first in Winter 398/397 BC at the median"
+      },
+      "short": "A steep hill near old Naxos. The Sicels held it, saying the Greeks had driven their ancestors from it.",
+      "game": "An event: the Sicels wall the hill of Taurus, and you choose whether to leave them be.",
+      "kind": "history",
+      "source": "Diodorus 14.88.1",
+      "quote": "these parts of the island had been the possession of the Siceli, when Greeks first landed there and founded Naxos",
+      "file": "sources/diodorus/english/book14-78-96.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 98,
+      "id": "quinquereme",
+      "term": "Quinquereme",
+      "firstMet": {
+        "where": "The island game: its first years",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 17 of 40 games, first in Spring 397 BC at the median"
+      },
+      "short": "A big warship, a 'five', first built at Syracuse for Dionysius. He sent his first one, decked in silver and gold, to fetch his Locrian bride.",
+      "game": "An event at Locri: you could send your first quinquereme to bring the bride.",
+      "kind": "history",
+      "source": "Diodorus 14.44.7",
+      "quote": "he sent to Locri a quinquereme, the first one he had built, embellished with silver and gold furnishings",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 99,
+      "id": "suffetes",
+      "term": "Suffetes",
+      "firstMet": {
+        "where": "The island game: its first years",
+        "screen": "Carthage's chronicle page, island game",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 0 of 40 games"
+      },
+      "short": "Carthage's two chief magistrates, elected each year (Punic shophetim). A temple inscription dates a year by its suffetes; that evidence is later than the game's years.",
+      "game": "Carthage's chronicle names each year for its two suffetes. The custom is real; the names in your game are invention.",
+      "kind": "history",
+      "source": "Devereaux, Raising Carthaginian Armies 3",
+      "quote": "The chief magistrates in Carthage were the sufetes (Latin: sufetes for Punic shophetim (špṭm)) two of which were elected each year",
+      "file": "sources/acoup/raising-carthaginian-armies-3.devereaux.md",
+      "repo": "phoenician-punic-world",
+      "note": "The quote is from a modern source, Bret Devereaux's ACOUP. The Marseille Tariff page saved in the same repo shows a year named for its two suffetes."
+    },
+    {
+      "n": 100,
+      "id": "siege",
+      "term": "Siege",
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 37 of 40 games, first in Summer 398 BC at the median"
+      },
+      "short": "Surrounding a walled town to take it. At Motya Dionysius built moles across the water to bring his engines to the walls.",
+      "game": "An army before a city lays siege; a city can be stormed or starved (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 14.48.3",
+      "quote": "began to construct moles leading to Motyê",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 101,
+      "id": "contingent",
+      "term": "Contingent",
+      "also": [
+        "Steady",
+        "Wavering",
+        "Ready to leave",
+        "Iberians",
+        "Libyan levy"
+      ],
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "screen": "The island tab, during a war (The battle plate)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 37 of 40 games, first in Summer 398 BC at the median"
+      },
+      "short": "One city's or people's part of an army. In 397 Dionysius gathered the levies of Camarina, Gela, Acragas, Himera and Selinus on the march.",
+      "game": "An army is a few named contingents, each Steady, Wavering or Ready to leave. Carthage's envoys work on the weakest (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.47.6",
+      "quote": "after adding the men of Selinus, as he passed by, he arrived at Motyê with all his army",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 102,
+      "id": "storm",
+      "term": "Storm the walls",
+      "also": [
+        "assault"
+      ],
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "citadelGame": "in 9 of 40 games, first in Winter 404/403 BC at the median",
+        "islandGame": "in 30 of 40 games, first in Autumn 398 BC at the median"
+      },
+      "short": "Taking a town by direct attack. The rebels of 404 launched daily assaults on the Island.",
+      "game": "An action: assault a besieged city (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 14.8.3",
+      "quote": "launched daily assaults upon the Island",
+      "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 103,
+      "id": "battle",
+      "term": "Battle and ground",
+      "also": [
+        "Hold the line",
+        "Strike a wing",
+        "Open plain",
+        "Marsh by the harbour"
+      ],
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "screen": "The island tab (The ground you seek, The battle plate)",
+        "citadelGame": "in 1 of 40 games, first in Summer 402 BC at the median",
+        "islandGame": "in 37 of 40 games, first in Autumn 398 BC at the median"
+      },
+      "short": "Where a battle was fought mattered. Diodorus blames the marshy ground by the Great Harbour for the plague that ruined Carthage's army.",
+      "game": "With the battle rules you pick a plan (hold the line, strike a wing, combined attack) and seek open or broken ground (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.70.5",
+      "quote": "since the terrain was marshy and in a hollow",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 104,
+      "id": "italiotes",
+      "term": "The Italian Greeks",
+      "also": [
+        "Italiotes"
+      ],
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "citadelGame": "in 1 of 40 games, first in Autumn 400 BC at the median",
+        "islandGame": "in 33 of 40 games, first in Autumn 398 BC at the median"
+      },
+      "short": "The Greek cities of southern Italy. They fought beside Dionysius at Gela in 405, and later allied against him.",
+      "game": "The Italian Greek league, a power abroad that wants no tyrant in Italy. It runs from Asleep to Watching to Leagued against you (invention odds).",
+      "kind": "history",
+      "source": "Diodorus 13.109.1",
+      "quote": "summoning aid from the Greeks of Italy and his other allies, led forth his army",
+      "file": "sources/diodorus/english/book13.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 105,
+      "id": "campanians",
+      "term": "The Campanians",
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 23 of 40 games, first in Spring 397 BC at the median"
+      },
+      "short": "Hired horsemen from Campania in Italy. They served Dionysius, held Catana and Aetna, and kept faith in 396 only because of hostages.",
+      "game": "A contingent; Carthage's general tries to win the Campanians who hold a city for you.",
+      "kind": "history",
+      "source": "Diodorus 14.61.6",
+      "quote": "since the Campanians had given hostages to Dionysius and had sent their choicest troops to Syracuse",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 106,
+      "id": "hostages",
+      "term": "Hostages",
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 27 of 40 games, first in Spring 397 BC at the median"
+      },
+      "short": "People handed over as a pledge of loyalty. Hostages kept the Campanians on Dionysius' side.",
+      "game": "Bind a contingent with hostages and it will not turn in battle (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.61.6",
+      "quote": "they were compelled to maintain the alliance with Dionysius, although they would gladly have joined the Carthaginians",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 107,
+      "id": "lacedaemonians",
+      "term": "Lacedaemonian mercenaries",
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "screen": "Recruit in Laconia, an Embassy action (island game)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 2 of 40 games, first in Summer 397 BC at the median"
+      },
+      "short": "Spartan-trained soldiers for hire. Sparta let Dionysius recruit as many as he wished.",
+      "game": "Recruit in Laconia: a band joins your guard while Sparta is your friend (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.44.2",
+      "quote": "gave him permission to enlist as many mercenaries from them as he might wish",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 108,
+      "id": "lordOf",
+      "term": "The lord of Agyrium",
+      "also": [
+        "Agyrium",
+        "Agyris"
+      ],
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 21 of 40 games, first in Summer 397 BC at the median"
+      },
+      "short": "A local ruler. Agyris, lord of Agyrium, was the strongest tyrant in Sicily after Dionysius, with twenty thousand citizens.",
+      "game": "An event: Carthage's army marches through the Sicel country, and the lord of Agyrium has not chosen a side.",
+      "kind": "history",
+      "source": "Diodorus 14.95.4",
+      "quote": "it had no less than twenty thousand citizens",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 109,
+      "id": "freedSlaves",
+      "term": "Freed slaves",
+      "also": [
+        "New Citizens"
+      ],
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "screen": "Choose who rows the fleet (island game), and a measure",
+        "citadelGame": "in 6 of 40 games, first in Autumn 405 BC at the median",
+        "islandGame": "in 0 of 40 games"
+      },
+      "short": "In 396 Dionysius freed slaves to row sixty ships. Earlier he had made freed slaves citizens, called New Citizens.",
+      "game": "Who rows the fleet: citizens, hired rowers or freed slaves (invention costs).",
+      "kind": "history",
+      "source": "Diodorus 14.58.1",
+      "quote": "In Syracuse Dionysius set free the slaves and manned sixty ships from their numbers",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 110,
+      "id": "supply",
+      "term": "Supply",
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "screen": "War actions with the supply rules, on in test 5 (the test bot never uses them)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 0 of 40 games"
+      },
+      "short": "Feeding an army in the field. In 397 Dionysius would not fight at Motya because his food came from too far away.",
+      "game": "With the supply rules an army feeds from friendly towns nearby; a big army eats an area faster (invention numbers).",
+      "kind": "history",
+      "source": "Diodorus 14.55.5",
+      "quote": "because the transport of his food supplies was reduced, to renew the war in other areas",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 111,
+      "id": "ravage",
+      "term": "Ravage",
+      "firstMet": {
+        "where": "The island game: war with Carthage",
+        "screen": "A War action with the supply rules, on in test 5 (the test bot never uses it)",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 0 of 40 games"
+      },
+      "short": "Burning crops and cutting down trees on an enemy's land. Dionysius plundered the land of Solus, Panormus and Halicyae.",
+      "game": "Ravage the land is an action with the supply rules (invention).",
+      "kind": "history",
+      "source": "Diodorus 14.48.5",
+      "quote": "Dionysius plundered the territory of Solûs and Panormus, and that also of Halicyae, and cut down the trees on it",
+      "file": "sources/diodorus/english/book14.loeb.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 112,
+      "id": "asclepius",
+      "term": "Asclepius",
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 14 of 40 games, first in Winter 404/403 BC at the median",
+        "islandGame": "in 6 of 40 games, first in Spring 399 BC at the median"
+      },
+      "short": "The Greek god of healing. Polyaenus tells how Dionysius stripped a temple of Asclepius, sold the offerings, then made the buyers give them back.",
+      "game": "An event: the temple of Asclepius is full of silver and gold, and you choose whether to touch it.",
+      "kind": "history",
+      "source": "Polyaenus, Stratagems 5.2.19",
+      "quote": "whoever had sacrilegiously bought any of the offerings from the temple of Asclepius, should on pain of death immediately return them to the temple",
+      "file": "sources/sicily-tyrants/polyaenus-book5.shepherd.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 113,
+      "id": "secrets",
+      "term": "Secrets",
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 39 of 40 games, first in Spring 404 BC at the median",
+        "islandGame": "in 40 of 40 games, first in Autumn 399 BC at the median"
+      },
+      "short": null,
+      "game": "With the secrets rules you learn hidden things about people and they learn yours; a secret is a hold, and can be used or told to the city.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 114,
+      "id": "baal",
+      "term": "Baal",
+      "also": [
+        "Baal Hammon",
+        "Tanit"
+      ],
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 10 of 40 games, first in Spring 398 BC at the median"
+      },
+      "short": "Baal Hammon was one of Carthage's chief gods; a temple inscription opens with his name.",
+      "game": "Some Punic heads of houses are priests of Baal; Carthage's chronicle tells of offerings to Baal Hammon and Tanit.",
+      "kind": "history",
+      "source": "Marseille Tariff (Wikipedia page)",
+      "quote": "The first two words of the inscription tell us that it originally was part of a temple of the important god Baal Hammon",
+      "file": "sources/gods-dead/plain/wiki-Marseille_Tariff.txt",
+      "repo": "phoenician-punic-world",
+      "note": "The quote is from a modern encyclopedia page (Wikipedia, Marseille Tariff) saved in the Phoenician-Punic World."
+    },
+    {
+      "n": 115,
+      "id": "quarrels",
+      "term": "Quarrels",
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 20 of 40 games, first in Spring 398 BC at the median"
+      },
+      "short": null,
+      "game": "With the quarrels rules two men swear a quarrel and fight it out in the assembly.",
+      "kind": "invention",
+      "source": null,
+      "quote": null
+    },
+    {
+      "n": 116,
+      "id": "megalepolis",
+      "term": "Megalepolis and the Quarries",
+      "also": [
+        "the Quarries",
+        "White Tunis",
+        "Latomiae"
+      ],
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 6 of 40 games, first in Autumn 398 BC at the median"
+      },
+      "short": "Places in Libya from Agathocles' invasion of 310 BC: he landed at a place called Latomiae ('the Quarries') and marched on Megalepolis.",
+      "game": "With the Libya crossing rules your army can land at the Quarries and march on Megalepolis, decades before it happened (what-if).",
+      "kind": "history",
+      "source": "Diodorus 20.6.3",
+      "quote": "Agathocles, having disembarked his soldiers at the place called Latomiae",
+      "file": "sources/diodorus/english/book20.loeb.txt",
+      "repo": "phoenician-punic-world",
+      "differs": {
+        "sources": "Agathocles' landing of 310 BC, about 85 years after the game's years. Syracuse had its own famous quarries too, a different place.",
+        "game": "Offered as a move in the 390s, with 'the Quarries' meaning the Libyan beach."
+      }
+    },
+    {
+      "n": 117,
+      "id": "demeter",
+      "term": "Demeter and Kore",
+      "also": [
+        "Kore",
+        "Corê"
+      ],
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 6 of 40 games, first in Winter 404/403 BC at the median",
+        "islandGame": "in 15 of 40 games, first in Winter 398/397 BC at the median"
+      },
+      "short": "The goddess Demeter and her daughter Kore. Dionysius claimed Demeter wanted the women's ornaments; Carthage's general later plundered their temples at Achradina.",
+      "game": "An event: the ornaments of Demeter, a way to fill an empty treasury.",
+      "kind": "history",
+      "source": "Pseudo-Aristotle, Oeconomica 2.2.20",
+      "quote": "declared that Demeter had appeared to him, and bade him convey all the women’s ornaments into her temple",
+      "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 118,
+      "id": "stater",
+      "term": "Stater",
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 8 of 40 games, first in Autumn 402 BC at the median",
+        "islandGame": "in 8 of 40 games, first in Winter 398/397 BC at the median"
+      },
+      "short": "A standard silver coin. The Oeconomica says Dionysius once asked each citizen for two staters.",
+      "game": "When you strike coin, the new staters ring thin on the moneychangers' tables.",
+      "kind": "history",
+      "source": "Pseudo-Aristotle, Oeconomica 2.2.20",
+      "quote": "The citizens therefore must contribute two staters apiece",
+      "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt",
+      "repo": "phoenician-punic-world"
+    },
+    {
+      "n": 119,
+      "id": "satrap",
+      "term": "Satrap",
+      "firstMet": {
+        "where": "Rare: some games only, or only with a rule switch",
+        "citadelGame": "in 0 of 40 games",
+        "islandGame": "in 16 of 40 games, first in Spring 396 BC at the median"
+      },
+      "short": "A Persian governor. The satrap Pharnabazus gave the exiled Hermocrates a great sum of money.",
+      "game": "An event: a Persian satrap's agent pays you a great sum and asks nothing yet (invention, modelled on this).",
+      "kind": "history",
+      "source": "Diodorus 13.63.2",
+      "quote": "since he had struck up a friendship with Pharnabazus, the satrap of the Persians",
+      "file": "sources/diodorus/english/book13-gaps.txt",
+      "repo": "phoenician-punic-world"
+    }
+  ]
+}

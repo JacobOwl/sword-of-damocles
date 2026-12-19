@@ -1,0 +1,18 @@
+# Herodotus, Histories 6.22 to 6.24 (Zancle and the Samians)
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml
+# Edition: Loeb Classical Library, Herodotus vols. 1 to 4 (Harvard UP and Heinemann)
+# Translator: A. D. Godley
+# Year: 1920-1925
+# Licence: CC BY-SA 4.0 (Perseus Digital Library encoding, as stated in the file's own licence line). The translation itself was published 1920 to 1925, so public domain in the US.
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (git clone of PerseusDL/canonical-greekLit at commit a0ba24d), notes and modern place-name tags stripped by script
+
+6.22.1	Miletus then was left empty of Milesians. The men of property among the Samians were displeased by the dealings of their generals with the Medes, so after the sea-fight they took counsel immediately and resolved that before Aeaces the tyrant came to their country they would sail to a colony, rather than remain and be slaves of the Medes and Aeaces.
+6.22.2	The people of Zancle in Sicily about this time sent messengers to Ionia inviting the Ionians to the Fair Coast, desiring there to found an Ionian city. This Fair Coast, as it is called, is in Sicily, in that part which looks towards Tyrrhenia. At this invitation, the Samians alone of the Ionians, with those Milesians who had escaped, set forth.
+6.23.1	In their journey a thing happened to them such as I will show. As they voyaged to Sicily, the Samians came to the country of the Epizephyrian Locrians at a time when the people of Zancle and their king (whose name was Scythes) were besieging a Sicilian town desiring to take it.
+6.23.2	Learning this, Anaxilaus the tyrant of Rhegium, being then in a feud with the Zanclaeans, joined forces with the Samians and persuaded them to leave off their voyage to the Fair Coast and seize Zancle while it was deserted by its men.
+6.23.3	The Samians consented and seized Zancle; when they learned that their city was taken, the Zanclaeans came to deliver it, calling to their aid Hippocrates the tyrant of Gela, who was their ally.
+6.23.4	But Hippocrates, when he came bringing his army to aid them, put Scythes the monarch of Zancle and his brother Pythogenes in chains for losing the city, and sent them away to the city of Inyx. He betrayed the rest of the Zanclaeans to the Samians, with whom he had made an agreement and exchanged oaths.
+6.23.5	The price which the Samians agreed to give him was that Hippocrates should take for his share half of the movable goods and slaves in the city, and all that was in the country.
+6.23.6	Most of the Zanclaeans were kept in chains as slaves by Hippocrates himself; he gave three hundred chief men to the Samians to be put to death, but the Samians did not do so.
+6.24.1	Scythes the monarch of Zancle escaped from Inyx to Himera, and from there he came to Asia and went up country to king Darius. Darius considered him the most honest man of all who had come up to him from Hellas;
+6.24.2	for he returned by the king's permission to Sicily and from Sicily back again to Darius, until in old age he ended his life in Persia in great wealth. Without trouble the Samians planted themselves in that most excellent city of Zancle, after they had escaped from the Medes.
