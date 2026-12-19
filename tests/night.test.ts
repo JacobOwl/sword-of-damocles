@@ -62,7 +62,7 @@ test("the shame: over many seeds, a near miss sometimes frees a town held by fea
     const g = city(s, "leontini"); g.side = "ally"; g.fear = 0; g.lean = 2;
     const total = nightMods(s, { target: PLAYER }).reduce((t, m) => t + m.value, 0);
     nightAssault(s, { target: PLAYER }, false, 3 - total); // one short of 4
-    if (f.side === "free") freed++;
+    if ((f.side as string) === "free") freed++;
     assert.equal(g.side, "ally", `seed ${seed}: goodwill holds`);
   }
   assert.ok(freed > 0 && freed < 30, `freed ${freed} of 30`);
