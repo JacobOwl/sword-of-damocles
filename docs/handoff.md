@@ -2,6 +2,14 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Duet's round-2 PRs merged; Test 6 is this build (thread 62, 2026-12-19)
+**Merged, no rule change.** Jacob: "Duet finished", "If possible answer its questions", "After duet is done and merged lets call it 6".
+- **Merged:** #138, #139, #151, #156, #147, #140, #142, #146, #153, #154, #155, #149, #152, #141 (Duet), and the roadmap #148 through this thread's PR. New files only, except this thread's notes, the library README (CC BY-SA coin photos) and the `menWords` commas fix.
+- **Answers:** `docs/answers/2026-12-19-duet-round-2.md`, 21 of 23 answered as small calls.
+- **Checked:** 253 tests pass, typecheck clean; 100 seeds default and `test6`, 0 crashes, 0 broken states. Test link republished from this main.
+- **Next fix threads (Duet's groups, now with answers):** (1) numbers on screen that don't match the code (`docs/drafts/rulebook-mismatches.md`, fresh-eyes findings); (2) broken text and moods in words (bug hunt, wordings); (3) exile: scenes that never close, exiled men keep office (`src/core/season.ts`, `src/core/ops.ts`); (4) the guard's demand; (5) Libya vow. Then a quick bug hunt (`node scripts/bug-hunt.ts --scale 0.2`) since the hunt ran before the five builds.
+- **Questions for Jacob:** stalled plots and truer whispers in Test 6? A Steam page ever?
+
 ## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
 **Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".
 - **Merged** (squash, each after merging the latest main into it): story proposal (#132, docs), cost of tyranny (#136), city politics (#133), conquest (#134), the new look (#135). Conflicts were in the logs (both sides kept), in `data/presets.json` and `data/switches.json` (every preset and switch kept), and in the hook lines of `actions.ts`, `state.ts`, `season.ts`, `types.ts`, `index.ts` and `ui/views/city.ts` (both kept; the city column shows Yourself first, then your circle).

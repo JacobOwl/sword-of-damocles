@@ -738,3 +738,12 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Open:** Jacob decides the Godot timing (asked in the thread), the order, the 0.1 default switches, Steam, the Krita trial. Scope and phases unchanged.
 - **Changed (same day, Jacob):** "I don't want to play test 5 tbh I'll playtest 6 which is our current work". The roadmap's "Now" step is test 6, the combined build, instead of test 5.
 - **Decided (Jacob, 2026-12-19):** move to Godot after the Phase 2 gate and before early-access 0.1, so 0.1 is the first Godot build. Until the gate the browser stays the game.
+
+## 2026-12-19 (thread 62, Duet's round-2 PRs merged, questions answered)
+- **Done:** Duet's fourteen PRs merged one by one (squash, each brought up to main first), in Duet's order: #138 source gaps, #139 games library, #151 bug hunt, #156 Test 5 rulebook, #147 fresh-eyes playtest, #140 story metrics 2, #142 thirty matters, #146 events 395 to 385, #153 glossary, #154 wordings, #155 Syracuse city, #149 coins, #152 portraits, #141 Godot trial. All add new files only (docs, drafts, two report scripts, `godot/`). The roadmap (#148) came in through this thread's PR, both sides of the two notes files kept.
+- **Checked on all fifteen together:** 253 tests pass, typecheck clean; 100 seeds default and 100 on `test6`: 0 crashes, 0 broken states.
+- **Decided (Jacob, 2026-12-19, "Allow it", via Duet's #149):** CC BY-SA photos of coins are allowed, keeping each picture's share-alike credit. `assets/library/README.md` says so; the library test is widened when the first photo is imported.
+- **Decided (small calls, Jacob: "If possible answer its questions"):** 21 of Duet's 23 questions answered in `docs/answers/2026-12-19-duet-round-2.md`. The four that held up fixes: screens tell the truth, words follow the code except the Libya vow (a code bug); a man sent outside the walls loses his office; the guard's land demand says what answers it, and a switch may let a taken town answer it (check `payInLand` first); moods and ranks in words.
+- **Done (small fix, Godot trial):** `menWords` puts commas in by hand instead of `toLocaleString`, so a runtime without language data prints "10,000" too. Same text in Node.
+- **Decided (Jacob, 2026-12-19):** "After duet is done and merged lets call it 6": Test 6 is main after these merges. Republished to the test link.
+- **Open (Jacob):** add "Stalled plots break" and "Fewer, truer whispers" to Test 6 (asked on a card); a Steam page ever (no hurry).
