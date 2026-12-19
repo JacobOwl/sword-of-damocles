@@ -4,7 +4,7 @@ import {
   CARTHAGE, ISLAND, NODES, ROUTES, armyName, blocDef, capital, carthageAgenda, cityGrain, cityMen, cityWalls, goalDef, menWords,
   armyParts, partHeart, heartWord, partBonded, fleetsOn, fleetState, soundYours, soundTheirs, fleetName, carthageFleetName, admiralName, orderDef, youOrder, fleetObeys, FLEETS,
   groundOn, GROUND, LIBYA, libyaOn, libyaState, armyInLibya, isLibya, ABROAD, abroadOn, abroadState, abroadMood, abroadMoodWord, ABROAD_NODES,
-  moodWord, nodeName, prefers, sideName, goOverMods, keeperValue, PLAYER, yourArmy, path, reachable, preview, act, battleForecast, friendly, hostileTo, warCard, plateOn, planDef, habitLine, BATTLE, battleMods, supplyOn, foodState, ravaged, SUPPLY, townBoardsOn, townSeats, houseName, townDivided, sendsSupport,
+  moodWord, nodeName, prefers, sideName, goOverMods, keeperValue, PLAYER, yourArmy, path, reachable, preview, act, battleForecast, friendly, hostileTo, warCard, plateOn, planDef, habitLine, BATTLE, battleMods, supplyOn, foodState, ravaged, SUPPLY, townBoardsOn, townSeats, houseName, houseHead, townDivided, sendsSupport,
   townMarks, newcomerGroups, CONQUEST,
 } from "../../src/core/index.ts";
 import type { Handlers } from "../app/clicks.ts";
@@ -15,6 +15,7 @@ import * as A from "../components/island-art.ts";
 import { nowLine } from "../components/now.ts";
 import { LIBRARY_PICTURES } from "../components/library-pictures.ts";
 import { PORTRAITS } from "../components/portraits.ts";
+import { face } from "./families.ts";
 import { warStrip } from "../components/war.ts";
 
 
@@ -212,7 +213,10 @@ function housesBlock(g: GameState, id: string) {
   const c = g.island!.cities[id];
   const lines = x.map((seat, i) => {
     const [w, cls] = HOUSE_LEAN[seat.lean];
-    return `<li>${i === 0 ? "<b>First house:</b> " : ""}${esc(capital(houseName(g, seat)))}: <span class="${cls}">${esc(w)}</span></li>`;
+    const head = houseHead(g, seat);
+    const pic = head ? face(g, head, false).replace("portrait m", "portrait s") : ""; // a mosaic face; fixed for the town casts (switch townCasts)
+    const real = head && g.census!.people[head]?.kind === "history" ? ` <span class="muted">(real person)</span>` : "";
+    return `<li>${pic}<span>${i === 0 ? "<b>First house:</b> " : ""}${esc(capital(houseName(g, seat)))}${real}: <span class="${cls}">${esc(w)}</span></span></li>`;
   }).join("");
   const sup = sendsSupport(g, id);
   const state = townDivided(g, id) ? `<p class="small warn">Divided: its houses pull three ways. It is easier for any army to win over${c.side === "ally" || c.side === "syracuse" ? ", and it sends you no silver or men" : ""}.</p>`

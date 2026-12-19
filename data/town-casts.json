@@ -1,0 +1,1688 @@
+{
+ "kind": "invention",
+ "note": "Switch townCasts: the fixed leading houses of the eight map towns, each with the years it is on stage (from, to, BC), from Duet's draft docs/drafts/town-casts.json, built by scripts/build-town-casts.mjs. Real people are kind history (Diodorus, see the card); every invented house, every stance and lean, and every face (ui/art/town-faces/) is invention.",
+ "card": "docs/research/town-casts.md",
+ "towns": {
+  "leontini": {
+   "board405": [
+    "leontini-lysimachus",
+    "leontini-hippocrates",
+    "leontini-thrasydaeus"
+   ],
+   "houses": [
+    {
+     "id": "leontini-lysimachus",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 3,
+     "lean": "town",
+     "role": "the first man of Leontini",
+     "head": {
+      "id": "leontini-lysimachus",
+      "kind": "invention",
+      "given": "Lysimachus",
+      "fatherName": "Hicetas",
+      "sex": "m",
+      "born": 452,
+      "group": "siceliot",
+      "role": "the first man of Leontini",
+      "traits": [
+       "cautious",
+       "patient"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "long",
+       "head": "band",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 40,
+       "faceSeed": 75038
+      }
+     }
+    },
+    {
+     "id": "leontini-thrasydaeus",
+     "kind": "invention",
+     "from": 405,
+     "to": 405,
+     "standing": 2,
+     "lean": "you",
+     "role": "an exile of Acragas, settled in Leontini",
+     "head": {
+      "id": "leontini-thrasydaeus",
+      "kind": "invention",
+      "given": "Thrasydaeus",
+      "fatherName": "Polyzelus",
+      "sex": "m",
+      "born": 458,
+      "group": "siceliot",
+      "role": "an exile of Acragas, settled in Leontini",
+      "traits": [
+       "vengeful",
+       "bold"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "fair",
+       "hair": "black",
+       "style": "long",
+       "beard": "long",
+       "head": "none",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 5189
+      }
+     }
+    },
+    {
+     "id": "leontini-hippocrates",
+     "kind": "invention",
+     "from": 405,
+     "to": 404,
+     "standing": 2,
+     "lean": "town",
+     "role": "a refugee of Gela, here since 405",
+     "head": {
+      "id": "leontini-hippocrates",
+      "kind": "invention",
+      "given": "Hippocrates",
+      "fatherName": "Telines",
+      "sex": "m",
+      "born": 455,
+      "group": "siceliot",
+      "role": "a refugee of Gela, here since 405",
+      "traits": [
+       "proud",
+       "suspicious"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "long",
+       "head": "pilos",
+       "nose": "arched",
+       "jaw": "soft",
+       "greys": 40,
+       "faceSeed": 75340
+      }
+     }
+    },
+    {
+     "id": "leontini-deinocrates",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 1,
+     "lean": "you",
+     "role": "a grain-lord of the Leontine plain",
+     "head": {
+      "id": "leontini-deinocrates",
+      "kind": "invention",
+      "given": "Deinocrates",
+      "fatherName": "Archagathus",
+      "sex": "m",
+      "born": 450,
+      "group": "siceliot",
+      "role": "a grain-lord of the Leontine plain",
+      "traits": [
+       "greedy",
+       "wealthy"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "bald",
+       "beard": "short",
+       "head": "band",
+       "nose": "straight",
+       "jaw": "soft",
+       "greys": 48,
+       "faceSeed": 18769
+      }
+     }
+    },
+    {
+     "id": "leontini-acestorides",
+     "kind": "invention",
+     "from": 396,
+     "to": 395,
+     "standing": 3,
+     "lean": "you",
+     "role": "a captain of the mercenaries given Leontini, from about 396",
+     "head": {
+      "id": "leontini-acestorides",
+      "kind": "invention",
+      "given": "Acestorides",
+      "fatherName": "Pyrrhicus",
+      "sex": "m",
+      "born": 438,
+      "group": "greekAbroad",
+      "role": "a captain of the mercenaries given Leontini, from about 396",
+      "traits": [
+       "blunt",
+       "greedy"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "short",
+       "head": "pilos",
+       "nose": "short",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 24884
+      }
+     }
+    }
+   ]
+  },
+  "catana": {
+   "board405": [
+    "catana-arcesilaus",
+    "catana-adranodorus",
+    "catana-timocrates"
+   ],
+   "houses": [
+    {
+     "id": "catana-arcesilaus",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 3,
+     "lean": "you",
+     "role": "the general of the Catanians",
+     "head": {
+      "id": "catana-arcesilaus",
+      "kind": "history",
+      "given": "Arcesilaus",
+      "fatherName": null,
+      "sex": "m",
+      "born": 447,
+      "group": "siceliot",
+      "role": "the general of the Catanians",
+      "traits": [
+       "ambitious",
+       "shrewd"
+      ],
+      "ambition": "Power",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "helmet",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 75458
+      },
+      "name": "Arcesilaus",
+      "source": "Diodorus 14.15.1",
+      "card": "docs/research/town-casts.md",
+      "did": "He \"had offered to betray the city\" and let Dionysius in \"about midnight\" (14.15.1).",
+      "note": "A real person: the birth year is not in the texts; the one here is read off the face (invention)."
+     }
+    },
+    {
+     "id": "catana-timocrates",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 2,
+     "lean": "town",
+     "role": "the harbour-master of Catana",
+     "head": {
+      "id": "catana-timocrates",
+      "kind": "invention",
+      "given": "Timocrates",
+      "fatherName": "Zoippus",
+      "sex": "m",
+      "born": 449,
+      "group": "siceliot",
+      "role": "the harbour-master of Catana",
+      "traits": [
+       "shrewd",
+       "greedy"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "long",
+       "head": "none",
+       "nose": "arched",
+       "jaw": "soft",
+       "greys": 48,
+       "faceSeed": 30305
+      }
+     }
+    },
+    {
+     "id": "catana-adranodorus",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 2,
+     "lean": "carthage",
+     "role": "a landowner under Aetna",
+     "head": {
+      "id": "catana-adranodorus",
+      "kind": "invention",
+      "given": "Adranodorus",
+      "fatherName": "Themistus",
+      "sex": "m",
+      "born": 456,
+      "group": "siceliot",
+      "role": "a landowner under Aetna",
+      "traits": [
+       "cautious",
+       "wealthy"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "fair",
+       "hair": "black",
+       "style": "curls",
+       "beard": "long",
+       "head": "band",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 92162
+      }
+     }
+    },
+    {
+     "id": "catana-philistion",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 1,
+     "lean": "town",
+     "role": "a friend of Rhegium",
+     "head": {
+      "id": "catana-philistion",
+      "kind": "invention",
+      "given": "Philistion",
+      "fatherName": "Megacles",
+      "sex": "m",
+      "born": 462,
+      "group": "siceliot",
+      "role": "a friend of Rhegium",
+      "traits": [
+       "loyal",
+       "fiery"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "fair",
+       "hair": "black",
+       "style": "receding",
+       "beard": "short",
+       "head": "none",
+       "nose": "short",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 69553
+      }
+     }
+    },
+    {
+     "id": "catana-magius",
+     "kind": "invention",
+     "from": 403,
+     "to": 396,
+     "standing": 3,
+     "lean": "you",
+     "role": "captain of the Campanians given Catana",
+     "head": {
+      "id": "catana-magius",
+      "kind": "invention",
+      "given": "Magius",
+      "fatherName": "Vibius",
+      "sex": "m",
+      "born": 445,
+      "group": "campanian",
+      "role": "captain of the Campanians given Catana",
+      "traits": [
+       "greedy",
+       "bold"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "short",
+       "head": "helmet",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 3872
+      }
+     }
+    },
+    {
+     "id": "catana-pasiphilus",
+     "kind": "invention",
+     "from": 394,
+     "to": 394,
+     "standing": 1,
+     "lean": "town",
+     "role": "a Catanian who escaped the sale, at Mylae about 394",
+     "head": {
+      "id": "catana-pasiphilus",
+      "kind": "invention",
+      "given": "Pasiphilus",
+      "fatherName": "Crinippus",
+      "sex": "m",
+      "born": 465,
+      "group": "siceliot",
+      "role": "a Catanian who escaped the sale, at Mylae about 394",
+      "traits": [
+       "vengeful",
+       "grim"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "long",
+       "head": "none",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 31452
+      }
+     }
+    }
+   ]
+  },
+  "messana": {
+   "board405": [
+    "messana-theodotes",
+    "messana-archagathus",
+    "messana-laomedon"
+   ],
+   "houses": [
+    {
+     "id": "messana-laomedon",
+     "kind": "invention",
+     "from": 405,
+     "to": 396,
+     "standing": 2,
+     "lean": "town",
+     "role": "a Messenian who spoke against the war (no office given)",
+     "head": {
+      "id": "messana-laomedon",
+      "kind": "history",
+      "given": "Laomedon",
+      "fatherName": null,
+      "sex": "m",
+      "born": 467,
+      "group": "siceliot",
+      "role": "a Messenian who spoke against the war (no office given)",
+      "traits": [
+       "blunt",
+       "cautious"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "none",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 83631
+      },
+      "name": "Laomedon",
+      "source": "Diodorus 14.40.4 to 14.40.5",
+      "card": "docs/research/town-casts.md",
+      "did": "His \"harangue\" turned the army home; he said not to war on Dionysius \"who had done them no wrong\" (14.40.4 to 14.40.5).",
+      "note": "A real person: the birth year is not in the texts; the one here is read off the face (invention)."
+     }
+    },
+    {
+     "id": "messana-theodotes",
+     "kind": "invention",
+     "from": 405,
+     "to": 396,
+     "standing": 3,
+     "lean": "town",
+     "role": "the first man of Messana, one of its generals about 399",
+     "head": {
+      "id": "messana-theodotes",
+      "kind": "invention",
+      "given": "Theodotes",
+      "fatherName": "Deinocrates",
+      "sex": "m",
+      "born": 451,
+      "group": "siceliot",
+      "role": "the first man of Messana, one of its generals about 399",
+      "traits": [
+       "ambitious",
+       "wellConnected"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "full",
+       "head": "helmet",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 40,
+       "faceSeed": 87683
+      }
+     }
+    },
+    {
+     "id": "messana-archagathus",
+     "kind": "invention",
+     "from": 405,
+     "to": 396,
+     "standing": 2,
+     "lean": "you",
+     "role": "a shipowner of the strait",
+     "head": {
+      "id": "messana-archagathus",
+      "kind": "invention",
+      "given": "Archagathus",
+      "fatherName": "Timocrates",
+      "sex": "m",
+      "born": 454,
+      "group": "siceliot",
+      "role": "a shipowner of the strait",
+      "traits": [
+       "shrewd",
+       "wealthy"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "long",
+       "head": "band",
+       "nose": "arched",
+       "jaw": "soft",
+       "greys": 48,
+       "faceSeed": 38411
+      }
+     }
+    },
+    {
+     "id": "messana-micythus",
+     "kind": "invention",
+     "from": 405,
+     "to": 396,
+     "standing": 1,
+     "lean": "town",
+     "role": "a friend of Rhegium",
+     "head": {
+      "id": "messana-micythus",
+      "kind": "invention",
+      "given": "Micythus",
+      "fatherName": "Nypsius",
+      "sex": "m",
+      "born": 459,
+      "group": "italiote",
+      "role": "a friend of Rhegium",
+      "traits": [
+       "fiery",
+       "loyal"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "full",
+       "head": "none",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 84410
+      }
+     }
+    },
+    {
+     "id": "messana-polyzelus",
+     "kind": "invention",
+     "from": 405,
+     "to": 396,
+     "standing": 1,
+     "lean": "town",
+     "role": "head of the party that sent its families away in 396",
+     "head": {
+      "id": "messana-polyzelus",
+      "kind": "invention",
+      "given": "Polyzelus",
+      "fatherName": "Thrasybulus",
+      "sex": "m",
+      "born": 448,
+      "group": "siceliot",
+      "role": "head of the party that sent its families away in 396",
+      "traits": [
+       "cautious",
+       "wealthy"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "short",
+       "head": "band",
+       "nose": "straight",
+       "jaw": "soft",
+       "greys": 48,
+       "faceSeed": 26345
+      }
+     }
+    },
+    {
+     "id": "messana-hicetas",
+     "kind": "invention",
+     "from": 405,
+     "to": 396,
+     "standing": 1,
+     "lean": "town",
+     "role": "head of the party of the oracle in 396",
+     "head": {
+      "id": "messana-hicetas",
+      "kind": "invention",
+      "given": "Hicetas",
+      "fatherName": "Pasiphilus",
+      "sex": "m",
+      "born": 466,
+      "group": "siceliot",
+      "role": "head of the party of the oracle in 396",
+      "traits": [
+       "bold",
+       "fiery"
+      ],
+      "ambition": "Power",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "short",
+       "head": "wreath",
+       "nose": "short",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 48137
+      }
+     }
+    },
+    {
+     "id": "messana-crinippus",
+     "kind": "invention",
+     "from": 395,
+     "to": 393,
+     "standing": 2,
+     "lean": "you",
+     "role": "a Locrian settled in Messana in 395",
+     "head": {
+      "id": "messana-crinippus",
+      "kind": "invention",
+      "given": "Crinippus",
+      "fatherName": "Hippocrates",
+      "sex": "m",
+      "born": 450,
+      "group": "italiote",
+      "role": "a Locrian settled in Messana in 395",
+      "traits": [
+       "loyal",
+       "harsh"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "long",
+       "head": "pilos",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 19477
+      }
+     }
+    }
+   ]
+  },
+  "gela": {
+   "board405": [
+    "gela-thrasybulus",
+    "gela-archagathus",
+    "gela-pasiphilus"
+   ],
+   "houses": [
+    {
+     "id": "gela-dexippus",
+     "kind": "invention",
+     "from": 406,
+     "to": 405,
+     "standing": 3,
+     "lean": "town",
+     "role": "the Spartan put in charge of Gela by the Syracusans",
+     "head": {
+      "id": "gela-dexippus",
+      "kind": "history",
+      "given": "Dexippus",
+      "fatherName": null,
+      "sex": "m",
+      "born": 448,
+      "group": "greekAbroad",
+      "role": "the Spartan put in charge of Gela by the Syracusans",
+      "traits": [
+       "proud",
+       "cautious"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "full",
+       "head": "helmet",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 40,
+       "faceSeed": 17025
+      },
+      "name": "Dexippus",
+      "source": "Diodorus 13.93.1, 13.93.4, 13.96.1, 13.88.7",
+      "card": "docs/research/town-casts.md",
+      "did": "Put \"in charge by the Syracusans\" (13.93.1); \"would not join\" Dionysius (13.93.4); sent \"to Greece\" (13.96.1). At Acragas the story was that he took \"a bribe of fifteen talents\" (13.88.7).",
+      "note": "A real person: the birth year is not in the texts; the one here is read off the face (invention)."
+     }
+    },
+    {
+     "id": "gela-thrasybulus",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 3,
+     "lean": "carthage",
+     "role": "son of one of the rich men put to death in 405",
+     "head": {
+      "id": "gela-thrasybulus",
+      "kind": "invention",
+      "given": "Thrasybulus",
+      "fatherName": "Lysimachus",
+      "sex": "m",
+      "born": 460,
+      "group": "siceliot",
+      "role": "son of one of the rich men put to death in 405",
+      "traits": [
+       "vengeful",
+       "wealthy"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "none",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 40,
+       "faceSeed": 14239
+      }
+     }
+    },
+    {
+     "id": "gela-archagathus",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 2,
+     "lean": "carthage",
+     "role": "a landowner back from exile",
+     "head": {
+      "id": "gela-archagathus",
+      "kind": "invention",
+      "given": "Archagathus",
+      "fatherName": "Hicetas",
+      "sex": "m",
+      "born": 452,
+      "group": "siceliot",
+      "role": "a landowner back from exile",
+      "traits": [
+       "patient",
+       "cautious"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "full",
+       "head": "band",
+       "nose": "straight",
+       "jaw": "soft",
+       "greys": 40,
+       "faceSeed": 28860
+      }
+     }
+    },
+    {
+     "id": "gela-pasiphilus",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 2,
+     "lean": "town",
+     "role": "a leader of the Geloan people",
+     "head": {
+      "id": "gela-pasiphilus",
+      "kind": "invention",
+      "given": "Pasiphilus",
+      "fatherName": "Zoippus",
+      "sex": "m",
+      "born": 461,
+      "group": "siceliot",
+      "role": "a leader of the Geloan people",
+      "traits": [
+       "fiery",
+       "showy"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "full",
+       "head": "pilos",
+       "nose": "short",
+       "jaw": "firm",
+       "greys": 40,
+       "faceSeed": 94539
+      }
+     }
+    },
+    {
+     "id": "gela-telines",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 1,
+     "lean": "you",
+     "role": "a priest of the old temples",
+     "head": {
+      "id": "gela-telines",
+      "kind": "invention",
+      "given": "Telines",
+      "fatherName": "Megacles",
+      "sex": "m",
+      "born": 447,
+      "group": "siceliot",
+      "role": "a priest of the old temples",
+      "traits": [
+       "dutiful",
+       "proud"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "long",
+       "head": "wreath",
+       "nose": "arched",
+       "jaw": "soft",
+       "greys": 48,
+       "faceSeed": 62057
+      }
+     }
+    },
+    {
+     "id": "gela-damarete",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 1,
+     "lean": "town",
+     "role": "a widow who led the women to the altars in 405",
+     "head": {
+      "id": "gela-damarete",
+      "kind": "invention",
+      "given": "Damarete",
+      "fatherName": "Polyzelus",
+      "sex": "f",
+      "born": 445,
+      "group": "siceliot",
+      "role": "a widow who led the women to the altars in 405",
+      "traits": [
+       "brave",
+       "proud"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "bound",
+       "beard": "none",
+       "head": "veil",
+       "nose": "straight",
+       "jaw": "soft",
+       "greys": 60,
+       "faceSeed": 46054
+      }
+     }
+    }
+   ]
+  },
+  "acragas": {
+   "board405": [
+    "acragas-antisthenes",
+    "acragas-argeius",
+    "acragas-zoippus"
+   ],
+   "houses": [
+    {
+     "id": "acragas-argeius",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 3,
+     "lean": "town",
+     "role": "the fifth general of 406, spared by the crowd",
+     "head": {
+      "id": "acragas-argeius",
+      "kind": "history",
+      "given": "Argeius",
+      "fatherName": null,
+      "sex": "m",
+      "born": 431,
+      "group": "siceliot",
+      "role": "the fifth general of 406, spared by the crowd",
+      "traits": [
+       "cautious",
+       "patient"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "helmet",
+       "nose": "short",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 46994
+      },
+      "name": "Argeius",
+      "source": "Diodorus 13.87.5",
+      "card": "docs/research/town-casts.md",
+      "did": "The crowd killed four generals; \"the fifth, Argeius by name, who was very much younger, they spared\" (13.87.5).",
+      "note": "A real person: the birth year is not in the texts; the one here is read off the face (invention)."
+     }
+    },
+    {
+     "id": "acragas-antisthenes",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 3,
+     "lean": "town",
+     "role": "the horse-breeder, whose daughter's wedding had eight hundred chariots",
+     "head": {
+      "id": "acragas-antisthenes",
+      "kind": "history",
+      "given": "Antisthenes",
+      "fatherName": null,
+      "sex": "m",
+      "born": 467,
+      "group": "siceliot",
+      "role": "the horse-breeder, whose daughter's wedding had eight hundred chariots",
+      "traits": [
+       "showy",
+       "generous"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "full",
+       "head": "band",
+       "nose": "straight",
+       "jaw": "soft",
+       "greys": 48,
+       "faceSeed": 67518
+      },
+      "name": "Antisthenes",
+      "source": "Diodorus 13.84.1",
+      "card": "docs/research/town-casts.md",
+      "did": "At his daughter's wedding \"more than eight hundred chariots followed the bride\" (13.84.1).",
+      "note": "A real person: the birth year is not in the texts; the one here is read off the face (invention)."
+     }
+    },
+    {
+     "id": "acragas-zoippus",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 2,
+     "lean": "carthage",
+     "role": "the man who collects Carthage's tribute",
+     "head": {
+      "id": "acragas-zoippus",
+      "kind": "invention",
+      "given": "Zoippus",
+      "fatherName": "Hicetas",
+      "sex": "m",
+      "born": 453,
+      "group": "siceliot",
+      "role": "the man who collects Carthage's tribute",
+      "traits": [
+       "shrewd",
+       "greedy"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "full",
+       "head": "band",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 74786
+      }
+     }
+    },
+    {
+     "id": "acragas-megacles",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 1,
+     "lean": "you",
+     "role": "heir of Tellias, who kept the wine-cellars",
+     "head": {
+      "id": "acragas-megacles",
+      "kind": "invention",
+      "given": "Megacles",
+      "fatherName": "Tellias",
+      "sex": "m",
+      "born": 448,
+      "group": "siceliot",
+      "role": "heir of Tellias, who kept the wine-cellars",
+      "traits": [
+       "generous",
+       "vengeful"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "bald",
+       "beard": "long",
+       "head": "wreath",
+       "nose": "straight",
+       "jaw": "soft",
+       "greys": 60,
+       "faceSeed": 39585
+      }
+     }
+    },
+    {
+     "id": "acragas-exaenetus",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 1,
+     "lean": "town",
+     "role": "Olympic foot-race winner of 412",
+     "head": {
+      "id": "acragas-exaenetus",
+      "kind": "history",
+      "given": "Exaenetus",
+      "fatherName": null,
+      "sex": "m",
+      "born": 431,
+      "group": "siceliot",
+      "role": "Olympic foot-race winner of 412",
+      "traits": [
+       "brave",
+       "showy"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "none",
+       "head": "wreath",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 60130
+      },
+      "name": "Exaenetus",
+      "source": "Diodorus 13.82.7",
+      "card": "docs/research/town-casts.md",
+      "did": "Won at Olympia in 412 and came home with \"three hundred chariots belonging to citizens of Acragas\" (13.82.7).",
+      "note": "A real person: the birth year is not in the texts; the one here is read off the face (invention)."
+     }
+    },
+    {
+     "id": "acragas-polyzelus",
+     "kind": "invention",
+     "from": 405,
+     "to": 393,
+     "standing": 1,
+     "lean": "you",
+     "role": "of the old party friendly to Syracuse, now Dionysius' partisan",
+     "head": {
+      "id": "acragas-polyzelus",
+      "kind": "invention",
+      "given": "Polyzelus",
+      "fatherName": "Timocrates",
+      "sex": "m",
+      "born": 456,
+      "group": "siceliot",
+      "role": "of the old party friendly to Syracuse, now Dionysius' partisan",
+      "traits": [
+       "loyal",
+       "ambitious"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "none",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 81181
+      }
+     }
+    },
+    {
+     "id": "acragas-themistus",
+     "kind": "invention",
+     "from": 395,
+     "to": 393,
+     "standing": 1,
+     "lean": "town",
+     "role": "a leader of the returned people, about 393",
+     "head": {
+      "id": "acragas-themistus",
+      "kind": "invention",
+      "given": "Themistus",
+      "fatherName": "Deinocrates",
+      "sex": "m",
+      "born": 462,
+      "group": "siceliot",
+      "role": "a leader of the returned people, about 393",
+      "traits": [
+       "fiery",
+       "proud"
+      ],
+      "ambition": "Power",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "pilos",
+       "nose": "short",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 75970
+      }
+     }
+    }
+   ]
+  },
+  "aetna": {
+   "board405": [
+    "aetna-hippocrates",
+    "aetna-theodotes"
+   ],
+   "houses": [
+    {
+     "id": "aetna-theodotes",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 2,
+     "lean": "town",
+     "role": "a cavalryman who fled Syracuse (census role)",
+     "head": {
+      "id": "aetna-theodotes",
+      "kind": "invention",
+      "given": "Theodotes",
+      "fatherName": "Zoippus",
+      "sex": "m",
+      "born": 463,
+      "group": "siceliot",
+      "role": "a cavalryman who fled Syracuse (census role)",
+      "traits": [
+       "proud",
+       "bold"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "bald",
+       "beard": "short",
+       "head": "helmet",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 89930
+      }
+     }
+    },
+    {
+     "id": "aetna-hippocrates",
+     "kind": "invention",
+     "from": 405,
+     "to": 404,
+     "standing": 2,
+     "lean": "town",
+     "role": "an exile who lost his land, with wife and children left in Syracuse",
+     "head": {
+      "id": "aetna-hippocrates",
+      "kind": "invention",
+      "given": "Hippocrates",
+      "fatherName": "Polyzelus",
+      "sex": "m",
+      "born": 454,
+      "group": "siceliot",
+      "role": "an exile who lost his land, with wife and children left in Syracuse",
+      "traits": [
+       "cautious",
+       "dutiful"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "full",
+       "head": "none",
+       "nose": "arched",
+       "jaw": "soft",
+       "greys": 40,
+       "faceSeed": 21365
+      }
+     }
+    },
+    {
+     "id": "aetna-thrasydaeus",
+     "kind": "invention",
+     "from": 405,
+     "to": 403,
+     "standing": 1,
+     "lean": "town",
+     "role": "a young hothead of the exiles (census role)",
+     "head": {
+      "id": "aetna-thrasydaeus",
+      "kind": "invention",
+      "given": "Thrasydaeus",
+      "fatherName": "Megacles",
+      "sex": "m",
+      "born": 470,
+      "group": "siceliot",
+      "role": "a young hothead of the exiles (census role)",
+      "traits": [
+       "fiery",
+       "vengeful"
+      ],
+      "ambition": "Revenge",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "band",
+       "nose": "short",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 64648
+      }
+     }
+    },
+    {
+     "id": "aetna-magius",
+     "kind": "invention",
+     "from": 396,
+     "to": 395,
+     "standing": 3,
+     "lean": "you",
+     "role": "captain of the Campanians at Aetna, from 396",
+     "head": {
+      "id": "catana-magius",
+      "kind": "invention",
+      "given": "Magius",
+      "fatherName": "Vibius",
+      "sex": "m",
+      "born": 445,
+      "group": "campanian",
+      "role": "captain of the Campanians given Catana",
+      "traits": [
+       "greedy",
+       "bold"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "curls",
+       "beard": "short",
+       "head": "helmet",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 3872
+      }
+     }
+    }
+   ]
+  },
+  "motya": {
+   "board405": [
+    "motya-bostar",
+    "motya-carthalo",
+    "motya-sibbolet"
+   ],
+   "houses": [
+    {
+     "id": "motya-daimenes",
+     "kind": "invention",
+     "from": 405,
+     "to": 397,
+     "standing": 1,
+     "lean": "carthage",
+     "role": "a Greek who fought for Carthage at Motya",
+     "head": {
+      "id": "motya-daimenes",
+      "kind": "history",
+      "given": "Daimenes",
+      "fatherName": null,
+      "sex": "m",
+      "born": 447,
+      "group": "siceliot",
+      "role": "a Greek who fought for Carthage at Motya",
+      "traits": [
+       "loyal",
+       "brave"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "brown",
+       "style": "curls",
+       "beard": "full",
+       "head": "helmet",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 83098
+      },
+      "name": "Daimenes",
+      "source": "Diodorus 14.53.4",
+      "card": "docs/research/town-casts.md",
+      "did": "Crucified with \"other Greeks who had fought on the side of the Carthaginians\" (14.53.4).",
+      "note": "A real person: the birth year is not in the texts; the one here is read off the face (invention)."
+     }
+    },
+    {
+     "id": "motya-bostar",
+     "kind": "invention",
+     "from": 405,
+     "to": 397,
+     "standing": 3,
+     "lean": "carthage",
+     "role": "the first man of Motya",
+     "head": {
+      "id": "motya-bostar",
+      "kind": "invention",
+      "given": "Bostar",
+      "fatherName": "Gisco",
+      "sex": "m",
+      "born": 449,
+      "group": "punic",
+      "role": "the first man of Motya",
+      "traits": [
+       "proud",
+       "dutiful"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "short",
+       "head": "band",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 60,
+       "faceSeed": 15271
+      }
+     }
+    },
+    {
+     "id": "motya-sibbolet",
+     "kind": "invention",
+     "from": 405,
+     "to": 397,
+     "standing": 2,
+     "lean": "town",
+     "role": "the dyer and trader (census role), a widow who runs the dye-works",
+     "head": {
+      "id": "motya-sibbolet",
+      "kind": "invention",
+      "given": "Sibbolet",
+      "fatherName": "Adherbal",
+      "sex": "f",
+      "born": 446,
+      "group": "punic",
+      "role": "the dyer and trader (census role), a widow who runs the dye-works",
+      "traits": [
+       "shrewd",
+       "wealthy"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "bound",
+       "beard": "none",
+       "head": "veil",
+       "nose": "arched",
+       "jaw": "soft",
+       "greys": 60,
+       "faceSeed": 93598
+      }
+     }
+    },
+    {
+     "id": "motya-carthalo",
+     "kind": "invention",
+     "from": 405,
+     "to": 397,
+     "standing": 2,
+     "lean": "carthage",
+     "role": "the shipwright of the harbour",
+     "head": {
+      "id": "motya-carthalo",
+      "kind": "invention",
+      "given": "Carthalo",
+      "fatherName": "Malchus",
+      "sex": "m",
+      "born": 452,
+      "group": "punic",
+      "role": "the shipwright of the harbour",
+      "traits": [
+       "patient",
+       "grim"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "full",
+       "head": "pilos",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 40,
+       "faceSeed": 23632
+      }
+     }
+    },
+    {
+     "id": "motya-zarzas",
+     "kind": "invention",
+     "from": 405,
+     "to": 397,
+     "standing": 1,
+     "lean": "town",
+     "role": "head of a Libyan household of Motya",
+     "head": {
+      "id": "motya-zarzas",
+      "kind": "invention",
+      "given": "Zarzas",
+      "fatherName": "Naravas",
+      "sex": "m",
+      "born": 458,
+      "group": "libyan",
+      "role": "head of a Libyan household of Motya",
+      "traits": [
+       "suspicious",
+       "brave"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "full",
+       "head": "band",
+       "nose": "straight",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 61869
+      }
+     }
+    }
+   ]
+  },
+  "panormus": {
+   "board405": [
+    "panormus-maharbal",
+    "panormus-bodostor",
+    "panormus-synalus"
+   ],
+   "houses": [
+    {
+     "id": "panormus-maharbal",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 3,
+     "lean": "carthage",
+     "role": "the first man of Panormus",
+     "head": {
+      "id": "panormus-maharbal",
+      "kind": "invention",
+      "given": "Maharbal",
+      "fatherName": "Sapho",
+      "sex": "m",
+      "born": 450,
+      "group": "punic",
+      "role": "the first man of Panormus",
+      "traits": [
+       "proud",
+       "wellConnected"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "long",
+       "beard": "short",
+       "head": "band",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 24723
+      }
+     }
+    },
+    {
+     "id": "panormus-bodostor",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 2,
+     "lean": "town",
+     "role": "a merchant of the harbour",
+     "head": {
+      "id": "panormus-bodostor",
+      "kind": "invention",
+      "given": "Bodostor",
+      "fatherName": "Hasdrubal",
+      "sex": "m",
+      "born": 455,
+      "group": "punic",
+      "role": "a merchant of the harbour",
+      "traits": [
+       "shrewd",
+       "greedy"
+      ],
+      "ambition": "Wealth",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "full",
+       "head": "band",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 40,
+       "faceSeed": 28963
+      }
+     }
+    },
+    {
+     "id": "panormus-synalus",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 2,
+     "lean": "carthage",
+     "role": "a priest of Baal (census role)",
+     "head": {
+      "id": "panormus-synalus",
+      "kind": "invention",
+      "given": "Synalus",
+      "fatherName": "Bostar",
+      "sex": "m",
+      "born": 447,
+      "group": "punic",
+      "role": "a priest of Baal (census role)",
+      "traits": [
+       "dutiful",
+       "harsh"
+      ],
+      "ambition": "Office",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "bald",
+       "beard": "none",
+       "head": "wreath",
+       "nose": "arched",
+       "jaw": "soft",
+       "greys": 60,
+       "faceSeed": 87958
+      }
+     }
+    },
+    {
+     "id": "panormus-adherbal",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 1,
+     "lean": "carthage",
+     "role": "captain of the town's levy",
+     "head": {
+      "id": "panormus-adherbal",
+      "kind": "invention",
+      "given": "Adherbal",
+      "fatherName": "Malchus",
+      "sex": "m",
+      "born": 462,
+      "group": "punic",
+      "role": "captain of the town's levy",
+      "traits": [
+       "brave",
+       "fiery"
+      ],
+      "ambition": "Power",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "receding",
+       "beard": "full",
+       "head": "helmet",
+       "nose": "arched",
+       "jaw": "firm",
+       "greys": 48,
+       "faceSeed": 65316
+      }
+     }
+    },
+    {
+     "id": "panormus-heraclia",
+     "kind": "invention",
+     "from": 405,
+     "to": 395,
+     "standing": 1,
+     "lean": "town",
+     "role": "a Himeraean widow who keeps a trading house at Panormus",
+     "head": {
+      "id": "panormus-heraclia",
+      "kind": "invention",
+      "given": "Heraclia",
+      "fatherName": "Crinippus",
+      "sex": "f",
+      "born": 450,
+      "group": "siceliot",
+      "role": "a Himeraean widow who keeps a trading house at Panormus",
+      "traits": [
+       "patient",
+       "silverTongued"
+      ],
+      "ambition": "Safety",
+      "genes": {
+       "skin": "olive",
+       "hair": "black",
+       "style": "bound",
+       "beard": "none",
+       "head": "sakkos",
+       "nose": "straight",
+       "jaw": "soft",
+       "greys": 40,
+       "faceSeed": 16544
+      }
+     }
+    }
+   ]
+  }
+ }
+}

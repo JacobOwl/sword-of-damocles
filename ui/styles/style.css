@@ -534,3 +534,8 @@ details.guide > summary #guide-done { margin-left: 8px; }
   background: radial-gradient(circle at 38% 32%, #e9cf9a 0%, #c79b55 55%, #8f6a33 100%);
   box-shadow: inset 0 0 0 1.5px rgba(90,60,25,.55), inset 0 -2px 3px rgba(60,38,14,.35), 0 1px 1.5px rgba(43,29,18,.35); }
 .yourself li.belief.settling .belief-coin { filter: grayscale(.7) opacity(.75); }
+
+/* A town's leading houses on the map sheet, each with its head's face (switch townBoards; fixed faces with townCasts). */
+ul.houses { list-style: none; padding-left: 0; }
+ul.houses li { display: flex; align-items: center; gap: 0.5em; margin: 0.25em 0; }
+ul.houses .portrait.s { width: 36px; height: 36px; flex: none; }

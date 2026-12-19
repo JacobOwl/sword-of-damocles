@@ -57,6 +57,7 @@ The drawn scenes, faces and coins are invention in the ancient manner, not copie
 
 - **Drawn art (made/)** is this project's own, on the same terms as the game.
 - **The maps** use Natural Earth coastlines (public domain), Pleiades site positions (CC BY 3.0) and, for Syracuse, OpenStreetMap coast and cliffs (ODbL). Each map carries its credit line; keep it when you use the map.
+- **Coin photos (decided by Jacob, 2026-12-19, "Allow it"):** CC BY-SA is allowed for photos of coins, keeping each picture's share-alike credit and licence with it. The candidates are listed in `docs/drafts/coins/credits.json`; when the first one is imported, widen `tests/library.test.ts` to allow CC BY-SA for coin photos only.
 - **Real art (real/)** takes only public domain, CC0 and CC BY. CC BY items must be credited as their `attribution` says. Share-alike (CC BY-SA), non-commercial and no-derivatives files were left out, as were other licences. All 74 skipped files are listed in `real/sources.json` with the reason, and the notable ones are in `CREDITS.md`.
 - **Doubts** are on each record. For example, a broken Commons address in the source list, a doubtful identification (the "Hannibal" bust from Capua), or a modern reconstruction (the Zama battle plan).
 

@@ -8,8 +8,26 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Preset** `tablesAndSages` = test 6 + these five. Not recommended, not on the test link; test 6 itself is unchanged.
 - **Code:** `src/core/court.ts`, `data/court.json` (rules, sayings, guests, eight court events), hooks into tyranny, events, conquest, slide, state; four actions in the Court area; the Yourself card shows the table, beliefs (with bronze coin icons from the art library), guest and freedmen. API for other modules (thread 55's oracle uses it): `registerSayings`, `offerBelief`, `forceBelief`, `onBelief`, `holdsBelief`, `settledBelief`, `settleFor`.
 - **Checked:** 264 tests pass, typecheck clean, default game digest unchanged; 100 seeds default and `tablesAndSages`: no crash, no broken state.
+- **Fixed on the way (Test 6 bug):** with Test 6 on main, the careful bot crashed in 5 of 100 games ("No women's names for the group campanian"): a Campanian settler's daughter or wife had no name pool. Campanian, Iberian, Celtic, Greek-abroad and Libyan women now fall back to Sicilian Greek (Punic for Libyans) names, as at Entella, where the Campanians "married the wives of the men with whom they had broken faith" (Diodorus 14.9.9). 0 crashes in 100 after; the default game is unchanged.
 - **Broke / known limits:** bots never free slaves, so freedmen are covered only by unit tests. The courtSaying event rarely fires, so sayings come mostly from guests (about one guest a game). Pre-existing: the simple bot does not replay exactly with the test 6 switches (test 6 shows the same), so the court replay test uses the careful bot. Screens not yet looked at in a browser.
 - **Questions for Jacob:** where the table should live on screen (Yourself card now)? Too much text on the Yourself card with all of it on? Which sayings feel run-changing, which too weak? `yourNature` into test 6 or the next test?
+## Duet's town faces in the game: switch "townCasts", on in Test 6 (thread 64, 2026-12-19)
+**Built.** Jacob asked whether Duet's new art was in, then picked "Yes, as a switch in Test 6".
+- **Found first:** none of Duet's 76 new faces (`docs/drafts/portraits-2/`) matched anyone in the game. Town leading men were random census houses, and Carthage's council has only its four men, who already had faces.
+- **Built:** switch `townCasts` (in Test 6). The eight map towns start with Duet's fixed town casts (`docs/drafts/town-casts.json`) in place of generated houses: only houses on stage in the start year (400 for Test 6, so Catana has Magius' Campanians, not Arcesilaus), with the draft's own leans, and its 405 board in a 405 start. A town with fewer than three cast houses keeps generated ones to make three. 44 faces in `ui/art/town-faces/`, shown on the map's town sheet ("Its leading houses") and on the Families page, where real people are marked. Built by `node scripts/build-town-casts.mjs` (safe to rerun) into `data/town-casts.json`; the research card is `docs/research/town-casts.md` (a copy of Duet's draft). No dice drawn, so games with the switch off are unchanged.
+- **Fixed on the way:** a son of a real man with no known father could get an empty name.
+- **Left in drafts:** Carthage's 15 new people (the game has no place for them; see later.md), the town people of Naxos, Camarina, Selinus and Himera (not on the map), houses that arrive after the start year, and the coin photos (coin art is out of this phase).
+- **Checked:** 258 tests pass, typecheck clean; 100 seeds default and `test6`, 0 crashes, 0 broken states (test6: tyrannies 2, plots 7.2 a game, 61 killed). Test link republished.
+- **Questions for Jacob:** do the named town people make the towns more memorable? Should Carthage's new cast get a place (more council men, the Libyan leader)?
+
+## Duet's round-2 PRs merged; Test 6 is this build (thread 62, 2026-12-19)
+**Merged, no rule change.** Jacob: "Duet finished", "If possible answer its questions", "After duet is done and merged lets call it 6".
+- **Merged:** #138, #139, #151, #156, #147, #140, #142, #146, #153, #154, #155, #149, #152, #141 (Duet), and the roadmap #148 through this thread's PR. New files only, except this thread's notes, the library README (CC BY-SA coin photos) and the `menWords` commas fix.
+- **Answers:** `docs/answers/2026-12-19-duet-round-2.md`, 21 of 23 answered as small calls.
+- **Checked:** 253 tests pass, typecheck clean; 100 seeds default and `test6`, 0 crashes, 0 broken states. Test link republished from this main.
+- **Next fix threads (Duet's groups, now with answers):** (1) numbers on screen that don't match the code (`docs/drafts/rulebook-mismatches.md`, fresh-eyes findings); (2) broken text and moods in words (bug hunt, wordings); (3) exile: scenes that never close, exiled men keep office (`src/core/season.ts`, `src/core/ops.ts`); (4) the guard's demand; (5) Libya vow. Then a quick bug hunt (`node scripts/bug-hunt.ts --scale 0.2`) since the hunt ran before the five builds.
+- **Answered:** stalled plots and truer whispers are now in Test 6 (Jacob, "Add both"); Steam "far far future MAYBE".
+- **Questions for Jacob:** after playing Test 6, were the plots too deadly?
 
 ## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
 **Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".
@@ -56,6 +74,12 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Hooks handed to sibling threads:** the household mark when the city is seized (Plutarch, *Dion* 3), grudges carried by moved families, one chronicle line per fate.
 - **Broke:** nothing (docs only).
 - **Questions for Jacob:** choose a fate after the fall or before the march? Outrage by kind (Arcs) in or out? Can the 405 seizure happen in test games? Build, and in which order?
+## Early-access roadmap council (thread 61, 2026-12-19)
+**Docs only, no game change.** Jacob: "Get a council together to debate and decide on timeline. Approach like steam early access with various updates." Record: `docs/roadmap.md`.
+- **Built:** nothing in the game. **Changed:** nothing he owns; scope and phases unchanged.
+- **Proposed:** finish the island (gate), then the Godot move, then 0.1 "The Sword" (launch), 0.2 "Siege and Sea", 0.3 "The House", 0.4 "The Follower", 0.5 "Beyond the Strait", 0.6 "The Heir", 0.7 "Sellswords", 0.8 "Burn the Ships", 0.9 "The Founders", 1.0 "The Historian", then Chapters. Each update: one system, one story arc, one art pass, fixes, a playtest. Starts arrive with the system they need.
+- **Decided:** Godot move after the gate, before 0.1 (Jacob). Next playtest is test 6, not test 5 (Jacob).
+- **Questions for Jacob:** the update order; the 0.1 default switches after he plays; Steam ever; Krita trial.
 
 ## War and battles council (thread 59, 2026-12-19)
 **Report only, no game change.** Jacob: "How can we improve the war and geo politics and battles", then "Look for games to use as inspiration". Record: `docs/council/2026-12-19-war-battles.md`; card `docs/research/war-gaps-397-392.md`.
