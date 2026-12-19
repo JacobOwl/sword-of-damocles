@@ -11,6 +11,7 @@ Real coin photographs for later, gathered for `docs/research/coins-405-380.md`. 
   python3 docs/drafts/coins/fetch_coins.py
   ```
 
+- `fetch_coins.py --scout`: searches Commons for the cities that still have no photo and writes `scout.md`, a list to check by hand. Downloads nothing.
 - `sources.md`: what each web page said, as read on 2026-12-19.
 
-Allowed licences: public domain, CC0, CC BY, CC BY-SA. The art library itself (`assets/library/README.md`) leaves out CC BY-SA; that difference is a decision for later.
+Allowed licences: public domain, CC0, CC BY, CC BY-SA. Jacob allowed CC BY-SA coin photos on 2026-12-19; the art library's README still says otherwise until the merging thread copies that decision into it and into `docs/decisions.md`.

@@ -5,6 +5,10 @@ Research and pictures only: nothing here goes into the game.
 
     python3 docs/drafts/coins/fetch_coins.py            # download what is missing, then build the sheet
     python3 docs/drafts/coins/fetch_coins.py --offline  # only rebuild contact-sheet.jpg from files already here
+    python3 docs/drafts/coins/fetch_coins.py --scout    # search Commons for the cities with no photo yet; writes scout.md
+
+--scout downloads nothing and changes nothing else: it lists Commons files whose licence
+is allowed, for a person to look at and add to credits.json by hand.
 
 Needs Python 3 with Pillow (pip install pillow) and, for downloads, a network that
 reaches commons.wikimedia.org and upload.wikimedia.org (and clevelandart.org for the
@@ -187,7 +191,57 @@ def contact_sheet(items):
     print(f"contact sheet: {SHEET.name} ({len(items)} coins, {sum((HERE / i['file']).exists() for i in items)} photos)")
 
 
+SCOUT = HERE / "scout.md"
+# Cities with no usable photo inside 410-380 BC when the card was written (2026-12-19).
+SCOUT_SEARCHES = {
+    "Messana": ["Messana tetradrachm", "Messana hare coin", "Messene Sicily coin"],
+    "Gela": ["Gela tetradrachm", "Gela man-headed bull coin", "Gela gold litra"],
+    "Himera": ["Himera tetradrachm", "Himera coin nymph", "Thermai Himeraiai coin"],
+    "Motya": ["Motya coin", "Motya tetradrachm crab", "Mozia moneta"],
+    "Panormus": ["Panormos tetradrachm", "Ziz tetradrachm Siculo-Punic", "Panormus coin"],
+    "Leontini": ["Leontinoi coin lion", "Leontini litra"],
+    "Naxos": ["Naxos Sicily coin Dionysos", "Naxos litra grapes"],
+    "Selinus": ["Selinous coin", "Selinus hemilitron"],
+}
+
+
+def scout():
+    lines = ["# Commons search for coin photos (from fetch_coins.py --scout)", "",
+             f"Run on {date.today().isoformat()}. Only files whose Commons licence is public domain, CC0, CC BY or CC BY-SA are listed. "
+             "Check each picture and its date before adding it to credits.json; a search hit is not a checked attribution.", ""]
+    for city, terms in SCOUT_SEARCHES.items():
+        seen, rows = set(), []
+        for term in terms:
+            q = {"action": "query", "format": "json", "list": "search", "srnamespace": "6",
+                 "srsearch": term, "srlimit": "20"}
+            try:
+                hits = json.loads(get(API + "?" + urllib.parse.urlencode(q)))["query"]["search"]
+            except Exception as e:
+                print(f"  search failed for '{term}': {e}")
+                continue
+            for h in hits:
+                title = h["title"].removeprefix("File:")
+                if title in seen:
+                    continue
+                seen.add(title)
+                try:
+                    info = commons_info(title)
+                except Exception:
+                    info = None
+                time.sleep(0.5)
+                if info and licence_ok(info["licence"]):
+                    link = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(title.replace(" ", "_"))
+                    rows.append(f"- [{title}]({link}) · {info['licence']} · {info['artist'] or 'author not given'}")
+        lines += [f"## {city}", ""] + (rows or ["- Nothing with an allowed licence."]) + [""]
+        print(f"{city}: {len(rows)} files")
+    SCOUT.write_text("\n".join(lines), encoding="utf-8")
+    print(f"wrote {SCOUT.name}")
+
+
 def main():
+    if "--scout" in sys.argv:
+        scout()
+        return
     data = json.loads(CREDITS.read_text(encoding="utf-8"))
     items = data["items"]
     if "--offline" not in sys.argv and download(items):

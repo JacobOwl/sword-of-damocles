@@ -1,5 +1,5 @@
 {
-  "_about": "Coin photos for docs/research/coins-405-380.md. Research and pictures only: nothing here is in the game. 'downloaded': true means the file is in this folder; the rest are checked links that fetch_coins.py downloads where Wikimedia Commons can be reached, after reading each file's licence on Commons. Allowed licences for this job: public domain, CC0, CC BY, CC BY-SA. Dates are the museum's or photographer's label unless the coin field says otherwise.",
+  "_about": "Coin photos for docs/research/coins-405-380.md. Research and pictures only: nothing here is in the game. 'downloaded': true means the file is in this folder; the rest are checked links that fetch_coins.py downloads where Wikimedia Commons can be reached, after reading each file's licence on Commons. Allowed licences: public domain, CC0, CC BY, CC BY-SA (Jacob allowed CC BY-SA coin photos on 2026-12-19). Dates are the museum's or photographer's label unless the coin field says otherwise.",
   "items": [
     {
       "file": "syracuse-dekadrachm-kimon-harvard.jpg",
