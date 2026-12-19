@@ -81,3 +81,4 @@ export type { Tie as PoliticsTie, House, Debt, Mark, PoliticsState } from "./pol
 export { COLUMNS, B_MAX, TYRANNY, adamantWord, goodwillWord, columnName, columnSays, scarDef, strainTotal, titleWords, rulerIf, bondsOn, strainOn, scarsOn, tyrannyOn, strainWarnAt } from "./tyranny.ts";
 export { HOUSE, houseOn, household, stateWord, houseGuarded, houseWarning, tieHolds } from "./house.ts";
 export { MEASURES, bookOn, lifeOn, rosyOn, reckoningOn, slideOn, nextMeasure, canSign, lifeParts, lifeNow, lifeWord, lifeReported, rosyActive, reckoningOf, measureDef } from "./slide.ts";
+export { PROPHECY, prophecyOn, prophecyIf, sayingDef, oracleVerdict } from "./prophecy.ts";

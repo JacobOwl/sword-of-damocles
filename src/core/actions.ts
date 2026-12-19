@@ -1,5 +1,6 @@
 // The action menu (rules v2). Each action says who it can target, what the odds are (shown before rolling),
 // and what happens. Names, costs and texts live in data/actions.json; the rules live here.
+import { PROPHECY_IMPL, oracleAfterAct } from "./prophecy.ts";
 import { pendingScene } from "./scenes.ts";
 import { nodeName } from "./island.ts";
 import { flavored, withStock } from "./vary.ts";
@@ -917,7 +918,7 @@ const SECRET_IMPL: Record<string, Impl> = {
   },
 };
 
-Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, POLITICS_IMPL as any, TYRANNY_IMPL as any, SLIDE_IMPL as any);
+Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, POLITICS_IMPL as any, TYRANNY_IMPL as any, SLIDE_IMPL as any, PROPHECY_IMPL as any);
 // An action belongs to every scenario unless it names one.
 // Switch "exile": in exile only the exile actions are offered, and they are offered nowhere else.
 export const inScenario = (s: GameState, a: { scenario?: string; switch?: string; exile?: boolean }) => (!a.scenario || a.scenario === (s.scenario ?? "citadel")) && (!a.switch || on(s, a.switch)) && !!a.exile === inExile(s);
@@ -1107,12 +1108,13 @@ export function perform(s: GameState, action: string, args: Args): { ok: boolean
   if (!freeAction(s, action)) s.slots -= 1;
   const mods = impl.odds?.(s, args) ?? null;
   const name = actionById(action)!.name;
-  if (mods === null) { impl.run(s, args, true, 0); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); slideAfterAct(s, action, args); return { ok: true }; }
+  if (mods === null) { impl.run(s, args, true, 0); oracleAfterAct(s, action, args, true); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); slideAfterAct(s, action, args); return { ok: true }; }
   const r = roll(s, PLAYER, name, mods, impl.need ?? 4);
   impl.run(s, args, r.ok, r.die);
   houseAfterAct(s, action, args); // switch "householdPays"
   slideAfterAct(s, action, args); // switches "tyrantsBook", "rosyReports"
   tyrannyAfterAct(s, action, args); // switches "twoBonds" and "strain": what the act did to your bonds and to you
+  oracleAfterAct(s, action, args, r.ok); // switch "prophecy"
   return { ok: true };
 }
 

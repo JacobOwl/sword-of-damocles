@@ -17,12 +17,13 @@
 //   the stress lands); "Offer terms" to a besieged town (the offer to Leontini, 14.15.4).
 // - "citySeized": far away with the army while the rich hate you, the horsemen seize the city (405, 13.112 to
 //   13.113), a season's warning first. You ride back, bargain or wait; then judge the rebels.
+import { oracleRemind, oracleMark } from "./prophecy.ts";
 import conquestJson from "../../data/conquest.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { DATA } from "./data.ts";
 import { HOOKS } from "./hooks.ts";
 import { d6 } from "./rng.ts";
-import { PLAYER, capital, nameOf } from "./state.ts";
+import { PLAYER, capital, nameOf, seasonName } from "./state.ts";
 import { event, grain, log, mood, silver, guardSet, clock, powerChange, setStatus } from "./ops.ts";
 import { NODES, city, lean, nodeName, setSide, yourArmy, path, takeCity } from "./island.ts";
 import { warSack } from "./war.ts";
@@ -107,6 +108,7 @@ HOOKS.townFate = (s: GameState, id: string, how: string, prev: string, onTake: s
   sc.beats.push(how === "surrendered" ? `${nodeName(id)} opens its gates to you on your word.` : how === "starved" ? `${nodeName(id)} has eaten its last grain and gives in.` : `Your army storms the walls of ${nodeName(id)}.`);
   sc.beats.push(promised ? "They gave in on your word. To sell them or raze the town now would be to break it, and every town would hear." : "Its people wait in the market place to hear what you will do with them.");
   if (onTake === "sack") sc.beats.push("Your soldiers expect the plunder you promised them.");
+  sc.beats.push(...oracleRemind(s, `take:${id}`)); // switch "prophecy"
   openChoice(s, sc, fateOptions(s, id), "townFate", "fateSettle", `What becomes of ${nodeName(id)}?`);
   sc.mark = `${nodeName(id)} fell to you.`;
   return true;
@@ -493,6 +495,7 @@ function seizeSeason(s: GameState) {
   C.seized = s.season;
   C.seizures = (C.seizures ?? 0) + 1;
   count(s, "citySeized");
+  oracleMark(s, "rose:syracuse", `in ${seasonName(s.season)}, while he was away`); // switch "prophecy"
   const lost = Math.floor(s.silver / 2);
   if (lost) silver(s, -lost, "the horsemen plundered your house");
   s.flags.householdHarmed = s.season; // read by the ruler's-cost switches (another thread), if any

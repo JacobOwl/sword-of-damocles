@@ -104,7 +104,7 @@ How often men reach *a power in the city*; how often their deals fire; how often
 
 ---
 
-## Spec 3. The prophecy (switch `prophecy`)
+## Spec 3. The prophecy (switch `prophecy`), built 2026-12-19
 
 ### The history
 Diodorus: Dionysius "had an oracle the gods had given him that he should die when he had conquered 'his betters', but he interpreted the oracle as referring to the Carthaginians". So "in the wars that he had many times waged against them he was accustomed to withdraw in the hour of victory and accept defeat willingly, in order that he might not appear to have proved himself 'better'" (15.74.3). In the end his tragedy won at Athens, where he beat "better" poets, and he died after the feast (15.74.1 to 15.74.4). Diodorus tells it after the fact; Plutarch gives a darker death (doctors and a sleeping potion, *Dion* 6). The game shows the oracle as a story people told, not as the gods' real voice.

@@ -4,6 +4,7 @@
 // fought in your player step in stages: the ground (switch "groundChoice"), your plan, one turning point picked from
 // the state of the game, the roll, and a choice after it. Battles you leave unfought take the safe choices when the
 // season ends, so bots and the 100-seed runs play them too. Words and numbers: data/scenes.json, data/ground.json.
+import { oracleRemind } from "./prophecy.ts";
 import scenesJson from "../../data/scenes.json" with { type: "json" };
 import groundJson from "../../data/ground.json" with { type: "json" };
 import { on } from "./switches.ts";
@@ -234,6 +235,7 @@ export function fightScene(s: GameState, pick?: string, refuse = false) {
     return finish(s, sc, a, b, mine, foe, undefined);
   }
   sc.won = tMine > tFoe;
+  if (sc.won && foe.side === "carthage") sc.beats.push(...oracleRemind(s, "beat:carthage")); // switch "prophecy"
   sc.stage = "after";
   sc.ask = sc.won ? "You have won the field. What now?" : "Your line is breaking. What now?";
   sc.options = afterOptions(s, sc, mine, foe);

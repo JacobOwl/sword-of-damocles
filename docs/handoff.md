@@ -2,10 +2,12 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
-## Three story specs (thread 55, 2026-12-19)
-**Docs only.** `docs/council/2026-12-19-three-story-specs.md`: the prophecy, the night assault, the brother who grows too strong; plus Jacob's rule for real events (conditions and rarity, theme tags, Syracuse first).
-- **Built / Changed / Broke:** nothing in code.
-- **Decided (Jacob: "You decide"):** order prophecy, night assault, brother; no danger from a fulfilled prophecy; standing as words. Next: build when Jacob says go.
+## The prophecy, built (thread 55, 2026-12-19)
+**Built, switch `prophecy`, off by default; a "new" tickbox beside each preset.** Spec 3 of `docs/council/2026-12-19-three-story-specs.md` (the other two specs, the night assault and the brother, are designed and not built; Jacob's order: prophecy, night assault, brother).
+- **Built:** a saying on the Yourself card (from the seed, no die), reminders in three scenes, a friend you can tell, and "The oracle" on the ending page. 7 tests.
+- **Changed:** nothing in games without the switch; with it, the same dice and the same end (tested on three seeds).
+- **Broke:** nothing found. 260 tests pass, typecheck clean, 100 seeds default and on Test 6 plus the oracle with no crash or broken state. Screens checked at 1280 and 390 wide; the ending's oracle part is unit-tested, not looked at in a browser.
+- **Questions for Jacob:** add the oracle to Test 6 by default? Should the friend you tell be able to leak it?
 
 ## Duet's round-2 PRs merged; Test 6 is this build (thread 62, 2026-12-19)
 **Merged, no rule change.** Jacob: "Duet finished", "If possible answer its questions", "After duet is done and merged lets call it 6".
