@@ -30,7 +30,7 @@ import { DINNER_IMPL } from "./dinner.ts";
 import { TYRANNY_IMPL, tyrannyAfterAct, scarBlock } from "./tyranny.ts";
 import { houseAfterAct } from "./house.ts";
 import { SLIDE_IMPL, bookBlock, slideAfterAct } from "./slide.ts";
-import { COURT_IMPL } from "./court.ts";
+import { COURT_IMPL, courtAfterAct } from "./court.ts";
 import { BOARD_IMPL } from "./board.ts";
 import { POLITICS_IMPL } from "./politics.ts";
 import { HOOKS } from "./hooks.ts";
@@ -1109,12 +1109,13 @@ export function perform(s: GameState, action: string, args: Args): { ok: boolean
   if (!freeAction(s, action)) s.slots -= 1;
   const mods = impl.odds?.(s, args) ?? null;
   const name = actionById(action)!.name;
-  if (mods === null) { impl.run(s, args, true, 0); oracleAfterAct(s, action, args, true); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); slideAfterAct(s, action, args); return { ok: true }; }
+  if (mods === null) { impl.run(s, args, true, 0); oracleAfterAct(s, action, args, true); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); slideAfterAct(s, action, args); courtAfterAct(s, action, args); return { ok: true }; }
   const r = roll(s, PLAYER, name, mods, impl.need ?? 4);
   impl.run(s, args, r.ok, r.die);
   houseAfterAct(s, action, args); // switch "householdPays"
   slideAfterAct(s, action, args); // switches "tyrantsBook", "rosyReports"
   tyrannyAfterAct(s, action, args); // switches "twoBonds" and "strain": what the act did to your bonds and to you
+  courtAfterAct(s, action, args); // switch "beliefs"
   oracleAfterAct(s, action, args, r.ok); // switch "prophecy"
   return { ok: true };
 }

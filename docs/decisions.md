@@ -791,3 +791,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Changed elsewhere (small):** `src/core/court.ts` gains a `private` flag so a guest never offers the oracle's saying at random; thread 63's card test skips private sayings. `scripts/build-library-art.mjs` gives the oracle's beliefs the tripod icon. `src/core/conquest.ts` lost a stray top-level `void nameOf` that broke module loading once prophecy imported court. My no-die strain ease is renamed `calmStrain` (main had its own `easeStrain`).
 - **Count:** 120 Test 6 bot games with both switches: Dionysius is suspicious, so it was forced and settled in all 120; the fatal blow was turned aside in 30; a reading came true in 45; the ruler was still killed in 25. Not tuned; Jacob judges.
 
+## 2026-12-19 (thread 63, more beliefs; Test 6 gets the court, beliefs and oracle)
+
+- Fourteen more beliefs, each from a saved passage, pulling different ways (might is right, equality, the best few, the one best man, empire as tyranny, Sicilian unity, generosity, persuasion, the philosopher general, the Delphic maxims, the goddesses, Solon's refusal). Why: Jacob, "Could we do more", with beliefs a core pillar.
+- Sayings come when the moment fits, not only from guests. Why: one guest a game made beliefs too rare to be a pillar.
+- Test 6 now includes yourTable, beliefs, wiseGuests, freedmen, yourNature and prophecy. Why: Jacob said "Yes" to folding them in before he plays.
+- The court's events are drawn once a season when one could fire. Why: they never fired before (thread 55 found it).
+

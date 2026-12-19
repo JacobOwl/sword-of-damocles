@@ -245,9 +245,346 @@
           "suspicious",
           "trustsNoMan"
         ]
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "mightIsRight",
+        "name": "Justice is the advantage of the stronger",
+        "quote": "I affirm that the just is nothing else than the advantage of the stronger",
+        "source": "Thrasymachus, in Plato, Republic 1.338c",
+        "settle": 2,
+        "problem": "the common citizens hear of it: their mood falls when you take it",
+        "solution": "striking at a man (prison, exile, seizure, the sword) weighs nothing on you, and you are a little surer of the blow; but mercy now looks like weakness: a pardon or a grain handout earns no goodwill and weighs on you",
+        "ambition": true,
+        "actor": {
+          "imprison": 1,
+          "seize": 1
+        },
+        "icon": "icon-club",
+        "easyFor": [
+          "harsh",
+          "vengeful",
+          "angerAlive"
+        ],
+        "hardFor": [
+          "dutiful",
+          "generous"
+        ],
+        "comes": "harsh",
+        "from": "a sophist from Chalcedon, quoted at your table"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "strongerHaveMore",
+        "name": "The stronger should have more",
+        "quote": "right has been decided to consist in the sway and advantage of the stronger over the weaker",
+        "source": "Callicles, in Plato, Gorgias 483d",
+        "settle": 3,
+        "problem": "the rich families feel it at once: their mood falls when you take it",
+        "solution": "each year you take a silver for every office you hold, as the stronger should; but the rich families sour each year, and men are slower to follow you",
+        "ambition": true,
+        "actor": {
+          "buildFollowing": -1
+        },
+        "icon": "icon-eagle",
+        "easyFor": [
+          "ambitious",
+          "proud"
+        ],
+        "hardFor": [
+          "generous"
+        ],
+        "comes": "offices",
+        "from": "a young Athenian at dinner, who heard it from Callicles"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "equality",
+        "name": "Equality, the loveliest name",
+        "quote": "the rule of the multitude has in the first place the loveliest name of all, equality",
+        "source": "Otanes, in Herodotus 3.80.6",
+        "settle": 3,
+        "problem": "the guard hears that you think of the people: their mood falls when you take it",
+        "solution": "the common citizens warm to you every year and your petitions and laws go better; but every harsh act costs you one more goodwill and weighs one more on you, and you keep a smaller watch (defense −1)",
+        "actor": {
+          "proposeLaw": 1,
+          "petition": 1
+        },
+        "icon": "icon-ballot",
+        "easyFor": [
+          "generous",
+          "dutiful",
+          "fiery"
+        ],
+        "hardFor": [
+          "suspicious",
+          "harsh"
+        ],
+        "comes": "citizensLow",
+        "from": "a reader of Herodotus at your table"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "bestCounsel",
+        "name": "Power to the best few",
+        "quote": "let us choose a group of the best men and invest these with the power",
+        "source": "Megabyzus, in Herodotus 3.81.3",
+        "settle": 2,
+        "problem": "the common citizens hear of it: their mood falls when you take it",
+        "solution": "giving an office to a man of the rich families eases you and warms his house; each year the rich families warm to you and the common citizens cool",
+        "icon": "icon-stoa",
+        "easyFor": [
+          "wellConnected",
+          "wealthy",
+          "patient"
+        ],
+        "hardFor": [
+          "fiery"
+        ],
+        "comes": "richLow",
+        "from": "one of the rich at your table, reading Herodotus"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "oneBest",
+        "name": "The rule of the one best man",
+        "quote": "One could describe nothing better than the rule of the one best man",
+        "source": "Darius, in Herodotus 3.82.2",
+        "settle": 2,
+        "problem": "the man who holds the assembly thinks less of you when you take it",
+        "solution": "while you hold both the generalship and the treasury, +2 to your defense; but you share nothing: each year every other man in office thinks less of you, and your laws go worse",
+        "ambition": true,
+        "actor": {
+          "proposeLaw": -1
+        },
+        "icon": "icon-diadem",
+        "easyFor": [
+          "proud",
+          "ambitious",
+          "suspicious"
+        ],
+        "hardFor": [
+          "wellConnected"
+        ],
+        "comes": "offices",
+        "from": "a reader of Herodotus at your table"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "empireTyranny",
+        "name": "What you hold is a tyranny",
+        "quote": "For what you hold is, to speak somewhat plainly, a tyranny; to take it perhaps was wrong, but to let it go is unsafe",
+        "source": "Pericles, in Thucydides 2.63.2",
+        "settle": 2,
+        "problem": "you say it to yourself, and it weighs on you (+1 strain)",
+        "solution": "while you hold the citadel, +2 to your defense; but letting anything go weighs on you: giving away an office costs 2 strain, and seeking or taking peace costs 1",
+        "ambition": true,
+        "icon": "icon-trireme",
+        "easyFor": [
+          "bold",
+          "proud",
+          "angerAlive"
+        ],
+        "hardFor": [
+          "cautious"
+        ],
+        "comes": "plotted",
+        "from": "an Athenian exile who heard Pericles speak"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "sicilians",
+        "name": "We are all Sicilians",
+        "quote": "we are neighbors, live in the same country, are girt by the same sea, and go by the same name of Sicilians",
+        "source": "Hermocrates of Syracuse, in Thucydides 4.64.3",
+        "settle": 2,
+        "problem": "none: it costs only a slot",
+        "solution": "your envoys go better, and every year of war with Carthage the city stands closer behind you (goodwill +1); but storming or ravaging a town on the island weighs two strain on you",
+        "actor": {
+          "envoy": 1
+        },
+        "icon": "icon-dolphin",
+        "easyFor": [
+          "wellConnected",
+          "silverTongued"
+        ],
+        "hardFor": [
+          "vengeful"
+        ],
+        "comes": "war",
+        "from": "an old man who heard your father-in-law Hermocrates speak at Gela"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "enrichFriends",
+        "name": "Enrich your friends",
+        "quote": "enrich your friends, for so you will enrich yourself",
+        "source": "Simonides, in Xenophon, Hiero 11.13",
+        "settle": 2,
+        "problem": "1 silver at once, for gifts",
+        "solution": "each year a silver goes to your friends and everyone who thinks well of you thinks better; giving an office, a bribe or a loan eases you; but in a year with an empty treasury your friends cool",
+        "icon": "icon-moneybag",
+        "easyFor": [
+          "generous",
+          "wealthy"
+        ],
+        "hardFor": [
+          "greedy"
+        ],
+        "comes": "silverRich",
+        "from": "a poet at your table, quoting Simonides"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "persuasion",
+        "name": "The power of speech",
+        "quote": "I call it the ability to persuade with speeches",
+        "source": "Gorgias of Leontini, in Plato, Gorgias 452e",
+        "settle": 2,
+        "problem": "none: it costs only a slot",
+        "solution": "your petitions and laws go better, and each year you hold the assembly the city warms to you; but every harsh act also sours the common citizens, who were promised words",
+        "actor": {
+          "petition": 1,
+          "proposeLaw": 1
+        },
+        "icon": "icon-scroll",
+        "easyFor": [
+          "silverTongued",
+          "showy"
+        ],
+        "hardFor": [
+          "blunt"
+        ],
+        "comes": "citizensLow",
+        "from": "a pupil of Gorgias of Leontini"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "archytas",
+        "name": "The philosopher general",
+        "quote": "he was generalissimo of his city seven times, while the law excluded all others even from a second year of command",
+        "source": "Archytas of Tarentum, in Diogenes Laertius 8.79",
+        "settle": 3,
+        "problem": "you study while you rule: 1 silver a season while it settles, for books and teachers",
+        "solution": "your marches and raids go better; each battle you win eases you; and each year you keep the generalship the city trusts you more (goodwill +1), as Tarentum trusted Archytas; but if you hold five offices or more, it trusts you less",
+        "actor": {
+          "march": 1,
+          "raid": 1
+        },
+        "icon": "icon-spear",
+        "easyFor": [
+          "brave",
+          "dutiful",
+          "thirdFriend"
+        ],
+        "hardFor": [
+          "drinksDeep"
+        ],
+        "comes": "war",
+        "from": "a Pythagorean from Tarentum, speaking of Archytas"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "knowThyself",
+        "name": "Know thyself",
+        "quote": "Know thyself",
+        "source": "Delphic maxim, in Pausanias 10.24.1",
+        "settle": 2,
+        "problem": "you look at yourself and do not like it all (+1 strain)",
+        "solution": "no rosy report fools you again (you always see the city as it is), and once a year you ease one strain by looking clearly at what you have done",
+        "icon": "icon-lamp",
+        "easyFor": [
+          "cautious",
+          "patient"
+        ],
+        "hardFor": [
+          "proud",
+          "showy"
+        ],
+        "comes": "plotted",
+        "from": "the words cut in the temple at Delphi, repeated by an envoy"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "nothingInExcess",
+        "name": "Nothing in excess",
+        "quote": "Nothing in excess",
+        "source": "Delphic maxim, in Pausanias 10.24.1",
+        "settle": 3,
+        "problem": "while it settles, a lavish table no longer eases you",
+        "solution": "your fear and your goodwill never run past 6 (they ebb back each year), and once a year you ease one strain; a lavish table eases you at most one",
+        "icon": "icon-amphora",
+        "easyFor": [
+          "cautious",
+          "patient",
+          "dutiful"
+        ],
+        "hardFor": [
+          "drinksDeep",
+          "showy",
+          "harsh"
+        ],
+        "comes": "strained",
+        "from": "the words cut in the temple at Delphi, repeated by an envoy"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "goddesses",
+        "name": "The goddesses keep the city",
+        "quote": "for which acts of impiety against the divinity he quickly suffered a fitting penalty",
+        "source": "Diodorus 14.63.1 (Himilcon and the temple of Demeter and Kore, 396)",
+        "settle": 2,
+        "problem": "1 silver at once, for the rites",
+        "solution": "each year the goddesses give you a measure of grain and take a silver for their rites, and every plot is 1 weaker: men fear to break an oath sworn by Demeter and Kore",
+        "icon": "icon-torch",
+        "easyFor": [
+          "dutiful",
+          "patient"
+        ],
+        "hardFor": [
+          "greedy"
+        ],
+        "comes": "hungry",
+        "from": "the priestesses of Demeter and Kore"
+      },
+      {
+        "kind": "history",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "id": "noWayDown",
+        "name": "No way down",
+        "quote": "a tyranny was a lovely place, but there was no way down from it",
+        "source": "Solon, in Plutarch, Solon 14.5",
+        "settle": 2,
+        "problem": "none: it costs only a slot",
+        "solution": "each year you hold three offices or fewer, the city warms to you and you rest easier; each year you hold five or more, it weighs on you, as Solon warned",
+        "icon": "icon-throne",
+        "easyFor": [
+          "cautious",
+          "dutiful"
+        ],
+        "hardFor": [
+          "ambitious"
+        ],
+        "comes": "offices",
+        "from": "an Athenian at your table, telling of Solon"
       }
     ],
-    "note": "Beliefs are rare and change the run (Jacob, 2026-12-19: \"Traits give you extra modification or option. Belief should fundamentally change your run\")."
+    "note": "Beliefs are rare and change the run (Jacob, 2026-12-19: \"Traits give you extra modification or option. Belief should fundamentally change your run\").",
+    "contextChance": 5,
+    "contextNote": "Each season with no saying waiting, 1 in contextChance: a saying whose 'comes' fits what is happening now is offered, from its 'from' voice. comes: harsh (two or more harsh acts on your record), offices (you hold four offices or more), citizensLow / richLow (that faction Angry or Rebellious), plotted (a plot against you), war (war with Carthage), silverRich (6 silver or more), strained (strain 3 or more, or a lavish table), hungry (grain 2 or less, or war)."
   },
   "guests": {
     "id": "guests",

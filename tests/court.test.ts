@@ -179,3 +179,40 @@ test("the beliefs API for other modules: register, force into a slot, hear when 
   assert.equal(settleFor(s, COURT.beliefs.sayings.find((x: any) => x.id === "menOfSense")), 1);
   assert.equal(settleFor(s, COURT.beliefs.sayings.find((x: any) => x.id === "friendSaying")), 4);
 });
+
+test("the second batch of beliefs: each settles and runs a year; some change the run as written", async () => {
+  const { forceBelief, settledBelief } = await import("../src/core/court.ts");
+  const batch = ["mightIsRight", "strongerHaveMore", "equality", "bestCounsel", "oneBest", "empireTyranny", "sicilians", "enrichFriends", "persuasion", "archytas", "knowThyself", "nothingInExcess", "goddesses", "noWayDown"];
+  for (const id of batch) {
+    const s = startGame(40, undefined, { switches: ALL });
+    assert.equal(forceBelief(s, id, "a test"), true, id);
+    for (let i = 0; i < 8; i++) { courtSeasonEnd(s); s.season += 1; }
+    assert.ok(settledBelief(s, id), `${id} settles within two years`);
+    assert.deepEqual(brokenState(s), [], id);
+    const d = COURT.beliefs.sayings.find((x: any) => x.id === id);
+    assert.ok(d.icon && d.quote && d.source && d.comes && d.from, `${id}: icon, quote, source and when it comes`);
+  }
+  // Thrasymachus: striking weighs nothing.
+  const s = startGame(41, undefined, { switches: ALL });
+  forceBelief(s, "mightIsRight", "a test"); court(s).sayings[0].settled = true;
+  const before = strainTotal(s);
+  const victim = Object.values(s.people).find((p) => !p.player && p.status === "free" && p.faction === "rich" && !s.people[PLAYER_ID(s)].kin.includes(p.id))!;
+  act(s, "imprison", { target: victim.id });
+  assert.equal(strainTotal(s), before, "no strain from a harsh act");
+  // The goddesses: every plot is weaker.
+  const g = startGame(42, undefined, { switches: ALL });
+  const pl = plot(g);
+  const was = plotStrength(g, pl).total;
+  forceBelief(g, "goddesses", "a test"); court(g).sayings[0].settled = true;
+  assert.equal(plotStrength(g, pl).total, was - 1);
+});
+
+test("a saying that fits the moment comes on its own, now and then", () => {
+  let offered = 0;
+  for (let seed = 1; seed <= 20; seed++) {
+    const s = runBotGame(seed, { ...presetOpts("tablesAndSages"), bot: "careful", seasons: 20 } as any);
+    offered += s.counters.sayingsOffered ?? 0;
+  }
+  assert.ok(offered >= 20, `only ${offered} sayings offered in 20 games`);
+});
+const PLAYER_ID = (s: any): string => (Object.values(s.people) as any[]).find((p) => p.player).id;
