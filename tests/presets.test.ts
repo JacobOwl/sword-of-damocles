@@ -32,7 +32,7 @@ test("the first island test keeps the council's setup, so its saves replay", () 
   assert.match(startScreen(null, 7), /value="firstIslandTest"/, "still offered");
 });
 
-test("the second island test is listed first and recommended, with the rules Jacob made core (2026-11-26) and the contested board", () => {
+test("the second island test keeps the rules Jacob made core (2026-11-26) and the contested board", () => {
   const p = presetById("secondIslandTest")!;
   assert.equal(p.scenario, "island");
   assert.equal(p.tuning, "reapWhatYouSow");
@@ -47,11 +47,23 @@ test("the second island test is listed first and recommended, with the rules Jac
   for (const id of p.switches) assert.ok(switchById(id), id);
   const html = startScreen(null, 7);
   const first = html.indexOf('name="setup"');
-  assert.ok(html.indexOf('value="secondIslandTest"', first) - first < 40, "the preset is the first choice");
-  assert.match(html, /value="secondIslandTest" checked/);
-  assert.match(text(html), /recommended/);
+  assert.match(html, /value="secondIslandTest"/, "still offered");
   assert.match(text(html), /Rules on: Reap what you sow balance; Warnings are clues/);
   assert.ok(!/Lead the army yourself\.<\/b>/.test(html.slice(first, html.indexOf('value="firstIslandTest"'))), "a rule inside the preset is not offered again beside it");
+});
+
+test("test 6 is listed first and recommended: test 5 with every switch of the three new builds (Jacob, 2026-12-19)", () => {
+  const p = presetById("test6")!;
+  const t5 = presetById("test5")!;
+  for (const id of t5.switches) assert.ok(p.switches.includes(id), id);
+  for (const id of ["twoBonds", "strain", "scars", "householdPays", "tyrantsBook", "cityLife", "rosyReports", "reckoning", "ties", "patrons", "marriageHouses", "nemesisShown", "circle", "townFates", "newcomers", "payInLand", "scarredMap", "theodorusMirror", "cityBread", "citySeized"]) assert.ok(p.switches.includes(id), id);
+  for (const id of p.switches) assert.ok(switchById(id), id);
+  assert.equal(PRESETS.filter((x) => x.recommended).length, 1);
+  const html = startScreen(null, 7);
+  const first = html.indexOf('name="setup"');
+  assert.ok(html.indexOf('value="test6"', first) - first < 40, "the preset is the first choice");
+  assert.match(html, /value="test6" checked/);
+  assert.match(text(html), /recommended/);
 });
 
 test("a preset game is the same game as its options, and replays exactly", () => {

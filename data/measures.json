@@ -1,0 +1,41 @@
+{
+  "note": "The cost of tyranny, builds 3 and 4 (thread 52): the tyrant's book of measures, how the city lives, the rosy reports, and the reckoning. Design: docs/council/2026-12-18-cost-of-tyranny.md, Parts 4 and 5. The measures follow Frostpunk's Book of Laws (each a little more than the last, each opened by a crisis) and Aristotle's list of the tyrant's tools; numbers are invention.",
+  "kind": "invention",
+  "measures": [
+    { "id": "guardHouses", "kind": "history", "after": 0, "charge": "he has given our houses on the Island to his foreign guard", "name": "Houses for the guard on the Island", "opens": "plotRumored", "opensSays": "a plot is spoken of", "needsCitadel": true, "cost": "The common citizens lose their homes on the Island to your foreign guard.", "effects": { "defense": 1, "moods": { "guard": 1, "citizens": -1 } }, "source": "Diodorus 14.7.2-5", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "condemnedProperty", "kind": "history", "after": 0, "charge": "he has taken the property of private citizens together with the lives of their owners", "name": "The property of the condemned goes to the treasury", "opens": "silverShort", "opensSays": "the treasury cannot pay the guard", "cost": "From now on you may seize a man's property, and every seizure weighs on you.", "effects": { "unlocks": ["seize"], "moods": { "rich": -1 } }, "source": "Diodorus 14.65.2", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "newCitizens", "kind": "history", "after": 1, "charge": "he pays a wage to servants to secure the enslavement of their masters", "name": "New Citizens: free the slaves and arm them", "opens": "guardShort", "opensSays": "the guard is weak or unpaid", "cost": "Freed slaves become citizens who owe everything to you. The old citizens never forgive it.", "effects": { "guardStrength": 2, "moods": { "citizens": -1, "rich": -1 } }, "source": "Diodorus 14.7.4, 14.58.1", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "takeArms", "kind": "history", "after": 1, "charge": "he has put the weapons of citizens in the hands of foreigners", "name": "Take the citizens' arms at harvest", "opens": "citizensAngry", "opensSays": "the common citizens are angry", "cost": "The citizens will never again bear arms, for you or against you. When Carthage comes, only hired men will fight.", "effects": { "unlocks": ["disarm"] }, "source": "Diodorus 14.10.4", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "ears", "kind": "history", "after": 2, "charge": "he has set informers in every street and every house", "name": "Ears in every street", "opens": "plotStruck", "opensSays": "a plot has struck at you", "cost": "Informers in every street and every house. Men stop speaking to one another.", "effects": { "plots": -1, "moods": { "citizens": -1 } }, "source": "Aristotle, Politics 5.1313b", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "fiveYearTax", "kind": "history", "after": 3, "charge": "he has taxed us until we have paid all we own", "name": "The five-year tax", "opens": "silverShort", "opensSays": "the treasury cannot pay the guard", "cost": "At this rate a household pays all it owns in five years.", "effects": { "income": 2, "moods": { "rich": -1, "citizens": -1 } }, "source": "Aristotle, Politics 5.1313b", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "noGatherings", "kind": "history", "after": 4, "charge": "he has forbidden us to meet, to eat together, to speak", "name": "No clubs, no common meals, no gatherings", "opens": "rebellious", "opensSays": "a faction is Rebellious", "cost": "The city will hold no more festivals. People keep to their houses and do not know their neighbours.", "effects": { "plots": -1, "noFestival": true, "moods": { "citizens": -1 } }, "source": "Aristotle, Politics 5.1313b", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "islandAlone", "kind": "history", "after": 5, "charge": "he has made the acropolis a hostile redoubt in our city", "name": "The Island for the guard alone", "opens": "plotStruck", "opensSays": "a plot has struck at you", "needsCitadel": true, "cost": "The old citizens are shut outside the cross-wall. Syracuse is two cities now, and one of them is your fortress.", "effects": { "defense": 2, "moods": { "citizens": -2, "rich": -1 } }, "source": "Diodorus 14.7.3-5, 14.65.3", "card": "docs/research/cost-of-tyranny.md" }
+  ],
+  "outrage": { "id": "outrage", "kind": "invention", "after": "Root: removing sympathy causes outrage", "per": 3, "label": "the city's outrage at your measures" },
+  "life": {
+    "id": "life",
+    "kind": "invention",
+    "after": "Frostpunk's hope; Republic of Rome's unrest and the State of the Republic",
+    "words": ["Broken", "Silent", "Afraid", "Getting by", "Thriving"],
+    "base": 3,
+    "rollTable": [{ "upTo": 4, "result": "riot" }, { "upTo": 7, "result": "flight" }, { "upTo": 15, "result": "quiet" }, { "upTo": 99, "result": "festival" }],
+    "riot": "Hungry and angry men riot in the Achradina. Shops are looted before the guard clears the streets.",
+    "flight": "A family of the old citizens slips out of the city by night, with what it can carry.",
+    "quiet": "A quiet season in the streets.",
+    "festival": "The city keeps a festival with a will: processions, sacrifices, and your name spoken kindly.",
+    "festivalBanned": "The festival days come, and the streets stay empty."
+  },
+  "rosy": { "id": "rosy", "kind": "invention", "after": "Aristotle, Politics 5.1314a (tyranny a friend of flatterers); Theodorus, Diodorus 14.65.4", "adamantAt": 6, "measuresAt": 4, "lift": 1, "noPetitions": "No one from the common citizens came to you with a request this season." },
+  "reckoning": {
+    "id": "theodorus",
+    "kind": "history",
+    "name": "Theodorus stands up in the assembly",
+    "opening": "In the assembly, a cavalryman named Theodorus stands up while the city waits for Carthage. \"Such horrors as attend the storming of cities,\" he says, \"are done by this man in time of peace.\" Then he names them:",
+    "closing": "\"Even in speech we no longer dare to raise our voices.\" The speech is a hostile one, as Diodorus tells it; but every charge in it is something you did.",
+    "heldGuard": "Your mercenaries gather about you, and the citizens, in dismay, make no move.",
+    "fails": "Your guard is too few. The citizens cheer him, and men who were afraid begin to talk to each other.",
+    "source": "Diodorus 14.65.2-4, 14.66.4, 14.70.2",
+    "card": "docs/research/cost-of-tyranny.md"
+  },
+  "archytas": { "id": "archytas", "kind": "invention", "line": "In Tarentum, a generation later, the philosopher Archytas was chosen general by his own city, again and again. The comparison is the historians' game, not yours: he held his city by goodwill alone." }
+}

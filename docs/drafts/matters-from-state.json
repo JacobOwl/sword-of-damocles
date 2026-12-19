@@ -1,0 +1,4183 @@
+{
+  "note": "DRAFT, not loaded by the engine (docs/drafts/). Thirty matters that grow from the game's state, in the shape of data/events.json and data/board.json: like the board's matters, all are chained and would be fired by code that watches the state (the 'draft.trigger' block says what it watches; 'draft.newConditions' and 'draft.newEffects' list what the engine doesn't have yet). Each choice's 'note' is the plain-words summary from the card. Every number is invention. History facts quote the saved texts of the Phoenician-Punic World repo (read-only) unless 'repo' says sword-of-damocles. The card is docs/drafts/matters-from-state.md.",
+  "kind": "invention",
+  "events": [
+    {
+      "id": "emptyChair",
+      "kind": "history",
+      "art": "assembly",
+      "name": "The empty chair",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "holder": {
+          "status": [
+            "dead",
+            "outside",
+            "held"
+          ]
+        },
+        "first": {
+          "opinion": {
+            "min": -2
+          }
+        },
+        "second": {
+          "opinion": {
+            "min": -2
+          }
+        },
+        "ownMan": {
+          "faction": "family",
+          "opinion": {
+            "min": 1
+          },
+          "optional": true
+        }
+      },
+      "text": "{Holder}'s chair stands empty, and {seat} with it. Before the day is out {first} and {second} are both at your door. Each has friends waiting in the street, and each says the other would use {seat} against you.",
+      "why": "{seat} has no holder, and two men want it",
+      "choices": [
+        {
+          "id": "first",
+          "label": "Give it to {first}",
+          "effects": [
+            {
+              "seat": "$seat",
+              "to": "first"
+            },
+            {
+              "opinion": "first",
+              "by": 1
+            },
+            {
+              "refused": "second"
+            },
+            {
+              "factionMood": "second",
+              "by": -1
+            }
+          ],
+          "note": "{First} takes the seat and thanks you. {Second} counts it as a refusal (a second refusal makes him your rival), and his faction sours a step."
+        },
+        {
+          "id": "second",
+          "label": "Give it to {second}",
+          "effects": [
+            {
+              "seat": "$seat",
+              "to": "second"
+            },
+            {
+              "opinion": "second",
+              "by": 1
+            },
+            {
+              "refused": "first"
+            },
+            {
+              "factionMood": "first",
+              "by": -1
+            }
+          ],
+          "note": "The same, the other way round."
+        },
+        {
+          "id": "own",
+          "label": "Give it to one of your own men",
+          "history": true,
+          "needs": [
+            "ownMan"
+          ],
+          "effects": [
+            {
+              "seat": "$seat",
+              "to": "ownMan"
+            },
+            {
+              "opinion": "ownMan",
+              "by": 1
+            },
+            {
+              "refused": "first"
+            },
+            {
+              "refused": "second"
+            },
+            {
+              "factionMood": "first",
+              "by": -1
+            },
+            {
+              "factionMood": "second",
+              "by": -1
+            }
+          ],
+          "note": "The seat goes to a man of your house. Both claimants count it as a refusal and both their factions sour. You now hold one more seat through your own people, which is what makes the other factions band together."
+        },
+        {
+          "id": "vote",
+          "label": "Let the assembly choose",
+          "default": true,
+          "effects": [
+            {
+              "voteSeat": "$seat",
+              "between": [
+                "first",
+                "second"
+              ]
+            }
+          ],
+          "note": "No refusal and no grudge. The seat goes at once to whichever man has more backing, and he owes you nothing for it. It may be the man you least wanted."
+        }
+      ],
+      "source": "History for keeping posts in your own people's hands: Diodorus 13.96.1. The empty seat, the two claimants and the vote are invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "As general, Dionysius gave the military posts to his most trusted men and sent away a commander he suspected.",
+          "cite": "Diodorus 13.96.1",
+          "quote": "He made changes also in the military posts, conferring their commands upon his most faithful followers",
+          "file": "sources/diodorus/english/book13-1-42-91-96.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the two claimants",
+        "the vote",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 1,
+        "area": "Seats and the board",
+        "trigger": "A seat other than the citadel loses its holder: he dies, flees, is held or is exiled. At least two men at Notable or higher, from different factions, want it.",
+        "reads": [
+          "offices",
+          "board.seats",
+          "people.status",
+          "board.standing",
+          "people.wants",
+          "people.ambition",
+          "people.faction"
+        ],
+        "newConditions": [
+          "a record that a seat fell empty (board.losses only records seats you lose)",
+          "casting two claimants for the same seat"
+        ],
+        "newEffects": [
+          "voteSeat: run the seat's vote now between two men"
+        ],
+        "brings": "The two front-runners, each with his faction behind him. Each comes to say the other will turn the seat against you.",
+        "leadsTo": [
+          "losersPrice"
+        ],
+        "notObvious": "Each answer costs a different thing: a man's goodwill, two factions' moods, or control of who wins. The free answer, the vote, is the one most likely to seat your strongest enemy.",
+        "expected": "1 to 3 a game (each seat that loses its holder)",
+        "games": []
+      }
+    },
+    {
+      "id": "losersPrice",
+      "kind": "invention",
+      "art": "audience",
+      "name": "The loser's price",
+      "chained": true,
+      "cooldown": 8,
+      "places": {
+        "town": {
+          "side": [
+            "syracuse",
+            "ally"
+          ],
+          "optional": true
+        }
+      },
+      "roles": {
+        "loser": {
+          "opinion": {
+            "min": -2
+          }
+        }
+      },
+      "text": "{Loser} has not forgotten the seat that went to another man. He comes with a smaller request: something his friends can see.",
+      "why": "{loser} lost a seat last season, and his friends are watching",
+      "choices": [
+        {
+          "id": "command",
+          "label": "Give him the command of {town}",
+          "needs": [
+            "town"
+          ],
+          "effects": [
+            {
+              "command": "loser",
+              "town": "town"
+            },
+            {
+              "opinion": "loser",
+              "by": 1
+            },
+            {
+              "clearRefused": "loser"
+            }
+          ],
+          "note": "He is content, and his refusal is wiped. But a town command is a seat too, and a commander can open his gates to Carthage, as Arcesilaus opened Catana."
+        },
+        {
+          "id": "abroad",
+          "label": "Send him abroad as your envoy",
+          "cost": {
+            "silver": 1
+          },
+          "effects": [
+            {
+              "away": "loser",
+              "seasons": 4,
+              "where": "abroad"
+            },
+            {
+              "opinion": "loser",
+              "by": 1
+            },
+            {
+              "friendAbroad": "loser"
+            }
+          ],
+          "note": "He is gone for a year and off the board at home. Abroad he makes friends of his own, who will know his name and not yours."
+        },
+        {
+          "id": "promise",
+          "label": "Promise him the next seat that falls empty",
+          "effects": [
+            {
+              "promiseSeat": "loser"
+            },
+            {
+              "opinion": "loser",
+              "by": 1
+            }
+          ],
+          "note": "It costs nothing now. If the next empty seat goes to anyone else, he becomes your rival at once, Humiliated."
+        },
+        {
+          "id": "refuse",
+          "label": "Tell him he has had his answer",
+          "default": true,
+          "effects": [
+            {
+              "refused": "loser"
+            }
+          ],
+          "note": "A second refusal. Twice refused, he turns rival."
+        }
+      ],
+      "source": "Invention. Context: a town's general who sold it, Diodorus 14.15.1.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Catana's general let Dionysius in at midnight.",
+          "cite": "Diodorus 14.15.1",
+          "quote": "for Arcesilaüs, the general of the Catanians, had offered to betray the city to him",
+          "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 2,
+        "area": "Seats and the board",
+        "trigger": "One season after a man at A power or higher was refused a seat, or lost a vote for one.",
+        "reads": [
+          "board.refused",
+          "board.losses",
+          "board.standing",
+          "board.commands",
+          "island.cities (towns you hold)"
+        ],
+        "newConditions": [
+          "a record of who lost a seat they asked for, kept for one season",
+          "a 'named promise' that the next empty seat can break"
+        ],
+        "newEffects": [
+          "command: give a man a town's command",
+          "clearRefused",
+          "away: a man leaves the city for a time",
+          "friendAbroad",
+          "promiseSeat: a named promise kept on the board"
+        ],
+        "brings": "The man who lost. He needs something to show his friends, or they drift to a better patron.",
+        "leadsTo": [
+          "generalOffersTheGate",
+          "feudingHouses"
+        ],
+        "notObvious": "The command pleases him and arms him; the embassy removes him and grows him; the promise is free until it is ruinous; the refusal makes a rival. None of them is simply safe.",
+        "expected": "1 to 2 a game (after empty chairs and votes)",
+        "games": [
+          "docs/research/games-library/frostpunk.md#10-frostpunk-2-promises-as-the-currency-of-a-vote"
+        ]
+      }
+    },
+    {
+      "id": "refundTrick",
+      "kind": "history",
+      "art": "coins",
+      "name": "Money back, then money kept",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "adviser": {
+          "faction": [
+            "rich",
+            "family"
+          ],
+          "opinion": {
+            "min": -1
+          }
+        }
+      },
+      "text": "{Adviser} has an idea for the money. Call the assembly, ask two staters a head for a secret purpose, then give it all back. When you ask a second time, they will pay gladly, expecting it back again.",
+      "why": "the works need silver you do not have",
+      "choices": [
+        {
+          "id": "trick",
+          "label": "Ask, return it, then ask again and keep it",
+          "history": true,
+          "effects": [
+            {
+              "silver": 3,
+              "why": "the second collection"
+            },
+            {
+              "mood": "citizens",
+              "by": -1,
+              "why": "they paid expecting it back"
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "flag": "refundTrick"
+            },
+            {
+              "opinion": "adviser",
+              "by": 1
+            }
+          ],
+          "note": "Silver +3. The city learns the second collection is not coming back: the citizens and the rich sour a step, and the next time you ask the city for silver it brings 1 less."
+        },
+        {
+          "id": "honest",
+          "label": "Ask once, and give it all back",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "flag": "honestLevy"
+            },
+            {
+              "workDelay": 1
+            }
+          ],
+          "note": "No silver, and the work waits a season. The city remembers an honest collection: both moods rise, and the next time you ask, it brings 1 more."
+        },
+        {
+          "id": "open",
+          "label": "Ask openly, and say what it is for",
+          "effects": [
+            {
+              "silver": 1
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            }
+          ],
+          "note": "Silver +1. The rich pay most and grumble."
+        },
+        {
+          "id": "wait",
+          "label": "Slow the work instead",
+          "default": true,
+          "effects": [
+            {
+              "workDelay": 1
+            },
+            {
+              "opinion": "adviser",
+              "by": -1
+            }
+          ],
+          "note": "The work waits a season. {Adviser} tells his friends you would not listen."
+        }
+      ],
+      "source": "History: pseudo-Aristotle, Economics 2.2.20. The adviser and the numbers are invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The refunded collection, then the one he kept for the fleet.",
+          "cite": "pseudo-Aristotle, Economics 2.2.20",
+          "quote": "In this way he won the confidence of the citizens; so that when he again asked for money, they contributed in the expectation that they would receive it back. But this time he kept it for building the fleet.",
+          "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt"
+        }
+      ],
+      "invented": [
+        "who proposes it",
+        "the honest and open choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 3,
+        "area": "Money and the mint",
+        "trigger": "A big outlay is under way (a great work or ships being built) and you have 1 silver or less.",
+        "reads": [
+          "silver",
+          "works",
+          "building",
+          "offices.treasury"
+        ],
+        "newConditions": [
+          "a 'trust' flag that changes what the next call on the city's purse brings"
+        ],
+        "newEffects": [
+          "workDelay: a great work waits a season",
+          "flags refundTrick and honestLevy read by later levies"
+        ],
+        "brings": "Whoever holds the treasury. If you hold it, the richest man at your table. He knows an old trick, and he would like to be the one who thought of it.",
+        "leadsTo": [
+          "landAndDebts"
+        ],
+        "notObvious": "The trick is the most silver, but it spends the city's trust for good. Honesty is worth something only if you will need the city's purse again, and in a war you will.",
+        "expected": "about 1 a game, once each",
+        "games": [
+          "docs/research/games-library/king-of-dragon-pass.md#10-advisors-with-their-own-agendas-six-ages",
+          "docs/research/games-library/suzerain.md#5-delayed-consequences-that-come-due"
+        ]
+      }
+    },
+    {
+      "id": "orphansEstates",
+      "kind": "history",
+      "art": "scales",
+      "name": "The orphans' estates",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "adviser": {
+          "opinion": {
+            "min": -2
+          }
+        }
+      },
+      "text": "{Adviser} has a list made: every house whose heirs are still children. Their estates sit idle in trust. The city could use them until each child comes of age.",
+      "why": "the guard is owed more than you have",
+      "choices": [
+        {
+          "id": "all",
+          "label": "Use the orphans' estates",
+          "history": true,
+          "effects": [
+            {
+              "silver": 3,
+              "why": "the orphans' estates"
+            },
+            {
+              "flag": "orphansDebt"
+            },
+            {
+              "then": "orphansComeOfAge",
+              "after": 8
+            }
+          ],
+          "note": "Silver +3, and the guard can be paid. In two years the eldest heirs come of age, with guardians from the great houses (24, The orphans come of age)."
+        },
+        {
+          "id": "exiles",
+          "label": "Use only the estates of exiles' children",
+          "effects": [
+            {
+              "silver": 2
+            },
+            {
+              "rank": "exile",
+              "by": 1,
+              "why": "you took their children's estates"
+            },
+            {
+              "then": "orphansComeOfAge",
+              "after": 8
+            }
+          ],
+          "note": "Silver +2. The exiles abroad hear of it, and their cause grows (a letter from the exiles comes sooner)."
+        },
+        {
+          "id": "part",
+          "label": "Pay the guard half, and owe the rest",
+          "effects": [
+            {
+              "mood": "guard",
+              "by": -1
+            }
+          ],
+          "note": "No silver raised. The guard's mood falls a step, and its arrears stay."
+        },
+        {
+          "id": "refuse",
+          "label": "Leave the orphans alone",
+          "default": true,
+          "effects": [
+            {
+              "mood": "guard",
+              "by": -1
+            },
+            {
+              "opinion": "adviser",
+              "by": -1
+            },
+            {
+              "guardForSale": true
+            }
+          ],
+          "note": "The guard's mood falls a step, and {adviser} says the guard may find another paymaster."
+        }
+      ],
+      "source": "History: pseudo-Aristotle, Economics 2.2.20. Who proposes it and the numbers are invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "He used the property of orphaned heirs until they came of age.",
+          "cite": "pseudo-Aristotle, Economics 2.2.20",
+          "quote": "Dionysius ordered a list to be made for him of all houses whose heirs were orphan. Having obtained a complete list, he made use of the orphans’ property until each should come of age.",
+          "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the exiles-only and half-pay choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 4,
+        "area": "Money and the mint",
+        "trigger": "You owe the guard more than you have (what the guard is owed is above your silver) and its pay is at least a season behind.",
+        "reads": [
+          "guard.owed",
+          "silver",
+          "guard.arrearsSeasons",
+          "offices.treasury",
+          "board.captain"
+        ],
+        "newConditions": [
+          "a condition that compares what the guard is owed with your silver"
+        ],
+        "newEffects": [
+          "guardForSale"
+        ],
+        "brings": "The treasurer, or the captain of the guard if you hold the treasury yourself. The guard must be paid, and he knows where idle money sits: the estates of minors, held in trust.",
+        "leadsTo": [
+          "orphansComeOfAge"
+        ],
+        "notObvious": "The money is real and the bill is late. Choosing it is a bet that you will be richer, or gone, in two years.",
+        "expected": "0 to 1 a game (only when the guard can't be paid)",
+        "games": [
+          "docs/research/games-library/suzerain.md#5-delayed-consequences-that-come-due"
+        ]
+      }
+    },
+    {
+      "id": "thinSilver",
+      "kind": "invention",
+      "art": "coins",
+      "name": "The silver runs thin",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "moneyer": {
+          "opinion": {
+            "min": -2
+          },
+          "optional": true
+        }
+      },
+      "text": "The master of the mint comes to you with a handful of new coins. There is not enough silver coming in to keep striking at this rate, he says. A little copper in each coin would never be noticed. Not at first.",
+      "why": "you have been striking coin faster than silver comes in",
+      "choices": [
+        {
+          "id": "debase",
+          "label": "Mix in base metal, quietly",
+          "effects": [
+            {
+              "silver": 2
+            },
+            {
+              "debased": true
+            }
+          ],
+          "note": "Silver +2 now. Each season after, a chance that the merchants find out: then the rich sour two steps and grain from overseas costs 1 more for a year."
+        },
+        {
+          "id": "rest",
+          "label": "Let the mint rest for a year",
+          "effects": [
+            {
+              "mintRests": 4
+            },
+            {
+              "mood": "rich",
+              "by": 1
+            }
+          ],
+          "note": "No strikes for four seasons. The rich like sound coin and warm a step."
+        },
+        {
+          "id": "buy",
+          "label": "Buy silver bars from Punic merchants",
+          "cost": {
+            "silver": 1
+          },
+          "effects": [
+            {
+              "strikeBonus": 1,
+              "strikes": 2
+            },
+            {
+              "clock": 1,
+              "why": "Carthage's merchants report how short your purse is"
+            }
+          ],
+          "note": "Your next two strikes bring 1 more each. Carthage's merchants carry home word of how short your purse is: Carthage's anger +1."
+        },
+        {
+          "id": "tin",
+          "label": "Strike tin, and have the assembly call it silver",
+          "default": true,
+          "effects": [
+            {
+              "then": "tinCoinage",
+              "after": 0
+            }
+          ],
+          "note": "This becomes the old matter Coins of tin, which goes before the assembly."
+        }
+      ],
+      "source": "Invention. It leads into the existing tin-coin matter, which is history (pseudo-Aristotle, Economics 2.2.20).",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The tin coinage, voted to count as silver.",
+          "cite": "pseudo-Aristotle, Economics 2.2.20",
+          "quote": "On another occasion being in straits for silver he minted a coinage of tin, and summoning a public assembly, spoke at length in its favor.",
+          "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt"
+        }
+      ],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 5,
+        "area": "Money and the mint",
+        "trigger": "You struck coin three or more times in the last four seasons, and the last strike brought in little. (In Jacob's second test he struck coin 12 times for silver once.)",
+        "reads": [
+          "inputs (strikeCoin)",
+          "silver",
+          "offices.mint"
+        ],
+        "newConditions": [
+          "a count of strikes in the last four seasons",
+          "a hidden 'debased' state with a chance each season to be found out"
+        ],
+        "newEffects": [
+          "debased (hidden, found out by a roll)",
+          "mintRests",
+          "strikeBonus"
+        ],
+        "brings": "The master of the mint: the seat's holder, or your own moneyer if you hold it. The silver that comes in is not enough to keep the dies busy, and he has a way to stretch it.",
+        "leadsTo": [
+          "tinCoinage",
+          "lightCoins"
+        ],
+        "notObvious": "Each answer spends something different: trust that may never be missed, a year of income, Carthage's knowledge of your weakness, or a public vote.",
+        "expected": "1 a game for a player who leans on the mint",
+        "games": []
+      }
+    },
+    {
+      "id": "herdsTaxed",
+      "kind": "history",
+      "art": "harvest",
+      "name": "No tax on new herds",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "adviser": {
+          "opinion": {
+            "min": -2
+          },
+          "optional": true
+        }
+      },
+      "text": "Your taxes have done what taxes do: men have stopped raising sheep and cattle. The pastures are emptying, and meat and hides are dear. The treasurer has a remedy, and a second remedy behind it.",
+      "why": "you have squeezed the city hard, and the flocks are shrinking",
+      "choices": [
+        {
+          "id": "trap",
+          "label": "Promise no tax on new herds, then tax them",
+          "history": true,
+          "effects": [
+            {
+              "grain": 1,
+              "why": "the pastures fill again"
+            },
+            {
+              "flag": "herdTrap"
+            },
+            {
+              "then": "beastsOnAltars",
+              "after": 2
+            }
+          ],
+          "note": "Men buy stock at once: grain +1. In two seasons the tax falls on the new herds, and the owners answer (7, Beasts on every altar)."
+        },
+        {
+          "id": "keep",
+          "label": "Promise it, and keep the promise",
+          "effects": [
+            {
+              "silver": -1
+            },
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "later": {
+                "grain": 1
+              },
+              "after": 4
+            }
+          ],
+          "note": "Silver -1 now, the tax you give up. Next year the flocks are back: grain +1 then, and the rich warm a step."
+        },
+        {
+          "id": "asBefore",
+          "label": "Tax as before",
+          "default": true,
+          "effects": [
+            {
+              "silver": 1
+            },
+            {
+              "later": {
+                "grain": -1
+              },
+              "after": 4
+            }
+          ],
+          "note": "Silver +1. The flocks keep shrinking: grain -1 next year."
+        }
+      ],
+      "source": "History: pseudo-Aristotle, Economics 2.2.20.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The promise of no tax on new herds, then the tax.",
+          "cite": "pseudo-Aristotle, Economics 2.2.20",
+          "quote": "Finding that because of his imposts the citizens were ceasing to rear sheep and cattle, he made proclamation that he needed no more money until a certain 〈date〉; so that those who now became possessed of any stock would not be liable to taxation.",
+          "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the honest and as-before choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 6,
+        "area": "Grain and prices",
+        "trigger": "You squeezed the city four or more times in six seasons (seized property, struck coin or levied the rich) and grain is 3 months or less.",
+        "reads": [
+          "inputs (seize, strikeCoin, levy)",
+          "grain",
+          "offices.treasury"
+        ],
+        "newConditions": [
+          "a count of squeeze actions over six seasons"
+        ],
+        "newEffects": [
+          "later: an effect that lands some seasons on"
+        ],
+        "brings": "The treasurer, with the grain-lords' complaint in his hand: men have stopped raising sheep and cattle because your taxes take the profit.",
+        "leadsTo": [
+          "beastsOnAltars"
+        ],
+        "notObvious": "The trap pays best and starts a quarrel with the temples. Keeping faith pays only next year. Doing nothing slowly starves the city.",
+        "expected": "0 to 1 a game (a squeezing player)",
+        "games": [
+          "docs/research/games-library/suzerain.md#5-delayed-consequences-that-come-due"
+        ]
+      }
+    },
+    {
+      "id": "beastsOnAltars",
+      "kind": "history",
+      "art": "sacrifice",
+      "name": "Beasts on every altar",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "priest": {
+          "census": "council",
+          "optional": true
+        }
+      },
+      "text": "The new tax has fallen on the new herds, and the owners are killing their beasts rather than pay. You forbade slaughter beyond each day's need. Now every altar in Syracuse runs with blood: they are offering the animals to the gods, and no law forbids a sacrifice.",
+      "why": "you taxed the herds you promised not to tax",
+      "choices": [
+        {
+          "id": "females",
+          "label": "Forbid the sacrifice of female beasts",
+          "history": true,
+          "effects": [
+            {
+              "silver": 2
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "mood": "rich",
+              "by": -1,
+              "why": "you came between the gods and their offerings"
+            },
+            {
+              "flag": "impiety"
+            }
+          ],
+          "note": "The breeding stock survives and the tax comes in: silver +2. The priests and the pious call it an insult to the gods: the citizens and the rich sour a step, and the next bad sign will be read against you."
+        },
+        {
+          "id": "letThem",
+          "label": "Let them sacrifice",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "grain": 1
+            },
+            {
+              "silver": 1
+            },
+            {
+              "later": {
+                "grain": -1
+              },
+              "after": 4
+            }
+          ],
+          "note": "A season of feasts: the citizens warm a step and grain +1 now. Next year the flocks are gone: grain -1. Silver +1."
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel the tax, and say the goddess asked it",
+          "default": true,
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "plotBonus": 1,
+              "why": "they saw you back down"
+            }
+          ],
+          "note": "No silver. Everyone warms a step, but the city saw you back down: plots gain heart (+1) for a season."
+        }
+      ],
+      "source": "History: pseudo-Aristotle, Economics 2.2.20.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The owners offered their beasts as sacrifices; he forbade the sacrifice of females.",
+          "cite": "pseudo-Aristotle, Economics 2.2.20",
+          "quote": "the owners retorted by offering their animals as sacrifices; whereupon the despot forbade the sacrifice of female beasts",
+          "file": "sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt"
+        }
+      ],
+      "invented": [
+        "the choices other than forbidding female sacrifice",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 7,
+        "area": "Gods, oracles and festivals",
+        "trigger": "Chained: two seasons after the herd trap (6). The owners kill and sell their beasts rather than pay; when you limit the slaughter, they offer the animals to the gods instead.",
+        "reads": [
+          "flags.herdTrap"
+        ],
+        "newConditions": [],
+        "newEffects": [
+          "flag impiety read by later sign-readings"
+        ],
+        "brings": "The herd owners and the priests together. The owners have found a way round your decree, and the priests are not going to refuse an offering.",
+        "leadsTo": [
+          "twoReadings"
+        ],
+        "notObvious": "Money and the herds, or the gods' goodwill, or your authority: you keep two and lose one.",
+        "expected": "only after the herd trap",
+        "games": []
+      }
+    },
+    {
+      "id": "grainCornered",
+      "kind": "invention",
+      "art": "grainship",
+      "name": "One man's granaries",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "holder": {
+          "faction": "rich",
+          "opinion": {
+            "min": -2
+          }
+        }
+      },
+      "text": "{Holder} bought the harvest when it was cheap. Now the city's bins are nearly empty and his are full. He comes to you first, he says, as a friend. His price is three times last year's.",
+      "why": "the city is short of grain, and {holder} has it",
+      "choices": [
+        {
+          "id": "pay",
+          "label": "Pay his price",
+          "cost": {
+            "silver": 3
+          },
+          "effects": [
+            {
+              "grain": 2
+            },
+            {
+              "influence": "holder",
+              "by": 1,
+              "why": "the city paid him his price"
+            }
+          ],
+          "note": "Grain +2. His profit buys him a following: his influence +1."
+        },
+        {
+          "id": "fix",
+          "label": "Set a fair price, and make him sell",
+          "cost": {
+            "silver": 1
+          },
+          "effects": [
+            {
+              "grain": 2
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "grudge": "holder",
+              "reason": "you set his price for him"
+            },
+            {
+              "fixedPrice": 4
+            }
+          ],
+          "note": "Grain +2. The rich sour a step and he holds a grudge. For a year, grain ships come less often: traders don't like fixed prices."
+        },
+        {
+          "id": "seize",
+          "label": "Seize his stores",
+          "effects": [
+            {
+              "grain": 3
+            },
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "mood": "rich",
+              "by": -2
+            },
+            {
+              "grudge": "holder",
+              "reason": "you seized his grain"
+            },
+            {
+              "hit": "holder"
+            }
+          ],
+          "note": "Grain +3, and the citizens warm a step. The rich sour two steps, and it counts as a blow against him: three blows and a man answers."
+        },
+        {
+          "id": "market",
+          "label": "Let him sell in the market as he likes",
+          "default": true,
+          "effects": [
+            {
+              "grain": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "influence": "holder",
+              "by": 1
+            }
+          ],
+          "note": "Grain +1. The citizens sour a step, and his name is on every tongue: influence +1."
+        }
+      ],
+      "source": "Invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 8,
+        "area": "Grain and prices",
+        "trigger": "Syracuse has 2 months of grain or less, and a head of a rich house (a contractor who runs your convoys, or a rich man at Notable or higher) bought up the last harvest while it was cheap.",
+        "reads": [
+          "grain",
+          "convoys.contractors",
+          "census",
+          "board.standing"
+        ],
+        "newConditions": [
+          "a record of private grain stores (the convoy contractors are the closest thing today)"
+        ],
+        "newEffects": [
+          "fixedPrice: fewer grain ships for a time",
+          "hit: counts as a hostile act on the board"
+        ],
+        "brings": "The man who holds the grain. He offers to sell to the city, at his price, before the crowd finds out who has it.",
+        "leadsTo": [
+          "rivalsBread"
+        ],
+        "notObvious": "Paying feeds the city and grows him. Force feeds the city and costs you the rich and the traders. The cheapest choice leaves people hungry.",
+        "expected": "1 a game (a lean winter)",
+        "games": []
+      }
+    },
+    {
+      "id": "rivalsBread",
+      "kind": "invention",
+      "art": "famine",
+      "name": "Bread from a rival's hand",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "rival": {
+          "opinion": {
+            "max": 0
+          }
+        }
+      },
+      "text": "In the agora this morning, {rival}'s slaves were handing out loaves from carts. By noon the crowd was calling his name. He has asked nothing of you. He did not need to.",
+      "why": "the city is hungry, and {rival} fed it before you did",
+      "choices": [
+        {
+          "id": "match",
+          "label": "Match his handout",
+          "cost": {
+            "grain": 2
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "influence": "rival",
+              "by": 1
+            }
+          ],
+          "note": "The citizens warm a step. He still gains, but less: influence +1 instead of +2."
+        },
+        {
+          "id": "forbid",
+          "label": "Forbid private handouts",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "influence": "rival",
+              "by": 1
+            },
+            {
+              "grudge": "rival",
+              "reason": "you stopped him feeding the poor"
+            }
+          ],
+          "note": "The citizens sour a step, and he gains anyway (influence +1), with a grudge: you took bread from the poor."
+        },
+        {
+          "id": "ask",
+          "label": "Find out where his grain came from",
+          "cost": {
+            "slots": 1
+          },
+          "roll": {
+            "need": 4,
+            "mods": [
+              {
+                "label": "Carthage is angry and its ships are about",
+                "value": 1,
+                "if": {
+                  "clock": {
+                    "min": 6
+                  }
+                }
+              }
+            ],
+            "success": {
+              "text": "His grain came off Carthaginian ships. The crowd that cheered him spits.",
+              "effects": [
+                {
+                  "influence": "rival",
+                  "by": -2
+                }
+              ]
+            },
+            "failure": {
+              "text": "He bought it honestly, and now everyone knows you went looking.",
+              "effects": [
+                {
+                  "mood": "citizens",
+                  "by": -1
+                },
+                {
+                  "influence": "rival",
+                  "by": 2
+                }
+              ]
+            }
+          },
+          "note": "A roll. If he bought it off Carthaginian ships, he is shamed: influence -2. If not, you look petty: the citizens sour and he gains +2."
+        },
+        {
+          "id": "share",
+          "label": "Stand beside him, and share the credit",
+          "default": true,
+          "cost": {
+            "silver": 1
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "influence": "rival",
+              "by": 1
+            },
+            {
+              "opinion": "rival",
+              "by": 1
+            }
+          ],
+          "note": "The citizens warm a step. He gains +1 and likes you better for it."
+        }
+      ],
+      "source": "Invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 9,
+        "area": "Grain and prices",
+        "trigger": "Grain is 1 month or less, or the citizens rioted for bread this year, and a man at A power or higher who is not your friend (opinion 0 or less) has silver or stores. He does not ask: he hands out bread in the agora in his own name, and the matter is your answer.",
+        "reads": [
+          "grain",
+          "flags (bread riot)",
+          "board.standing",
+          "people.opinion"
+        ],
+        "newConditions": [
+          "a flag for a bread riot this year"
+        ],
+        "newEffects": [],
+        "brings": "Nobody asks. Your rival has already acted; your officials tell you what he is doing.",
+        "leadsTo": [
+          "landAndDebts"
+        ],
+        "notObvious": "Every answer still lifts him. The question is how much, and what you pay to keep it small.",
+        "expected": "0 to 2 a game (famine and a rising man)",
+        "games": [
+          "docs/research/games-library/twilight-struggle.md#1-playing-a-card-with-your-opponents-event"
+        ]
+      }
+    },
+    {
+      "id": "twoReadings",
+      "kind": "history",
+      "art": "omen",
+      "name": "One sign, two readings",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "rival": {
+          "opinion": {
+            "max": 0
+          }
+        }
+      },
+      "text": "The whole city saw the sign. Now a seer who eats at {rival}'s table has stood up in the agora: the gods foretell the darkening of something that shines, he says, and nothing in Syracuse shines brighter than its tyrant.",
+      "why": "a bad sign came, and {rival} has a seer who knows how to use it",
+      "choices": [
+        {
+          "id": "counter",
+          "label": "Have your own seer read it the other way",
+          "cost": {
+            "silver": 1
+          },
+          "roll": {
+            "need": 4,
+            "mods": [
+              {
+                "label": "you have been called impious",
+                "value": -1,
+                "if": {
+                  "flag": {
+                    "impiety": true
+                  }
+                }
+              }
+            ],
+            "success": {
+              "text": "Your seer is the better speaker. The crowd laughs at the other.",
+              "effects": [
+                {
+                  "influence": "rival",
+                  "by": -1
+                },
+                {
+                  "mood": "citizens",
+                  "by": 1
+                }
+              ]
+            },
+            "failure": {
+              "text": "The crowd believed the first reading, and the second sounds like an excuse.",
+              "effects": [
+                {
+                  "influence": "rival",
+                  "by": 1
+                },
+                {
+                  "mood": "citizens",
+                  "by": -1
+                }
+              ]
+            }
+          },
+          "note": "A roll. Win: the rival is laughed at (influence -1) and the citizens warm. Lose: his reading spreads (citizens sour, his influence +1). Harder if you are called impious."
+        },
+        {
+          "id": "nature",
+          "label": "Say the sky moves by its own laws",
+          "history": true,
+          "effects": [
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            }
+          ],
+          "note": "The educated rich warm a step. The citizens think you mock the gods: they sour a step."
+        },
+        {
+          "id": "arrest",
+          "label": "Arrest the seer",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "influence": "rival",
+              "by": 1
+            }
+          ],
+          "note": "He is silenced, and becomes a martyr: the citizens sour and the rival's influence +1."
+        },
+        {
+          "id": "sacrifice",
+          "label": "Offer a great sacrifice",
+          "default": true,
+          "cost": {
+            "silver": 2,
+            "grain": 1
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "influence": "rival",
+              "by": 1
+            }
+          ],
+          "note": "The citizens warm a step. It soothes the city but answers nothing: his influence +1."
+        }
+      ],
+      "source": "History: Plutarch, Dion 24 (357 BC): Dion knew eclipses recur, while his seer Miltas read the darkened moon as the end of the tyranny. A precedent, fifty years after the game's decade.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Dion knew the cause of eclipses.",
+          "cite": "Plutarch, Dion 24",
+          "quote": "Now, to Dion this was nothing astonishing, for he knew that eclipses recurred at regular intervals",
+          "file": "sources/plutarch/dion.perrin.txt"
+        },
+        {
+          "text": "The seer read it against the tyrant.",
+          "cite": "Plutarch, Dion 24",
+          "quote": "for the divine powers indicated an eclipse of something that was now resplendent; but nothing was more resplendent than the tyranny of Dionysius",
+          "file": "sources/plutarch/dion.perrin.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "turning it against the player",
+        "the choices other than the natural explanation",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 10,
+        "area": "Gods, oracles and festivals",
+        "trigger": "A bad sign this season (the existing matter A bad omen, or an eclipse), and either a man at A rival or higher, or a faction Angry or worse. His seer reads the sign in public, against you. Weighted up if you have been called impious.",
+        "reads": [
+          "events.fired (omen)",
+          "board.standing",
+          "factions.mood",
+          "flags.impiety"
+        ],
+        "newConditions": [
+          "an eclipse as a world event"
+        ],
+        "newEffects": [],
+        "brings": "A seer in the rival's pay. He stands up in the agora and explains what the gods meant.",
+        "leadsTo": [
+          "liberationFestival"
+        ],
+        "notObvious": "The only answer that can hurt him is a gamble; the safe answers all let him keep his reading.",
+        "expected": "1 a game (after bad signs)",
+        "games": [
+          "docs/research/games-library/dwarf-fortress.md#8-justice-cases-witnesses-interrogation-and-convictions-the-public-judges"
+        ]
+      },
+      "note": "The 'nature' choice follows Dion's own view; the 'counter' choice follows Miltas."
+    },
+    {
+      "id": "paliciOath",
+      "kind": "history",
+      "art": "oath",
+      "name": "An oath at the Palici",
+      "chained": true,
+      "cooldown": 8,
+      "places": {
+        "town": {
+          "side": "free",
+          "fear": {
+            "min": 2
+          },
+          "yourArmy": 6
+        }
+      },
+      "roles": {
+        "lord": {
+          "census": "leader",
+          "of": "town"
+        }
+      },
+      "text": "{Lord} of {town} sends word: he will not stand against you, but he asks a pledge. Come to the shrine of the Palici, where the Sicels swear their gravest oaths, and swear that you will never take {town}. Men who swear falsely there, they say, go blind.",
+      "why": "{town} fears your army, and its lord wants your word before the gods",
+      "choices": [
+        {
+          "id": "swear",
+          "label": "Swear at the Palici",
+          "effects": [
+            {
+              "lean": "town",
+              "by": 2
+            },
+            {
+              "fear": "town",
+              "by": -2
+            },
+            {
+              "oath": "town"
+            }
+          ],
+          "note": "{Town} warms by 2 and fears you less. If you ever take it, every Sicel town turns two steps against you and the citizens sour: you broke a sacred oath."
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse to swear",
+          "effects": [
+            {
+              "lean": "town",
+              "by": -1
+            },
+            {
+              "then": "carthageCourtsAnAlly",
+              "after": 1
+            }
+          ],
+          "note": "{Town} cools a step, and its lord listens to Carthage's envoys."
+        },
+        {
+          "id": "proxy",
+          "label": "Send a kinsman to swear in your name",
+          "effects": [
+            {
+              "lean": "town",
+              "by": 1
+            },
+            {
+              "oath": "town",
+              "proxy": true
+            }
+          ],
+          "note": "{Town} warms a step, no more: the lord sees a hedge. If the oath is ever broken, the kinsman carries the shame, and turns on you."
+        },
+        {
+          "id": "first",
+          "label": "Ask him to swear first, to you",
+          "default": true,
+          "roll": {
+            "need": 4,
+            "mods": [
+              {
+                "label": "your army is close",
+                "value": 1,
+                "if": {
+                  "island": {
+                    "yourArmy": true
+                  }
+                }
+              }
+            ],
+            "success": {
+              "text": "{Lord} swears at the shrine, by the twin gods.",
+              "effects": [
+                {
+                  "lean": "town",
+                  "by": 1
+                },
+                {
+                  "cityMen": "town",
+                  "by": 1
+                }
+              ]
+            },
+            "failure": {
+              "text": "{Lord} will not swear to a man who would not swear to him.",
+              "effects": [
+                {
+                  "lean": "town",
+                  "by": -2
+                }
+              ]
+            }
+          },
+          "note": "A roll. He swears: {town} warms a step and its men stand ready for you. He refuses, insulted: {town} cools by 2."
+        }
+      ],
+      "source": "History: Diodorus 11.89.5 on the shrine of the Palici. The oath asked of a tyrant is invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The gravest oaths of Sicily were sworn at the Palici.",
+          "cite": "Diodorus 11.89.5",
+          "quote": "the most sacred oaths are taken there and men who swear falsely are immediately overtaken by the punishment of heaven",
+          "file": "sources/diodorus/english/book11-73-92.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the lord asking you",
+        "all choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 11,
+        "area": "Gods, oracles and festivals",
+        "trigger": "A free Sicel town is afraid of you (fear 2 or more), with your army within six days or your allies around it. Its lord asks for your oath at the Sicel shrine of the Palici that you will not take his town.",
+        "reads": [
+          "island.cities (side, fear, lean)",
+          "island.armies",
+          "census (town leaders)"
+        ],
+        "newConditions": [
+          "oaths to towns, remembered and broken (the petitions draft needs these too)",
+          "a mark on the map for Sicel towns, if it isn't there"
+        ],
+        "newEffects": [
+          "oath: a town remembers your oath, and breaking it costs every town of its kind"
+        ],
+        "brings": "The town's lord. He would rather bind you with the gods than fight you.",
+        "leadsTo": [
+          "carthageCourtsAnAlly",
+          "suppliant"
+        ],
+        "notObvious": "The oath buys the town's goodwill with your freedom to take it later. The cheaper hedges buy less.",
+        "expected": "0 to 2 a game (marching among Sicel towns)",
+        "games": []
+      }
+    },
+    {
+      "id": "liberationFestival",
+      "kind": "history",
+      "art": "assembly",
+      "name": "The Festival of Liberation",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "speaker": {
+          "faction": "citizens",
+          "opinion": {
+            "max": 1
+          }
+        }
+      },
+      "text": "{Speaker} reminds the assembly of a vote their grandfathers made when Thrasybulus fell: a statue of Zeus the Liberator, games, and four hundred and fifty bulls for the people's feast, every year. Nobody has kept it in a long time. He thinks this spring would be a good time to start.",
+      "why": "the citizens are unhappy, and {speaker} has found an old festival to remind them why",
+      "choices": [
+        {
+          "id": "allow",
+          "label": "Let them hold it",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "influence": "speaker",
+              "by": 1
+            },
+            {
+              "plotBonus": 1,
+              "why": "the crowds sing of tyrants falling"
+            }
+          ],
+          "note": "The citizens warm a step. Crowds sing of tyrants falling: {speaker}'s influence +1, and plots gain heart for a season."
+        },
+        {
+          "id": "host",
+          "label": "Hold it yourself, at your own cost",
+          "cost": {
+            "silver": 2,
+            "grain": 1
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "influence": "speaker",
+              "by": 1
+            }
+          ],
+          "note": "The citizens warm a step and you are the host. The songs are still about tyrants falling: {speaker}'s influence +1."
+        },
+        {
+          "id": "forbid",
+          "label": "Forbid it",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": -2
+            },
+            {
+              "influence": "speaker",
+              "by": 1
+            },
+            {
+              "refused": "speaker"
+            }
+          ],
+          "note": "The citizens sour two steps: the tyrant fears a festival. {Speaker} counts it a refusal, and his influence +1."
+        },
+        {
+          "id": "rename",
+          "label": "Give the day to your own victory",
+          "default": true,
+          "if": {
+            "flag": {
+              "battleWon": {
+                "within": 4
+              }
+            }
+          },
+          "cost": {
+            "silver": 1
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "influence": "speaker",
+              "by": -1
+            },
+            {
+              "mood": "rich",
+              "by": -1,
+              "why": "you stole their grandfathers' festival"
+            },
+            {
+              "grudge": "speaker",
+              "reason": "you stole the festival of liberation"
+            }
+          ],
+          "note": "Only after a victory. The feast celebrates your win over Carthage: the citizens warm a step and {speaker} looks small (influence -1). But the old houses whose grandfathers voted the festival call it theft: the rich sour a step, and {speaker} holds a grudge."
+        }
+      ],
+      "source": "History: Diodorus 11.72.2, the festival voted after the fall of Thrasybulus (about 466). The revival is invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The Festival of Liberation, voted when Thrasybulus fell.",
+          "cite": "Diodorus 11.72.2",
+          "quote": "they all voted unanimously to make a colossal statue of Zeus the Liberator and each year to celebrate with sacrifices the Festival of Liberation",
+          "file": "sources/diodorus/english/book11-38-72.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the revival",
+        "all choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 12,
+        "area": "Gods, oracles and festivals",
+        "trigger": "Spring, under your tyranny, the citizens Uneasy or worse, and a citizens' leader or champion at A power or higher. He proposes to keep the old festival the Syracusans voted when they threw out the tyrant Thrasybulus.",
+        "reads": [
+          "season",
+          "tyranny",
+          "factions.citizens.mood",
+          "board.standing",
+          "people.political"
+        ],
+        "newConditions": [],
+        "newEffects": [],
+        "brings": "A champion of the citizens, who knows exactly what the festival is about.",
+        "leadsTo": [
+          "dioclesLaw"
+        ],
+        "notObvious": "Allowing it and paying for it both feed his cause; forbidding it feeds it faster. The way out needs a victory you may not have.",
+        "expected": "about 1 a game under a tyranny",
+        "games": []
+      }
+    },
+    {
+      "id": "paidInBread",
+      "kind": "invention",
+      "art": "famine",
+      "name": "Pay that buys no bread",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "captain": {
+          "faction": "guard"
+        }
+      },
+      "text": "{Captain} lays a coin on the table. A month ago, he says, this bought a man bread for a week. Today it buys him two days. His men are paid, and they are hungry, and hungry soldiers start to listen to whoever feeds them.",
+      "why": "bread is dear, and the guard's silver buys less of it",
+      "choices": [
+        {
+          "id": "grain",
+          "label": "Pay them in grain",
+          "effects": [
+            {
+              "mood": "guard",
+              "by": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1,
+              "why": "the granary feeds the foreigners first"
+            },
+            {
+              "grainUpkeep": 1,
+              "seasons": 4
+            }
+          ],
+          "note": "Grain -1 a season for a year. The guard warms a step; the citizens sour a step: foreigners are fed first."
+        },
+        {
+          "id": "raise",
+          "label": "Raise their pay",
+          "effects": [
+            {
+              "guard": "upkeep",
+              "by": 1
+            },
+            {
+              "mood": "guard",
+              "by": 1
+            }
+          ],
+          "note": "The guard's pay rises for good (+1 a season). The guard warms a step."
+        },
+        {
+          "id": "price",
+          "label": "Let them buy at a soldiers' price",
+          "effects": [
+            {
+              "mood": "guard",
+              "by": 1
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "fixedPrice": 4
+            }
+          ],
+          "note": "The guard warms a step; the rich sour a step, since their merchants sell at a loss. For a year fewer grain ships come."
+        },
+        {
+          "id": "wait",
+          "label": "Tell him to wait for the harvest",
+          "default": true,
+          "effects": [
+            {
+              "mood": "guard",
+              "by": -1
+            },
+            {
+              "then": "captainCourted",
+              "after": 1,
+              "if": {
+                "guardMood": {
+                  "max": 2
+                }
+              }
+            }
+          ],
+          "note": "The guard sours a step. If it was already unhappy, Carthage's agents find a willing captain (the existing matter Punic silver for a captain)."
+        }
+      ],
+      "source": "Invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 13,
+        "area": "The mercenary guard",
+        "trigger": "Grain is 2 months or less (bread is dear) while the guard is paid in silver and its pay is not behind.",
+        "reads": [
+          "grain",
+          "guard.arrearsSeasons",
+          "guard.upkeep",
+          "board.captain"
+        ],
+        "newConditions": [],
+        "newEffects": [
+          "grainUpkeep: grain paid out each season for a time"
+        ],
+        "brings": "The captain of the guard. His men are paid on time, and their pay no longer buys a week's bread.",
+        "leadsTo": [
+          "veteransVote",
+          "captainCourted"
+        ],
+        "notObvious": "Grain, silver for good, the rich, or the guard's loyalty: every answer moves the hunger to someone else.",
+        "expected": "1 a game (a lean winter with a paid guard)",
+        "games": []
+      }
+    },
+    {
+      "id": "companyForHire",
+      "kind": "invention",
+      "art": "arms",
+      "name": "A company for hire",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "patron": {
+          "faction": "rich",
+          "opinion": {
+            "max": 1
+          }
+        },
+        "captain": {
+          "faction": "guard",
+          "optional": true
+        }
+      },
+      "text": "Your pay is late, and {patron} is not. One company of your guard now escorts {patron} home each night, and he pays them better for an evening than you do for a month. The men see no harm in it. Neither, he says, should you.",
+      "why": "your guard's pay is late, and {patron} pays on time",
+      "choices": [
+        {
+          "id": "forbid",
+          "label": "Forbid it",
+          "effects": [
+            {
+              "mood": "guard",
+              "by": -1
+            },
+            {
+              "grudge": "patron",
+              "reason": "you took away his escort"
+            }
+          ],
+          "note": "The guard sours a step: you took their extra pay and still owe them. {Patron} holds a grudge."
+        },
+        {
+          "id": "tax",
+          "label": "Allow it, and take a share",
+          "effects": [
+            {
+              "silverPerSeason": 1,
+              "seasons": 4
+            },
+            {
+              "splitCompany": "patron"
+            }
+          ],
+          "note": "Silver +1 a season for a year. The company's loyalty is now split: if {patron}'s faction backs a plot, the guard may follow."
+        },
+        {
+          "id": "outbid",
+          "label": "Pay the company yourself, and more",
+          "cost": {
+            "silver": 2
+          },
+          "effects": [
+            {
+              "mood": "guard",
+              "by": 1
+            },
+            {
+              "opinion": "patron",
+              "by": -1
+            }
+          ],
+          "note": "The company is yours again and pleased: the guard warms a step. {Patron}'s opinion falls a step."
+        },
+        {
+          "id": "post",
+          "label": "Post the company to a town garrison",
+          "default": true,
+          "effects": [
+            {
+              "guard": "strength",
+              "by": -1,
+              "why": "a company sent to a town garrison"
+            }
+          ],
+          "note": "They leave the city: your guard at home is one weaker. {Patron} loses his escort and blames the posting, not you."
+        }
+      ],
+      "source": "Invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 14,
+        "area": "The mercenary guard",
+        "trigger": "The guard's pay is at least a season behind, and a rich man at A power or higher has silver to spare. He has hired one company of your guard as his own escort, off duty.",
+        "reads": [
+          "guard.arrearsSeasons",
+          "guard.strength",
+          "board.standing",
+          "people.faction"
+        ],
+        "newConditions": [
+          "a guard company that a person other than you has hired (shown on the guard card)"
+        ],
+        "newEffects": [
+          "silverPerSeason",
+          "splitCompany: a guard company leans to a rich man's faction in plots"
+        ],
+        "brings": "Nobody asks. Your captain reports that one of his companies now walks the rich man home every night, and is paid for it.",
+        "leadsTo": [],
+        "notObvious": "Every answer costs something different: the guard's mood, a share of your loyalty, silver, or men at home.",
+        "expected": "0 to 1 a game (late pay)",
+        "games": [
+          "docs/research/games-library/pax-pamir.md#2-changing-loyalty-what-you-lose"
+        ]
+      }
+    },
+    {
+      "id": "veteransVote",
+      "kind": "history",
+      "art": "assembly",
+      "name": "Citizens' rights for the old soldiers",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "captain": {
+          "faction": "guard"
+        }
+      },
+      "text": "{Captain} asks for something new. His oldest men have served you for years and have buried friends for this city. They ask to be enrolled as citizens, with votes in the assembly, like any Syracusan.",
+      "why": "the guard is settled and loyal, and its veterans want a place in the city",
+      "choices": [
+        {
+          "id": "enroll",
+          "label": "Enroll them as citizens",
+          "history": true,
+          "effects": [
+            {
+              "mood": "guard",
+              "by": 2
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "assemblyBacking": 1
+            },
+            {
+              "flag": "veteranCitizens"
+            }
+          ],
+          "note": "The guard warms two steps, and the new citizens vote with you: +1 on your side in every assembly. The citizens and the rich each sour a step. If you ever fall, these men fight to keep their rights."
+        },
+        {
+          "id": "land",
+          "label": "Give them land, not votes",
+          "cost": {
+            "land": 1
+          },
+          "effects": [
+            {
+              "mood": "guard",
+              "by": 1
+            }
+          ],
+          "note": "The guard warms a step. They stay foreigners on Syracusan soil."
+        },
+        {
+          "id": "some",
+          "label": "Enroll only those who fought for the city, not for you",
+          "if": {
+            "flag": {
+              "battleWon": true
+            }
+          },
+          "effects": [
+            {
+              "mood": "guard",
+              "by": 1
+            },
+            {
+              "opinion": "captain",
+              "by": -1
+            }
+          ],
+          "note": "Only after a war won. The guard warms a step, the citizens accept it, and {captain} is disappointed: his opinion falls a step."
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse",
+          "default": true,
+          "effects": [
+            {
+              "mood": "guard",
+              "by": -1
+            },
+            {
+              "opinion": "captain",
+              "by": -1
+            }
+          ],
+          "note": "The guard sours a step, and so does {captain}."
+        }
+      ],
+      "source": "History: Diodorus 11.72.3 and Aristotle, Politics 5.1303b, on Gelon's mercenaries made citizens and the fighting that followed.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Gelon enrolled more than ten thousand foreign mercenaries as citizens.",
+          "cite": "Diodorus 11.72.3",
+          "quote": "For Gelon had enrolled as citizens more than ten thousand foreign mercenaries",
+          "file": "sources/diodorus/english/book11-38-72.loeb.txt"
+        },
+        {
+          "text": "Faction and fighting followed.",
+          "cite": "Aristotle, Politics 5.1303b",
+          "quote": "the Syracusans after the period of the tyrants conferred citizenship on their foreign troops and mercenaries and then faction set in and they came to battle",
+          "file": "sources/sicily-tyrants/aristotle-politics-5.rackham.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the captain asking",
+        "the choices other than enrolling",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 15,
+        "area": "The mercenary guard",
+        "trigger": "No war for four seasons or more, the guard Content or Loyal, and its strength 2 or more. The captain asks that the men who have served longest be made citizens with votes.",
+        "reads": [
+          "island.war",
+          "factions.guard.mood",
+          "guard.strength",
+          "board.captain"
+        ],
+        "newConditions": [
+          "guard men enrolled as citizens, as a lasting group that votes"
+        ],
+        "newEffects": [
+          "assemblyBacking: a lasting bonus on your side in votes"
+        ],
+        "brings": "The captain of the guard, for his oldest men. They have buried friends for Syracuse; they want a say in it.",
+        "leadsTo": [
+          "dioclesLaw"
+        ],
+        "notObvious": "Votes make your assembly safe now and build a faction that outlives you. Syracuse has done this before, and it ended in battle in the streets.",
+        "expected": "0 to 1 a game (a long peace)",
+        "games": []
+      }
+    },
+    {
+      "id": "returnersRoof",
+      "kind": "history",
+      "art": "exile",
+      "name": "Someone else's roof",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "returner": {
+          "opinion": {
+            "min": -3
+          }
+        },
+        "occupant": {
+          "faction": [
+            "guard",
+            "family"
+          ],
+          "optional": true
+        }
+      },
+      "text": "{Returner} came home trusting your pardon. He walked to his father's house and found {occupant} living in it, by your gift. He asks what your pardon is worth.",
+      "why": "{returner} is home from exile, and his house was given away",
+      "choices": [
+        {
+          "id": "return",
+          "label": "Give him back his house",
+          "effects": [
+            {
+              "opinion": "returner",
+              "by": 2
+            },
+            {
+              "grudge": "occupant",
+              "reason": "you took back the house you gave him"
+            },
+            {
+              "flag": "returnersWell"
+            }
+          ],
+          "note": "He is grateful (opinion +2), and exiles still abroad hear that your word holds. {Occupant} holds a grudge; if he is of the guard, the guard sours a step."
+        },
+        {
+          "id": "pay",
+          "label": "Pay him the house's price",
+          "cost": {
+            "silver": 2
+          },
+          "effects": [
+            {
+              "flag": "returnersPaid"
+            }
+          ],
+          "note": "He takes the silver but not the insult: his opinion stays where it was. Every returner after him will expect to be paid too."
+        },
+        {
+          "id": "land",
+          "label": "Give him land elsewhere",
+          "cost": {
+            "land": 1
+          },
+          "effects": [
+            {
+              "opinion": "returner",
+              "by": 1
+            }
+          ],
+          "note": "He accepts (opinion +1). The house stays with your man."
+        },
+        {
+          "id": "nothing",
+          "label": "He has his life; let that be enough",
+          "default": true,
+          "effects": [
+            {
+              "grudge": "returner",
+              "reason": "you let a stranger keep his house"
+            },
+            {
+              "flag": "returnersBadly"
+            }
+          ],
+          "note": "He holds a grudge, and the exiles abroad decide your pardon is a trap: the next terms you offer them are refused."
+        }
+      ],
+      "source": "History: Diodorus 14.7.5 (houses given to friends and mercenaries) and 14.9.8 (returning exiles treated well, so that the rest would come).",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Houses on the Island went to friends and mercenaries.",
+          "cite": "Diodorus 14.7.5",
+          "quote": "He also distributed the dwellings among the common people, except those on the island, which he gave to his friends and the mercenaries.",
+          "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+        },
+        {
+          "text": "Returning exiles were treated kindly, to draw the rest home.",
+          "cite": "Diodorus 14.9.8",
+          "quote": "Dionysius treated with humanity the exiles who returned, wishing to encourage the rest to return to their native land too.",
+          "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the house and its occupant",
+        "the choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 16,
+        "area": "Exiles and returners",
+        "trigger": "A man came home from exile this season (pardoned, by terms, or because a faction's agenda brought the exiles back), and houses were given out while he was away (land given to friends, to new citizens, or to the guard).",
+        "reads": [
+          "people.status (outside to free)",
+          "flags or inputs: giveLand, newCitizens, houses for the guard",
+          "people.rival.scars (Exiled)"
+        ],
+        "newConditions": [
+          "a record of whose house was given to whom (or simply: a flag that houses were given out)"
+        ],
+        "newEffects": [
+          "flags returnersWell, returnersPaid, returnersBadly read by later exile matters"
+        ],
+        "brings": "The returner. He walked to his father's house and found a stranger at the door.",
+        "leadsTo": [
+          "exilesAtRhegium",
+          "termsForAetna"
+        ],
+        "notObvious": "Justice costs a friend, silver costs every future pardon, and doing nothing costs the exiles who have not come home yet.",
+        "expected": "1 to 2 a game (each return from exile)",
+        "games": []
+      }
+    },
+    {
+      "id": "exilesAtRhegium",
+      "kind": "history",
+      "art": "herald",
+      "name": "The exiles at Rhegium",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "messanian": {
+          "census": "leader",
+          "optional": true
+        }
+      },
+      "text": "Word from across the strait: your exiles, most of them living at Rhegium, talk of nothing but war. They tell the Rhegians that all Syracuse would rise if an army landed. Rhegium is listening. A man from Messana comes quietly: his city's generals lean the same way, but its people have not voted, and he could speak against it.",
+      "why": "the men you exiled are at Rhegium, pressing for war",
+      "choices": [
+        {
+          "id": "gifts",
+          "label": "Send gifts to the speaker in Messana",
+          "history": true,
+          "cost": {
+            "silver": 2
+          },
+          "effects": [
+            {
+              "flag": "messanaHeld"
+            }
+          ],
+          "note": "Messana stays home, and Rhegium will not march alone. For this year. The exiles keep talking, and this can come again."
+        },
+        {
+          "id": "pardon",
+          "label": "Offer the exiles a pardon",
+          "effects": [
+            {
+              "pardonExiles": true
+            },
+            {
+              "mood": "rich",
+              "by": -1,
+              "why": "they bought the exiles' estates"
+            },
+            {
+              "then": "returnersRoof",
+              "after": 1
+            }
+          ],
+          "note": "Their cause dies with their return. They come home, to houses you may have given away (16). The rich sour a step: they bought the exiles' estates."
+        },
+        {
+          "id": "border",
+          "label": "March the army to the border",
+          "history": true,
+          "cost": {
+            "slots": 1
+          },
+          "effects": [
+            {
+              "then": "rhegiumTakesAlarm",
+              "after": 0
+            },
+            {
+              "flag": "armyAtBorder"
+            }
+          ],
+          "note": "The strait sees you are ready: Rhegium takes alarm, and both cities are likelier to turn back. Your army is out of the city for a season."
+        },
+        {
+          "id": "nothing",
+          "label": "Let them talk",
+          "default": true,
+          "effects": [
+            {
+              "warThreat": "rhegium"
+            },
+            {
+              "lean": "messana",
+              "by": -1
+            }
+          ],
+          "note": "A chance that Rhegium and Messana march together next season. Messana cools a step."
+        }
+      ],
+      "source": "History: Diodorus 14.40.2 to 14.40.6 (about 399): exiles at Rhegium urged war; a Messanian, Laomedon, talked his soldiers out of it; Dionysius waited at the border. Saved as excerpts in this repo.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The exiles lived at Rhegium and urged the war.",
+          "cite": "Diodorus 14.40.2",
+          "quote": "who had been exiled by Dionysius, for most of them were at that time resident in Rhegium",
+          "file": "sources/diodorus/book14-19-40.loeb.excerpts.txt",
+          "repo": "sword-of-damocles"
+        },
+        {
+          "text": "Laomedon of Messana argued against it, and the Messanians went home.",
+          "cite": "Diodorus 14.40.5",
+          "quote": "for he advised them not begin a war against Dionysius who had done them no wrong",
+          "file": "sources/diodorus/book14-19-40.loeb.excerpts.txt",
+          "repo": "sword-of-damocles"
+        },
+        {
+          "text": "Dionysius waited at the border.",
+          "cite": "Diodorus 14.40.6",
+          "quote": "At the outset Dionysius had led out his army to the border of the Syracusan territory",
+          "file": "sources/diodorus/book14-19-40.loeb.excerpts.txt",
+          "repo": "sword-of-damocles"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the gift to the Messanian (Diodorus says only that Laomedon spoke)",
+        "the pardon choice",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 17,
+        "area": "Exiles and returners",
+        "trigger": "Two or more men you exiled live abroad (scar Exiled, status outside), Rhegium and Messana are not your allies, and there is no war with Carthage. The exiles are urging Rhegium to strike before you grow stronger.",
+        "reads": [
+          "people.status",
+          "people.rival.scars",
+          "island.cities (rhegium, messana)",
+          "island.war"
+        ],
+        "newConditions": [
+          "Rhegium as a place on the map or abroad that can threaten war"
+        ],
+        "newEffects": [
+          "pardonExiles",
+          "warThreat: a foreign city may march"
+        ],
+        "brings": "A Messanian who does not want this war. His own people never voted for it, he says, and a gift in the right hands would keep Messana at home.",
+        "leadsTo": [
+          "returnersRoof",
+          "rhegiumTakesAlarm"
+        ],
+        "notObvious": "Silver buys a year, a pardon ends the cause but brings the exiles home to old grudges, and a march costs a season with the army away from the city.",
+        "expected": "0 to 1 a game (two or more exiles abroad)",
+        "games": []
+      },
+      "note": "The quotes are from this game repo's own excerpt file, sources/diodorus/book14-19-40.loeb.excerpts.txt, not the website repo."
+    },
+    {
+      "id": "costlyFuneral",
+      "kind": "history",
+      "art": "mourning",
+      "name": "A funeral against the law",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "dead": {
+          "status": "dead",
+          "faction": "rich"
+        },
+        "heir": {
+          "kinOf": "dead",
+          "opinion": {
+            "min": -3
+          }
+        }
+      },
+      "text": "{Dead} is to be buried, and {heir} means the whole city to see it: hired mourners, a procession through the agora, a tomb to outshine any in Syracuse. The old law forbids all of it. Gelon himself was buried by that law.",
+      "why": "{dead} has died, and his house plans to break the funeral law",
+      "choices": [
+        {
+          "id": "enforce",
+          "label": "Enforce the old law",
+          "effects": [
+            {
+              "silver": 1,
+              "why": "the fine"
+            },
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "grudge": "heir",
+              "reason": "you fined his father's funeral"
+            }
+          ],
+          "note": "A fine: silver +1. The citizens warm a step; the rich sour a step, and {heir} holds a grudge."
+        },
+        {
+          "id": "allow",
+          "label": "Let them bury him as they please",
+          "effects": [
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "influence": "heir",
+              "by": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1,
+              "why": "one law for the rich"
+            }
+          ],
+          "note": "The rich warm a step and {heir} rises (influence +1). The citizens sour: one law for the rich."
+        },
+        {
+          "id": "walk",
+          "label": "Walk in the procession yourself",
+          "cost": {
+            "slots": 1
+          },
+          "effects": [
+            {
+              "opinion": "heir",
+              "by": 2
+            },
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            }
+          ],
+          "note": "{Heir} is moved (opinion +2) and the rich warm a step. The citizens see you break your own city's law in public: they sour a step."
+        },
+        {
+          "id": "public",
+          "label": "Hold a modest funeral at the city's cost",
+          "default": true,
+          "cost": {
+            "silver": 1
+          },
+          "effects": [
+            {
+              "opinion": "heir",
+              "by": -1
+            }
+          ],
+          "note": "Within the law and with honour. Nobody is pleased: {heir} wanted grandeur (opinion -1), the citizens wanted a fine."
+        }
+      ],
+      "source": "History: Diodorus 11.38.2, the Syracusan law against costly funerals, kept by Gelon at his own burial.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Syracuse had a law against costly funerals, and Gelon kept it.",
+          "cite": "Diodorus 11.38.2",
+          "quote": "the Syracusans had by law put an end to costly funerals and done away with the expense which customarily had been incurred for the dead",
+          "file": "sources/diodorus/english/book11-38-72.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 18,
+        "area": "The rich families",
+        "trigger": "A leading man of a great house dies (a rich-family person, or a house head at A power or higher). His house plans a funeral far grander than the old law against costly funerals allows.",
+        "reads": [
+          "people.status (to dead)",
+          "people.faction",
+          "board.standing",
+          "laws"
+        ],
+        "newConditions": [
+          "the old funeral law as a custom the city remembers (it need not be one of your laws)"
+        ],
+        "newEffects": [],
+        "brings": "The dead man's kin, who want the city to see their house is still strong. Or the citizens' leader, who wants you to see it too.",
+        "leadsTo": [
+          "tombRites"
+        ],
+        "notObvious": "The law, the rich, or the heir: the only answer that offends nobody pleases nobody either.",
+        "expected": "1 a game (each great man's death)",
+        "games": []
+      }
+    },
+    {
+      "id": "belovedQuarrel",
+      "kind": "history",
+      "art": "duel",
+      "name": "A quarrel over a love affair",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "wronged": {
+          "opinion": {
+            "min": -3
+          }
+        },
+        "wrongdoer": {
+          "opinion": {
+            "min": -3
+          }
+        }
+      },
+      "text": "It began with a love affair. While {wronged} was away, {wrongdoer} won over the young man he loved; when {wronged} came home, he took his revenge with {wrongdoer}'s wife. Now their friends will not sit at the same table, and their whole faction is choosing sides.",
+      "why": "two men of one faction have fallen out, and the faction is splitting",
+      "choices": [
+        {
+          "id": "peace",
+          "label": "Make peace between them",
+          "cost": {
+            "slots": 1
+          },
+          "roll": {
+            "need": 4,
+            "mods": [
+              {
+                "label": "their faction is content with you",
+                "value": 1,
+                "if": {
+                  "any": [
+                    {
+                      "mood": {
+                        "rich": {
+                          "min": 3
+                        }
+                      }
+                    },
+                    {
+                      "mood": {
+                        "citizens": {
+                          "min": 3
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "success": {
+              "text": "They embrace at your table, if stiffly.",
+              "effects": [
+                {
+                  "opinion": "wronged",
+                  "by": 1
+                },
+                {
+                  "opinion": "wrongdoer",
+                  "by": 1
+                }
+              ]
+            },
+            "failure": {
+              "text": "Each leaves sure you favoured the other.",
+              "effects": [
+                {
+                  "grudge": "wronged",
+                  "reason": "you meddled in his quarrel"
+                },
+                {
+                  "grudge": "wrongdoer",
+                  "reason": "you meddled in his quarrel"
+                }
+              ]
+            }
+          },
+          "note": "A roll. Success: both think better of you (+1 each) and the faction holds. Failure: both blame you for meddling."
+        },
+        {
+          "id": "back",
+          "label": "Back {wronged}",
+          "effects": [
+            {
+              "opinion": "wronged",
+              "by": 2
+            },
+            {
+              "makeLeader": "wronged"
+            },
+            {
+              "factionPower": "wrongdoer",
+              "by": -1
+            },
+            {
+              "grudge": "wrongdoer",
+              "reason": "you took the other side"
+            }
+          ],
+          "note": "He leads the faction from now on, and is grateful (+2). {Wrongdoer} takes his friends with him: the faction's power falls a step."
+        },
+        {
+          "id": "fight",
+          "label": "Let them fight it out",
+          "default": true,
+          "effects": [
+            {
+              "plotBonus": -1,
+              "why": "the faction is split"
+            },
+            {
+              "factionPower": "wronged",
+              "by": -1
+            },
+            {
+              "then": "streetFight",
+              "after": 4
+            }
+          ],
+          "note": "The faction is divided: its plots are weaker (-1) for a year. But a quarrel left to run ends in blood in the street."
+        },
+        {
+          "id": "exile",
+          "label": "Exile them both",
+          "effects": [
+            {
+              "status": "wronged",
+              "to": "outside"
+            },
+            {
+              "status": "wrongdoer",
+              "to": "outside"
+            },
+            {
+              "rival": "wronged",
+              "scar": "Exiled",
+              "reason": "you exiled him over a private quarrel"
+            },
+            {
+              "rival": "wrongdoer",
+              "scar": "Exiled",
+              "reason": "you exiled him over a private quarrel"
+            },
+            {
+              "factionMood": "wronged",
+              "by": -2
+            }
+          ],
+          "note": "Both go abroad, as rivals. Their faction sours two steps and is left without its leading men."
+        }
+      ],
+      "source": "History: Aristotle, Politics 5.1303b, on a love quarrel between two young men of Syracuse's ruling class that split the city (date unknown, before 480).",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "A love quarrel between two leading young men split Syracuse.",
+          "cite": "Aristotle, Politics 5.1303b",
+          "quote": "For the constitution underwent a revolution as a result of a quarrel that arose between two young men, who belonged to the ruling class, about a love affair.",
+          "file": "sources/sicily-tyrants/aristotle-politics-5.rackham.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "all choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 19,
+        "area": "The rich families",
+        "trigger": "Two men of the same faction, both Notable or higher, and one of them away (with the army, at sea or abroad). While he was gone, his friend won over the young man he loved; on his return he has taken his friend's wife. The faction is splitting behind them.",
+        "reads": [
+          "people.faction",
+          "board.standing",
+          "people.where",
+          "people.status",
+          "people.married"
+        ],
+        "newConditions": [
+          "a quarrel between two other people, as a record (the city-politics thread's ties would carry this)"
+        ],
+        "newEffects": [
+          "makeLeader: a man becomes his faction's leader",
+          "streetFight (a follow-up matter still to write)"
+        ],
+        "brings": "Each man's friends, separately, asking you to take their side before the other does.",
+        "leadsTo": [
+          "exilesAtRhegium"
+        ],
+        "notObvious": "A divided faction is the safest thing for you this year and the most dangerous thing next year.",
+        "expected": "rare: 0 to 1 a game",
+        "games": []
+      }
+    },
+    {
+      "id": "landAndDebts",
+      "kind": "history",
+      "art": "debate",
+      "name": "Land and an end to debts",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "champion": {
+          "faction": "citizens"
+        }
+      },
+      "text": "{Champion} rises in the assembly and asks for two things: the land shared out among those who have none, and every debt wiped clean. Liberty rests on equality, he says, and slavery on the poverty of those who have nothing. The crowd roars. The rich go grey.",
+      "why": "the poor are hungry and angry, and {champion} has a following",
+      "choices": [
+        {
+          "id": "back",
+          "label": "Back the measure",
+          "cost": {
+            "land": 2
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 2
+            },
+            {
+              "mood": "rich",
+              "by": -2
+            },
+            {
+              "influence": "champion",
+              "by": 1
+            }
+          ],
+          "note": "The citizens warm two steps; the rich sour two steps. {Champion} won it: his influence +1."
+        },
+        {
+          "id": "oppose",
+          "label": "Oppose it",
+          "history": true,
+          "effects": [
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "influence": "champion",
+              "by": 1
+            }
+          ],
+          "note": "The rich warm a step and the citizens sour one. {Champion} now has a cause: influence +1."
+        },
+        {
+          "id": "smaller",
+          "label": "Pass a smaller law of your own: the exiles' land for the poor",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "influence": "champion",
+              "by": -1
+            },
+            {
+              "grudge": "champion",
+              "reason": "you stole his law"
+            },
+            {
+              "rank": "exile",
+              "by": 1
+            }
+          ],
+          "note": "The citizens warm a step and the rich stay as they are. {Champion} loses the credit (influence -1) and remembers. The exiles abroad grow angrier."
+        },
+        {
+          "id": "promise",
+          "label": "Promise it once the war is won",
+          "default": true,
+          "if": {
+            "any": [
+              {
+                "island": {
+                  "war": true
+                }
+              },
+              {
+                "clock": {
+                  "min": 7
+                }
+              }
+            ]
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "promise": "landAndDebts"
+            }
+          ],
+          "note": "Only in war, or when war is near. The citizens warm a step now. The promise comes due when the war ends."
+        }
+      ],
+      "source": "History: Plutarch, Dion 37 and 48 (356 BC: Hippo's proposal, which Dion later repealed) and Diodorus 19.9.5 (317 BC: Agathocles' promise). Both after the game's decade.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Hippo's proposal to share out the land.",
+          "cite": "Plutarch, Dion 37",
+          "quote": "he induced Hippo, one of their leaders, to make proposals to the people for a distribution of land, urging that liberty was based on equality, and slavery on the poverty of those who had naught",
+          "file": "sources/plutarch/dion.perrin.txt"
+        },
+        {
+          "text": "Dion opposed it and lost the people's favour.",
+          "cite": "Plutarch, Dion 48",
+          "quote": "he opposed them and repealed their former decrees on this head, thereby winning their displeasure",
+          "file": "sources/plutarch/dion.perrin.txt"
+        },
+        {
+          "text": "Agathocles promised both.",
+          "cite": "Diodorus 19.9.5",
+          "quote": "Agathocles promised in the Assembly both to abolish debts and to distribute land to the poor",
+          "file": "sources/diodorus/english/book19.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the choices other than opposing",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 20,
+        "area": "The assembly",
+        "trigger": "A citizens' leader or champion at A power or higher, the citizens' power at least the rich families', and grain 2 months or less or the citizens Angry. He moves it in the assembly himself.",
+        "reads": [
+          "board.standing",
+          "people.political",
+          "power(citizens)",
+          "power(rich)",
+          "grain",
+          "factions.citizens.mood"
+        ],
+        "newConditions": [
+          "a promise with a due date (the existing Your promise comes due could carry it)"
+        ],
+        "newEffects": [
+          "promise: a named promise that comes due"
+        ],
+        "brings": "The champion of the poor. It is his move, not a request: the assembly will debate it whether you speak or not.",
+        "leadsTo": [
+          "promiseComesDue"
+        ],
+        "notObvious": "Backing it breaks the rich, opposing it makes him a hero, stealing it makes him an enemy, and promising it only moves the bill.",
+        "expected": "about 1 a game (a hungry city and a champion)",
+        "games": [
+          "docs/research/games-library/frostpunk.md#10-frostpunk-2-promises-as-the-currency-of-a-vote",
+          "docs/research/games-library/crusader-kings-3.md#4-factions-discontent-ultimatum-civil-war"
+        ]
+      }
+    },
+    {
+      "id": "dioclesLaw",
+      "kind": "history",
+      "art": "trial",
+      "name": "Diocles' law",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "speaker": {
+          "opinion": {
+            "max": 1
+          }
+        }
+      },
+      "text": "{Speaker} reminds the assembly of Diocles, who made it death to bring a weapon into the agora. When Diocles himself walked in with a sword by mistake, he fell on it rather than break his own law. {Speaker} asks only that the law be kept again.",
+      "why": "armed men have stood in the agora, and {speaker} has an old law to answer them",
+      "choices": [
+        {
+          "id": "accept",
+          "label": "Accept the law",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 2
+            },
+            {
+              "law": "noArmsInAgora"
+            },
+            {
+              "assemblyBacking": -1
+            }
+          ],
+          "note": "The citizens warm two steps. Your guard can no longer stand in the agora: your side is weaker in votes (-1), and so is any man who would seize the agora by force."
+        },
+        {
+          "id": "voteDown",
+          "label": "Have your men vote it down",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "influence": "speaker",
+              "by": 1
+            }
+          ],
+          "note": "The citizens sour a step, and {speaker} gains a cause (influence +1)."
+        },
+        {
+          "id": "seem",
+          "label": "Keep it in public, and keep men close by",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "hiddenGuard": true
+            }
+          ],
+          "note": "The citizens warm a step now. Each season, a chance the city sees the swords under the cloaks: then they sour two steps."
+        },
+        {
+          "id": "arrest",
+          "label": "Arrest {speaker}",
+          "default": true,
+          "effects": [
+            {
+              "status": "speaker",
+              "to": "held"
+            },
+            {
+              "mood": "citizens",
+              "by": -2
+            },
+            {
+              "plotBonus": 1,
+              "why": "Diocles' law is now a cause"
+            },
+            {
+              "grudge": "speaker",
+              "reason": "you jailed him for quoting an old law"
+            }
+          ],
+          "note": "He is held, the citizens sour two steps, and his law becomes a cause: plots gain heart (+1)."
+        }
+      ],
+      "source": "History: Diodorus 13.33.2 to 13.33.3, Diocles' law and death (about 410s). The revival is invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Diocles fell on his sword rather than break his law.",
+          "cite": "Diodorus 13.33.3",
+          "quote": "he cried out, \"Not so, by Zeus, I will even uphold them.\" And drawing the sword he slew himself.",
+          "file": "sources/diodorus/english/book13-1-42-91-96.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the revival",
+        "all choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 21,
+        "area": "The assembly",
+        "trigger": "Your guard stood armed at an assembly this year, or a soldier of yours killed a citizen (the existing matter Blood in the agora), and a speaker at Notable or higher revives the old law of Diocles: no man may carry a weapon into the agora.",
+        "reads": [
+          "events.fired (bloodInAgora)",
+          "a flag for the guard at the assembly",
+          "board.standing",
+          "laws"
+        ],
+        "newConditions": [
+          "a flag that your guard attended an assembly armed",
+          "a law that keeps the guard out of the agora and weakens your side in votes"
+        ],
+        "newEffects": [
+          "law noArmsInAgora",
+          "assemblyBacking",
+          "hiddenGuard (found out by a roll)"
+        ],
+        "brings": "A speaker of the citizens, who has found a law older than your tyranny and a lawgiver everyone honours.",
+        "leadsTo": [
+          "shrineStone"
+        ],
+        "notObvious": "The law costs you the guard where votes happen, and everyone who would strike you there loses it too. Fighting it costs the citizens; faking it is a gamble.",
+        "expected": "0 to 1 a game (armed men in the agora)",
+        "games": []
+      }
+    },
+    {
+      "id": "foreignSpeaker",
+      "kind": "history",
+      "art": "debate",
+      "name": "A Corinthian speaks for Syracuse",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "foreigner": {
+          "id": "nicoteles"
+        },
+        "mover": {
+          "faction": "rich",
+          "leader": true
+        }
+      },
+      "text": "{Mover} has a motion for the assembly: no man who is not a citizen of Syracuse may address it. Everyone knows whom he means. {Foreigner}, a Corinthian, has led the Syracusans for years, and the crowd loves him for it.",
+      "why": "the man who leads the Syracusans is a foreigner, and {mover} wants him silenced",
+      "choices": [
+        {
+          "id": "back",
+          "label": "Back the motion",
+          "effects": [
+            {
+              "influence": "foreigner",
+              "by": -2
+            },
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "rival": "foreigner",
+              "scar": "Humiliated",
+              "reason": "you let them silence him"
+            }
+          ],
+          "note": "{Foreigner} is silenced: influence -2. The rich warm a step and the citizens sour one. With no voice left, he turns to plotting."
+        },
+        {
+          "id": "oppose",
+          "label": "Oppose it",
+          "effects": [
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "opinion": "foreigner",
+              "by": 2
+            },
+            {
+              "friend": "foreigner",
+              "seasons": 4
+            }
+          ],
+          "note": "The rich sour a step. {Foreigner} is grateful (+2) and speaks for you in the assembly for a year."
+        },
+        {
+          "id": "citizen",
+          "label": "Make him a citizen by decree",
+          "effects": [
+            {
+              "mood": "rich",
+              "by": -2
+            },
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "opinion": "foreigner",
+              "by": 2
+            },
+            {
+              "flag": "foreignersRise"
+            }
+          ],
+          "note": "The rich sour two steps; the citizens warm a step. {Foreigner} owes you (+2). Every foreigner in Syracuse now knows the way up."
+        },
+        {
+          "id": "stay",
+          "label": "Stay out of it",
+          "default": true,
+          "effects": [
+            {
+              "voteMotion": "foreignSpeaker"
+            }
+          ],
+          "note": "The side with more backing in the assembly wins. You owe nobody, and nobody owes you."
+        }
+      ],
+      "source": "History: Diodorus 14.10.3 names Nicoteles the Corinthian as a leader of the Syracusans (404). The motion is invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "A Corinthian led the Syracusans in 404.",
+          "cite": "Diodorus 14.10.3",
+          "quote": "then he slew Nicoteles the Corinthian, a leader of the Syracusans",
+          "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the motion",
+        "all choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 22,
+        "area": "Foreigners in the city",
+        "trigger": "The citizens' leader is a foreigner (Nicoteles the Corinthian, at the start) and stands at A power or higher, and the rich families' leader is hostile to him. The rich move that only citizens may speak in the assembly.",
+        "reads": [
+          "people (nicoteles, or a census leader marked foreign)",
+          "board.standing",
+          "factions.rich",
+          "people.opinion"
+        ],
+        "newConditions": [
+          "a mark for a person who is not a citizen"
+        ],
+        "newEffects": [
+          "voteMotion: the assembly decides by backing"
+        ],
+        "brings": "The rich families' leader. He has noticed that the man who leads the Syracusans is not a Syracusan.",
+        "leadsTo": [
+          "aristusOfSparta"
+        ],
+        "notObvious": "Silencing him pleases the rich and makes a plotter; protecting him costs the rich and binds a popular man to you, for a while.",
+        "expected": "0 to 1 a game (405 start, while Nicoteles lives)",
+        "games": []
+      }
+    },
+    {
+      "id": "tombRites",
+      "kind": "invention",
+      "art": "mourning",
+      "name": "Rites at a condemned man's tomb",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "dead": {
+          "status": "dead"
+        },
+        "kin": {
+          "kinOf": "dead",
+          "grudge": true
+        }
+      },
+      "text": "A year ago today {dead} died at your order. This morning {kin} brought wine and oil to the tomb, and by noon a crowd had gathered: some to mourn, some to be seen mourning.",
+      "why": "it is a year since {dead} died at your order",
+      "choices": [
+        {
+          "id": "allow",
+          "label": "Let the rites go on",
+          "effects": [
+            {
+              "opinion": "kin",
+              "by": 1
+            },
+            {
+              "plotBonus": 1,
+              "why": "the mourners at the tomb"
+            }
+          ],
+          "note": "{Kin} thinks a little better of you (+1). But a crowd that mourns your victim is a place where plots are made: plots gain heart (+1) for a season."
+        },
+        {
+          "id": "forbid",
+          "label": "Forbid the rites",
+          "effects": [
+            {
+              "rival": "kin",
+              "scar": "Bereaved",
+              "reason": "you forbade the rites at his kinsman's tomb"
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            }
+          ],
+          "note": "{Kin} becomes your rival, Bereaved. The citizens sour a step: the city has always cared how its dead are treated."
+        },
+        {
+          "id": "offer",
+          "label": "Send an offering to the tomb",
+          "default": true,
+          "cost": {
+            "silver": 1
+          },
+          "roll": {
+            "need": 4,
+            "mods": [
+              {
+                "label": "it has been more than two years",
+                "value": 1,
+                "if": {
+                  "from": "autumn-403"
+                }
+              }
+            ],
+            "success": {
+              "text": "{Kin} pours your wine on the tomb with his own.",
+              "effects": [
+                {
+                  "clearGrudge": "kin"
+                }
+              ]
+            },
+            "failure": {
+              "text": "{Kin} empties your jar in the dust.",
+              "effects": [
+                {
+                  "mood": "rich",
+                  "by": -1
+                },
+                {
+                  "opinion": "kin",
+                  "by": -1
+                }
+              ]
+            }
+          },
+          "note": "A roll. Accepted: {kin}'s grudge is laid to rest. Refused: the offering is thrown in the street, and the rich who saw it sour a step."
+        },
+        {
+          "id": "private",
+          "label": "Allow the rites, for kin only, behind closed doors",
+          "effects": [
+            {
+              "opinion": "kin",
+              "by": -1
+            }
+          ],
+          "note": "No crowd and no plot. {Kin} keeps his grudge, and his opinion falls a step."
+        }
+      ],
+      "source": "Invention. Context: Syracuse quarrelled bitterly over the burial of its dead, and exiled Diocles over it (Diodorus 13.75.5, about 408).",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "The city honoured the dead Hermocrates brought home and exiled Diocles, who opposed the burial.",
+          "cite": "Diodorus 13.75.5",
+          "quote": "Finally the Syracusans not only buried the remains of the dead but also by turning out en masse paid honour to the burial procession. Diocles was exiled",
+          "file": "sources/diodorus/english/book13-gaps.txt"
+        }
+      ],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 23,
+        "area": "Old grudges",
+        "trigger": "A man you had executed, or who died in your prison, at least a year ago; it is the same season of the year he died, and his kin are free and hold a grudge. Their rites at his tomb draw a crowd.",
+        "reads": [
+          "people.status (dead)",
+          "the log (who killed him)",
+          "people.kin",
+          "people.grudges",
+          "season"
+        ],
+        "newConditions": [
+          "a record of who died at your order, and when"
+        ],
+        "newEffects": [],
+        "brings": "Nobody asks. Your officials report the crowd at the tomb and ask what you want done.",
+        "leadsTo": [],
+        "notObvious": "Each answer trades the kin against the crowd: the gentler you are to the family, the more room the crowd has.",
+        "expected": "1 to 2 a game for a harsh ruler, none for a mild one",
+        "games": []
+      }
+    },
+    {
+      "id": "orphansComeOfAge",
+      "kind": "invention",
+      "art": "scales",
+      "name": "The orphans come of age",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "guardian": {
+          "faction": "rich"
+        }
+      },
+      "text": "Two years ago you borrowed the estates of the city's orphans. The eldest of them are men now, and {guardian}, who speaks for them, wants the estates returned with what they would have earned in the meantime.",
+      "why": "the orphans whose estates you used have come of age",
+      "choices": [
+        {
+          "id": "repay",
+          "label": "Repay in full",
+          "cost": {
+            "silver": 4
+          },
+          "effects": [
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "clearFlag": "orphansDebt"
+            }
+          ],
+          "note": "The rich warm a step. Your word is good."
+        },
+        {
+          "id": "land",
+          "label": "Repay in land, and part in silver",
+          "cost": {
+            "land": 1,
+            "silver": 1
+          },
+          "effects": [
+            {
+              "clearFlag": "orphansDebt"
+            }
+          ],
+          "note": "The debt is settled and nobody is delighted."
+        },
+        {
+          "id": "post",
+          "label": "Give the eldest heir a post instead",
+          "effects": [
+            {
+              "opinion": "guardian",
+              "by": 1
+            },
+            {
+              "newNotable": "heir"
+            },
+            {
+              "giveCommand": "heir"
+            },
+            {
+              "clearFlag": "orphansDebt"
+            }
+          ],
+          "note": "You give up one of your town commands to the eldest heir. {Guardian} is satisfied (+1). A young man owes you his first office, and is now a name on the board who can climb, and the town is his, not your own man's."
+        },
+        {
+          "id": "walls",
+          "label": "Say the estates built the city's walls",
+          "default": true,
+          "effects": [
+            {
+              "mood": "rich",
+              "by": -2
+            },
+            {
+              "grudge": "guardian",
+              "reason": "you kept the orphans' estates"
+            },
+            {
+              "newNotable": "heir",
+              "opinion": -2
+            },
+            {
+              "clearFlag": "orphansDebt"
+            }
+          ],
+          "note": "The rich sour two steps and {guardian} holds a grudge. The heirs grow up hating you: one of them is Notable and your enemy."
+        }
+      ],
+      "source": "Invention, following on from pseudo-Aristotle, Economics 2.2.20 (which does not say what happened when the orphans came of age).",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 24,
+        "area": "Old grudges",
+        "trigger": "Chained: eight seasons after you used the orphans' estates (4). The eldest heirs are grown, and their guardians are men of the great houses.",
+        "reads": [
+          "flags.orphansDebt"
+        ],
+        "newConditions": [],
+        "newEffects": [
+          "newNotable: a new named person enters at Notable",
+          "giveCommand: hand one of your town commands to a person"
+        ],
+        "brings": "The heirs' guardians, heads of the great houses, on the heirs' behalf. They want the estates back, with what they would have earned.",
+        "leadsTo": [],
+        "notObvious": "This is the bill for 4. The cheapest answers today make the most expensive enemies.",
+        "expected": "only after the orphans' estates",
+        "games": [
+          "docs/research/games-library/suzerain.md#5-delayed-consequences-that-come-due"
+        ]
+      }
+    },
+    {
+      "id": "feudingHouses",
+      "kind": "history",
+      "art": "hilltown",
+      "name": "Two houses, one command",
+      "chained": true,
+      "cooldown": 8,
+      "places": {
+        "town": {
+          "side": [
+            "syracuse",
+            "ally"
+          ]
+        }
+      },
+      "roles": {
+        "first": {
+          "census": "council",
+          "of": "town",
+          "n": 0
+        },
+        "second": {
+          "census": "council",
+          "of": "town",
+          "n": 1
+        }
+      },
+      "text": "Two houses run {town}, and they have hated each other since their grandfathers' day. {First} and {second} each ask you for the command of the town, and each swears the other would sell it to Carthage.",
+      "why": "{town} needs a commander, and its two great houses both want it",
+      "choices": [
+        {
+          "id": "both",
+          "label": "Name both, to watch each other",
+          "history": true,
+          "effects": [
+            {
+              "jointCommand": [
+                "first",
+                "second"
+              ],
+              "town": "town"
+            },
+            {
+              "cityMen": "town",
+              "by": -1,
+              "why": "the two commanders quarrel"
+            }
+          ],
+          "note": "Neither can open the gates without the other knowing: betrayal is much harder. But they quarrel over everything: {town}'s men -1."
+        },
+        {
+          "id": "stronger",
+          "label": "Name the stronger house",
+          "effects": [
+            {
+              "command": "first",
+              "town": "town"
+            },
+            {
+              "cityMen": "town",
+              "by": 1
+            },
+            {
+              "lean": "town",
+              "by": -1
+            }
+          ],
+          "note": "{Town}'s men +1. The other house sulks: {town} cools a step. Betrayal is as likely as ever."
+        },
+        {
+          "id": "outsider",
+          "label": "Send a Syracusan of your own",
+          "effects": [
+            {
+              "commandOwn": "town"
+            },
+            {
+              "lean": "town",
+              "by": -1
+            }
+          ],
+          "note": "Betrayal is least likely. Both houses resent it: {town} cools a step. One of your men leaves the city."
+        },
+        {
+          "id": "choose",
+          "label": "Let the town choose",
+          "default": true,
+          "effects": [
+            {
+              "lean": "town",
+              "by": 1
+            },
+            {
+              "commandVote": "town"
+            }
+          ],
+          "note": "{Town} warms a step. The winner owes you nothing, and the loser blames you anyway."
+        }
+      ],
+      "source": "History for pairing enemies so that neither can act: Carthage's council in 310 (Diodorus 20.10.1 to 20.10.2), which went wrong. Used here as a precedent; the matter is invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Carthage paired two generals with an inherited feud.",
+          "cite": "Diodorus 20.10.1",
+          "quote": "it appointed as generals of the armies Hanno and Bormilcar, men who had an inherited feud",
+          "file": "sources/diodorus/english/book20.loeb.txt"
+        },
+        {
+          "text": "They hoped mistrust would keep the city safe.",
+          "cite": "Diodorus 20.10.2",
+          "quote": "The councillors thought, indeed, that because of the private mistrust and enmity of the generals the safety of the city as a whole would be secured; but they completely missed the truth.",
+          "file": "sources/diodorus/english/book20.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "applying it to a Sicilian town",
+        "all choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 25,
+        "area": "Old grudges",
+        "trigger": "A town you hold, or an ally, has no commander of your choosing, and its two leading houses have an old feud. Both want the command.",
+        "reads": [
+          "board.commands",
+          "island.cities (side syracuse or ally)",
+          "census (each town's council)"
+        ],
+        "newConditions": [
+          "a feud between two census houses (or simply: pick the first two council members)"
+        ],
+        "newEffects": [
+          "jointCommand",
+          "commandOwn",
+          "commandVote"
+        ],
+        "brings": "Both houses, at once, each warning you about the other.",
+        "leadsTo": [
+          "generalOffersTheGate"
+        ],
+        "notObvious": "Safety from betrayal costs the town's strength or its goodwill; the town's goodwill costs your say over who holds it.",
+        "expected": "0 to 2 a game (each town command you fill)",
+        "games": []
+      }
+    },
+    {
+      "id": "admiralsPeace",
+      "kind": "history",
+      "art": "warship",
+      "name": "The admiral's own peace",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "admiral": {
+          "office": "fleet"
+        },
+        "successor": {
+          "faction": "family",
+          "opinion": {
+            "min": 1
+          },
+          "optional": true
+        }
+      },
+      "text": "{Admiral} is home with the fleet, and the harbour is cheering him. While he was away he settled a war between two cities of Italy: he paid the ransoms himself and made them swear peace. Every Greek in Italy knows his name. Your plans for Italy needed those cities at war.",
+      "why": "{admiral} made peace abroad on his own, and took the credit",
+      "choices": [
+        {
+          "id": "honour",
+          "label": "Honour him",
+          "effects": [
+            {
+              "influence": "admiral",
+              "by": 2
+            },
+            {
+              "friendAbroad": "admiral"
+            },
+            {
+              "flag": "italyAtPeace"
+            }
+          ],
+          "note": "His influence +2 and he has friends abroad. Your way into Italy is shut for now."
+        },
+        {
+          "id": "relieve",
+          "label": "Relieve him of the fleet, and give it to another",
+          "history": true,
+          "needs": [
+            "successor"
+          ],
+          "effects": [
+            {
+              "seat": "fleet",
+              "to": "successor"
+            },
+            {
+              "rival": "admiral",
+              "scar": "Humiliated",
+              "reason": "you took the fleet from him for making peace"
+            }
+          ],
+          "note": "The fleet goes to {successor}. {Admiral} becomes your rival, Humiliated, and his friends abroad remain his."
+        },
+        {
+          "id": "claim",
+          "label": "Say the peace was your order",
+          "effects": [
+            {
+              "opinion": "admiral",
+              "by": -2
+            },
+            {
+              "abroad": 1
+            }
+          ],
+          "note": "The cities abroad think better of you. {Admiral} knows the truth: his opinion falls two steps."
+        },
+        {
+          "id": "disown",
+          "label": "Disown the peace",
+          "default": true,
+          "effects": [
+            {
+              "abroad": -1
+            },
+            {
+              "opinion": "admiral",
+              "by": -1
+            }
+          ],
+          "note": "The cities abroad are angry with you, and {admiral} sours a step. You keep the chance to step in later."
+        }
+      ],
+      "source": "History: Diodorus 14.102.2 to 14.102.3 (about 389): Leptines settled the war between the Italian Greeks and the Lucanians, and Dionysius took the fleet from him and gave it to Thearides.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Leptines made the peace, to his own credit.",
+          "cite": "Diodorus 14.102.3",
+          "quote": "He won great acclaim among the Italian Greeks, having settled the war, as he had, to his own advantage, but without any profit to Dionysius.",
+          "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+        },
+        {
+          "text": "Dionysius took the fleet from him.",
+          "cite": "Diodorus 14.102.3",
+          "quote": "Consequently he relieved Leptines of his command and appointed Thearides, his other brother, commander of the fleet.",
+          "file": "sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "casting any fleet holder",
+        "the choices other than relieving him",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 26,
+        "area": "The sea and trade",
+        "trigger": "The fleet's holder is someone other than you, has been at sea or abroad with the ships for two seasons or more, and stands at A power or higher. He comes home having settled a war between other cities, to his own credit.",
+        "reads": [
+          "offices.fleet",
+          "people.where",
+          "board.standing",
+          "fleet orders"
+        ],
+        "newConditions": [
+          "a fleet holder away with the ships, as a state (the petitions draft needs it too)",
+          "a standing with cities abroad"
+        ],
+        "newEffects": [
+          "abroad: standing with cities abroad",
+          "friendAbroad"
+        ],
+        "brings": "Nobody asks. The admiral sails into the Great Harbour to cheering, and his news arrives before he does.",
+        "leadsTo": [
+          "losersPrice"
+        ],
+        "notObvious": "Credit, control or your plans abroad: you can keep any two, never all three.",
+        "expected": "0 to 1 a game (a fleet holder at sea)",
+        "games": [
+          "docs/research/games-library/root.md#9-vagabond-relationships-hostility-and-coalition"
+        ]
+      }
+    },
+    {
+      "id": "timberLeave",
+      "kind": "history",
+      "art": "shipyard",
+      "name": "Leave to cut timber",
+      "chained": true,
+      "cooldown": 8,
+      "text": "Etna's firs and pines will not build all the ships you want. An envoy from Italy offers leave to cut on his city's hills, with teams to haul the logs to the sea. The price is silver, and one thing more: his city's timber must never be turned against the Greeks of Italy.",
+      "why": "your shipwrights need more timber than Etna gives",
+      "choices": [
+        {
+          "id": "buy",
+          "label": "Buy leave, and give the promise",
+          "history": true,
+          "cost": {
+            "silver": 2
+          },
+          "effects": [
+            {
+              "promise": "italyTimber"
+            },
+            {
+              "abroad": 1
+            }
+          ],
+          "note": "The work is on time. If you ever make war on a Greek city of Italy, the cities there turn against you all at once."
+        },
+        {
+          "id": "etna",
+          "label": "Cut on Etna alone",
+          "effects": [
+            {
+              "workDelay": 1
+            },
+            {
+              "leanNear": "etna",
+              "by": -1
+            }
+          ],
+          "note": "The work takes a season longer, and the Sicel towns near Etna cool a step: those are their forests."
+        },
+        {
+          "id": "take",
+          "label": "Take it from an unguarded shore",
+          "default": true,
+          "effects": [
+            {
+              "then": "rhegiumTakesAlarm",
+              "after": 0
+            },
+            {
+              "abroad": -2
+            }
+          ],
+          "note": "The timber is free and on time. The cities of the strait take alarm (the existing matter Rhegium takes alarm), and the cities abroad think worse of you."
+        }
+      ],
+      "source": "History: Diodorus 14.42.4 (about 399): half his woodmen went to Etna, half to Italy with leave to cut. The price and the promise are invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Timber from Etna and from Italy, by leave.",
+          "cite": "Diodorus 14.42.4",
+          "quote": "After obtaining leave to transport timber from Italy he dispatched half of his woodmen to Mount Aetnê",
+          "file": "sources/diodorus/english/book14.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "the envoy's price and promise",
+        "the other choices",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 27,
+        "area": "The sea and trade",
+        "trigger": "You began building ships (or a great work that needs timber), and the forests of Mount Etna are not enough: a second such work in a row, or the Sicel towns near Etna are against you.",
+        "reads": [
+          "inputs (buildSquadron, beginWork)",
+          "works",
+          "island.cities (towns near Etna)"
+        ],
+        "newConditions": [
+          "timber as a need of ships and works"
+        ],
+        "newEffects": [
+          "promise",
+          "leanNear",
+          "abroad"
+        ],
+        "brings": "An envoy of an Italian Greek city with forests to sell. His city will give leave to cut, for silver and a promise.",
+        "leadsTo": [
+          "rhegiumTakesAlarm"
+        ],
+        "notObvious": "Buying it costs silver and ties your hands in Italy; Etna costs time and the Sicels; theft costs nothing now and much later.",
+        "expected": "0 to 1 a game (building ships)",
+        "games": []
+      }
+    },
+    {
+      "id": "suppliant",
+      "kind": "history",
+      "art": "temple",
+      "name": "A suppliant at the altars",
+      "chained": true,
+      "cooldown": 8,
+      "places": {
+        "town": {
+          "changedWithin": 1,
+          "optional": true
+        }
+      },
+      "roles": {
+        "guest": {
+          "census": "leader",
+          "optional": true
+        },
+        "speaker": {
+          "faction": "citizens",
+          "optional": true
+        }
+      },
+      "text": "At dawn the agora found a man at the altars: {guest}, who held {town} until his own people turned on him. He gives himself and his land to the city. {Speaker} wants him punished as an enemy. The old men say a suppliant at the altars belongs to the gods.",
+      "why": "a beaten man sits at the altars and puts himself in the city's hands",
+      "choices": [
+        {
+          "id": "spare",
+          "label": "Spare him, and send him to Corinth on an allowance",
+          "history": true,
+          "cost": {
+            "silver": 2
+          },
+          "effects": [
+            {
+              "mood": "rich",
+              "by": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "lean": "town",
+              "by": -1
+            }
+          ],
+          "note": "The rich and the gods approve: the rich warm a step. The citizens' speakers wanted blood: the citizens sour a step. The town that drove him out cools a step."
+        },
+        {
+          "id": "crowd",
+          "label": "Give him to the crowd",
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "flag": "impiety"
+            }
+          ],
+          "note": "The citizens warm a step. The rich sour a step, and you are called impious: the next bad sign is read against you."
+        },
+        {
+          "id": "guest",
+          "label": "Keep him on the Island as your guest",
+          "effects": [
+            {
+              "hostage": "guest",
+              "town": "town"
+            },
+            {
+              "lean": "town",
+              "by": -1
+            }
+          ],
+          "note": "His friends in {town} will not move against you while you hold him: {town} cannot fall below where it stands now. His enemies there are suspicious: {town} cools a step."
+        },
+        {
+          "id": "sell",
+          "label": "Sell him back to the men who drove him out",
+          "default": true,
+          "effects": [
+            {
+              "silver": 2
+            },
+            {
+              "lean": "town",
+              "by": 2
+            },
+            {
+              "mood": "rich",
+              "by": -1
+            },
+            {
+              "flag": "impiety"
+            },
+            {
+              "abroad": -1
+            }
+          ],
+          "note": "Silver +2, and {town} warms two steps. A suppliant sold from the altars is an offence to the gods: the rich sour a step, you are called impious, and cities abroad hear that Syracuse sells suppliants."
+        }
+      ],
+      "source": "History: Diodorus 11.92.1 to 11.92.3 (about 451): Ducetius at the altars; the people's speakers wanted him punished, the elders spared him and he was sent to Corinth.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Ducetius sat at the altars and gave himself to the city.",
+          "cite": "Diodorus 11.92.1",
+          "quote": "seating himself at the altars he became a suppliant of the city, placing both his person and the land which he controlled at the disposition of the Syracusans",
+          "file": "sources/diodorus/english/book11-73-92.loeb.txt"
+        },
+        {
+          "text": "The speakers and the elders disagreed.",
+          "cite": "Diodorus 11.92.3",
+          "quote": "the more fairminded of the elder citizens came forward and declared it as their opinion that they should spare the suppliant",
+          "file": "sources/diodorus/english/book11-73-92.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the trigger",
+        "who the suppliant is",
+        "the choices other than sparing him",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 28,
+        "area": "Foreigners in the city",
+        "trigger": "A beaten leader flees to Syracuse: a Sicel lord whose own people turned on him, a disgraced Carthaginian officer, or the first man of a town that changed sides. He sits at the altars in the agora by night and gives himself and his land to the city.",
+        "reads": [
+          "island.cities (changed side within 1)",
+          "island.carthage.people (disgraced)",
+          "census"
+        ],
+        "newConditions": [
+          "a guest held on the Island, as a lasting object"
+        ],
+        "newEffects": [
+          "hostage: a held guest keeps his town from turning",
+          "abroad"
+        ],
+        "brings": "He asks for nothing but his life, and the city answers on its own: the people's speakers want him punished, the old men want him spared.",
+        "leadsTo": [
+          "twoReadings"
+        ],
+        "notObvious": "The city is split before you speak: whatever you do, one side of it watches you overrule it.",
+        "expected": "0 to 1 a game (a town turning or a Carthaginian disgraced)",
+        "games": []
+      }
+    },
+    {
+      "id": "shrineStone",
+      "kind": "history",
+      "art": "walls",
+      "name": "Stone from a hero's shrine",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "overseer": {
+          "opinion": {
+            "min": -2
+          },
+          "optional": true
+        }
+      },
+      "text": "The overseer of the walls has found what he needs: good dressed stone, already cut, a hundred paces from the line. It is the shrine the city built to Diocles the lawgiver, who died for his own law. Pull it down, he says, and the walls go up a season sooner.",
+      "why": "the walls need stone, and there is a shrine in the way",
+      "choices": [
+        {
+          "id": "tear",
+          "label": "Tear it down for the walls",
+          "history": true,
+          "effects": [
+            {
+              "workSooner": 1
+            },
+            {
+              "silver": 1
+            },
+            {
+              "mood": "citizens",
+              "by": -1
+            },
+            {
+              "flag": "impiety"
+            },
+            {
+              "flag": "dioclesShrineTorn"
+            }
+          ],
+          "note": "The walls are a season sooner and silver +1. The citizens sour a step, you are called impious, and Diocles' law is likelier to be revived (21)."
+        },
+        {
+          "id": "quarry",
+          "label": "Buy stone from the quarries",
+          "cost": {
+            "silver": 2
+          },
+          "effects": [],
+          "note": "Nothing else changes."
+        },
+        {
+          "id": "move",
+          "label": "Move the hero with full rites to a new shrine",
+          "default": true,
+          "cost": {
+            "silver": 1
+          },
+          "effects": [
+            {
+              "mood": "citizens",
+              "by": 1
+            },
+            {
+              "workDelay": 1
+            }
+          ],
+          "note": "The citizens warm a step. The priests choose the day: the walls wait a season."
+        }
+      ],
+      "source": "History: Diodorus 13.35.2: Diocles' shrine, built at public expense, was torn down by Dionysius when the city walls were being built.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [
+        {
+          "text": "Dionysius tore down Diocles' shrine for the walls.",
+          "cite": "Diodorus 13.35.2",
+          "quote": "built a temple in his honour at public expense — the one which was torn down by Dionysius at a later time when the walls of the city were being constructed",
+          "file": "sources/diodorus/english/book13-1-42-91-96.loeb.txt"
+        }
+      ],
+      "invented": [
+        "the overseer",
+        "the choices other than tearing it down",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 29,
+        "area": "Building works",
+        "trigger": "City walls are being built (the existing Sixty thousand hands, or a great work of walls) and you have 2 silver or less, or the work is behind. Weighted up when Carthage's anger is 7 or more.",
+        "reads": [
+          "events.fired (epipolaeWall)",
+          "works",
+          "silver",
+          "clock"
+        ],
+        "newConditions": [],
+        "newEffects": [
+          "workSooner",
+          "workDelay"
+        ],
+        "brings": "The overseer of the walls. He has found good dressed stone close at hand: the shrine the city built for Diocles the lawgiver.",
+        "leadsTo": [
+          "dioclesLaw"
+        ],
+        "notObvious": "With Carthage coming, a season matters more than a shrine; with Carthage far, the shrine matters more. The quarry is the safe middle and costs silver you may not have.",
+        "expected": "0 to 1 a game (walls under way)",
+        "games": []
+      }
+    },
+    {
+      "id": "nameOnGate",
+      "kind": "invention",
+      "art": "gate",
+      "name": "His name on the gate",
+      "chained": true,
+      "cooldown": 8,
+      "roles": {
+        "donor": {
+          "faction": "rich",
+          "opinion": {
+            "min": -1
+          }
+        }
+      },
+      "text": "{Donor} will pay for the new gate himself, every stone of it. He asks one thing: his name cut deep over the arch, where the whole city will read it each time it walks through.",
+      "why": "your work needs silver, and {donor} wants a monument",
+      "choices": [
+        {
+          "id": "accept",
+          "label": "Accept, with his name",
+          "effects": [
+            {
+              "silver": 2,
+              "why": "paid for the gate"
+            },
+            {
+              "influence": "donor",
+              "by": 2,
+              "why": "his name is over the gate"
+            }
+          ],
+          "note": "The gate is paid for (silver +2 to the work). His name is on it for good: influence +2, and he climbs."
+        },
+        {
+          "id": "city",
+          "label": "Accept, but in the city's name",
+          "roll": {
+            "need": 4,
+            "mods": [
+              {
+                "label": "he likes you",
+                "value": 1,
+                "ifRole": {
+                  "role": "donor",
+                  "is": {
+                    "opinion": {
+                      "min": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "success": {
+              "text": "{Donor} pays, and the gate bears the city's name.",
+              "effects": [
+                {
+                  "silver": 2
+                },
+                {
+                  "opinion": "donor",
+                  "by": 1
+                }
+              ]
+            },
+            "failure": {
+              "text": "{Donor} takes his offer elsewhere.",
+              "effects": [
+                {
+                  "opinion": "donor",
+                  "by": -1
+                }
+              ]
+            }
+          },
+          "note": "A roll. He agrees: silver +2, and he thinks better of you. He refuses: no silver, and he is offended."
+        },
+        {
+          "id": "both",
+          "label": "Accept, with both your names, yours first",
+          "effects": [
+            {
+              "silver": 1
+            },
+            {
+              "influence": "donor",
+              "by": 1
+            },
+            {
+              "opinion": "donor",
+              "by": -1
+            }
+          ],
+          "note": "Silver +1 to the work. His influence +1. He grumbles about the order: opinion -1."
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse",
+          "default": true,
+          "effects": [
+            {
+              "workDelay": 1
+            },
+            {
+              "opinion": "donor",
+              "by": -1
+            }
+          ],
+          "note": "The work waits a season. He is offended: opinion -1."
+        }
+      ],
+      "source": "Invention.",
+      "card": "docs/drafts/matters-from-state.md",
+      "facts": [],
+      "invented": [
+        "the whole matter",
+        "all numbers"
+      ],
+      "draft": {
+        "number": 30,
+        "area": "Building works",
+        "trigger": "A great work is under way, you are short of silver for it, and a rich man at Notable or A power offers to pay for one part of it (a gate, a tower, the roof of the workshops) if his name is cut over it.",
+        "reads": [
+          "works",
+          "silver",
+          "board.standing",
+          "people.faction"
+        ],
+        "newConditions": [
+          "a man's monument, which adds to his following for as long as it stands"
+        ],
+        "newEffects": [],
+        "brings": "The rich man himself. He wants the city to read his name every time it walks through the gate.",
+        "leadsTo": [
+          "emptyChair"
+        ],
+        "notObvious": "His silver builds your gate and his following at the same time. The cheaper you get it, the more he is worth afterwards.",
+        "expected": "0 to 1 a game (a great work short of silver)",
+        "games": [
+          "docs/research/games-library/twilight-struggle.md#1-playing-a-card-with-your-opponents-event"
+        ]
+      }
+    }
+  ]
+}
