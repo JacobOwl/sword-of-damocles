@@ -1,484 +1,535 @@
 {
   "kind": "invention",
-  "note": "DRAFT, not wired in (job 11, 2026-12-19). Same shape as data/wordings.json: each key is a line the player sees too often, and its list holds new wordings with the same meaning and the same slots. Unlike data/wordings.json, these are whole-line wordings, not a sentence added after the line: wiring them needs a small change to src/core/vary.ts (pick a whole line, keep the original as the log entry's stock) so that the chronicle, the story shapes, the UI and the tests still read the plain line. Slots: {Name}/{name} a person (capital letter = capitalised, as in vary.ts); {Other} a second person; {Faction}/{faction} a faction's short name ('the citizens'); {Mood} a mood word (Loyal, Content, Uneasy, Angry, Rebellious); {Seat}/{seat} a seat ('the generalship'); {Town}/{town}; {Bloc} a bloc in Carthage ('the Elders'); {he} {He} {him} {his} {His} {himself} the person's pronouns. New slots that need code: {opinion} a word for a person's opinion of you, {anger} a word for Carthage's anger, {weariness} a word for war weariness, {Band} Marginal, Active or Dominant, {dug} new, settled, dug in or unshakeable, {Whose} 'Your' or the holder's name with 's. Number slots ({age}, {silver}, {ships}, {count}, {days}, {men}, {left}) are the same numbers the line shows now; {men} and {left} are the game's own words ('about 2,000 men'). Keys ending _up/_down or _keeps/_wins split one line by direction. Keys starting short_ hold one shorter rewrite each for the hardest lines (job part 2). The last wording in a list is often in a Diodorus-like voice. The plain line itself can stay in the pool as a fifth choice. All invention.",
-
+  "note": "DRAFT, not wired in (job 11, 2026-12-19; second pass after Jacob's note that the plain versions lost the court-and-assembly flavour). Same shape as data/wordings.json: each key is a line the player sees too often. Where a list has five wordings, the first is the line as it reads now, kept because it already has the right voice; the other four are new. Where it has four, the line now is not worth keeping (a bare number, or a clumsy build) and all four are new. The last wording of each list is in a voice like Diodorus's. Seven wordings echo Plato, Aristotle or Xenophon; docs/drafts/wordings-variants.md names the passage for each. Unlike data/wordings.json these are whole-line wordings, not a sentence added after the line: wiring them needs a small change to src/core/vary.ts (pick a whole line, keep the original as the log entry's stock) so that the chronicle, the story shapes, the UI and the tests still read the plain line. Slots: {Name}/{name} a person (capital letter = capitalised, as in vary.ts); {Other} a second person; {Faction}/{faction} a faction's short name ('the citizens'); {Mood} a mood word (Loyal, Content, Uneasy, Angry, Rebellious); {Seat}/{seat} a seat ('the generalship'); {Town}/{town}; {Bloc} a bloc in Carthage ('the Elders'); {he} {He} {him} {his} {His} {himself} the person's pronouns. New slots that need code: {opinion} a word for a person's opinion of you, {anger} a word for Carthage's anger, {weariness} a word for war weariness, {Band} Marginal, Active or Dominant, {dug} new, settled, dug in or unshakeable, {Whose} 'Your' or the holder's name with 's. Number slots ({age}, {silver}, {ships}, {count}, {days}, {men}, {left}) are the same numbers the line shows now; {men} and {left} are the game's own words ('about 2,000 men'). Keys ending _up/_down or _keeps/_wins split one line by direction. {keeps}/{wins} are 'keep'/'keeps' and 'win'/'wins', as the code picks them now. Keys starting short_ hold one shorter rewrite each for the hardest lines (job part 2): shorter by cutting repetition and clutter, never the voice. All invention.",
   "factionPower_up": [
-    "{Faction} gain ground ({Band}).",
-    "{Faction} grow stronger ({Band}).",
-    "More weight for {faction} ({Band}).",
-    "{Faction} gather strength ({Band})."
+    "{Faction} gather weight in the city ({Band}).",
+    "The voice of {faction} counts for more ({Band}).",
+    "{Faction} grow in power ({Band}).",
+    "The strength of {faction} increases ({Band})."
   ],
   "factionPower_down": [
-    "{Faction} lose ground ({Band}).",
-    "{Faction} grow weaker ({Band}).",
-    "Less weight for {faction} ({Band}).",
-    "{Faction} lose strength ({Band})."
+    "{Faction} lose weight in the city ({Band}).",
+    "The voice of {faction} counts for less ({Band}).",
+    "{Faction} decline in power ({Band}).",
+    "The strength of {faction} wanes ({Band})."
   ],
   "factionSours": [
-    "{Faction} turn {Mood}.",
-    "{Faction} cool to {Mood}.",
-    "{Faction} slip to {Mood}.",
-    "Among {faction}, feeling falls to {Mood}."
+    "{Faction} sour to {Mood}.",
+    "{Faction} turn against you: {Mood}.",
+    "Ill will grows among {faction}: {Mood}.",
+    "{Faction} grow cold toward you ({Mood}).",
+    "The temper of {faction} worsens toward you: {Mood}."
   ],
   "factionWarms": [
-    "{Faction} ease to {Mood}.",
-    "{Faction} soften to {Mood}.",
-    "{Faction} come round to {Mood}.",
-    "Among {faction}, feeling mends: {Mood}."
+    "{Faction} warm to {Mood}.",
+    "{Faction} come round to you: {Mood}.",
+    "Goodwill returns among {faction}: {Mood}.",
+    "{Faction} grow warmer toward you ({Mood}).",
+    "The temper of {faction} mends toward you: {Mood}."
   ],
   "opinionFalls": [
-    "{Name} thinks less of you ({opinion}).",
-    "{Name} cools toward you ({opinion}).",
-    "{Name} likes you less now ({opinion}).",
-    "{Name}'s regard for you slips ({opinion})."
+    "{Name} thinks the worse of you ({opinion}).",
+    "You lose favour with {name} ({opinion}).",
+    "{Name}'s goodwill toward you cools ({opinion}).",
+    "{Name} is less your friend than before ({opinion})."
   ],
   "opinionRises": [
-    "{Name} thinks better of you ({opinion}).",
-    "{Name} warms to you ({opinion}).",
-    "{Name} likes you better now ({opinion}).",
-    "{Name}'s regard for you grows ({opinion})."
+    "{Name} thinks the better of you ({opinion}).",
+    "You gain favour with {name} ({opinion}).",
+    "{Name}'s goodwill toward you grows ({opinion}).",
+    "{Name} is more your friend than before ({opinion})."
   ],
   "holdStrength": [
     "{Whose} hold on {seat} is {dug}.",
     "{Whose} grip on {seat} is {dug}.",
-    "{Whose} men in {seat} are {dug}.",
-    "{Seat}: {whose} hold is {dug} now."
+    "{Whose} clients in {seat} are {dug}.",
+    "Of {seat}, {whose} hold is {dug}."
   ],
   "grudge": [
-    "{Name} will not forget it: {reason}.",
-    "{Name} bears you a grudge: {reason}.",
-    "{Name} remembers: {reason}.",
+    "{Name} holds a grudge: {reason}.",
+    "{Name} nurses a grievance: {reason}.",
+    "{Name} will not forget that {reason}.",
+    "{Name} counts it against you that {reason}.",
     "{Name} takes it ill that {reason}."
   ],
   "petitionUnanswered": [
-    "{Name} hears nothing back.",
-    "No answer comes for {name}.",
-    "{Name}'s request lies unanswered.",
-    "You give {name} no answer."
+    "{Name}'s petition goes unanswered.",
+    "{Name}'s petition lies unanswered on your table.",
+    "No answer comes from the court to {name}'s petition.",
+    "{Name}'s suit is left without an answer.",
+    "To {name}'s petition you return no answer."
   ],
   "agendaStep": [
-    "{Faction} take a step toward {agenda}: {step}.",
-    "{Faction} press on with {agenda}: {step}.",
-    "{Faction} move closer to {agenda} ({step}).",
-    "Another step for {faction} toward {agenda}: {step}."
+    "{Faction} advance their cause, {agenda}: {step}.",
+    "{Faction} press the cause of {agenda} a step further: {step}.",
+    "Another step for {faction} toward {agenda}: {step}.",
+    "{Faction} pursue {agenda}, and take a further step: {step}."
   ],
   "rumorSpreads": [
-    "Talk against you spreads among {faction}.",
-    "{Faction} hear stories about you.",
-    "Someone is telling tales about you to {faction}.",
-    "Slanders against you go round among {faction}."
+    "Stories about you spread among {faction}.",
+    "Talk against you goes round among {faction}.",
+    "Slanders against you pass among {faction}.",
+    "Slanderous stories about you are carried to {faction}.",
+    "Calumnies against you are spread among {faction}."
   ],
   "assemblyVote_keeps": [
-    "The vote on {seat} goes to {winner} ({tally}).",
-    "{Seat} stays with {winner} after the vote ({tally}).",
+    "The assembly votes on {seat}: {tally}. {Winner} {keeps} it.",
     "The assembly leaves {seat} with {winner} ({tally}).",
-    "The assembly confirms {winner} in {seat} ({tally})."
+    "The assembly confirms {winner} in {seat} ({tally}).",
+    "By the vote of the assembly, {seat} stays with {winner} ({tally}).",
+    "The people, assembled, confirm {winner} in {seat} ({tally})."
   ],
   "assemblyVote_wins": [
-    "The vote on {seat} goes to {winner} ({tally}).",
-    "{Seat} passes to {winner} by vote ({tally}).",
+    "The assembly votes on {seat}: {tally}. {Winner} {wins} it.",
     "The assembly gives {seat} to {winner} ({tally}).",
-    "The people vote {seat} to {winner} ({tally})."
+    "{Seat} passes to {winner} by vote of the assembly ({tally}).",
+    "By the vote of the assembly, {seat} goes to {winner} ({tally}).",
+    "The people, assembled, vote {seat} to {winner} ({tally})."
   ],
   "carthageAnger_up": [
-    "Carthage grows angrier ({anger}).",
-    "Anger at you rises in Carthage ({anger}).",
-    "Carthage's grudge against you deepens ({anger}).",
-    "In Carthage, anger against you grows ({anger})."
+    "Carthage's anger against you rises ({anger}).",
+    "In Carthage, anger against you grows ({anger}).",
+    "Carthage's council grows angrier with you ({anger}).",
+    "The Carthaginians grow ever more incensed against you ({anger})."
   ],
   "carthageAnger_down": [
-    "Carthage's anger cools ({anger}).",
-    "Carthage is less angry with you ({anger}).",
-    "Anger at you eases in Carthage ({anger}).",
-    "In Carthage, tempers cool ({anger})."
+    "Carthage's anger against you cools ({anger}).",
+    "In Carthage, anger against you eases ({anger}).",
+    "Carthage's council grows calmer toward you ({anger}).",
+    "The wrath of the Carthaginians abates ({anger})."
   ],
   "carthageBlocMood_up": [
-    "In Carthage, {bloc} ease to {Mood}.",
+    "In Carthage, {bloc} warm to {Mood}.",
     "In Carthage, {bloc} come round to {Mood}.",
-    "{Bloc}, in Carthage, soften to {Mood}.",
-    "Across the sea, {bloc} warm to {Mood}."
+    "In Carthage, the temper of {bloc} mends: {Mood}.",
+    "In Carthage, goodwill returns among {bloc}: {Mood}.",
+    "Among the Carthaginians, {bloc} grow calmer: {Mood}."
   ],
   "carthageBlocMood_down": [
+    "In Carthage, {bloc} sour to {Mood}.",
     "In Carthage, {bloc} turn {Mood}.",
-    "In Carthage, {bloc} cool to {Mood}.",
-    "{Bloc}, in Carthage, slip to {Mood}.",
-    "Across the sea, {bloc} sour to {Mood}."
+    "In Carthage, the temper of {bloc} worsens: {Mood}.",
+    "In Carthage, discontent grows among {bloc}: {Mood}.",
+    "Among the Carthaginians, {bloc} grow restive: {Mood}."
   ],
   "gathersFollowing": [
-    "{Name} wins men to {his} side.",
-    "Men begin to gather around {name}.",
-    "{Name} builds a following.",
-    "Men flock to {name}."
+    "{Name} gathers a following.",
+    "{Name} draws clients to {his} door.",
+    "{Name} gathers men about {him}.",
+    "{Name}'s house fills with clients.",
+    "Many in the city attach themselves to {name}."
   ],
   "factionBand_dominant": [
-    "{Faction} are Dominant now.",
-    "{Faction} rise to Dominant.",
-    "{Faction} grow Dominant.",
-    "{Faction} now carry great weight in the city (Dominant)."
+    "{Faction} become Dominant.",
+    "{Faction} rise to great power in the city (Dominant).",
+    "The city now bends to {faction} (Dominant).",
+    "{Faction} carry the city with them now (Dominant).",
+    "{Faction} grow very powerful in the city (Dominant)."
   ],
   "factionBand_again": [
-    "{Faction} recover their strength.",
-    "{Faction} count again in the city.",
-    "{Faction} have weight again.",
-    "{Faction} are Active again."
+    "{Faction} are a force again.",
+    "{Faction} recover their weight in the city.",
+    "{Faction} count again in the assembly and the agora.",
+    "{Faction} are heard again in the city.",
+    "{Faction} recover their former strength."
   ],
   "factionBand_margins": [
+    "{Faction} fall to the margins.",
     "{Faction} lose their weight in the city.",
-    "{Faction} no longer count for much.",
-    "{Faction} are pushed to the edge.",
-    "{Faction} are Marginal now."
+    "Few in the city now heed {faction}.",
+    "{Faction} count for little in the city now.",
+    "{Faction} sink into obscurity."
   ],
   "householdDeath": [
-    "{Name} dies at {age}.",
-    "Death takes {name}, at {age}.",
-    "{Name} is buried, aged {age}.",
-    "The families mourn {name}, dead at {age}."
+    "{Name} died, aged {age}.",
+    "{Name} is dead, aged {age}, and the house goes into mourning.",
+    "Death takes {name}, aged {age}.",
+    "{Name} is carried out for burial, aged {age}.",
+    "{Name} ends {his} days, aged {age}."
   ],
   "petitionsForOffice": [
-    "{Name} asks you for {seat}.",
-    "{Name} comes asking for {seat}.",
-    "{Name} wants {seat}, and asks for it.",
+    "{Name} petitions you for {seat}.",
+    "{Name} comes to court seeking {seat}.",
+    "{Name} sues for {seat}.",
+    "{Name} lays a request for {seat} before you.",
     "{Name} begs {seat} of you."
   ],
   "carthageTrade": [
-    "Carthage's ships ply the coasts and bring home {silver} silver.",
-    "Carthage's merchants work the coasts: {silver} silver for its treasury.",
-    "Trade fills Carthage's treasury: {silver} silver this season.",
-    "Punic ships carry trade along the coasts, and {silver} silver goes home to Carthage."
+    "Carthage's ships trade along the coasts. (+{silver} silver to Carthage's treasury.)",
+    "Punic merchantmen ply the coasts; {silver} silver goes home to Carthage.",
+    "Carthage's trade runs along the coasts and fills its treasury ({silver} silver).",
+    "The harbours of the west send Carthage its due: {silver} silver from trade.",
+    "The Carthaginians grow rich from their trade along the coasts ({silver} silver)."
   ],
   "speaksForYou": [
-    "{Name} puts in a good word for you with {faction}.",
-    "{Name} argues your case among {faction}.",
-    "{Name} speaks up for you to {faction}.",
-    "{Name} pleads your cause before {faction}."
+    "{Name} speaks for you among {faction}.",
+    "{Name} pleads your cause among {faction}.",
+    "{Name} lends you {his} voice among {faction}.",
+    "{Name} puts in a word for you with {faction}.",
+    "{Name} speaks on your behalf before {faction}."
   ],
   "youHoldSeat": [
+    "You hold {seat}.",
     "{Seat} is yours.",
-    "{Seat} is in your hands now.",
-    "You take {seat}.",
-    "{Seat} answers to you."
+    "{Seat} passes into your hands.",
+    "{Seat} answers to you now.",
+    "You take {seat} into your own hands."
   ],
   "warnMoney": [
-    "Men who owe you nothing have money to spend.",
-    "Your enemies' creditors have stopped knocking.",
     "Silver is changing hands among men who wish you ill.",
-    "Gold, they say, is passing in secret among your enemies."
+    "Men who owed money all over the agora have paid their debts, and no one asks how.",
+    "Your enemies' creditors have stopped knocking at their doors.",
+    "Money, they say, is passing in secret among your enemies."
   ],
   "lawProposed": [
-    "You bring {law} before the assembly. For: {for}. Against: {against}.",
-    "{Law} goes to the assembly. With you: {for}. Against: {against}.",
-    "You ask the assembly for {law}: {for} for it, {against} against.",
+    "You put {law} to the assembly. For: {for}. Against: {against}.",
+    "You lay {law} before the assembly. For: {for}. Against: {against}.",
+    "{Law} goes before the assembly, with {for} behind it and {against} against it.",
+    "You bring {law} to the assembly; {for} speak for it, {against} against.",
     "You lay {law} before the people; {for} support it, {against} speak against it."
   ],
   "armyLoses": [
-    "{Army} is down {men}, to {left}.",
     "{Army} loses {men}; {left} remain.",
-    "{Army} is weaker by {men} ({left} left).",
-    "{Army} loses {men}, and {left} are left."
+    "{Army} is weakened by {men}; {left} remain.",
+    "{Men} are lost to {army}; {left} remain.",
+    "Of {army}, {men} are lost, and {left} remain."
   ],
   "holdsSeat": [
-    "{Seat} goes to {name}.",
-    "{Name} has {seat} now.",
-    "{Seat} is in {name}'s hands.",
-    "{Name} takes {seat}."
+    "{Name} holds {seat}.",
+    "{Seat} passes to {name}.",
+    "{Seat} is in {name}'s hands now.",
+    "{Name} takes up {seat}.",
+    "{Name} receives {seat}."
   ],
   "watchersFollow": [
-    "Your men shadow {name}.",
-    "You have {name} followed.",
-    "Eyes are on {name} now.",
-    "You set spies upon {name}."
+    "Your watchers follow {name}.",
+    "Your men shadow {name} through the streets.",
+    "You set watchers on {name}.",
+    "Your informers follow {name}.",
+    "You send your sharp-ears after {name}."
   ],
   "leavesWithoutWord": [
-    "{Name} leaves in silence. {He} will be back for {seat}.",
-    "{Name} goes without a word; {seat} is not forgotten.",
-    "{Name} says nothing, and goes. {He} still wants {seat}.",
+    "{Name} leaves without a word. {He} will be back for {seat}.",
+    "{Name} leaves the court in silence. {He} will be back for {seat}.",
+    "{Name} goes without a word; {he} has not given up {seat}.",
+    "{Name} withdraws in silence, and will return for {seat}.",
     "{Name} departs in silence, resolved to return for {seat}."
   ],
   "thinkNoWorse": [
-    "{Faction} could not hate you more. They will back any plot against you.",
-    "{Faction} are as angry as they can be, and will back any plot against you.",
-    "{Faction} are lost to you: they will help anyone who plots against you.",
-    "{Faction} are wholly estranged, ready to join any plot against you."
+    "{Faction} can think no worse of you. Rebellious, they put their weight behind any plot against you.",
+    "{Faction} could think no worse of you. Rebellious, they will back any plot against you.",
+    "{Faction} are wholly against you. Rebellious, they will join any plot against you.",
+    "{Faction} have turned from you entirely, and will lend their weight to any plot.",
+    "{Faction}, wholly estranged, stand ready to join any conspiracy against you."
   ],
   "heldUnderGuard": [
-    "{Name} is under guard.",
-    "{Name} is a prisoner now.",
-    "{Name} sits in your prison.",
-    "{Name} is in chains."
+    "{Name} is held under guard.",
+    "{Name} is kept under guard.",
+    "{Name} lies in your prison.",
+    "{Name} is a prisoner of your guard.",
+    "{Name} is kept in bonds."
   ],
   "carthageYards": [
-    "Carthage builds more ships: {ships} in its fleet now.",
-    "The shipwrights of Carthage are busy. Its fleet is {ships} now.",
-    "New hulls go into the water at Carthage: its fleet stands at {ships}.",
-    "At Carthage they build warships and transports; the fleet now numbers {ships}."
+    "Carthage's yards build warships and transports. (Carthage's fleet is now {ships}.)",
+    "Carthage's shipwrights are busy; its fleet now stands at {ships}.",
+    "In Carthage's yards new hulls are laid down. Its fleet is {ships} now.",
+    "Carthage builds warships and transports; it has {ships} now.",
+    "The Carthaginians build warships and transports, and their fleet now numbers {ships}."
   ],
   "tributeReaches": [
-    "Tribute from {count} towns of Sicily goes to Carthage.",
-    "Carthage collects its tribute from {count} Sicilian towns.",
-    "{Count} towns of Sicily pay Carthage its tribute.",
-    "Carthage's tribute comes in from {count} Sicilian towns."
+    "The tribute of {count} Sicilian towns reaches Carthage.",
+    "{Count} Sicilian towns pay their tribute to Carthage.",
+    "Carthage collects the tribute of {count} Sicilian towns.",
+    "The tribute of {count} towns of Sicily is carried to Carthage.",
+    "{Count} cities of Sicily pay tribute to the Carthaginians."
   ],
   "guardsTake": [
+    "Your guards take {name}.",
     "Your guards seize {name}.",
-    "{Name} is arrested.",
-    "Your men lay hands on {name}.",
-    "You have {name} arrested."
+    "Your guards lay hands on {name}.",
+    "{Name} is taken by your guards.",
+    "You have {name} seized."
   ],
   "lawPasses": [
-    "{Law} passes.",
-    "{Law} becomes law.",
-    "The assembly votes for {law}.",
+    "The assembly passes {law}.",
+    "The assembly votes {law}.",
+    "{Law} becomes law by the assembly's vote.",
+    "The people pass {law}.",
     "The people approve {law}."
   ],
   "carthageHires": [
-    "Carthage hires soldiers abroad: {men}.",
-    "Carthage's recruiters come back with {men}.",
+    "Carthage sends men with silver to hire soldiers abroad. ({men} hired.)",
+    "Carthage's agents go abroad with silver and hire {men}.",
     "Carthaginian silver buys {men} overseas.",
-    "Carthage sends recruiters with silver and hires {men}."
+    "Carthage furnishes the wage, and {men} come to it unbidden from abroad.",
+    "The Carthaginians send recruiting officers abroad with much silver, and hire {men}."
   ],
   "grainShips": [
-    "Grain arrives by sea.",
-    "Ships bring in grain from overseas.",
-    "Foreign grain fills the harbour.",
-    "The grain you bought abroad comes in."
+    "Grain ships come in from abroad.",
+    "Grain ships put into the harbour from abroad.",
+    "Ships laden with foreign grain come in.",
+    "The grain you bought abroad reaches the harbour.",
+    "Grain is brought in by sea from abroad."
   ],
   "carthageHolds": [
+    "Carthage sends men to hold {town}.",
     "Carthage puts a garrison in {town}.",
-    "Punic soldiers arrive to hold {town}.",
-    "Carthage tightens its hold on {town}.",
+    "Carthaginian soldiers march in to hold {town}.",
+    "Carthage strengthens its hold on {town} with men.",
     "The Carthaginians place a garrison in {town}."
   ],
   "guardCitizenship": [
-    "{Name} wants the guard made citizens.",
+    "{Name} demands citizenship for the guard.",
+    "{Name} demands that the guard be made citizens.",
     "{Name} presses the guard's claim to citizenship.",
-    "{Name} insists: citizenship for the guard.",
-    "{Name} demands a citizen's rights for the guard."
+    "{Name} demands land and citizenship for the guard.",
+    "{Name} demands for the mercenaries the rights of citizens."
   ],
   "carthageGoal": [
-    "Carthage changes course: {goal}. {GoalText}",
-    "A new aim in Carthage's council: {goal}. {GoalText}",
-    "Carthage's council settles on {goal}. {GoalText}",
-    "The Carthaginians resolve on {goal}. {GoalText}"
+    "Carthage's council turns to a new goal: {Goal}. {GoalText}",
+    "Carthage's council takes up a new aim: {Goal}. {GoalText}",
+    "The council of Carthage settles on a new course: {Goal}. {GoalText}",
+    "In Carthage, the council resolves on {Goal}. {GoalText}",
+    "The Carthaginians resolve upon a new course: {Goal}. {GoalText}"
   ],
   "willNotAskAgain": [
+    "{Name} will not ask you for {seat} again.",
+    "{Name} will ask no more for {seat}; now {he} will act.",
     "{Name} is done asking for {seat}.",
-    "{Name} stops asking for {seat}. Now {he} will act.",
-    "No more asking: {name} will take {seat} another way.",
-    "{Name} resolves to seek {seat} no longer by asking."
+    "{Name} will seek {seat} by other means now.",
+    "{Name} resolves to seek {seat} no longer by entreaty."
   ],
   "loanAsk": [
-    "{Asker} wants a loan from the treasury, with no interest.",
-    "{Asker} asks to borrow from the treasury, free, as a friend.",
-    "{Asker} asks for treasury silver on a friend's terms: no interest.",
-    "{Asker} begs a loan from the public chest, as one friend of another."
+    "{Asker} asks a loan from the treasury, at no interest, between friends.",
+    "{Asker} asks a loan from the treasury, free of interest, as between friends.",
+    "{Asker} asks to borrow from the public treasury, at no interest, as a friend.",
+    "{Asker} would borrow from the treasury, without interest, on the strength of your friendship.",
+    "{Asker} begs a loan from the public treasury, without interest, as one friend of another."
   ],
   "waitsInWings": [
-    "{Name} is a rival in waiting.",
-    "{Name} wants to be your rival, and bides {his} time.",
-    "{Name} would oppose you, given room.",
-    "{Name} waits for a place among your rivals."
+    "{Name} would be your rival, and waits in the wings.",
+    "{Name} would be your rival, and bides {his} time.",
+    "{Name} waits for {his} chance to oppose you.",
+    "{Name} would stand against you, if there were room among your rivals.",
+    "{Name}, eager to oppose you, awaits {his} opportunity."
   ],
   "armyMarches": [
-    "{Army} moves from {from} to {to}.",
-    "{Army} reaches {to} from {from}.",
-    "{Army} marches {days} days, {from} to {to}.",
-    "{Army} is on the road from {from} to {to}."
+    "{Army} marches from {from} to {to} ({days} days).",
+    "{Army} takes the road from {from} to {to} ({days} days).",
+    "{Army} moves from {from} to {to}, a march of {days} days.",
+    "{Army} comes from {from} to {to} in {days} days.",
+    "{Army} advances from {from} to {to}, {days} days' march."
   ],
   "becomesRival": [
+    "{Name} becomes your rival ({Scar}).",
     "{Name} turns against you ({Scar}).",
-    "{Name} is your enemy now ({Scar}).",
-    "{Name} sets out to bring you down ({Scar}).",
-    "{Name} is now your open enemy ({Scar})."
+    "{Name} is now your enemy ({Scar}).",
+    "{Name} sets {himself} against you ({Scar}).",
+    "{Name} becomes your open enemy ({Scar})."
   ],
   "holdBack": [
     "{Faction} let {agenda} rest while they are {Mood}.",
-    "{Faction} put {agenda} aside while they are {Mood}.",
-    "{Faction} do not push {agenda} while they are {Mood}.",
-    "{Faction} are {Mood}, and leave {agenda} alone for now."
+    "While they are {Mood}, {faction} do not press {agenda}.",
+    "{Faction}, being {Mood}, leave {agenda} alone for now.",
+    "{Faction}, content with things as they are, put off {agenda}."
   ],
   "townLean_up": [
     "{Town} warms to you.",
-    "{Town} leans your way a little more.",
-    "{Town} thinks better of you.",
-    "Feeling in {town} turns your way."
+    "{Town} leans your way.",
+    "Goodwill toward you grows in {town}.",
+    "The people of {town} incline toward you."
   ],
   "townLean_down": [
     "{Town} cools toward you.",
     "{Town} leans away from you.",
-    "{Town} thinks worse of you.",
-    "Feeling in {town} turns against you."
+    "Ill will toward you grows in {town}.",
+    "The people of {town} turn from you."
   ],
   "isDead": [
-    "{Name} dies.",
+    "{Name} is dead.",
     "{Name} is no more.",
     "{Name} lies dead.",
-    "Thus {name} dies."
+    "Death has taken {name}.",
+    "{Name} has perished."
   ],
   "followingGrows": [
-    "More men gather to {him}.",
-    "{His} name carries further.",
-    "{He} wins friends by it.",
-    "By this {his} influence grows."
+    "{His} following grows.",
+    "More clients come to {his} door.",
+    "{His} name carries further in the city.",
+    "By this {his} influence grows.",
+    "And by this {he} wins many to {his} side."
   ],
   "outOfPlot": [
-    "{Name} leaves the plot.",
-    "{Name} drops out of a plot.",
-    "{Name} is no longer in the plot.",
-    "The plotters lose {name}."
+    "{Name} is out of a plot.",
+    "{Name} withdraws from a plot.",
+    "{Name} is no longer among the plotters.",
+    "{Name} breaks with the conspirators.",
+    "{Name} abandons the conspiracy."
   ],
   "factionComesBefore": [
-    "{Leader} speaks for {faction}: silver for their own, now, or they find another master.",
-    "{Leader} comes for {faction}. No more complaints: they want silver now, or a new master.",
-    "{Leader} brings the last word of {faction}: pay them now, or lose them.",
-    "{Leader}, for {faction}, declares that unless they have silver at once they will seek another master."
+    "{Leader} comes before you for {faction}. They are done with complaining: they want silver for their own, now, or they will look for another master.",
+    "{Leader} comes before you for {faction}. They will complain no longer: silver for their own, now, or they find another master.",
+    "{Leader} speaks for {faction}: they want silver for their own, now, or they will seek another master.",
+    "{Leader} brings the last word of {faction}: silver now, or another master.",
+    "{Leader}, speaking for {faction}, declares that unless they have silver at once they will seek another master."
   ],
   "rumorSetsAgainst": [
-    "Your story sets {name} and {other} at odds.",
-    "A rumor turns {name} and {other} against each other.",
-    "{Name} and {other} fall out over a story you planted.",
-    "By a slander you set {name} and {other} at variance."
+    "A story goes round that sets {name} and {other} against each other.",
+    "A story goes round that sets {name} and {other} at odds.",
+    "A tale you planted sets {name} and {other} against each other.",
+    "Whispers in the agora turn {name} and {other} against each other.",
+    "By a slander you set {name} and {other} at variance, friend against friend."
   ],
   "inNoPlot": [
-    "{Name} is clean: no plot, no grudge.",
-    "Nothing against {name}: no plot, no grudge.",
-    "{Name} plots nothing and bears you no grudge.",
-    "Your watchers find {name} innocent of any plot, and without a grudge."
+    "{Name} is in no plot. No grudges.",
+    "{Name} is in no plot, and bears you no grudge.",
+    "Your watchers find {name} in no plot, and holding no grudge.",
+    "{Name} is clear of any plot, and holds nothing against you.",
+    "{Name} is found innocent of any plot, and without a grievance."
   ],
   "standingSuffers": [
-    "{Name} loses face.",
-    "{Name} is less thought of now.",
-    "The story costs {name} standing.",
-    "{Name}'s good name is hurt."
+    "{Name}'s standing suffers.",
+    "{Name}'s standing suffers in the city.",
+    "{Name} loses face in the agora.",
+    "The tale costs {name} {his} good name.",
+    "{Name} falls in the esteem of the citizens."
   ],
   "execute": [
-    "{Name} is executed on your order.",
-    "At your word, {name} dies.",
-    "Your executioner takes {name}.",
+    "You have {name} put to death.",
+    "You have {name} executed.",
+    "At your word, {name} is put to death.",
+    "You purge the city of {name}.",
     "You put {name} to death."
   ],
   "pardon": [
-    "You forgive {name}.",
-    "{Name} has your pardon.",
+    "You pardon {name}.",
     "You grant {name} a pardon.",
+    "{Name} has your pardon.",
+    "You forgive {name} {his} offence.",
     "You show {name} mercy."
   ],
   "rankChange_up": [
     "{Name} rises to {Title}.",
-    "{Name} climbs to {Title}.",
+    "{Name} grows into a {Title}.",
     "{Name} is a {Title} now.",
-    "{Name} grows into a {Title}."
+    "{Name} grows in boldness, and becomes a {Title}."
   ],
   "rankChange_down": [
     "{Name} falls back to {Title}.",
     "{Name} sinks to {Title}.",
     "{Name} is only a {Title} now.",
-    "{Name} drops to {Title}."
+    "{Name}'s ambition wanes; {he} is a {Title} now."
   ],
   "watchersNothing": [
-    "Your watchers find nothing on {name}.",
+    "Your watchers learn nothing about {name}.",
+    "Your watchers find nothing against {name}.",
     "{Name} gives your watchers nothing.",
-    "Nothing turns up about {name}.",
-    "{Name}'s secrets stay hidden from your men."
+    "Your informers bring back nothing on {name}.",
+    "{Name} keeps a check on {his} tongue, and your sharp-ears learn nothing."
   ],
   "politicalRival": [
-    "{Name} means to take your place ({type}), though not your life.",
-    "{Name} becomes a rival in politics ({type}): your place, not your blood.",
-    "{Name} stands against you in the city ({type}). It is your seat {he} wants, not your death.",
+    "{Name} becomes a political rival ({type}). {He} wants your place, not your life.",
+    "{Name} becomes a political rival ({type}). It is your place {he} wants, not your life.",
+    "{Name} contends with you in the city ({type}). {He} wants your place, not your life.",
+    "{Name} stands against you in the assembly ({type}): your place, not your blood.",
     "{Name} contends with you for the first place in the city ({type}), seeking your office, not your life."
   ],
   "warWeariness_up": [
     "{Who} tires of the war ({weariness}).",
-    "{Who} grows sick of the fighting ({weariness}).",
-    "War weariness spreads in {who} ({weariness}).",
-    "{Who} longs for an end to the war ({weariness})."
+    "{Who} grows weary of the war ({weariness}).",
+    "In {who}, men begin to long for peace ({weariness}).",
+    "{Who} grows weary of the burden of war ({weariness})."
   ],
   "warWeariness_down": [
-    "{Who} finds new heart for the war ({weariness}).",
+    "{Who} takes heart again for the war ({weariness}).",
     "{Who} is less weary of the war ({weariness}).",
-    "{Who}'s war weariness eases ({weariness}).",
-    "{Who} takes heart again ({weariness})."
+    "In {who}, the talk of peace dies down ({weariness}).",
+    "{Who} recovers its spirit for the war ({weariness})."
   ],
   "newScar": [
-    "{Name} is marked: {Scar}.",
+    "{Name} carries a new scar: {Scar}.",
     "{Name} bears a new scar: {Scar}.",
-    "{Name} will remember this: {Scar}.",
-    "A new wound for {name}: {Scar}."
+    "{Name} will carry this: {Scar}.",
+    "{Name} is marked by it: {Scar}.",
+    "{Name} does not forget it: {Scar}."
   ],
   "outsideWalls": [
+    "{Name} is outside the walls.",
     "{Name} is beyond the walls.",
     "{Name} has left the city.",
-    "{Name} is out of the city.",
-    "{Name} lives outside the walls now."
+    "{Name} lives outside the walls now.",
+    "{Name} is gone from the city."
   ],
   "carthageLibyans": [
+    "Carthage calls up its Libyan subjects. ({men}.)",
     "Carthage levies {men} from its Libyan subjects.",
-    "Libyan levies march for Carthage: {men}.",
-    "Carthage drafts its Libyans: {men}.",
-    "Carthage enrolls {men} from Libya."
+    "Carthage calls up the Libyans: {men}.",
+    "Libyan levies take up arms for Carthage: {men}.",
+    "The Carthaginians enroll {men} from Libya."
   ],
   "envoyAbroad": [
-    "{Name} sails for {power} as your envoy, gone a season.",
-    "You send {name} to {power}. {He} will be back next season.",
-    "{Name} takes ship for {power} on your business; expect {him} back in a season.",
+    "{Name} sails as your envoy to {power}. {He} will be away a season.",
+    "{Name} sails for {power} as your envoy. {He} will be away a season.",
+    "You send {name} to {power} as your envoy; {he} will be gone a season.",
+    "{Name} takes ship for {power} on your business, and will be a season away.",
     "You send {name} across the sea to {power}; {he} will be a season away."
   ],
-
   "short_inNoPlotGrudges": [
-    "{Name} is in no plot, but holds grudges: {grudges}."
+    "{Name} is in no plot, but nurses grudges: {grudges}."
   ],
   "short_hadEnough": [
-    "{Victim} has had enough, and takes {his} case to {ally}. You have made them allies."
+    "{Victim} has had enough, and takes {his} case to {ally} before the assembly. Now two men work together, because of you."
   ],
   "short_factionComesBefore": [
-    "{Leader}, for {faction}: silver now, or they find another master."
+    "{Leader} comes before you for {faction}. They will complain no longer: silver for their own, now, or another master."
   ],
   "short_noLongerHides": [
-    "{Riser} now wants your place openly. A faction backs {him}, and {he} will act each year."
+    "{Riser} no longer hides it: {he} wants your place, a faction stands behind {him}, and each year {he} will make a move of {his} own."
   ],
   "short_seatNoLongerAnswers": [
-    "{Name} holds {seat} now, and uses it for {himself}, not for you."
+    "{Name} holds {seat} now, and it answers to {him}, not to you."
   ],
   "short_lawProposed": [
-    "You propose {law}. For: {for}. Against: {against}."
+    "You put {law} to the assembly: {for} for, {against} against."
   ],
   "short_assemblyVote": [
-    "The assembly gives {seat} to {winner}."
+    "The assembly votes {seat} to {winner}."
   ],
   "short_thinkNoWorse": [
-    "{Faction} are Rebellious: they will back any plot against you."
+    "{Faction} could think no worse of you, and will back any plot against you."
   ],
   "short_audit": [
-    "{Speaker} asks the assembly to audit the city's accounts. Everyone knows whose {he} means."
+    "{Speaker} asks the assembly to audit the city's accounts: where the silver went. Everyone knows whose accounts {he} means."
   ],
   "short_armyMarchesVia": [
-    "{Army} reaches {to}, marching for {dest}."
+    "{Army} marches from {from} to {to}, bound for {dest}."
   ],
   "short_armyLoses": [
-    "{Army} loses {men}, leaving {left}."
+    "{Army} loses {men}; {left} remain."
   ],
   "short_factionPower": [
-    "{Faction} gain power ({Band})."
+    "{Faction} gather weight in the city ({Band})."
   ],
   "short_carthageAnger": [
-    "Carthage grows angrier ({anger})."
+    "Carthage's anger against you rises ({anger})."
   ],
   "short_letsGoGrudge": [
-    "{Name} forgives you one wrong: {reason}."
+    "{Name} lets go of a grudge: {reason}."
   ],
   "short_blocsCloseRanks": [
-    "Carthage closes ranks: you hold too many towns of Sicily, and every bloc now leans toward war."
+    "In Carthage, the blocs close ranks against the tyrant: each will go to war sooner, and hire more men."
   ],
   "short_pursesThinner": [
-    "The rich families have less to give: {what} brings in only {got} silver."
+    "The rich families' purses are thinner: {what} brings in only {got} silver."
   ],
   "short_carthageReadies": [
-    "Next season {Name} lands in Sicily with {men}."
+    "Carthage readies its fleet: {Name} will land in Sicily next season with {men}."
   ],
   "short_agendaStep": [
-    "{Faction} take a step toward {agenda}."
+    "{Faction} advance their cause, {agenda}: {step}."
   ],
   "short_namedDoneWaiting": [
-    "Named: {Leader} will strike at the end of next season with what {he} has: {names}."
+    "Named: {Leader} is done waiting, and will strike at the end of next season with what {he} has. The names now spoken: {names}."
   ],
   "short_holdStrength": [
     "{Whose} hold on {seat} is {dug}."

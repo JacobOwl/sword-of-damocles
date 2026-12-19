@@ -9,6 +9,20 @@ const here = dirname(fileURLToPath(import.meta.url));
 const V = JSON.parse(readFileSync(join(here, "..", "wordings-variants.json"), "utf8"));
 const C = JSON.parse(readFileSync(join(here, "counts.json"), "utf8"));
 const T: Record<string, any> = Object.fromEntries(C.templates.map((t: any) => [t.id, t]));
+// A list of five keeps the line as it reads now as its first wording (the warning pool's two lines stay in
+// data/warnings.json, so its four are additions).
+// Wordings that echo a saved source, with the passage and the words they echo. The saved texts are in PR #138
+// (docs/research/saved-texts/) and in the website repo (sources/sicily-tyrants/, sources/plutarch/).
+const SRC: Record<string, string> = {
+  "By a slander you set {name} and {other} at variance, friend against friend.": "Aristotle, Politics 5.1313b: \"to set men at variance with one another and cause quarrels between friend and friend\"",
+  "You send your sharp-ears after {name}.": "Aristotle, Politics 5.1313b: \"the sharp-ears that used to be sent out by Hiero\"",
+  "{Name} keeps a check on {his} tongue, and your sharp-ears learn nothing.": "Aristotle, Politics 5.1313b: \"when men are afraid of spies of this sort they keep a check on their tongues\"",
+  "You purge the city of {name}.": "Plato, Republic 8.567c (Socrates on the tyrant): \"until he purge the city\"",
+  "Slanderous stories about you are carried to {faction}.": "Plato, Letter 7.329: \"slanderous stories brought to the court concerning Dion\"",
+  "Carthage furnishes the wage, and {men} come to it unbidden from abroad.": "Plato, Republic 8.567d, of the tyrant's hired guard: \"Unbidden ... they will wing their way to him in great numbers if he furnish their wage\"",
+};
+const src = (v: string) => SRC[v] ? ` <sup>[${SRC[v]}]</sup>` : "";
+const kept = (k: string) => k !== "warnMoney" && (V[k] as string[]).length === 5;
 
 // The line as the game writes it now, with its slots. Keys split by direction share the parent's count when the
 // counter could not tell the halves apart (the power line: its +1 and -1 both count as "N").
@@ -108,8 +122,6 @@ const SHORT: Record<string, [string, string]> = {
 };
 // Keys where I suggest one fixed wording rather than rotating: lines a player scans for a number or a state.
 const FIXED = new Set(["factionPower_up", "factionPower_down", "opinionFalls", "opinionRises", "holdStrength", "carthageAnger_up", "carthageAnger_down", "townLean_up", "townLean_down", "warWeariness_up", "warWeariness_down", "armyLoses"]);
-// Wordings in a voice like Diodorus's (marked in the table).
-const D = /^(Slanders|Men flock|The assembly confirms|The people vote|In Carthage, anger|In Carthage, tempers|Across the sea|The families mourn|.* begs |.* pleads your cause|You lay |.* loses .*, and .* are left|You set spies|.* departs in silence|.* wholly estranged|At Carthage they build|You have .* arrested|The people approve|Carthage sends recruiters|The Carthaginians|.* takes it ill|.* resolves to seek|.* begs a loan|.* is now your open enemy|Thus |By this |.*, for .*, declares|By a slander|Your watchers find .* innocent|You put .* to death|You show .* mercy|.* contends with you|.* longs for an end|.* takes heart again|Carthage enrolls|You send .* across the sea)/;
 
 // ---- the hand-written parts (numbers from count-repeats.ts: seasons where both lines were said about the same
 // person, or both appeared at all for factions and Carthage; per game, Second island test / Test 5) ----
@@ -130,6 +142,20 @@ const SAME: string[] = [
   "**Opinion up and down in one season:** \"Leptines's opinion of you falls to -1.\" and \"Leptines's opinion of you rises to 0.\" for the same man in one season, 4.2 / 1.4 a game. One line with the net change would do.",
   "**A hold up and down in one season:** \"Leptines's hold on the fleet: Dug in.\" and \"Leptines's hold on the fleet: Settled.\" in one season, 1.0 a game in Test 5. Only where it ends matters.",
   "**A feud, three lines:** \"You have Hipparinus put to death.\", \"Theste holds a grudge: you executed her kin Hipparinus.\" and \"Theste swears that Hipparinus's death will not be forgotten. The feud passes to her.\" 0.45 a game in Test 5.",
+];
+const IDEAS: string[] = [
+  "**An epigraph on the season card.** The card that opens each season already picks a line by what is true in the city (data/flavor.json). A short line from these authors could sit under it, picked the same way. When no one trusts anyone: \"a tyranny is not destroyed until some men come to trust each other\" (Aristotle, Politics 5.1314a). When you hold every seat: \"the tyrannical nature never tastes freedom or true friendship\" (Socrates in Plato, Republic 9.576a). When friends have turned plotter: \"he was poor in men who were loyal friends\" (Plato, Letter 7.332, of Dionysius I).",
+  "**A philosopher's word on a plot warning.** When a friend or a kinsman is found in a plot: \"plots against despots as often as not are the work of those who profess the deepest affection for them\" (Xenophon, Hiero 1.38).",
+  "**On hiring mercenaries and the guard's demands.** \"despots hire their guards like harvesters\" (Xenophon, Hiero 6.10); \"Unbidden ... they will wing their way to him in great numbers if he furnish their wage\" (Plato, Republic 8.567d). When you ask for a bodyguard: \"that famous petition of the tyrant—to ask from the people a bodyguard\" (Plato, Republic 8.566b).",
+  "**On the levy on the rich families.** Aristotle names Syracuse and Dionysius: \"in the reign of Dionysius the result of taxation used to be that in five years men had contributed the whole of their substance\" (Politics 5.1313b). It is history, about this ruler and this city, so it could be a sourced add-on sentence for the levy, beside data/wordings.json's law_levyRich.",
+  "**When war comes.** \"he is always stirring up some war so that the people may be in need of a leader\" (Socrates in Plato, Republic 8.566e); \"the tyrant is a stirrer-up of war\" (Aristotle, Politics 5.1313b). Best as the chronicle's comment when you declare war, not when Carthage does.",
+  "**On spies and secrets.** The watch action could be called sending your sharp-ears (Aristotle, Politics 5.1313b, of Hiero's spies; he also names Syracuse's women spies, the provocatrices). When a secret is told: Hiero said \"we hate not only those who tell, but them also that hear what we would not have disclosed\" (Plutarch, Sayings of Kings, Hiero).",
+  "**Over a prisoner.** When you hold a feared man and must choose: \"when a despot fears any citizen, he is reluctant to see him alive, and yet reluctant to put him to death\" (Xenophon, Hiero 6.15).",
+  "**Plato at court, as a later scene.** The famous exchange: \"You talk like an old dotard.\" \"And you like a tyrant\" (Diogenes Laertius 3.18), and Dionysius's answer to Plato's search for a virtuous man: \"Well, by the gods, it appears that you have not yet found such an one\" (Plutarch, Dion 5). It belongs to about 388 BC, so it fits a campaign that runs past 395, or the epilogue.",
+  "**When the court is quiet and you rule well.** \"the classes of mankind (I said) will have no cessation from evils until either the class of those who are right and true philosophers attains political supremacy, or else the class of those who hold power in the States becomes, by some dispensation of Heaven, really philosophic\" (Plato, Letter 7.326). Long, so best on the chronicle's last page.",
+  "**When every seat is unshakeable.** Dionysius I said he left the monarchy fastened with \"adamantine bonds\" (Plutarch, Dion 7). A one-line note when you hold all seven seats dug in.",
+  "**On the ending.** For an iron-hand ending, Socrates' list of what the tyrant becomes: \"envious, faithless, unjust, friendless, impious\" (Plato, Republic 9.580a). For a ruler who leaves no trust behind, Dion's words to Dionysius: \"thou art now tyrant because men trusted thee for Gelon's sake; but no man hereafter will be trusted for thy sake\" (Plutarch, Dion 5). For the chronicle's opening, Plutarch's own line: \"wisdom and justice must be united with power and good fortune if public careers are to take on beauty as well as grandeur\" (Dion 1).",
+  "**Already in the game.** Two of Plutarch's stories of Dionysius I's fear are already events: the barber, and the man who drew a plan with a guard's spear (Plutarch, Dion 9).",
 ];
 const WIRING: string[] = [
   "**A whole-line picker.** data/wordings.json adds one sentence after a fixed first sentence (src/core/vary.ts, flavored). These drafts replace the whole line, so they need a sibling function that picks a wording by the same hash (seed, season, key: no dice, replays stay exact) and keeps the plain line as the log entry's stock.",
@@ -154,6 +180,7 @@ const g = C.games;
 L.push(`# Fresh wordings for the lines players see most`, ``);
 L.push(`Draft for Jacob, job 11 of the round 3 Duet jobs, 2026-12-19. Nothing here is wired into the game: the wordings are in [wordings-variants.json](wordings-variants.json), in data/wordings.json's shape, and the scripts that counted the lines are in [wordings-variants/](wordings-variants/).`, ``);
 L.push(`Jacob's two tests were "too much text, glazed over" and "same actions over and over". This draft answers both: four new wordings each for the 60 lines a player sees most (so they stop reading the same sentence), one shorter rewrite each for the 20 hardest lines (so there is less to read), and a list of places where the game says the same thing twice in one season (so a builder can cut lines, not only reword them).`, ``);
+L.push(`**The voice.** This is the second pass. The first leaned plain and modern ("Hipparinus hears nothing back"), and Jacob rightly said that loses the world: "petition goes unanswered" is political intrigue, "hears nothing back" is just a shrug. So every wording here keeps the period and the politics of the original: petitions, suits, favour, standing, clients, the court, the assembly and the agora. None trades flavour for brevity; where a wording is shorter, it is because it cuts repetition or clutter, not tone. Where the line as it reads now already has the right voice (54 of the 70 keys), it stays in the pool as one of the choices, and the table says so. The last wording of each list leans toward Diodorus's register ("To Hipparinus's petition you return no answer", "Calumnies against you are spread among the citizens").`, ``);
 L.push(`## How the lines were counted`, ``);
 L.push(`I played the playtest bot's three players (the careful ruler, the patron, the iron hand), 200 games each, 30 seasons a game, on two presets: the Second island test (the recommended game, the one the November 27 story metrics measured) and Test 5: the deeper war (which adds the battle, sea and friends-across-the-sea lines). That is ${g.second.games + g.test5.games} games. Every line the player can see was counted, with names, towns and numbers taken out so that "Leptines's opinion of you falls to -2" and "Nicoteles's opinion of you falls to -1" count as one line. The counts below are **per game**, Second island test first, then Test 5.`, ``);
 L.push(`- Second island test: ${g.second.linesPerGame} lines a game, ${g.second.distinctSentences} different sentences across the run.`);
@@ -164,9 +191,9 @@ L.push(`To rerun: \`node docs/drafts/wordings-variants/count-repeats.ts --setup 
 L.push(`### What I left out of the 60, and why`, ``);
 L.push(`The commonest lines of all are bookkeeping: "Silver +2 (now 14)." (134 a game in the Second island test, 60 in Test 5), "Grain +1 months (now 6)." (51 and 17), a town's grain (18 and 14), guard strength, your purse, land. A player scans these for the number, and four ways to say "silver +2" would make the number harder to find, so I left them as they are. The fix for them is fewer lines, not other words: one line per store per season ("Silver: 14, up 3 this season") instead of one line per payment. I counted opinion, power, anger and how firmly a seat is held among the 60, because their words carry meaning the number doesn't, but I mark them as **fixed**: I suggest picking one wording and keeping it, not rotating.`, ``);
 L.push(`## Part 1: four new wordings for each of the 60 most repeated lines`, ``);
-L.push(`Ranked by how often a player sees the line, averaged over the two presets. Lines that go up or down are split by direction, so some ranks have two rows. **(D)** marks a wording in a voice like Diodorus's. **Fixed** marks a line where I suggest one wording, not a rotation. Every new wording keeps the line's names and meaning; most are shorter.`, ``);
-L.push(`| # | Line now | A game (Second / Test 5) | New wordings |`);
-L.push(`| ---: | --- | ---: | --- |`);
+L.push(`Ranked by how often a player sees the line, averaged over the two presets. Lines that go up or down are split by direction, so some ranks have two rows. **Keep?** says whether the line as it reads now stays in the pool: yes where its voice is already right, no where it is a bare number or a clumsy build. **(D)** marks the wording in a voice like Diodorus's. **Fixed** marks a line where I suggest one wording, not a rotation. Every new wording keeps the line's names and meaning. A wording with a source in brackets echoes Plato, Aristotle or Xenophon, and the bracket gives the passage and the words it echoes.`, ``);
+L.push(`| # | Line now | A game (Second / Test 5) | Keep? | New wordings |`);
+L.push(`| ---: | --- | ---: | :---: | --- |`);
 const ranked = C.templates.filter((t: any) => !t.part).slice(0, 60);
 const keysFor = (id: string) => Object.keys(NOW).filter((k) => k === id || k.startsWith(`${id}_`) || (id === "envoySparta" && k === "envoyAbroad"));
 let rank = 0;
@@ -174,18 +201,20 @@ for (const t of ranked) {
   rank++;
   for (const k of keysFor(t.id)) {
     const [now, cid] = NOW[k];
-    const vs = (V[k] as string[]).map((v) => `${esc(v)}${D.test(v) ? " (D)" : ""}`).join("<br>");
-    L.push(`| ${rank} | ${esc(now)}${FIXED.has(k) ? " **Fixed**" : ""} | ${pg(cid)} | ${vs} |`);
+    const all = V[k] as string[], fresh = kept(k) ? all.slice(1) : all;
+    const vs = fresh.map((v, i) => `${esc(v)}${i === fresh.length - 1 ? " (D)" : ""}${esc(src(v))}`).join("<br>");
+    L.push(`| ${rank} | ${esc(now)}${FIXED.has(k) ? " **Fixed**" : ""} | ${pg(cid)} | ${kept(k) ? "yes" : k === "warnMoney" ? "yes, both" : "no"} | ${vs} |`);
   }
 }
 // The friends-across-the-sea line, from Test 5 only (PR #140 found it in nearly every game).
 {
   const k = "envoyAbroad", [now, cid] = NOW[k];
-  L.push(`| + | ${esc(now)} | ${pg(cid)} | ${(V[k] as string[]).map((v) => esc(v)).join("<br>")} |`);
+  const fresh = (V[k] as string[]).slice(1);
+  L.push(`| + | ${esc(now)} | ${pg(cid)} | yes | ${fresh.map((v, i) => `${esc(v)}${i === fresh.length - 1 ? " (D)" : ""}`).join("<br>")} |`);
 }
 L.push(``, `The last row is extra: the envoy line from Friends across the sea. It shows about once a game, but in ${T.envoySparta?.gamesWithIt?.test5 ?? "most"} of the 600 Test 5 games, which is the "same thing every game" problem PR #140 found (with the Locri marriage vote and Pharacidas the Spartan admiral, which are scripted and sourced, so I did not reword them).`, ``);
 L.push(`## Part 2: one shorter rewrite for each of the 20 hardest lines`, ``);
-L.push(`Picked for length, numbers and clauses inside clauses, among lines a player actually sees (dice lines hidden). The count is per game, Second island test / Test 5.`, ``);
+L.push(`Picked for length, numbers and clauses inside clauses, among lines a player actually sees (dice lines hidden). Each rewrite cuts repetition, numbers and clutter, and keeps the voice: "they put their weight behind any plot" stays a plot, the audit still names whose accounts. The count is per game, Second island test / Test 5.`, ``);
 L.push(`| # | Line now | A game | Shorter |`);
 L.push(`| ---: | --- | ---: | --- |`);
 let n = 0;
@@ -199,6 +228,11 @@ L.push(`## Part 3: lines that say the same thing twice in one season`, ``);
 L.push(`Counted per game, as seasons where both lines were said **about the same person** (or the same faction or town). Second island test / Test 5. The names in the examples show the pattern; any man can stand in them.`, ``);
 for (const x of SAME) L.push(`- ${x}`);
 L.push(``, `One more, on a larger scale: each season's chronicle retells that season's lines, and about three in four of its sentences repeat a line already shown that season, word for word (about 520 of 710 chronicle sentences a game in the Second island test, 240 of 310 in Test 5, where the story chronicle is on). That is by design, since the chronicle is its own page, but a player who reads both reads most things twice.`, ``);
+L.push(`## Part 4: where Plato, Aristotle, Xenophon and Plutarch could speak in the game (ideas only)`, ``);
+L.push(`Jacob wants the politics and the classical Greek feel played up, with the words of these men somewhere in the game. Ideas only: nothing here is built, and each needs a history card and a source tag before it goes in. Every quotation below is copied from a saved text: PR #138's saved texts (Aristotle's Politics 5 in Rackham's translation, Plato's Republic 8 and 9 in Shorey's, Xenophon's Hiero in Marchant's, Plutarch's Sayings of Kings, Diogenes Laertius 3) and the website repo's Plato, Letters 7 and 8 (Bury) and Plutarch's Dion (Perrin).`, ``);
+L.push(`Who fits where: Plato is the best fit, since he came to Dionysius I's court himself, though about 388 BC, after the Phase 2 decade (405 to 395), so in this game he is a voice or a later visitor, not a man at court yet. Socrates speaks through Plato: the Republic lines below are Socrates talking. Aristotle and Xenophon wrote later about tyrants in general, and Xenophon's Hiero is about the earlier Hiero; Plutarch wrote centuries later. All three are voices, not characters.`, ``);
+for (const x of IDEAS) L.push(`- ${x}`);
+L.push(``);
 L.push(`## Wiring notes for whoever builds this`, ``);
 for (const x of WIRING) L.push(`- ${x}`);
 L.push(``, `## What I would do first`, ``);
