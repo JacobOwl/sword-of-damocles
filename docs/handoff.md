@@ -16,6 +16,12 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Broke:** nothing (docs only).
 - **Questions for Jacob:** choose a fate after the fall or before the march? Outrage by kind (Arcs) in or out? Can the 405 seizure happen in test games? Build, and in which order?
 
+## War and battles council (thread 59, 2026-12-19)
+**Report only, no game change.** Jacob: "How can we improve the war and geo politics and battles", then "Look for games to use as inspiration". Record: `docs/council/2026-12-19-war-battles.md`; card `docs/research/war-gaps-397-392.md`.
+- **Built:** nothing in the game. **Changed:** nothing he owns.
+- **Ranked:** 0 play test 5 (unplayed) or a war sampler; 1 battles in rounds with a hand of cards; 2 sieges as projects; 3 Carthage shows its aim and works on two arms; 4 wing commanders and the victorious general; 5 winter, isolation and disaster; then lords in the middle (scope), let hunger fight, a peace worth winning, land and sea together.
+- **Questions for Jacob:** test 5 or a sampler first; cards in rounds, appealing or too board-gamey; siege engines back in; two lord cards in scope; should a winning general become a danger?
+
 ## City politics built (thread 53, 2026-12-18)
 **Built, in PR #133 with the council doc.** Jacob: "Build all 5". Switches `ties`, `patrons`, `marriageHouses`, `nemesisShown`, `circle`, all off by default; setup `cityPolitics` turns them on over test 5.
 - **Built:** your circle as a ring of seven seats at the top of the city column (one word each, lines for kin, quarrels and friends, one voice a season, who has gone); "Call on a tie"; patrons' debts with a yearly reckoning; houses that follow a man, pass to his kin, go leaderless and are claimed by marriage ("Marry into a fallen man's house"); Marked men with the deed they remember, shown under the circle, who speak when they return or strike and grow while left alone.
