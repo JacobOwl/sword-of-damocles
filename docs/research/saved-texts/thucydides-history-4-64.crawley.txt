@@ -1,0 +1,14 @@
+# Thucydides, History 4.64 (Hermocrates of Syracuse at the congress of Gela, 424 BC)
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng6.xml
+# Edition: History of the Peloponnesian War (London, J. M. Dent)
+# Translator: Richard Crawley
+# Year: 1874
+# Licence: CC BY-SA 4.0 (Perseus Digital Library encoding). Translation published 1874.
+# Fetched: 2026-12-19, from the Perseus Digital Library TEI file on GitHub (raw.githubusercontent.com, master branch), notes stripped by script
+# Note: Hermocrates was the father-in-law of Dionysius I (Diodorus 13.96.3).
+
+4.64.1	For myself, though, as I said at first, the representative of a great city, and able to think less of defending myself than of attacking others, I am prepared to concede something in prevision of these dangers. I am not inclined to ruin myself for the sake of hurting my enemies, or so blinded by animosity as to think myself equally master of my own plans and of fortune which I cannot command; but I am ready to give up anything in reason.
+4.64.2	I call upon the rest of you to imitate my conduct of your own free will, without being forced to do so by the enemy.
+4.64.3	There is no disgrace in connections giving way to one another, a Dorian to a Dorian, or a Chalcidian to his brethren; above and beyond this we are neighbors, live in the same country, are girt by the same sea, and go by the same name of Sicilians. We shall go to war again, I suppose, when the time comes, and again make peace among ourselves by means of future congresses;
+4.64.4	but the foreign invader, if we are wise, will always find us united against him, since the hurt of one is the danger of all; and we shall never, in future, invite into the island either allies or mediators.
+4.64.5	By so acting we shall at the present moment do for Sicily a double service, ridding her at once of the Athenians, and of civil war, and in future shall live in freedom at home, and be less menaced from abroad.’

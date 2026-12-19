@@ -1,0 +1,11 @@
+# Pausanias, Description of Greece 10.24.1 (the Delphic maxims)
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0525/tlg001/tlg0525.tlg001.perseus-eng2.xml
+# Edition: Loeb Classical Library, Pausanias vol. 4
+# Translator: W. H. S. Jones
+# Year: 1935
+# Licence: CC BY-SA 4.0 (Perseus Digital Library encoding). Translation published 1935.
+# Fetched: 2026-12-19, from the Perseus Digital Library TEI file on GitHub (raw.githubusercontent.com, master branch), notes stripped by script
+# Note: Pausanias wrote in the 2nd century AD; the maxims were far older.
+
+
+10.24.1	Such was the course of the war. In the fore-temple at Delphi are written maxims useful for the life of men, inscribed by those whom the Greeks say were sages. These were: from Ionia, Thales of Miletus and Bias of Priene; of the Aeolians in Lesbos, Pittacus of Mitylene; of the Dorians in Asia, Cleobulus of Lindus; Solon of Athens and Chilon of Sparta; the seventh sage, according to the list of Plato, the son of Ariston, is not Periander, the son of Cypselus, but Myson of Chenae, a village on Mount Oeta. These sages, then, came to Delphi and dedicated to Apollo the celebrated maxims, “Know thyself,” and “Nothing in excess.”
