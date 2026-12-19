@@ -146,7 +146,13 @@ How often a reading fits at the end (broken if always or never; aim is "sometime
 
 Recommended order: 3, then 1, then 2. The prophecy is cheapest and gives the ruler an inner life at once; the night assault is self-contained; the brother is best built together with the war council's "generals who matter" (idea 4), so it should wait for Jacob's call on that.
 
-## Questions for Jacob
+## Decided (Jacob: "You decide", 2026-12-19)
+
+1. **Order:** prophecy, then the night assault, then the brother.
+2. **A fulfilled prophecy adds no danger.** It shows only in the reminders and the chronicle's telling, so a death never feels random.
+3. **Standing shows as words** (*your creature*, *trusted*, *his own man*, *a power in the city*), not a bar, matching the game's other word scales.
+
+## Questions for Jacob (answered above)
 
 1. Build in the order above (prophecy, night assault, brother)?
 2. Should the prophecy ever come true by itself (a small extra danger when a reading is fulfilled), or only in the chronicle's telling? Recommended: only in the telling, so death never feels random (CLAUDE.md: "A death must never feel random").

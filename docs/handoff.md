@@ -5,7 +5,7 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 ## Three story specs (thread 55, 2026-12-19)
 **Docs only.** `docs/council/2026-12-19-three-story-specs.md`: the prophecy, the night assault, the brother who grows too strong; plus Jacob's rule for real events (conditions and rarity, theme tags, Syracuse first).
 - **Built / Changed / Broke:** nothing in code.
-- **Questions for Jacob:** build order (prophecy, night assault, brother)? Should a fulfilled prophecy ever add danger? Standing as words or a bar?
+- **Decided (Jacob: "You decide"):** order prophecy, night assault, brother; no danger from a fulfilled prophecy; standing as words. Next: build when Jacob says go.
 
 ## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
 **Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".
