@@ -4,6 +4,7 @@ import type { FactionId, GameState } from "../../src/core/index.ts";
 import { tipAttr } from "./help.ts";
 import { esc, who } from "../lib/text.ts";
 import { FACTION_ICON, OFFICE_ICON, icon } from "../components/icons.ts";
+import { circleBlock } from "../components/circle.ts";
 import { rulerBlock } from "../components/ruler.ts";
 
 // Switch "contestedBoard": seven seats, each with its holder, how dug in, what he did with it, and how it changes hands.
@@ -36,7 +37,7 @@ function seatsBlock(g: GameState) {
 }
 
 export function cityCol(g: GameState) {
-  if (g.board) return rulerBlock(g) + seatsTail(g, seatsBlock(g)); // switches "twoBonds", "strain", "scars": yourself first
+  if (g.board) return rulerBlock(g) + circleBlock(g) + seatsTail(g, seatsBlock(g)); // yourself first ("twoBonds", "strain", "scars"), then your circle (the city politics switches)
   const offices = OFFICES.map((o) => {
     const h = g.offices[o];
     const text = o === "citadel" && !g.citadelBuilt ? `<span class="muted">not yet built${g.building?.what === "citadel" ? " (work has begun)" : ""}</span>` : h ? (h === PLAYER ? "<b>You</b>" : who(h)) : `<span class="muted">empty</span>`;

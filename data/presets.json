@@ -320,6 +320,100 @@
       ]
     },
     {
+      "id": "cityPolitics",
+      "kind": "invention",
+      "name": "Test 5 with city politics",
+      "recommended": false,
+      "scenario": "island",
+      "tuning": "reapWhatYouSow",
+      "switches": [
+        "clues",
+        "partialBlows",
+        "storyChronicle",
+        "armiesBreak",
+        "escalation",
+        "feud",
+        "coalition",
+        "quarrels",
+        "secrets",
+        "purseDry",
+        "commission",
+        "exile",
+        "bargainDisgraces",
+        "contestedBoard",
+        "guardBattleOnly",
+        "devotedHoldsBack",
+        "carthageHolds",
+        "libyaSpared",
+        "mintHabit",
+        "petitionOffers",
+        "warFocus",
+        "townBoards",
+        "armySupply",
+        "battlePlate",
+        "carthageStays",
+        "aweNeedsMarch",
+        "test5Fixes",
+        "evenBattles",
+        "battleScenes",
+        "groundChoice",
+        "contingents",
+        "carthageReturns",
+        "fleets",
+        "friendsAbroad",
+        "crisisScenes",
+        "assemblyDebates",
+        "libyaCrossing",
+        "ties",
+        "patrons",
+        "marriageHouses",
+        "nemesisShown",
+        "circle"
+      ],
+      "summary": "The Near-war test's rules with the deeper war of test 5, started in autumn 400 BC, two years before Carthage's great war: every battle is a scene (the ground, your plan, a turning point, the roll and what comes after), armies march in named town contingents whose hearts can fail, and battles are closer to even. Twenty seasons, to the end of the decade. With the five city politics rules of 2026-12-18: your circle as a ring on the city screen, ties you can call on, patrons who expect payment, houses that follow a man and pass by marriage, and the men who survive you Marked with what they remember.",
+      "verdictSeason": 20,
+      "checkIns": [
+        7,
+        14
+      ],
+      "opening": {
+        "season": 20,
+        "citadel": true,
+        "walls": true,
+        "silver": 8,
+        "grain": 8,
+        "clock": 5,
+        "guard": 4,
+        "cities": {
+          "catana": {
+            "side": "syracuse"
+          },
+          "leontini": {
+            "side": "syracuse"
+          },
+          "aetna": {
+            "side": "syracuse"
+          },
+          "messana": {
+            "side": "free",
+            "lean": 1
+          }
+        },
+        "text": "Five years after the peace with Carthage, you hold the citadel on the Island, and the new wall runs along Epipolae. Aetna, Catana and Leontini are yours. Messana's people would rather be your friends than your enemies. Carthage is rebuilding, and its anger at you grows each year; if war came, every town that pays it tribute might come over to you.",
+        "why": "the game opens two years before the war of 398 (Diodorus 14.14 to 14.18, 14.40)",
+        "kind": "history",
+        "source": "Diodorus 14.14.2, 14.15.3-4, 14.18.3, 14.40.4-5",
+        "card": "docs/research/opening-398.md"
+      },
+      "watch": [
+        "Did you know who was in your circle, and why, without opening the Court?",
+        "Did a tie, a debt or a house ever change what you did?",
+        "Did a Marked man coming back feel like the same man, with a memory?",
+        "Were there too many names, or about right?",
+        "Was any screen, word or number confusing? Note where."
+      ]
+    },
+    {
       "id": "firstIslandTest",
       "kind": "invention",
       "name": "First island test",
