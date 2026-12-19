@@ -47,6 +47,12 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Hooks handed to sibling threads:** the household mark when the city is seized (Plutarch, *Dion* 3), grudges carried by moved families, one chronicle line per fate.
 - **Broke:** nothing (docs only).
 - **Questions for Jacob:** choose a fate after the fall or before the march? Outrage by kind (Arcs) in or out? Can the 405 seizure happen in test games? Build, and in which order?
+## Early-access roadmap council (thread 61, 2026-12-19)
+**Docs only, no game change.** Jacob: "Get a council together to debate and decide on timeline. Approach like steam early access with various updates." Record: `docs/roadmap.md`.
+- **Built:** nothing in the game. **Changed:** nothing he owns; scope and phases unchanged.
+- **Proposed:** finish the island (gate), then the Godot move, then 0.1 "The Sword" (launch), 0.2 "Siege and Sea", 0.3 "The House", 0.4 "The Follower", 0.5 "Beyond the Strait", 0.6 "The Heir", 0.7 "Sellswords", 0.8 "Burn the Ships", 0.9 "The Founders", 1.0 "The Historian", then Chapters. Each update: one system, one story arc, one art pass, fixes, a playtest. Starts arrive with the system they need.
+- **Decided:** Godot move after the gate, before 0.1 (Jacob). Next playtest is test 6, not test 5 (Jacob).
+- **Questions for Jacob:** the update order; the 0.1 default switches after he plays; Steam ever; Krita trial.
 
 ## War and battles council (thread 59, 2026-12-19)
 **Report only, no game change.** Jacob: "How can we improve the war and geo politics and battles", then "Look for games to use as inspiration". Record: `docs/council/2026-12-19-war-battles.md`; card `docs/research/war-gaps-397-392.md`.
