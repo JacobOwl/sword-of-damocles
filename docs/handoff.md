@@ -2,6 +2,15 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
+**Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".
+- **Merged** (squash, each after merging the latest main into it): story proposal (#132, docs), cost of tyranny (#136), city politics (#133), conquest (#134), the new look (#135). Conflicts were in the logs (both sides kept), in `data/presets.json` and `data/switches.json` (every preset and switch kept), and in the hook lines of `actions.ts`, `state.ts`, `season.ts`, `types.ts`, `index.ts` and `ui/views/city.ts` (both kept; the city column shows Yourself first, then your circle).
+- **New preset "Test 6"** (`test6`): test 5 plus all 20 new switches (8 cost of tyranny, 5 city politics, 7 conquest). It is listed first and recommended; the second island test is no longer the recommended one (its test now checks only that it is still offered). The three single-build presets stay.
+- **Checked:** 253 tests pass, typecheck clean; 100-seed runs with no crash or broken state for the default and for each new preset. Test 6, simple bot: 0.02 tyrannies a game, 5.6 plots, 1.2 strikes, 0.69 blows landed. Not tuned.
+- **Published:** the test link (https://claude.ai/artifact/8KqQzj6x3QrXRjQKzVZNK4) now opens on Test 6.
+- **Broke / known limits:** nobody has looked at the screens with all three builds on together; the city column is now long (Yourself, circle, seats).
+- **Questions for Jacob:** after playing, were the three builds too much at once?
+
 ## The new look, step 2: the mosaic look on big pictures (thread 56, 2026-12-19)
 **Built.** Jacob: "Build it". Display only.
 - `ui/components/mosaic-gl.ts` lays the scene tondo (battles, plots, crises, debates) and the title panel as set stones: irregular tesserae, dark grout, slight differences between stones, a bevel that catches a slowly drifting lamp, and a slow push-in on scene tondos (a living tableau). Thin lines (the hair, meanders) survive because a stone splits where the picture changes under it.
