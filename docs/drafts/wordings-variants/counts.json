@@ -1,0 +1,4043 @@
+{
+ "note": "Lines a player sees, per game, in 600 games of each preset (the careful ruler, the patron and the iron hand, 200 each, seasons 1 to 30). second = the Second island test, test5 = Test 5: the deeper war. Written by group-lines.ts from count-repeats.ts.",
+ "games": {
+  "second": {
+   "games": 600,
+   "linesPerGame": 1130.7,
+   "distinctSentences": 4875,
+   "seasonsPerGame": 27.57
+  },
+  "test5": {
+   "games": 600,
+   "linesPerGame": 505.9,
+   "distinctSentences": 2974,
+   "seasonsPerGame": 29.87
+  }
+ },
+ "templates": [
+  {
+   "id": "factionPower",
+   "source": "src/core/ops.ts (power)",
+   "perGame": {
+    "second": 61.19,
+    "test5": 34.96
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "The common citizens power N (now N, Active).",
+     13.44,
+     6.66
+    ],
+    [
+     "The rich families power N (now N, Active).",
+     12.29,
+     6.63
+    ],
+    [
+     "The ruler's family power N (now N, Active).",
+     11.34,
+     6.08
+    ],
+    [
+     "The mercenary guard power N (now N, Active).",
+     9.22,
+     5.23
+    ],
+    [
+     "The mercenary guard power N (now N, Dominant).",
+     5.79,
+     5.52
+    ],
+    [
+     "The common citizens power N (now N, Dominant).",
+     3.44,
+     2.17
+    ],
+    [
+     "The rich families power N (now N, Dominant).",
+     3.54,
+     1.68
+    ],
+    [
+     "The ruler's family power N (now N, Marginal).",
+     1.06,
+     0.52
+    ]
+   ],
+   "average": 48.08
+  },
+  {
+   "id": "factionSours",
+   "source": "src/core/ops.ts (mood)",
+   "perGame": {
+    "second": 30.55,
+    "test5": 14.33
+   },
+   "gamesWithIt": {
+    "second": 599,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "The citizens sour to Angry.",
+     5.17,
+     2.88
+    ],
+    [
+     "The citizens sour to Rebellious.",
+     5.19,
+     2.15
+    ],
+    [
+     "The rich families sour to Rebellious.",
+     4.03,
+     2.72
+    ],
+    [
+     "The rich families sour to Angry.",
+     3.61,
+     1.97
+    ],
+    [
+     "The citizens sour to Uneasy.",
+     2.98,
+     1.63
+    ],
+    [
+     "The rich families sour to Uneasy.",
+     1.69,
+     0.55
+    ],
+    [
+     "The citizens sour to Content.",
+     1.46,
+     0.42
+    ],
+    [
+     "The family sour to Uneasy.",
+     1.23,
+     0.57
+    ]
+   ],
+   "average": 22.44
+  },
+  {
+   "id": "opinionFalls",
+   "source": "src/core/ops.ts (opinion)",
+   "perGame": {
+    "second": 29.48,
+    "test5": 11.86
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "[someone]'s opinion of you falls to N.",
+     29.48,
+     11.86
+    ]
+   ],
+   "average": 20.67
+  },
+  {
+   "id": "factionWarms",
+   "source": "src/core/ops.ts (mood)",
+   "perGame": {
+    "second": 27.43,
+    "test5": 11.59
+   },
+   "gamesWithIt": {
+    "second": 585,
+    "test5": 549
+   },
+   "forms": [
+    [
+     "The citizens warm to Uneasy.",
+     4.66,
+     2.15
+    ],
+    [
+     "The rich families warm to Uneasy.",
+     4.12,
+     2.23
+    ],
+    [
+     "The citizens warm to Angry.",
+     4.23,
+     1.48
+    ],
+    [
+     "The citizens warm to Content.",
+     3.37,
+     1.79
+    ],
+    [
+     "The rich families warm to Angry.",
+     2.48,
+     1.38
+    ],
+    [
+     "The rich families warm to Content.",
+     1.99,
+     0.67
+    ],
+    [
+     "The citizens warm to Loyal.",
+     1.64,
+     0.49
+    ],
+    [
+     "The guard warm to Loyal.",
+     1.58,
+     0.53
+    ]
+   ],
+   "average": 19.51
+  },
+  {
+   "id": "holdStrength",
+   "source": "src/core/board.ts (how firmly a seat is held)",
+   "perGame": {
+    "second": 23.67,
+    "test5": 12.85
+   },
+   "gamesWithIt": {
+    "second": 595,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "Your hold on the treasury: Dug in.",
+     1.81,
+     1.03
+    ],
+    [
+     "Your hold on the mint: Settled.",
+     2.17,
+     0.49
+    ],
+    [
+     "Your hold on the treasury: Settled.",
+     2.38,
+     0.22
+    ],
+    [
+     "[someone]'s hold on the fleet: Dug in.",
+     0.7,
+     1.74
+    ],
+    [
+     "[someone]'s hold on the captaincy of the guard: Dug in.",
+     1.02,
+     1
+    ],
+    [
+     "[someone]'s hold on the captaincy of the guard: Unshakeable.",
+     0.97,
+     0.99
+    ],
+    [
+     "Your hold on the citadel: Dug in.",
+     0.58,
+     1.34
+    ],
+    [
+     "Your hold on the generalship: Dug in.",
+     0.86,
+     1
+    ]
+   ],
+   "average": 18.26
+  },
+  {
+   "id": "opinionRises",
+   "source": "src/core/ops.ts (opinion)",
+   "perGame": {
+    "second": 21.96,
+    "test5": 9.01
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "[someone]'s opinion of you rises to N.",
+     21.96,
+     9.01
+    ]
+   ],
+   "average": 15.49
+  },
+  {
+   "id": "grudge",
+   "source": "src/core/ops.ts (grudge)",
+   "perGame": {
+    "second": 15.69,
+    "test5": 6.7
+   },
+   "gamesWithIt": {
+    "second": 462,
+    "test5": 389
+   },
+   "forms": [
+    [
+     "[someone] holds a grudge: you exposed his secret.",
+     1.77,
+     0.57
+    ],
+    [
+     "[someone] holds a grudge: you passed him over for the generalship.",
+     1.29,
+     0.7
+    ],
+    [
+     "[someone] holds a grudge: you refused him the generalship twice, the second time in public.",
+     1.11,
+     0.75
+    ],
+    [
+     "[someone] holds a grudge: you refused him the treasury twice, the second time in public.",
+     1.54,
+     0.24
+    ],
+    [
+     "[someone] holds a grudge: you seized his estates.",
+     0.74,
+     0.81
+    ],
+    [
+     "[someone] holds a grudge: you executed her kin [someone].",
+     0.81,
+     0.67
+    ],
+    [
+     "[someone] holds a grudge: you stripped him of the assembly.",
+     0.78,
+     0.45
+    ],
+    [
+     "[someone] holds a grudge: you refused him the mint twice, the second time in public.",
+     0.95,
+     0.05
+    ]
+   ],
+   "average": 11.2
+  },
+  {
+   "id": "petitionUnanswered",
+   "source": "src/core/actions.ts (refuse, quiet)",
+   "perGame": {
+    "second": 13.62,
+    "test5": 7.12
+   },
+   "gamesWithIt": {
+    "second": 597,
+    "test5": 590
+   },
+   "forms": [
+    [
+     "[someone]'s petition goes unanswered.",
+     13.62,
+     7.12
+    ]
+   ],
+   "average": 10.37
+  },
+  {
+   "id": "agendaStep",
+   "source": "src/core/ai.ts (agenda step)",
+   "perGame": {
+    "second": 10.49,
+    "test5": 9.69
+   },
+   "gamesWithIt": {
+    "second": 598,
+    "test5": 590
+   },
+   "forms": [
+    [
+     "The citizens complete a step of The people's assembly: Build a following.",
+     1,
+     0.98
+    ],
+    [
+     "The rich families complete a step of The cavalry come home: Petition.",
+     0.99,
+     0.97
+    ],
+    [
+     "The citizens complete a step of The people's assembly: Win a vote.",
+     0.98,
+     0.88
+    ],
+    [
+     "The rich families complete a step of The cavalry come home: Fund the exiles.",
+     0.97,
+     0.85
+    ],
+    [
+     "The guard complete a step of Citizens of [a town]: Demand.",
+     0.82,
+     0.96
+    ],
+    [
+     "The citizens complete a step of The people's assembly: Recall a general.",
+     0.95,
+     0.7
+    ],
+    [
+     "The rich families complete a step of The cavalry come home: Win a friend at court.",
+     0.93,
+     0.66
+    ],
+    [
+     "The guard complete a step of Citizens of [a town]: Demand louder.",
+     0.57,
+     0.9
+    ]
+   ],
+   "average": 10.09
+  },
+  {
+   "id": "rumorSpreads",
+   "source": "src/core/ai.ts (a rival's rumor)",
+   "perGame": {
+    "second": 12.56,
+    "test5": 6.86
+   },
+   "gamesWithIt": {
+    "second": 586,
+    "test5": 572
+   },
+   "forms": [
+    [
+     "Stories about you spread among the citizens.",
+     4.39,
+     3.07
+    ],
+    [
+     "Stories about you spread among the rich families.",
+     3.18,
+     2.54
+    ],
+    [
+     "Stories about you spread among the citizens. [someone] has not forgotten: you tried to take him and he escaped, Spring N BC.",
+     0.46,
+     0.02
+    ],
+    [
+     "Stories about you spread among the citizens. [someone] has not forgotten: you tried to take him and he escaped, Winter N/N BC.",
+     0.4,
+     0.04
+    ],
+    [
+     "Stories about you spread among the citizens. [someone] has not forgotten: you tried to take him and he escaped, Autumn N BC.",
+     0.36,
+     0.04
+    ],
+    [
+     "Stories about you spread among the rich families. [someone] has not forgotten: you executed [someone], and the feud passes to her, Spring N BC.",
+     0.18,
+     0.2
+    ],
+    [
+     "Stories about you spread among the rich families. [someone] has not forgotten: you refused his demand for the generalship, Summer N BC.",
+     0.18,
+     0.14
+    ],
+    [
+     "Stories about you spread among the citizens. [someone] has not forgotten: you tried to take him and he escaped, Summer N BC.",
+     0.28,
+     0.01
+    ]
+   ],
+   "average": 9.71
+  },
+  {
+   "id": "assemblyVote",
+   "source": "src/core/board.ts (spring vote)",
+   "perGame": {
+    "second": 14.8,
+    "test5": 2.76
+   },
+   "gamesWithIt": {
+    "second": 466,
+    "test5": 231
+   },
+   "forms": [
+    [
+     "The assembly votes on the fleet: [someone] N, You N. [someone] keeps it.",
+     1.75,
+     0.16
+    ],
+    [
+     "The assembly votes on the leadership of the assembly: [someone] N, [someone] N. [someone] keeps it.",
+     1.42,
+     0.47
+    ],
+    [
+     "The assembly votes on the generalship: You N, [someone] N. You keep it.",
+     1.55,
+     0
+    ],
+    [
+     "The assembly votes on the generalship: [someone] N, [someone] N. [someone] keeps it.",
+     1.25,
+     0.16
+    ],
+    [
+     "The assembly votes on the leadership of the assembly: [someone] N, You N. [someone] keeps it.",
+     1.21,
+     0.01
+    ],
+    [
+     "The assembly votes on the generalship: [someone] N, You N. [someone] keeps it.",
+     1.05,
+     0.13
+    ],
+    [
+     "The assembly votes on the fleet: You N, [someone] N. You keep it.",
+     1.13,
+     0.01
+    ],
+    [
+     "The assembly votes on the fleet: [someone] N, [someone] N. [someone] keeps it.",
+     0.97,
+     0.11
+    ]
+   ],
+   "average": 8.78
+  },
+  {
+   "id": "carthageAnger",
+   "source": "src/core/carthage.ts (the clock)",
+   "perGame": {
+    "second": 12.46,
+    "test5": 3.93
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "Carthage's anger rises to N of N.",
+     9.62,
+     3.27
+    ],
+    [
+     "Carthage's anger falls to N of N.",
+     2.84,
+     0.66
+    ]
+   ],
+   "average": 8.2
+  },
+  {
+   "id": "carthageBlocMood",
+   "source": "src/core/island.ts (Carthage's blocs)",
+   "perGame": {
+    "second": 11.98,
+    "test5": 4.13
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "In Carthage, the Libyan subjects sour to Angry.",
+     2.73,
+     1.2
+    ],
+    [
+     "In Carthage, the Elders warm to Loyal.",
+     2.33,
+     1.36
+    ],
+    [
+     "In Carthage, the Libyan subjects warm to Uneasy.",
+     2.21,
+     0.31
+    ],
+    [
+     "In Carthage, the Elders sour to Content.",
+     1.39,
+     0.6
+    ],
+    [
+     "In Carthage, the people of Carthage warm to Content.",
+     0.92,
+     0.15
+    ],
+    [
+     "In Carthage, the people of Carthage sour to Angry.",
+     0.43,
+     0.19
+    ],
+    [
+     "In Carthage, the people of Carthage warm to Uneasy.",
+     0.4,
+     0.1
+    ],
+    [
+     "In Carthage, the Hundred sour to Uneasy.",
+     0.35,
+     0.14
+    ]
+   ],
+   "average": 8.06
+  },
+  {
+   "id": "gathersFollowing",
+   "source": "src/core/ai.ts (build a following)",
+   "perGame": {
+    "second": 10.19,
+    "test5": 3.42
+   },
+   "gamesWithIt": {
+    "second": 579,
+    "test5": 569
+   },
+   "forms": [
+    [
+     "[someone] gathers a following.",
+     10.19,
+     3.42
+    ]
+   ],
+   "average": 6.81
+  },
+  {
+   "id": "assemblyVote_keeps",
+   "part": "assemblyVote",
+   "source": "src/core/board.ts",
+   "perGame": {
+    "second": 11.26,
+    "test5": 2.01
+   },
+   "gamesWithIt": {
+    "second": 466,
+    "test5": 231
+   },
+   "forms": [
+    [
+     "The assembly votes on the fleet: [someone] N, You N. [someone] keeps it.",
+     1.75,
+     0.16
+    ],
+    [
+     "The assembly votes on the leadership of the assembly: [someone] N, [someone] N. [someone] keeps it.",
+     1.42,
+     0.47
+    ],
+    [
+     "The assembly votes on the generalship: You N, [someone] N. You keep it.",
+     1.55,
+     0
+    ],
+    [
+     "The assembly votes on the generalship: [someone] N, [someone] N. [someone] keeps it.",
+     1.25,
+     0.16
+    ],
+    [
+     "The assembly votes on the leadership of the assembly: [someone] N, You N. [someone] keeps it.",
+     1.21,
+     0.01
+    ],
+    [
+     "The assembly votes on the generalship: [someone] N, You N. [someone] keeps it.",
+     1.05,
+     0.13
+    ],
+    [
+     "The assembly votes on the fleet: You N, [someone] N. You keep it.",
+     1.13,
+     0.01
+    ],
+    [
+     "The assembly votes on the fleet: [someone] N, [someone] N. [someone] keeps it.",
+     0.97,
+     0.11
+    ]
+   ],
+   "average": 6.64
+  },
+  {
+   "id": "factionBand",
+   "source": "src/core/season.ts (power band)",
+   "perGame": {
+    "second": 8.26,
+    "test5": 4.76
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 589
+   },
+   "forms": [
+    [
+     "The mercenary guard become Dominant (power N).",
+     1.28,
+     1.12
+    ],
+    [
+     "The mercenary guard are a force again (power N).",
+     1.24,
+     0.91
+    ],
+    [
+     "The common citizens become Dominant (power N).",
+     1.08,
+     0.64
+    ],
+    [
+     "The common citizens are a force again (power N).",
+     1.16,
+     0.51
+    ],
+    [
+     "The rich families become Dominant (power N).",
+     0.99,
+     0.54
+    ],
+    [
+     "The rich families are a force again (power N).",
+     1.08,
+     0.36
+    ],
+    [
+     "The ruler's family are a force again (power N).",
+     0.54,
+     0.25
+    ],
+    [
+     "The ruler's family fall to the margins (power N).",
+     0.38,
+     0.18
+    ]
+   ],
+   "average": 6.51
+  },
+  {
+   "id": "carthageAnger_up",
+   "part": "carthageAnger",
+   "source": "src/core/carthage.ts",
+   "perGame": {
+    "second": 9.62,
+    "test5": 3.27
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "Carthage's anger rises to N of N.",
+     9.62,
+     3.27
+    ]
+   ],
+   "average": 6.44
+  },
+  {
+   "id": "householdDeath",
+   "source": "src/core/census.ts (household death)",
+   "perGame": {
+    "second": 8.79,
+    "test5": 3.96
+   },
+   "gamesWithIt": {
+    "second": 597,
+    "test5": 591
+   },
+   "forms": [
+    [
+     "[someone] died, aged N.",
+     8.79,
+     3.96
+    ]
+   ],
+   "average": 6.38
+  },
+  {
+   "id": "petitionsForOffice",
+   "source": "src/core/ai.ts (request an office)",
+   "perGame": {
+    "second": 8.8,
+    "test5": 2.76
+   },
+   "gamesWithIt": {
+    "second": 563,
+    "test5": 558
+   },
+   "forms": [
+    [
+     "[someone] petitions you for the generalship.",
+     2.14,
+     1.57
+    ],
+    [
+     "[someone] petitions you for the mint.",
+     2.08,
+     0.21
+    ],
+    [
+     "[someone] petitions you for the treasury.",
+     1.96,
+     0.32
+    ],
+    [
+     "[someone] petitions you for the fleet.",
+     1.21,
+     0.22
+    ],
+    [
+     "[someone] petitions you for the assembly.",
+     1.01,
+     0.2
+    ],
+    [
+     "[someone] petitions you for the citadel.",
+     0.4,
+     0.24
+    ]
+   ],
+   "average": 5.78
+  },
+  {
+   "id": "carthageTrade",
+   "source": "data/carthage.json + src/core/carthage.ts (goal step; data/wordings.json adds a sentence)",
+   "perGame": {
+    "second": 7.42,
+    "test5": 2.7
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "Carthage's ships trade along the coasts. (N silver to Carthage's treasury.)",
+     7.42,
+     2.7
+    ]
+   ],
+   "average": 5.06
+  },
+  {
+   "id": "speaksForYou",
+   "source": "src/core/actions.ts (petition for support)",
+   "perGame": {
+    "second": 7.23,
+    "test5": 2.71
+   },
+   "gamesWithIt": {
+    "second": 395,
+    "test5": 365
+   },
+   "forms": [
+    [
+     "[someone] speaks for you among the rich families.",
+     4.44,
+     1.78
+    ],
+    [
+     "[someone] speaks for you among the citizens.",
+     2,
+     0.81
+    ],
+    [
+     "[someone] speaks for you among the family.",
+     0.69,
+     0.04
+    ],
+    [
+     "[someone] speaks for you among the guard.",
+     0.1,
+     0.08
+    ]
+   ],
+   "average": 4.97
+  },
+  {
+   "id": "youHoldSeat",
+   "source": "src/core/board.ts (seat changes hands)",
+   "perGame": {
+    "second": 7.05,
+    "test5": 2.56
+   },
+   "gamesWithIt": {
+    "second": 572,
+    "test5": 426
+   },
+   "forms": [
+    [
+     "You hold the assembly.",
+     1.98,
+     0.85
+    ],
+    [
+     "You hold the generalship.",
+     1.71,
+     0.45
+    ],
+    [
+     "You hold the mint.",
+     1.2,
+     0.72
+    ],
+    [
+     "You hold the fleet.",
+     1.23,
+     0.47
+    ],
+    [
+     "You hold the treasury.",
+     0.36,
+     0.06
+    ],
+    [
+     "You hold the citadel.",
+     0.41,
+     0
+    ],
+    [
+     "You command the guard.",
+     0.16,
+     0.01
+    ]
+   ],
+   "average": 4.81
+  },
+  {
+   "id": "warnMoney",
+   "source": "data/warnings.json (a plot at Whispers, money)",
+   "perGame": {
+    "second": 5,
+    "test5": 3.95
+   },
+   "gamesWithIt": {
+    "second": 563,
+    "test5": 533
+   },
+   "forms": [
+    [
+     "Whispers: Money is moving to men who have no reason to love you.",
+     2.54,
+     1.99
+    ],
+    [
+     "Whispers: Someone is paying the debts of men who hate you.",
+     2.46,
+     1.96
+    ]
+   ],
+   "average": 4.47
+  },
+  {
+   "id": "lawProposed",
+   "source": "src/core/actions.ts (propose a law)",
+   "perGame": {
+    "second": 5.17,
+    "test5": 3.78
+   },
+   "gamesWithIt": {
+    "second": 538,
+    "test5": 510
+   },
+   "forms": [
+    [
+     "You put a levy on the rich families to the assembly. For: the citizens, the guard, the family. Against: the rich families.",
+     1.29,
+     0.66
+    ],
+    [
+     "You put a steady tax on the people to the assembly. For: the guard, the family. Against: the citizens, the rich families.",
+     0.94,
+     0.94
+    ],
+    [
+     "You put harbour dues on merchants to the assembly. For: the guard, the family. Against: the rich families.",
+     0.73,
+     0.55
+    ],
+    [
+     "You put a levy on the rich families to the assembly. For: the citizens, the guard. Against: the rich families, the family.",
+     0.6,
+     0.07
+    ],
+    [
+     "You put a levy on the rich families to the assembly. For: the citizens, the family. Against: the rich families.",
+     0.24,
+     0.33
+    ],
+    [
+     "You put a steady tax on the people to the assembly. For: the guard, the family. Against: the citizens.",
+     0.27,
+     0.26
+    ],
+    [
+     "You put harbour dues on merchants to the assembly. For: the citizens, the guard, the family. Against: the rich families.",
+     0.14,
+     0.27
+    ],
+    [
+     "You put a levy on the rich families to the assembly. For: the citizens, the guard. Against: the rich families.",
+     0.23,
+     0.09
+    ]
+   ],
+   "average": 4.47
+  },
+  {
+   "id": "armyLoses",
+   "source": "src/core/island.ts / war.ts (army losses)",
+   "perGame": {
+    "second": 7.36,
+    "test5": 1.45
+   },
+   "gamesWithIt": {
+    "second": 544,
+    "test5": 271
+   },
+   "forms": [
+    [
+     "[someone]'s army loses about N men (now about N men).",
+     6.13,
+     1.34
+    ],
+    [
+     "Your army loses about N men (now about N men).",
+     1.23,
+     0.11
+    ]
+   ],
+   "average": 4.41
+  },
+  {
+   "id": "holdsSeat",
+   "source": "src/core/board.ts (seat changes hands)",
+   "perGame": {
+    "second": 6.83,
+    "test5": 1.85
+   },
+   "gamesWithIt": {
+    "second": 575,
+    "test5": 420
+   },
+   "forms": [
+    [
+     "[someone] holds the generalship.",
+     2.62,
+     0.96
+    ],
+    [
+     "[someone] holds the assembly.",
+     1.92,
+     0.47
+    ],
+    [
+     "[someone] holds the fleet.",
+     1.09,
+     0.16
+    ],
+    [
+     "[someone] holds the mint.",
+     0.63,
+     0.08
+    ],
+    [
+     "[someone] holds the treasury.",
+     0.43,
+     0.12
+    ],
+    [
+     "[someone] holds the citadel.",
+     0.14,
+     0.06
+    ]
+   ],
+   "average": 4.34
+  },
+  {
+   "id": "watchersFollow",
+   "source": "src/core/actions.ts (watch a person)",
+   "perGame": {
+    "second": 6.87,
+    "test5": 1.54
+   },
+   "gamesWithIt": {
+    "second": 590,
+    "test5": 474
+   },
+   "forms": [
+    [
+     "Your watchers follow [someone].",
+     6.87,
+     1.54
+    ]
+   ],
+   "average": 4.21
+  },
+  {
+   "id": "carthageBlocMood_up",
+   "part": "carthageBlocMood",
+   "source": "src/core/island.ts",
+   "perGame": {
+    "second": 6.43,
+    "test5": 1.96
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "In Carthage, the Elders warm to Loyal.",
+     2.33,
+     1.36
+    ],
+    [
+     "In Carthage, the Libyan subjects warm to Uneasy.",
+     2.21,
+     0.31
+    ],
+    [
+     "In Carthage, the people of Carthage warm to Content.",
+     0.92,
+     0.15
+    ],
+    [
+     "In Carthage, the people of Carthage warm to Uneasy.",
+     0.4,
+     0.1
+    ],
+    [
+     "In Carthage, the people of Carthage warm to Loyal.",
+     0.39,
+     0.03
+    ],
+    [
+     "In Carthage, the Libyan subjects warm to Angry.",
+     0.12,
+     0
+    ],
+    [
+     "In Carthage, the Hundred warm to Uneasy.",
+     0.04,
+     0
+    ],
+    [
+     "In Carthage, the Elders warm to Content.",
+     0.01,
+     0.01
+    ]
+   ],
+   "average": 4.2
+  },
+  {
+   "id": "leavesWithoutWord",
+   "source": "src/core/actions.ts (refused once)",
+   "perGame": {
+    "second": 6.34,
+    "test5": 2.03
+   },
+   "gamesWithIt": {
+    "second": 505,
+    "test5": 457
+   },
+   "forms": [
+    [
+     "[someone] leaves without a word. He will be back for the generalship.",
+     1.57,
+     1.15
+    ],
+    [
+     "[someone] leaves without a word. He will be back for the mint.",
+     1.42,
+     0.16
+    ],
+    [
+     "[someone] leaves without a word. He will be back for the treasury.",
+     1.4,
+     0.12
+    ],
+    [
+     "[someone] leaves without a word. He will be back for the fleet.",
+     0.76,
+     0.19
+    ],
+    [
+     "[someone] leaves without a word. He will be back for the assembly.",
+     0.58,
+     0.14
+    ],
+    [
+     "[someone] leaves without a word. He will be back for the citadel.",
+     0.38,
+     0.22
+    ],
+    [
+     "[someone] leaves without a word. He will be back for silver.",
+     0.16,
+     0
+    ],
+    [
+     "[someone] leaves without a word. She will be back for the treasury.",
+     0.06,
+     0.05
+    ]
+   ],
+   "average": 4.18
+  },
+  {
+   "id": "thinkNoWorse",
+   "source": "src/core/ops.ts (mood floor)",
+   "perGame": {
+    "second": 5.76,
+    "test5": 2.52
+   },
+   "gamesWithIt": {
+    "second": 573,
+    "test5": 560
+   },
+   "forms": [
+    [
+     "The rich families can think no worse of you. Rebellious, they put their weight behind any plot against you.",
+     2.86,
+     1.76
+    ],
+    [
+     "The citizens can think no worse of you. Rebellious, they put their weight behind any plot against you.",
+     2.23,
+     0.7
+    ],
+    [
+     "The family can think no worse of you. Rebellious, they put their weight behind any plot against you.",
+     0.62,
+     0.06
+    ],
+    [
+     "The guard can think no worse of you. Rebellious, they put their weight behind any plot against you.",
+     0.05,
+     0
+    ]
+   ],
+   "average": 4.14
+  },
+  {
+   "id": "heldUnderGuard",
+   "source": "src/core/ops.ts (status)",
+   "perGame": {
+    "second": 6.03,
+    "test5": 2.21
+   },
+   "gamesWithIt": {
+    "second": 590,
+    "test5": 384
+   },
+   "forms": [
+    [
+     "[someone] is held under guard.",
+     6.03,
+     2.21
+    ]
+   ],
+   "average": 4.12
+  },
+  {
+   "id": "carthageYards",
+   "source": "data/carthage.json + src/core/carthage.ts",
+   "perGame": {
+    "second": 4.07,
+    "test5": 3.82
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "Carthage's yards build warships and transports. (Carthage's fleet is now N.)",
+     4.07,
+     3.82
+    ]
+   ],
+   "average": 3.95
+  },
+  {
+   "id": "tributeReaches",
+   "source": "src/core/island.ts (yearly tribute)",
+   "perGame": {
+    "second": 5.9,
+    "test5": 1.97
+   },
+   "gamesWithIt": {
+    "second": 599,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "The tribute of N Sicilian towns reaches Carthage.",
+     5.5,
+     1.96
+    ],
+    [
+     "The tribute of N Sicilian town reaches Carthage.",
+     0.4,
+     0.01
+    ]
+   ],
+   "average": 3.94
+  },
+  {
+   "id": "guardsTake",
+   "source": "src/core/actions.ts (imprison)",
+   "perGame": {
+    "second": 5.55,
+    "test5": 2.17
+   },
+   "gamesWithIt": {
+    "second": 586,
+    "test5": 384
+   },
+   "forms": [
+    [
+     "Your guards take [someone].",
+     5.55,
+     2.17
+    ]
+   ],
+   "average": 3.86
+  },
+  {
+   "id": "carthageBlocMood_down",
+   "part": "carthageBlocMood",
+   "source": "src/core/island.ts",
+   "perGame": {
+    "second": 5.55,
+    "test5": 2.17
+   },
+   "gamesWithIt": {
+    "second": 560,
+    "test5": 537
+   },
+   "forms": [
+    [
+     "In Carthage, the Libyan subjects sour to Angry.",
+     2.73,
+     1.2
+    ],
+    [
+     "In Carthage, the Elders sour to Content.",
+     1.39,
+     0.6
+    ],
+    [
+     "In Carthage, the people of Carthage sour to Angry.",
+     0.43,
+     0.19
+    ],
+    [
+     "In Carthage, the Hundred sour to Uneasy.",
+     0.35,
+     0.14
+    ],
+    [
+     "In Carthage, the people of Carthage sour to Uneasy.",
+     0.34,
+     0
+    ],
+    [
+     "In Carthage, the Libyan subjects sour to Rebellious.",
+     0.14,
+     0.03
+    ],
+    [
+     "In Carthage, the people of Carthage sour to Content.",
+     0.1,
+     0
+    ],
+    [
+     "In Carthage, the Hundred sour to Angry.",
+     0.05,
+     0
+    ]
+   ],
+   "average": 3.86
+  },
+  {
+   "id": "lawPasses",
+   "source": "src/core/actions.ts (law passes; data/wordings.json adds a sentence)",
+   "perGame": {
+    "second": 4.48,
+    "test5": 3.12
+   },
+   "gamesWithIt": {
+    "second": 595,
+    "test5": 577
+   },
+   "forms": [
+    [
+     "The assembly passes a levy on the rich families.",
+     2.49,
+     1.2
+    ],
+    [
+     "The assembly passes a steady tax on the people.",
+     0.99,
+     0.96
+    ],
+    [
+     "The assembly passes harbour dues on merchants.",
+     0.97,
+     0.96
+    ],
+    [
+     "The assembly passes public grain for the poor.",
+     0.03,
+     0
+    ]
+   ],
+   "average": 3.8
+  },
+  {
+   "id": "carthageHires",
+   "source": "data/carthage.json + src/core/carthage.ts",
+   "perGame": {
+    "second": 5.14,
+    "test5": 2.08
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 562
+   },
+   "forms": [
+    [
+     "Carthage sends men with silver to hire soldiers abroad. (about N men hired.)",
+     5.14,
+     1.71
+    ],
+    [
+     "Carthage sends men with silver to hire soldiers abroad. (about N men hired, more than ever: the council is united against you.)",
+     0,
+     0.37
+    ]
+   ],
+   "average": 3.61
+  },
+  {
+   "id": "grainShips",
+   "source": "src/core/actions.ts (buy grain abroad)",
+   "perGame": {
+    "second": 5.12,
+    "test5": 1.87
+   },
+   "gamesWithIt": {
+    "second": 571,
+    "test5": 522
+   },
+   "forms": [
+    [
+     "Grain ships come in from abroad.",
+     5.12,
+     1.87
+    ]
+   ],
+   "average": 3.5
+  },
+  {
+   "id": "carthageHolds",
+   "source": "src/core/carthage.ts",
+   "perGame": {
+    "second": 4.22,
+    "test5": 2.35
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 553
+   },
+   "forms": [
+    [
+     "Carthage sends men to hold [a town].",
+     4.22,
+     2.35
+    ]
+   ],
+   "average": 3.29
+  },
+  {
+   "id": "guardCitizenship",
+   "source": "src/core/ai.ts (agenda guardCitizens)",
+   "perGame": {
+    "second": 2.67,
+    "test5": 3.88
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "[someone] demands citizenship for the guard.",
+     2.67,
+     3.88
+    ]
+   ],
+   "average": 3.28
+  },
+  {
+   "id": "carthageGoal",
+   "source": "src/core/carthage.ts (goal)",
+   "perGame": {
+    "second": 3.82,
+    "test5": 2.62
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 553
+   },
+   "forms": [
+    [
+     "Carthage's council turns to a new goal: Guard the tribute. Carthage holds what the peace gave it.",
+     1.08,
+     0.92
+    ],
+    [
+     "Carthage's council turns to a new goal: War on the tyrant. Carthage means to break [a town].",
+     1.03,
+     0.9
+    ],
+    [
+     "Carthage's council turns to a new goal: Rebuild. Carthage mends its losses and trades.",
+     1.07,
+     0.77
+    ],
+    [
+     "Carthage's council turns to a new goal: Peace at a price. Carthage wants out of the war.",
+     0.5,
+     0
+    ],
+    [
+     "Carthage's council turns to a new goal: Quiet Libya. Carthage's own land is in revolt.",
+     0.14,
+     0.02
+    ],
+    [
+     "Carthage's council turns to a new goal: Recover. Carthage mends what it lost, courts the Sicilian towns, takes in the men you drove out, and makes ready to come back.",
+     0,
+     0.01
+    ]
+   ],
+   "average": 3.22
+  },
+  {
+   "id": "willNotAskAgain",
+   "source": "src/core/actions.ts (a refused demand)",
+   "perGame": {
+    "second": 5.02,
+    "test5": 1.31
+   },
+   "gamesWithIt": {
+    "second": 464,
+    "test5": 391
+   },
+   "forms": [
+    [
+     "[someone] will not ask you for the generalship again.",
+     1.12,
+     0.76
+    ],
+    [
+     "[someone] will not ask you for the treasury again.",
+     1.56,
+     0.24
+    ],
+    [
+     "[someone] will not ask you for the mint again.",
+     1,
+     0.05
+    ],
+    [
+     "[someone] will not ask you for the fleet again.",
+     0.58,
+     0.07
+    ],
+    [
+     "[someone] will not ask you for the citadel again.",
+     0.33,
+     0.14
+    ],
+    [
+     "[someone] will not ask you for the assembly again.",
+     0.41,
+     0.05
+    ],
+    [
+     "[someone] will not ask you for silver again.",
+     0.02,
+     0
+    ]
+   ],
+   "average": 3.17
+  },
+  {
+   "id": "factionBand_again",
+   "part": "factionBand",
+   "source": "src/core/season.ts",
+   "perGame": {
+    "second": 4.02,
+    "test5": 2.03
+   },
+   "gamesWithIt": {
+    "second": 580,
+    "test5": 494
+   },
+   "forms": [
+    [
+     "The mercenary guard are a force again (power N).",
+     1.24,
+     0.91
+    ],
+    [
+     "The common citizens are a force again (power N).",
+     1.16,
+     0.51
+    ],
+    [
+     "The rich families are a force again (power N).",
+     1.08,
+     0.36
+    ],
+    [
+     "The ruler's family are a force again (power N).",
+     0.54,
+     0.25
+    ]
+   ],
+   "average": 3.02
+  },
+  {
+   "id": "loanAsk",
+   "source": "data/board.json (a favour of the treasury)",
+   "perGame": {
+    "second": 4.8,
+    "test5": 1.2
+   },
+   "gamesWithIt": {
+    "second": 570,
+    "test5": 428
+   },
+   "forms": [
+    [
+     "[someone] asks a loan from the treasury, at no interest, between friends.",
+     4.8,
+     1.2
+    ]
+   ],
+   "average": 3
+  },
+  {
+   "id": "factionBand_dominant",
+   "part": "factionBand",
+   "source": "src/core/season.ts",
+   "perGame": {
+    "second": 3.56,
+    "test5": 2.43
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 589
+   },
+   "forms": [
+    [
+     "The mercenary guard become Dominant (power N).",
+     1.28,
+     1.12
+    ],
+    [
+     "The common citizens become Dominant (power N).",
+     1.08,
+     0.64
+    ],
+    [
+     "The rich families become Dominant (power N).",
+     0.99,
+     0.54
+    ],
+    [
+     "The ruler's family become Dominant (power N).",
+     0.21,
+     0.13
+    ]
+   ],
+   "average": 3
+  },
+  {
+   "id": "waitsInWings",
+   "source": "src/core/ops.ts (too many rivals)",
+   "perGame": {
+    "second": 4.46,
+    "test5": 1.4
+   },
+   "gamesWithIt": {
+    "second": 493,
+    "test5": 250
+   },
+   "forms": [
+    [
+     "[someone] would be your rival, and waits in the wings.",
+     4.46,
+     1.4
+    ]
+   ],
+   "average": 2.93
+  },
+  {
+   "id": "armyMarches",
+   "source": "src/core/island.ts (march)",
+   "perGame": {
+    "second": 4.62,
+    "test5": 1.18
+   },
+   "gamesWithIt": {
+    "second": 534,
+    "test5": 329
+   },
+   "forms": [
+    [
+     "[someone]'s army marches from [a town] to [a town] (N days).",
+     2.4,
+     0.46
+    ],
+    [
+     "Your army marches from [a town] to [a town] (N days).",
+     1.79,
+     0.17
+    ],
+    [
+     "[someone]'s army marches from [a town] to [a town] (N days, on the way to [a town]).",
+     0.39,
+     0.55
+    ],
+    [
+     "Your army marches from [a town] to [a town] (N days, on the way to [a town]).",
+     0.04,
+     0
+    ]
+   ],
+   "average": 2.9
+  },
+  {
+   "id": "becomesRival",
+   "source": "src/core/ops.ts (makeRival)",
+   "perGame": {
+    "second": 3.85,
+    "test5": 1.9
+   },
+   "gamesWithIt": {
+    "second": 594,
+    "test5": 566
+   },
+   "forms": [
+    [
+     "[someone] becomes your rival (Humiliated).",
+     2.99,
+     1.39
+    ],
+    [
+     "[someone] becomes your rival (Bereaved).",
+     0.68,
+     0.43
+    ],
+    [
+     "[someone] becomes your rival (Hunted).",
+     0.18,
+     0.08
+    ]
+   ],
+   "average": 2.88
+  },
+  {
+   "id": "holdBack",
+   "source": "src/core/ai.ts (content faction stalls)",
+   "perGame": {
+    "second": 2.92,
+    "test5": 2.75
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "The family hold back from Name the heir while they are Content.",
+     1.34,
+     1.08
+    ],
+    [
+     "The citizens hold back from The people's assembly while they are Content.",
+     0.61,
+     0.59
+    ],
+    [
+     "The guard hold back from Choose the next ruler while they are Content.",
+     0.28,
+     0.61
+    ],
+    [
+     "The rich families hold back from The cavalry come home while they are Content.",
+     0.51,
+     0.25
+    ],
+    [
+     "The guard hold back from Choose the next ruler while they are Loyal.",
+     0.1,
+     0.14
+    ],
+    [
+     "The citizens hold back from The people's assembly while they are Loyal.",
+     0.06,
+     0.08
+    ],
+    [
+     "The family hold back from Name the heir while they are Loyal.",
+     0.01,
+     0
+    ],
+    [
+     "The rich families hold back from The cavalry come home while they are Loyal.",
+     0.01,
+     0
+    ]
+   ],
+   "average": 2.84
+  },
+  {
+   "id": "townLean",
+   "source": "src/core/island.ts (town lean)",
+   "perGame": {
+    "second": 4,
+    "test5": 1.67
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 599
+   },
+   "forms": [
+    [
+     "[a town] warms to you (lean N).",
+     2.67,
+     1.17
+    ],
+    [
+     "[a town] cools toward you (lean N).",
+     1.33,
+     0.5
+    ]
+   ],
+   "average": 2.84
+  },
+  {
+   "id": "isDead",
+   "source": "src/core/ops.ts (status)",
+   "perGame": {
+    "second": 3.87,
+    "test5": 1.76
+   },
+   "gamesWithIt": {
+    "second": 355,
+    "test5": 250
+   },
+   "forms": [
+    [
+     "[someone] is dead.",
+     3.87,
+     1.76
+    ]
+   ],
+   "average": 2.82
+  },
+  {
+   "id": "followingGrows",
+   "source": "src/core/board.ts (a seat's gain)",
+   "perGame": {
+    "second": 3.6,
+    "test5": 2
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 600
+   },
+   "forms": [
+    [
+     "[someone] strikes coin for you each Autumn (N silver). His following grows.",
+     2.02,
+     1.36
+    ],
+    [
+     "[someone] turns the soldiers into his own men. His following grows.",
+     1.23,
+     0.54
+    ],
+    [
+     "[someone] musters the levy under his own name. His following grows.",
+     0.35,
+     0.1
+    ]
+   ],
+   "average": 2.8
+  },
+  {
+   "id": "outOfPlot",
+   "source": "src/core/ops.ts (leave a plot)",
+   "perGame": {
+    "second": 4.18,
+    "test5": 1.41
+   },
+   "gamesWithIt": {
+    "second": 591,
+    "test5": 388
+   },
+   "forms": [
+    [
+     "[someone] is out of a plot.",
+     4.18,
+     1.41
+    ]
+   ],
+   "average": 2.8
+  },
+  {
+   "id": "factionComesBefore",
+   "source": "data/board.json (faction demand)",
+   "perGame": {
+    "second": 3.47,
+    "test5": 1.99
+   },
+   "gamesWithIt": {
+    "second": 574,
+    "test5": 590
+   },
+   "forms": [
+    [
+     "[someone] comes before you for the rich families. They are done with complaining: they want silver for their own, now, or they will look for another master.",
+     1.54,
+     1.06
+    ],
+    [
+     "[someone] comes before you for the citizens. They are done with complaining: they want silver for their own, now, or they will look for another master.",
+     1.39,
+     0.81
+    ],
+    [
+     "[someone] comes before you for the family. They are done with complaining: they want silver for their own, now, or they will look for another master.",
+     0.47,
+     0.12
+    ],
+    [
+     "[someone] comes before you for the guard. They are done with complaining: they want silver for their own, now, or they will look for another master.",
+     0.07,
+     0
+    ]
+   ],
+   "average": 2.73
+  },
+  {
+   "id": "rumorSetsAgainst",
+   "source": "src/core/actions.ts (plant a rumor)",
+   "perGame": {
+    "second": 4.69,
+    "test5": 0.72
+   },
+   "gamesWithIt": {
+    "second": 378,
+    "test5": 243
+   },
+   "forms": [
+    [
+     "A story goes round that sets [someone] and [someone] against each other.",
+     4.69,
+     0.72
+    ]
+   ],
+   "average": 2.71
+  },
+  {
+   "id": "letsGoGrudge",
+   "part": "rewrite",
+   "source": "src/core/ops.ts",
+   "perGame": {
+    "second": 4.1,
+    "test5": 1.28
+   },
+   "gamesWithIt": {
+    "second": 274,
+    "test5": 245
+   },
+   "forms": [
+    [
+     "[someone] lets go of a grudge (you had his brother [someone] put to death, N/N).",
+     0.46,
+     0.41
+    ],
+    [
+     "[someone] lets go of a grudge (you passed him over for the generalship).",
+     0.56,
+     0.25
+    ],
+    [
+     "[someone] lets go of a grudge (you refused him the generalship twice, the second time in public).",
+     0.43,
+     0.25
+    ],
+    [
+     "[someone] lets go of a grudge (you refused him the treasury twice, the second time in public).",
+     0.54,
+     0.05
+    ],
+    [
+     "[someone] lets go of a grudge (you exposed his secret).",
+     0.45,
+     0.05
+    ],
+    [
+     "[someone] lets go of a grudge (you fined him for the coin).",
+     0.23,
+     0.1
+    ],
+    [
+     "[someone] lets go of a grudge (you blamed his house for the fire).",
+     0.2,
+     0.08
+    ],
+    [
+     "[someone] lets go of a grudge (you burned the gate of Achradina and shot down his men in the market-place, N).",
+     0.15,
+     0.04
+    ]
+   ],
+   "average": 2.69
+  },
+  {
+   "id": "inNoPlot",
+   "source": "src/core/actions.ts (watch: clean)",
+   "perGame": {
+    "second": 4.46,
+    "test5": 0.89
+   },
+   "gamesWithIt": {
+    "second": 340,
+    "test5": 258
+   },
+   "forms": [
+    [
+     "[someone] is in no plot. No grudges.",
+     2.24,
+     0.7
+    ],
+    [
+     "[someone] is in no plot. Grudges: you passed him over for the generalship.",
+     0.16,
+     0.05
+    ],
+    [
+     "[someone] is in no plot. Grudges: you swore before the assembly to strip him of his offices.",
+     0.13,
+     0.02
+    ],
+    [
+     "[someone] is in no plot. Grudges: you swore before the assembly to strip him of his offices; you stripped him of the generalship.",
+     0.09,
+     0.01
+    ],
+    [
+     "[someone] is in no plot. Grudges: you executed her kin [someone].",
+     0.09,
+     0.01
+    ],
+    [
+     "[someone] is in no plot. Grudges: you executed his kin [someone].",
+     0.07,
+     0.02
+    ],
+    [
+     "[someone] is in no plot. Grudges: you exposed his secret.",
+     0.08,
+     0.01
+    ],
+    [
+     "[someone] is in no plot. Grudges: you passed him over for the generalship; you exposed his secret.",
+     0.07,
+     0.01
+    ]
+   ],
+   "average": 2.68
+  },
+  {
+   "id": "standingSuffers",
+   "source": "src/core/actions.ts (your rumor)",
+   "perGame": {
+    "second": 4.59,
+    "test5": 0.72
+   },
+   "gamesWithIt": {
+    "second": 377,
+    "test5": 243
+   },
+   "forms": [
+    [
+     "[someone]'s standing suffers.",
+     4.59,
+     0.72
+    ]
+   ],
+   "average": 2.66
+  },
+  {
+   "id": "execute",
+   "source": "src/core/actions.ts (execute)",
+   "perGame": {
+    "second": 3.38,
+    "test5": 1.63
+   },
+   "gamesWithIt": {
+    "second": 200,
+    "test5": 199
+   },
+   "forms": [
+    [
+     "You have [someone] put to death.",
+     3.38,
+     1.63
+    ]
+   ],
+   "average": 2.51
+  },
+  {
+   "id": "pardon",
+   "source": "src/core/actions.ts (pardon)",
+   "perGame": {
+    "second": 3.78,
+    "test5": 1.21
+   },
+   "gamesWithIt": {
+    "second": 373,
+    "test5": 319
+   },
+   "forms": [
+    [
+     "You pardon [someone].",
+     3.78,
+     1.21
+    ]
+   ],
+   "average": 2.5
+  },
+  {
+   "id": "assemblyVote_wins",
+   "part": "assemblyVote",
+   "source": "src/core/board.ts",
+   "perGame": {
+    "second": 3.54,
+    "test5": 0.75
+   },
+   "gamesWithIt": {
+    "second": 410,
+    "test5": 122
+   },
+   "forms": [
+    [
+     "The assembly votes on the leadership of the assembly: You N, [someone] N. [someone] wins it.",
+     0.97,
+     0
+    ],
+    [
+     "The assembly votes on the generalship: You N, [someone] N. [someone] wins it.",
+     0.84,
+     0
+    ],
+    [
+     "The assembly votes on the leadership of the assembly: [someone] N, [someone] N. [someone] wins it.",
+     0.32,
+     0.16
+    ],
+    [
+     "The assembly votes on the fleet: [someone] N, [someone] N. [someone] wins it.",
+     0.29,
+     0.08
+    ],
+    [
+     "The assembly votes on the generalship: [someone] N, [someone] N. [someone] wins it.",
+     0.2,
+     0.08
+    ],
+    [
+     "The assembly votes on the fleet: You N, [someone] N. [someone] wins it.",
+     0.26,
+     0.01
+    ],
+    [
+     "The assembly votes on the fleet: [someone] N, You N. You win it.",
+     0.2,
+     0.02
+    ],
+    [
+     "The assembly votes on the leadership of the assembly. [someone] wins it.",
+     0,
+     0.22
+    ]
+   ],
+   "average": 2.15
+  },
+  {
+   "id": "rankChange",
+   "source": "src/core/ops.ts (rival rank)",
+   "perGame": {
+    "second": 2.99,
+    "test5": 1.29
+   },
+   "gamesWithIt": {
+    "second": 516,
+    "test5": 376
+   },
+   "forms": [
+    [
+     "[someone] rises to rank N, Schemer.",
+     1.78,
+     0.86
+    ],
+    [
+     "[someone] rises to rank N, Faction leader.",
+     0.52,
+     0.22
+    ],
+    [
+     "[someone] rises to rank N, Nemesis.",
+     0.51,
+     0.14
+    ],
+    [
+     "[someone] falls to rank N, Malcontent.",
+     0.12,
+     0.06
+    ],
+    [
+     "[someone] falls to rank N, Schemer.",
+     0.03,
+     0.01
+    ],
+    [
+     "[someone] falls to rank N, Faction leader.",
+     0.03,
+     0
+    ]
+   ],
+   "average": 2.14
+  },
+  {
+   "id": "watchersNothing",
+   "source": "src/core/actions.ts (watch a person failed)",
+   "perGame": {
+    "second": 3.3,
+    "test5": 0.83
+   },
+   "gamesWithIt": {
+    "second": 534,
+    "test5": 302
+   },
+   "forms": [
+    [
+     "Your watchers learn nothing about [someone].",
+     3.3,
+     0.83
+    ]
+   ],
+   "average": 2.07
+  },
+  {
+   "id": "politicalRival",
+   "source": "src/core/ai.ts (political rival)",
+   "perGame": {
+    "second": 2.41,
+    "test5": 1.62
+   },
+   "gamesWithIt": {
+    "second": 496,
+    "test5": 462
+   },
+   "forms": [
+    [
+     "[someone] becomes a political rival (Climber). He wants your place, not your life.",
+     1.01,
+     0.81
+    ],
+    [
+     "[someone] becomes a political rival (Champion). He wants your place, not your life.",
+     0.63,
+     0.51
+    ],
+    [
+     "[someone] becomes a political rival (Heir). He wants your place, not your life.",
+     0.77,
+     0.3
+    ]
+   ],
+   "average": 2.02
+  },
+  {
+   "id": "rankChange_up",
+   "part": "rankChange",
+   "source": "src/core/ops.ts",
+   "perGame": {
+    "second": 2.81,
+    "test5": 1.22
+   },
+   "gamesWithIt": {
+    "second": 516,
+    "test5": 376
+   },
+   "forms": [
+    [
+     "[someone] rises to rank N, Schemer.",
+     1.78,
+     0.86
+    ],
+    [
+     "[someone] rises to rank N, Faction leader.",
+     0.52,
+     0.22
+    ],
+    [
+     "[someone] rises to rank N, Nemesis.",
+     0.51,
+     0.14
+    ]
+   ],
+   "average": 2.02
+  },
+  {
+   "id": "townLean_up",
+   "part": "townLean",
+   "source": "src/core/island.ts",
+   "perGame": {
+    "second": 2.67,
+    "test5": 1.17
+   },
+   "gamesWithIt": {
+    "second": 600,
+    "test5": 599
+   },
+   "forms": [
+    [
+     "[a town] warms to you (lean N).",
+     2.67,
+     1.17
+    ]
+   ],
+   "average": 1.92
+  },
+  {
+   "id": "warWeariness",
+   "source": "src/core/war.ts (war weariness)",
+   "perGame": {
+    "second": 0,
+    "test5": 3.7
+   },
+   "gamesWithIt": {
+    "second": 0,
+    "test5": 507
+   },
+   "forms": [
+    [
+     "Carthage's war weariness rises to N of N.",
+     0,
+     1.87
+    ],
+    [
+     "[a town]'s war weariness rises to N of N.",
+     0,
+     1.83
+    ]
+   ],
+   "average": 1.85
+  },
+  {
+   "id": "warWeariness_up",
+   "part": "warWeariness",
+   "source": "src/core/war.ts",
+   "perGame": {
+    "second": 0,
+    "test5": 3.7
+   },
+   "gamesWithIt": {
+    "second": 0,
+    "test5": 507
+   },
+   "forms": [
+    [
+     "Carthage's war weariness rises to N of N.",
+     0,
+     1.87
+    ],
+    [
+     "[a town]'s war weariness rises to N of N.",
+     0,
+     1.83
+    ]
+   ],
+   "average": 1.85
+  },
+  {
+   "id": "newScar",
+   "source": "src/core/ops.ts (scar)",
+   "perGame": {
+    "second": 2.69,
+    "test5": 0.95
+   },
+   "gamesWithIt": {
+    "second": 432,
+    "test5": 240
+   },
+   "forms": [
+    [
+     "[someone] carries a new scar: Humiliated.",
+     1.53,
+     0.58
+    ],
+    [
+     "[someone] carries a new scar: Hunted.",
+     0.99,
+     0.35
+    ],
+    [
+     "[someone] carries a new scar: Survivor.",
+     0.08,
+     0.01
+    ],
+    [
+     "[someone] carries a new scar: Exiled.",
+     0.05,
+     0
+    ],
+    [
+     "[someone] carries a new scar: Bereaved.",
+     0.04,
+     0.01
+    ]
+   ],
+   "average": 1.82
+  },
+  {
+   "id": "outsideWalls",
+   "source": "src/core/ops.ts (status)",
+   "perGame": {
+    "second": 2.75,
+    "test5": 0.82
+   },
+   "gamesWithIt": {
+    "second": 451,
+    "test5": 223
+   },
+   "forms": [
+    [
+     "[someone] is outside the walls.",
+     2.75,
+     0.82
+    ]
+   ],
+   "average": 1.79
+  },
+  {
+   "id": "carthageLibyans",
+   "source": "data/carthage.json + src/core/carthage.ts",
+   "perGame": {
+    "second": 2.47,
+    "test5": 1.07
+   },
+   "gamesWithIt": {
+    "second": 542,
+    "test5": 503
+   },
+   "forms": [
+    [
+     "Carthage calls up its Libyan subjects. (about N men.)",
+     2.47,
+     1.07
+    ]
+   ],
+   "average": 1.77
+  },
+  {
+   "id": "carthageAnger_down",
+   "part": "carthageAnger",
+   "source": "src/core/carthage.ts",
+   "perGame": {
+    "second": 2.84,
+    "test5": 0.66
+   },
+   "gamesWithIt": {
+    "second": 489,
+    "test5": 312
+   },
+   "forms": [
+    [
+     "Carthage's anger falls to N of N.",
+     2.84,
+     0.66
+    ]
+   ],
+   "average": 1.75
+  },
+  {
+   "id": "noLongerPower",
+   "source": "src/core/board.ts / ai.ts (political rank lost)",
+   "perGame": {
+    "second": 2.42,
+    "test5": 0.94
+   },
+   "gamesWithIt": {
+    "second": 583,
+    "test5": 376
+   },
+   "forms": [
+    [
+     "[someone] is no longer a power.",
+     2.42,
+     0.94
+    ]
+   ],
+   "average": 1.68
+  },
+  {
+   "id": "freeInCity",
+   "source": "src/core/ops.ts (status)",
+   "perGame": {
+    "second": 2.6,
+    "test5": 0.73
+   },
+   "gamesWithIt": {
+    "second": 564,
+    "test5": 328
+   },
+   "forms": [
+    [
+     "[someone] is free in the city.",
+     2.6,
+     0.73
+    ]
+   ],
+   "average": 1.67
+  },
+  {
+   "id": "strikeCoin",
+   "source": "src/core/actions.ts (strike coin; data/wordings.json adds a sentence)",
+   "perGame": {
+    "second": 2.02,
+    "test5": 1.17
+   },
+   "gamesWithIt": {
+    "second": 300,
+    "test5": 208
+   },
+   "forms": [
+    [
+     "You strike coin at the mint.",
+     2.02,
+     1.17
+    ]
+   ],
+   "average": 1.6
+  },
+  {
+   "id": "seatNoLongerAnswers",
+   "source": "src/core/board.ts (a seat goes its own way)",
+   "perGame": {
+    "second": 2.58,
+    "test5": 0.42
+   },
+   "gamesWithIt": {
+    "second": 474,
+    "test5": 243
+   },
+   "forms": [
+    [
+     "[someone] holds the generalship now, and it no longer answers to you. What he does with it from now on, he does for his own.",
+     1.34,
+     0.41
+    ],
+    [
+     "[someone] holds the leadership of the assembly now, and it no longer answers to you. What he does with it from now on, he does for his own.",
+     0.97,
+     0
+    ],
+    [
+     "[someone] holds the fleet now, and it no longer answers to you. What he does with it from now on, he does for his own.",
+     0.26,
+     0.01
+    ],
+    [
+     "[someone] holds the leadership of the assembly now, and it no longer answers to you. What she does with it from now on, she does for her own.",
+     0.01,
+     0
+    ]
+   ],
+   "average": 1.5
+  },
+  {
+   "id": "seatNoLongerAnswersR",
+   "part": "rewrite",
+   "source": "src/core/board.ts",
+   "perGame": {
+    "second": 2.58,
+    "test5": 0.42
+   },
+   "gamesWithIt": {
+    "second": 474,
+    "test5": 243
+   },
+   "forms": [
+    [
+     "[someone] holds the generalship now, and it no longer answers to you. What he does with it from now on, he does for his own.",
+     1.34,
+     0.41
+    ],
+    [
+     "[someone] holds the leadership of the assembly now, and it no longer answers to you. What he does with it from now on, he does for his own.",
+     0.97,
+     0
+    ],
+    [
+     "[someone] holds the fleet now, and it no longer answers to you. What he does with it from now on, he does for his own.",
+     0.26,
+     0.01
+    ],
+    [
+     "[someone] holds the leadership of the assembly now, and it no longer answers to you. What she does with it from now on, she does for her own.",
+     0.01,
+     0
+    ]
+   ],
+   "average": 1.5
+  },
+  {
+   "id": "commandForSon",
+   "source": "data/board.json (a favour of the generalship)",
+   "perGame": {
+    "second": 1.84,
+    "test5": 0.98
+   },
+   "gamesWithIt": {
+    "second": 458,
+    "test5": 353
+   },
+   "forms": [
+    [
+     "[someone] asks a command in the army for his son: a company of his own, and a name.",
+     1.57,
+     0.84
+    ],
+    [
+     "[someone] asks a command in the army for her son: a company of his own, and a name.",
+     0.27,
+     0.14
+    ]
+   ],
+   "average": 1.41
+  },
+  {
+   "id": "noLongerRival",
+   "source": "src/core/ops.ts (endRival)",
+   "perGame": {
+    "second": 1.95,
+    "test5": 0.86
+   },
+   "gamesWithIt": {
+    "second": 414,
+    "test5": 306
+   },
+   "forms": [
+    [
+     "[someone] is no longer your rival.",
+     1.95,
+     0.86
+    ]
+   ],
+   "average": 1.41
+  },
+  {
+   "id": "grantPetition",
+   "source": "src/core/actions.ts (granted)",
+   "perGame": {
+    "second": 2.27,
+    "test5": 0.49
+   },
+   "gamesWithIt": {
+    "second": 394,
+    "test5": 208
+   },
+   "forms": [
+    [
+     "You grant [someone]'s petition.",
+     2.27,
+     0.49
+    ]
+   ],
+   "average": 1.38
+  },
+  {
+   "id": "hadEnough",
+   "source": "data/board.json (he has had enough, ally)",
+   "perGame": {
+    "second": 2.22,
+    "test5": 0.53
+   },
+   "gamesWithIt": {
+    "second": 383,
+    "test5": 215
+   },
+   "forms": [
+    [
+     "[someone] has had enough of what you do to him. He goes to [someone] and asks him to hear his case before the assembly. Now two men are working together, because of you.",
+     2.19,
+     0.47
+    ],
+    [
+     "[someone] has had enough of what you do to her. She goes to [someone] and asks him to hear her case before the assembly. Now two men are working together, because of you.",
+     0.01,
+     0.05
+    ],
+    [
+     "[someone] has had enough of what you do to him. He goes to [someone] and asks her to hear his case before the assembly. Now two men are working together, because of you.",
+     0.02,
+     0.01
+    ]
+   ],
+   "average": 1.38
+  },
+  {
+   "id": "carthageShipsMen",
+   "source": "src/core/carthage.ts (reinforcement)",
+   "perGame": {
+    "second": 1.72,
+    "test5": 0.99
+   },
+   "gamesWithIt": {
+    "second": 480,
+    "test5": 465
+   },
+   "forms": [
+    [
+     "Carthage ships about N men to [someone]'s army.",
+     1.72,
+     0.99
+    ]
+   ],
+   "average": 1.36
+  },
+  {
+   "id": "rumorTraced",
+   "source": "src/core/actions.ts (plant a rumor failed)",
+   "perGame": {
+    "second": 2.21,
+    "test5": 0.39
+   },
+   "gamesWithIt": {
+    "second": 343,
+    "test5": 158
+   },
+   "forms": [
+    [
+     "The rumor is traced back to you.",
+     2.21,
+     0.39
+    ]
+   ],
+   "average": 1.3
+  },
+  {
+   "id": "noLongerHides",
+   "source": "data/board.json (rise, open rival)",
+   "perGame": {
+    "second": 1.53,
+    "test5": 0.9
+   },
+   "gamesWithIt": {
+    "second": 488,
+    "test5": 412
+   },
+   "forms": [
+    [
+     "[someone] no longer hides it: he wants your place, and a faction stands behind him. Each year from now on he will make a move of his own.",
+     1.5,
+     0.89
+    ],
+    [
+     "[someone] no longer hides it: she wants your place, and a faction stands behind her. Each year from now on she will make a move of her own.",
+     0.03,
+     0.01
+    ]
+   ],
+   "average": 1.22
+  },
+  {
+   "id": "carthageFeeds",
+   "source": "src/core/island.ts (sea supply)",
+   "perGame": {
+    "second": 2.05,
+    "test5": 0.38
+   },
+   "gamesWithIt": {
+    "second": 408,
+    "test5": 164
+   },
+   "forms": [
+    [
+     "Carthage's ships bring food to [someone]'s army at [a town].",
+     2.05,
+     0.38
+    ]
+   ],
+   "average": 1.21
+  },
+  {
+   "id": "inNoPlotGrudges",
+   "part": "rewrite",
+   "source": "src/core/actions.ts (watch: clean, with grudges)",
+   "perGame": {
+    "second": 2.22,
+    "test5": 0.19
+   },
+   "gamesWithIt": {
+    "second": 77,
+    "test5": 27
+   },
+   "forms": [
+    [
+     "[someone] is in no plot. Grudges: you passed him over for the generalship.",
+     0.16,
+     0.05
+    ],
+    [
+     "[someone] is in no plot. Grudges: you swore before the assembly to strip him of his offices.",
+     0.13,
+     0.02
+    ],
+    [
+     "[someone] is in no plot. Grudges: you swore before the assembly to strip him of his offices; you stripped him of the generalship.",
+     0.09,
+     0.01
+    ],
+    [
+     "[someone] is in no plot. Grudges: you executed her kin [someone].",
+     0.09,
+     0.01
+    ],
+    [
+     "[someone] is in no plot. Grudges: you executed his kin [someone].",
+     0.07,
+     0.02
+    ],
+    [
+     "[someone] is in no plot. Grudges: you exposed his secret.",
+     0.08,
+     0.01
+    ],
+    [
+     "[someone] is in no plot. Grudges: you passed him over for the generalship; you exposed his secret.",
+     0.07,
+     0.01
+    ],
+    [
+     "[someone] is in no plot. Grudges: you swore before the assembly to strip him of his offices; you stripped him of the generalship; you stripped him of the generalship.",
+     0.07,
+     0
+    ]
+   ],
+   "average": 1.21
+  },
+  {
+   "id": "pursesThinner",
+   "part": "rewrite",
+   "source": "src/core/actions.ts",
+   "perGame": {
+    "second": 1.63,
+    "test5": 0.79
+   },
+   "gamesWithIt": {
+    "second": 198,
+    "test5": 179
+   },
+   "forms": [
+    [
+     "The rich families' purses are thinner: a levy on the rich families brings in N silver, not N.",
+     0.97,
+     0.32
+    ],
+    [
+     "The rich families' purses are thinner: new coin brings in N silver, not N.",
+     0.66,
+     0.47
+    ]
+   ],
+   "average": 1.21
+  },
+  {
+   "id": "soleCommand",
+   "source": "src/core/carthage.ts (general chosen)",
+   "perGame": {
+    "second": 1.43,
+    "test5": 0.93
+   },
+   "gamesWithIt": {
+    "second": 557,
+    "test5": 541
+   },
+   "forms": [
+    [
+     "The council gives [someone] sole command of the war.",
+     1.43,
+     0.93
+    ]
+   ],
+   "average": 1.18
+  },
+  {
+   "id": "standingFalls",
+   "source": "src/core/secrets.ts (secret out)",
+   "perGame": {
+    "second": 1.77,
+    "test5": 0.57
+   },
+   "gamesWithIt": {
+    "second": 362,
+    "test5": 250
+   },
+   "forms": [
+    [
+     "[someone]'s standing falls (influence N).",
+     1.77,
+     0.57
+    ]
+   ],
+   "average": 1.17
+  },
+  {
+   "id": "whispersStopped",
+   "source": "src/core/stalled.ts (a plot given up)",
+   "perGame": {
+    "second": 2.3,
+    "test5": 0
+   },
+   "gamesWithIt": {
+    "second": 545,
+    "test5": 0
+   },
+   "forms": [
+    [
+     "The whispers have stopped. Whoever was behind them has given up, for now.",
+     2.06,
+     0
+    ],
+    [
+     "The rumors among the rich families have stopped. Whoever was behind them has given up, for now.",
+     0.15,
+     0
+    ],
+    [
+     "The rumors among your own household have stopped. Whoever was behind them has given up, for now.",
+     0.04,
+     0
+    ],
+    [
+     "The rumors among the citizens have stopped. Whoever was behind them has given up, for now.",
+     0.04,
+     0
+    ],
+    [
+     "The rumors among the guard have stopped. Whoever was behind them has given up, for now.",
+     0.01,
+     0
+    ]
+   ],
+   "average": 1.15
+  },
+  {
+   "id": "breadRiot",
+   "source": "src/core/ai.ts (grain under three months)",
+   "perGame": {
+    "second": 1.97,
+    "test5": 0.3
+   },
+   "gamesWithIt": {
+    "second": 397,
+    "test5": 120
+   },
+   "forms": [
+    [
+     "The citizens riot for bread.",
+     1.97,
+     0.3
+    ]
+   ],
+   "average": 1.14
+  },
+  {
+   "id": "unpaidMercs",
+   "source": "src/core/carthage.ts (purse dry)",
+   "perGame": {
+    "second": 2.19,
+    "test5": 0.03
+   },
+   "gamesWithIt": {
+    "second": 535,
+    "test5": 20
+   },
+   "forms": [
+    [
+     "Unpaid mercenaries leave Carthage's service.",
+     2.19,
+     0.03
+    ]
+   ],
+   "average": 1.11
+  },
+  {
+   "id": "slipsAway",
+   "source": "src/core/actions.ts (imprison failed)",
+   "perGame": {
+    "second": 1.56,
+    "test5": 0.61
+   },
+   "gamesWithIt": {
+    "second": 413,
+    "test5": 215
+   },
+   "forms": [
+    [
+     "[someone] slips through your guards and flees the city.",
+     1.56,
+     0.61
+    ]
+   ],
+   "average": 1.09
+  },
+  {
+   "id": "landsWith",
+   "source": "src/core/carthage.ts (landing)",
+   "perGame": {
+    "second": 1.08,
+    "test5": 0.84
+   },
+   "gamesWithIt": {
+    "second": 547,
+    "test5": 502
+   },
+   "forms": [
+    [
+     "[someone] lands at [a town] with about N men.",
+     1.08,
+     0.84
+    ]
+   ],
+   "average": 0.96
+  },
+  {
+   "id": "keepsSiege",
+   "source": "src/core/carthage.ts (siege)",
+   "perGame": {
+    "second": 1.64,
+    "test5": 0.24
+   },
+   "gamesWithIt": {
+    "second": 336,
+    "test5": 113
+   },
+   "forms": [
+    [
+     "[someone]'s army keeps up the siege of [a town].",
+     1.64,
+     0.24
+    ]
+   ],
+   "average": 0.94
+  },
+  {
+   "id": "stayQuiet",
+   "source": "src/core/actions.ts (block)",
+   "perGame": {
+    "second": 1.76,
+    "test5": 0.1
+   },
+   "gamesWithIt": {
+    "second": 193,
+    "test5": 41
+   },
+   "forms": [
+    [
+     "You make it clear to [someone] that he should do nothing for now.",
+     1.76,
+     0.1
+    ]
+   ],
+   "average": 0.93
+  },
+  {
+   "id": "lendsYou",
+   "source": "src/core/ai.ts (a loan to you)",
+   "perGame": {
+    "second": 1.11,
+    "test5": 0.72
+   },
+   "gamesWithIt": {
+    "second": 488,
+    "test5": 390
+   },
+   "forms": [
+    [
+     "[someone] lends you N silver. You owe him a favour.",
+     1.11,
+     0.72
+    ]
+   ],
+   "average": 0.92
+  },
+  {
+   "id": "townLean_down",
+   "part": "townLean",
+   "source": "src/core/island.ts",
+   "perGame": {
+    "second": 1.33,
+    "test5": 0.5
+   },
+   "gamesWithIt": {
+    "second": 360,
+    "test5": 224
+   },
+   "forms": [
+    [
+     "[a town] cools toward you (lean N).",
+     1.33,
+     0.5
+    ]
+   ],
+   "average": 0.92
+  },
+  {
+   "id": "audit",
+   "part": "rewrite",
+   "source": "data/board.json",
+   "perGame": {
+    "second": 1.32,
+    "test5": 0.5
+   },
+   "gamesWithIt": {
+    "second": 317,
+    "test5": 225
+   },
+   "forms": [
+    [
+     "[someone] asks the assembly to audit the city's accounts: where the silver went, and who had it. Everyone knows whose accounts he means.",
+     1.31,
+     0.49
+    ],
+    [
+     "[someone] asks the assembly to audit the city's accounts: where the silver went, and who had it. Everyone knows whose accounts she means.",
+     0.01,
+     0.01
+    ]
+   ],
+   "average": 0.91
+  },
+  {
+   "id": "courtesyOnly",
+   "source": "src/core/actions.ts (petition for support failed)",
+   "perGame": {
+    "second": 1.21,
+    "test5": 0.56
+   },
+   "gamesWithIt": {
+    "second": 298,
+    "test5": 201
+   },
+   "forms": [
+    [
+     "[someone] gives you nothing but courtesy.",
+     1.21,
+     0.56
+    ]
+   ],
+   "average": 0.89
+  },
+  {
+   "id": "talkedOf",
+   "source": "data/board.json (rise)",
+   "perGame": {
+    "second": 1.15,
+    "test5": 0.47
+   },
+   "gamesWithIt": {
+    "second": 544,
+    "test5": 281
+   },
+   "forms": [
+    [
+     "[someone] is talked of in the agora now.",
+     1.15,
+     0.47
+    ]
+   ],
+   "average": 0.81
+  },
+  {
+   "id": "winsGuardFriends",
+   "source": "src/core/ai.ts (a rival courts the guard)",
+   "perGame": {
+    "second": 1.41,
+    "test5": 0.09
+   },
+   "gamesWithIt": {
+    "second": 234,
+    "test5": 44
+   },
+   "forms": [
+    [
+     "[someone] wins friends in the guard.",
+     1.41,
+     0.09
+    ]
+   ],
+   "average": 0.75
+  },
+  {
+   "id": "envoySparta",
+   "source": "src/core/abroad.ts (friends across the sea)",
+   "perGame": {
+    "second": 0,
+    "test5": 1.46
+   },
+   "gamesWithIt": {
+    "second": 0,
+    "test5": 510
+   },
+   "forms": [
+    [
+     "[someone] sails as your envoy to Sparta. He will be away a season.",
+     0,
+     1.39
+    ],
+    [
+     "[someone] sails as your envoy to Sparta. She will be away a season.",
+     0,
+     0.07
+    ]
+   ],
+   "average": 0.73
+  },
+  {
+   "id": "namedDoneWaiting",
+   "part": "rewrite",
+   "source": "src/core/stalled.ts",
+   "perGame": {
+    "second": 1.04,
+    "test5": 0
+   },
+   "gamesWithIt": {
+    "second": 300,
+    "test5": 0
+   },
+   "forms": [
+    [
+     "Named: [someone] is done waiting. His plot has not grown in N seasons, and he means to strike at the end of next season with what he has. The names now spoken: [someone].",
+     0.69,
+     0
+    ],
+    [
+     "Named: [someone] is done waiting. His plot has not grown in N seasons, and he means to strike at the end of next season with what he has. The names now spoken: [someone] and [someone].",
+     0.25,
+     0
+    ],
+    [
+     "Named: [someone] is done waiting. His plot has not grown in N seasons, and he means to strike at the end of next season with what he has. The names now spoken: [someone], [someone] and [someone].",
+     0.07,
+     0
+    ],
+    [
+     "Named: [someone] is done waiting. His plot has not grown in N seasons, and he means to strike at the end of next season with what he has. The names now spoken: [someone], [someone], [someone] and [someone].",
+     0.02,
+     0
+    ],
+    [
+     "Named: [someone] is done waiting. His plot has not grown in N seasons, and he means to strike at the end of next season with what he has. The names now spoken: [someone], [someone], [someone], [someone] and [someone].",
+     0.01,
+     0
+    ]
+   ],
+   "average": 0.52
+  },
+  {
+   "id": "factionBand_margins",
+   "part": "factionBand",
+   "source": "src/core/season.ts",
+   "perGame": {
+    "second": 0.68,
+    "test5": 0.3
+   },
+   "gamesWithIt": {
+    "second": 144,
+    "test5": 99
+   },
+   "forms": [
+    [
+     "The ruler's family fall to the margins (power N).",
+     0.38,
+     0.18
+    ],
+    [
+     "The rich families fall to the margins (power N).",
+     0.14,
+     0.08
+    ],
+    [
+     "The common citizens fall to the margins (power N).",
+     0.13,
+     0.04
+    ],
+    [
+     "The mercenary guard fall to the margins (power N).",
+     0.03,
+     0
+    ]
+   ],
+   "average": 0.49
+  },
+  {
+   "id": "armyMarchesVia",
+   "part": "rewrite",
+   "source": "src/core/island.ts",
+   "perGame": {
+    "second": 0.43,
+    "test5": 0.55
+   },
+   "gamesWithIt": {
+    "second": 192,
+    "test5": 329
+   },
+   "forms": [
+    [
+     "[someone]'s army marches from [a town] to [a town] (N days, on the way to [a town]).",
+     0.39,
+     0.55
+    ],
+    [
+     "Your army marches from [a town] to [a town] (N days, on the way to [a town]).",
+     0.04,
+     0
+    ]
+   ],
+   "average": 0.49
+  },
+  {
+   "id": "carthageReadies",
+   "part": "rewrite",
+   "source": "src/core/war.ts",
+   "perGame": {
+    "second": 0,
+    "test5": 0.86
+   },
+   "gamesWithIt": {
+    "second": 0,
+    "test5": 515
+   },
+   "forms": [
+    [
+     "Carthage readies its fleet: about N men under [someone] will land in Sicily next season.",
+     0,
+     0.86
+    ]
+   ],
+   "average": 0.43
+  },
+  {
+   "id": "blocsCloseRanks",
+   "part": "rewrite",
+   "source": "src/core/war.ts",
+   "perGame": {
+    "second": 0,
+    "test5": 0.44
+   },
+   "gamesWithIt": {
+    "second": 0,
+    "test5": 265
+   },
+   "forms": [
+    [
+     "In Carthage, the blocs close ranks: the tyrant now holds N towns of Sicily. Each bloc will go to war a point sooner, and hire more men when it does.",
+     0,
+     0.44
+    ]
+   ],
+   "average": 0.22
+  },
+  {
+   "id": "rankChange_down",
+   "part": "rankChange",
+   "source": "src/core/ops.ts",
+   "perGame": {
+    "second": 0.18,
+    "test5": 0.07
+   },
+   "gamesWithIt": {
+    "second": 59,
+    "test5": 35
+   },
+   "forms": [
+    [
+     "[someone] falls to rank N, Malcontent.",
+     0.12,
+     0.06
+    ],
+    [
+     "[someone] falls to rank N, Schemer.",
+     0.03,
+     0.01
+    ],
+    [
+     "[someone] falls to rank N, Faction leader.",
+     0.03,
+     0
+    ]
+   ],
+   "average": 0.13
+  },
+  {
+   "id": "warWeariness_down",
+   "part": "warWeariness",
+   "source": "src/core/war.ts",
+   "perGame": {
+    "second": 0,
+    "test5": 0
+   },
+   "gamesWithIt": {
+    "second": 0,
+    "test5": 0
+   },
+   "forms": [],
+   "average": 0
+  }
+ ],
+ "uncovered": {
+  "second": [
+   [
+    "Silver N (now N).",
+    134.28,
+    "change"
+   ],
+   [
+    "Grain N months (now N).",
+    51.01,
+    "change"
+   ],
+   [
+    "[a town]'s grain N months (now N).",
+    18.23,
+    "change"
+   ],
+   [
+    "Petition for support: rolled N N their opinion of you N your trait Silver-tongued = N, needs N. Success.",
+    6.69,
+    "roll"
+   ],
+   [
+    "Watch a person: rolled N N your trait Suspicious = N, needs N. Success.",
+    6.45,
+    "roll"
+   ],
+   [
+    "Plant a rumor: rolled N N your trait Silver-tongued = N, needs N. Success.",
+    4.69,
+    "roll"
+   ],
+   [
+    "Your purse N (now N talents).",
+    4.15,
+    "change"
+   ],
+   [
+    "Guard strength N (now N).",
+    3.4,
+    "change"
+   ],
+   [
+    "Propose a law or levy: rolled N N the assembly's weight (N for, N against) N your trait Silver-tongued = N, needs N. Success.",
+    3.33,
+    "roll"
+   ],
+   [
+    "A favour of the treasury. You choose: Lend it.",
+    3.17,
+    "event"
+   ],
+   [
+    "Watch a person: rolled N N your trait Suspicious = N, needs N. Failure.",
+    3.07,
+    "roll"
+   ],
+   [
+    "A faction's demand. You choose: Give them what they ask.",
+    2.52,
+    "event"
+   ],
+   [
+    "He has had enough. You choose: Let the assembly hear it.",
+    2.22,
+    "event"
+   ],
+   [
+    "Plant a rumor: rolled N N your trait Silver-tongued = N, needs N. Failure.",
+    2.21,
+    "roll"
+   ],
+   [
+    "A general's offer. You choose: Send him silver and your promise.",
+    1.99,
+    "event"
+   ],
+   [
+    "Imprison: rolled N N the guard is Content N your trait Suspicious = N, needs N. Success.",
+    1.97,
+    "roll"
+   ],
+   [
+    "[someone] puts a measure to the assembly: grain from the city's stores for the poor, by law, every winter. The crowd roars. The rich families do not.",
+    1.97,
+    "event"
+   ],
+   [
+    "Imprison: rolled N N the guard is Loyal N your trait Suspicious = N, needs N. Success.",
+    1.9,
+    "roll"
+   ],
+   [
+    "You have N companies of hired men.",
+    1.87,
+    "change"
+   ],
+   [
+    "A favour of the generalship. You choose: Give the boy his company.",
+    1.85,
+    "event"
+   ],
+   [
+    "A man on the rise. You choose: Have him watched.",
+    1.71,
+    "event"
+   ],
+   [
+    "A favour of the treasury. You choose: Refuse.",
+    1.63,
+    "event"
+   ],
+   [
+    "A measure in the assembly. You choose: Speak against it.",
+    1.59,
+    "event"
+   ],
+   [
+    "Envoy to Carthage: rolled N N your trait Silver-tongued = N, needs N. Success.",
+    1.54,
+    "roll"
+   ],
+   [
+    "Your envoy is heard in Carthage.",
+    1.54,
+    "event"
+   ],
+   [
+    "A rival in the open. You choose: Let it pass.",
+    1.53,
+    "event"
+   ],
+   [
+    "[someone]'s army lays siege to [a town].",
+    1.38,
+    "event"
+   ],
+   [
+    "[someone] rises to Power behind the throne.",
+    1.37,
+    "event"
+   ],
+   [
+    "[someone] asks you to strike coin for his daughter's wedding, with his house's mark beside yours.",
+    1.32,
+    "event"
+   ],
+   [
+    "[someone] asks the assembly to audit the city's accounts: where the silver went, and who had it. Everyone knows whose accounts he means.",
+    1.31,
+    "event"
+   ],
+   [
+    "Your purse N (now N talent).",
+    1.3,
+    "change"
+   ],
+   [
+    "The assembly hears [someone] out, and sends him home. You were in the right.",
+    1.22,
+    "event"
+   ],
+   [
+    "A seat lost. You choose: Bargain with [someone].",
+    1.18,
+    "event"
+   ],
+   [
+    "A favour of the mint. You choose: Strike it.",
+    1.17,
+    "event"
+   ],
+   [
+    "Propose a law or levy: rolled N N the assembly's weight (N for, N against) N your trait Silver-tongued N you hold the assembly = N, needs N. Success.",
+    1.17,
+    "roll"
+   ],
+   [
+    "A seat lost. You choose: Let [someone] have it.",
+    1.15,
+    "event"
+   ],
+   [
+    "Your men come back from Carthage's country with cattle, slaves and silver.",
+    1.15,
+    "event"
+   ],
+   [
+    "Petition for support: rolled N N their opinion of you N your trait Silver-tongued = N, needs N. Failure.",
+    1.14,
+    "roll"
+   ],
+   [
+    "[a town] is free again.",
+    1.14,
+    "change"
+   ],
+   [
+    "At your dinner, deep in the wine, [someone] mocks [someone] before the whole table. Everyone looks at you.",
+    1.13,
+    "event"
+   ],
+   [
+    "Wine at your table. You choose: Rebuke [someone].",
+    1.13,
+    "event"
+   ],
+   [
+    "Blood in the agora. You choose: Hand the mercenary to the citizens' court.",
+    1.12,
+    "event"
+   ],
+   [
+    "In a brawl in the agora, one of your mercenaries has killed a citizen. A crowd wants him handed over. [someone] wants him protected.",
+    1.12,
+    "event"
+   ],
+   [
+    "[a town] now pays tribute to Carthage.",
+    1.11,
+    "change"
+   ],
+   [
+    "Raid Carthage's lands: rolled N N companies beyond two = N, needs N. Success.",
+    1.1,
+    "roll"
+   ],
+   [
+    "[a town] is now yours.",
+    1.09,
+    "change"
+   ],
+   [
+    "[someone] has lost heavily at dice, and creditors are at the door. He hints that there are men in the city who would pay those debts.",
+    1.08,
+    "event"
+   ],
+   [
+    "[a town] is now your ally.",
+    1.07,
+    "change"
+   ],
+   [
+    "[someone] now heads the house and is the first man of [a town].",
+    1.07,
+    "event"
+   ],
+   [
+    "A measure in the assembly. You choose: Open the accounts.",
+    1.06,
+    "event"
+   ],
+   [
+    "A Greek trader back from Libya says the farmers there curse Carthage's levies and dues. A little silver, he says, would set the villages burning.",
+    1.04,
+    "event"
+   ],
+   [
+    "A rumor from Libya. You choose: Leave Libya alone.",
+    1.04,
+    "event"
+   ],
+   [
+    "The rich families: Petition: rolled N = N, needs N. Failure.",
+    1.03,
+    "roll"
+   ],
+   [
+    "[someone] asks for two of your ships to carry his grain to market. He will not forget either answer.",
+    1.01,
+    "event"
+   ],
+   [
+    "A favour of the fleet. You choose: Lend him the ships.",
+    1.01,
+    "event"
+   ],
+   [
+    "A rumor from Carthage: a merchant's word. You choose: Seize his ships anyway.",
+    1,
+    "event"
+   ],
+   [
+    "The family take up Name the heir again.",
+    1,
+    "event"
+   ],
+   [
+    "The rich families: Petition: rolled N = N, needs N. Success.",
+    0.99,
+    "roll"
+   ],
+   [
+    "[a town] becomes your ally.",
+    0.99,
+    "event"
+   ],
+   [
+    "Carthage declares war on [a town].",
+    0.99,
+    "event"
+   ]
+  ],
+  "test5": [
+   [
+    "Silver N (now N).",
+    59.94,
+    "change"
+   ],
+   [
+    "Grain N months (now N).",
+    17.19,
+    "change"
+   ],
+   [
+    "[a town]'s grain N months (now N).",
+    13.56,
+    "change"
+   ],
+   [
+    "Propose a law or levy: rolled N N the assembly's weight (N for, N against) N your trait Silver-tongued = N, needs N. Success.",
+    2.85,
+    "roll"
+   ],
+   [
+    "Petition for support: rolled N N their opinion of you N your trait Silver-tongued = N, needs N. Success.",
+    2.69,
+    "roll"
+   ],
+   [
+    "Guard strength N (now N).",
+    2.03,
+    "change"
+   ],
+   [
+    "A faction's demand. You choose: Give them what they ask.",
+    1.56,
+    "event"
+   ],
+   [
+    "Watch a person: rolled N N your trait Suspicious = N, needs N. Success.",
+    1.49,
+    "roll"
+   ],
+   [
+    "Whispers: Someone has been reading the letters on your desk, or you think so.",
+    1.22,
+    "warning"
+   ],
+   [
+    "Whispers: The same unease at dinner. No one says why.",
+    1.21,
+    "warning"
+   ],
+   [
+    "Whispers: Your cook says the market has gone quiet when your name comes up.",
+    1.2,
+    "warning"
+   ],
+   [
+    "Whispers: A servant you trust asks for a day's leave, and will not say why.",
+    1.2,
+    "warning"
+   ],
+   [
+    "A favour of the citadel. You choose: Refuse.",
+    1.15,
+    "event"
+   ],
+   [
+    "Whispers: Your steward has nothing new, only a feeling.",
+    1.15,
+    "warning"
+   ],
+   [
+    "Whispers: Nothing new is heard, but the talk has not stopped.",
+    1.15,
+    "warning"
+   ],
+   [
+    "Whispers: Doors that were open at night are shut now.",
+    1.13,
+    "warning"
+   ],
+   [
+    "[someone] asks for a house on the Island, inside your walls, for his family.",
+    1.07,
+    "event"
+   ],
+   [
+    "Imprison: rolled N N the guard is Content N your trait Suspicious = N, needs N. Success.",
+    1.05,
+    "roll"
+   ],
+   [
+    "Archonides, the leader of Herbita, has made peace with you. Now he takes his mercenaries, the refugees of your wars and Herbita's poor, and founds a new city on",
+    1,
+    "event"
+   ],
+   [
+    "Five years after the peace with Carthage, you hold the citadel on the Island, and the new wall runs along Epipolae. [a town], [a town] and [a town] are yours. [",
+    1,
+    "event"
+   ],
+   [
+    "Land N (now N).",
+    1,
+    "change"
+   ],
+   [
+    "Across the strait, the people of Rhegium watch your power grow and fear that what happened to Naxos and [a town] will happen to them. Syracusan exiles living th",
+    1,
+    "event"
+   ],
+   [
+    "A general's offer. You choose: Send him silver and your promise.",
+    1,
+    "event"
+   ],
+   [
+    "Archonides founds a city. You choose: Send gifts for the new city.",
+    0.99,
+    "event"
+   ],
+   [
+    "A favour of the generalship. You choose: Give the boy his company.",
+    0.98,
+    "event"
+   ],
+   [
+    "[someone] enters the story.",
+    0.98,
+    "event"
+   ],
+   [
+    "The rich families: Petition: rolled N = N, needs N. Success.",
+    0.97,
+    "roll"
+   ],
+   [
+    "[someone] puts a measure to the assembly: grain from the city's stores for the poor, by law, every winter. The crowd roars. The rich families do not.",
+    0.97,
+    "event"
+   ],
+   [
+    "The rich families: Petition: rolled N = N, needs N. Failure.",
+    0.94,
+    "roll"
+   ],
+   [
+    "A rival in the open. You choose: Let it pass.",
+    0.9,
+    "event"
+   ],
+   [
+    "Carthage declares war on [a town].",
+    0.9,
+    "event"
+   ],
+   [
+    "The city is at war with Carthage. Your friends ask what you mean to win, so that they can tell the assembly and the allies. Whatever you choose will be the meas",
+    0.9,
+    "event"
+   ],
+   [
+    "The guard: Demand: rolled N = N, needs N. Success.",
+    0.89,
+    "roll"
+   ],
+   [
+    "The guard complete Citizens of [a town]. They become citizens. If you refused, they become kingmakers instead.",
+    0.88,
+    "event"
+   ],
+   [
+    "The guard refuses a duty. They will not stand at your door this season.",
+    0.88,
+    "event"
+   ],
+   [
+    "You never granted it. The guard become kingmakers, and start selling their loyalty.",
+    0.88,
+    "event"
+   ],
+   [
+    "The tribute towns stir: their people hope to be free of Carthage.",
+    0.88,
+    "change"
+   ],
+   [
+    "Carthage's aim in this war: Keep the tribute of the Greek towns. Carthage wants the tribute towns kept and the tyrant taught a lesson.",
+    0.86,
+    "event"
+   ],
+   [
+    "Carthage readies its fleet: about N men under [someone] will land in Sicily next season.",
+    0.86,
+    "warning"
+   ],
+   [
+    "A Greek trader back from Libya says the farmers there curse Carthage's levies and dues. A little silver, he says, would set the villages burning.",
+    0.86,
+    "event"
+   ],
+   [
+    "A measure in the assembly. You choose: Speak against it.",
+    0.86,
+    "event"
+   ],
+   [
+    "A rumor from Libya. You choose: Leave Libya alone.",
+    0.86,
+    "event"
+   ],
+   [
+    "The guard: Demand: rolled N = N, needs N. Failure.",
+    0.86,
+    "roll"
+   ],
+   [
+    "Locri's assembly votes on your offer of marriage: rolled N + N = N, needs N.",
+    0.85,
+    "roll"
+   ],
+   [
+    "A favour of the treasury. You choose: Lend it.",
+    0.85,
+    "event"
+   ],
+   [
+    "The rich families: Fund the exiles: rolled N = N, needs N. Success.",
+    0.84,
+    "roll"
+   ],
+   [
+    "Watch a person: rolled N N your trait Suspicious = N, needs N. Failure.",
+    0.81,
+    "roll"
+   ],
+   [
+    "Guard upkeep N (now N).",
+    0.8,
+    "change"
+   ],
+   [
+    "Rhegium takes alarm. You choose: Give [a town] a large piece of land on its borders.",
+    0.8,
+    "event"
+   ],
+   [
+    "A new squadron is launched from the ship-sheds: the fleet has N now.",
+    0.78,
+    "event"
+   ],
+   [
+    "Sparta is now friendly toward you.",
+    0.73,
+    "change"
+   ],
+   [
+    "The rich families: Fund the exiles: rolled N = N, needs N. Failure.",
+    0.73,
+    "roll"
+   ],
+   [
+    "[someone] rises to Power behind the throne.",
+    0.73,
+    "event"
+   ],
+   [
+    "Plant a rumor: rolled N N your trait Silver-tongued = N, needs N. Success.",
+    0.72,
+    "roll"
+   ],
+   [
+    "The guard: Refuse a duty: rolled N N Dominant = N, needs N. Success.",
+    0.72,
+    "roll"
+   ],
+   [
+    "The citizens: Build a following: rolled N = N, needs N. Failure.",
+    0.67,
+    "roll"
+   ],
+   [
+    "The government of [a town] is now: Unsettled.",
+    0.67,
+    "event"
+   ],
+   [
+    "[someone] comes back from Sparta: rolled N, needs N. He was heard politely and sent home.",
+    0.65,
+    "roll"
+   ],
+   [
+    "Propose a law or levy: rolled N N the assembly's weight (N for, N against) N your trait Silver-tongued = N, needs N. Failure.",
+    0.65,
+    "roll"
+   ],
+   [
+    "The guard: Demand louder: rolled N N Dominant = N, needs N. Success.",
+    0.63,
+    "roll"
+   ]
+  ]
+ }
+}
