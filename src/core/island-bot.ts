@@ -9,6 +9,7 @@ import { LANDINGS, autoContractor, contractors, convoysOn } from "./convoys.ts";
 import { abroadOn, abroadState, envoyMen, helpCheck, moodOf, recruitCheck, marriageTargets } from "./abroad.ts";
 import { armyInLibya, crossCheck, homeCheck, libyaOn, libyaState, marchCheck, marchTargets, plunderCheck } from "./libya.ts";
 import { beachedAt, buildCheck, fleetsOn, soundTheirs, soundYours, strikeCheck } from "./fleets.ts";
+import { emptyTowns, freeCheck, landCheck, settleCheck, termsCheck, termsMods, uprooted } from "./conquest.ts";
 
 export interface IslandChoice { a: string; args?: Args; min?: number }
 
@@ -43,6 +44,12 @@ export function islandChoices(s: GameState, style: IslandStyle = {}): IslandChoi
     if (!recruitCheck(s) && s.silver >= 8 && s.guard.strength < 5) out.push({ a: "recruitLaconia", min: 0.5 });
     if (marriageTargets(s).some((x) => x.value === "locri")) out.push({ a: "offerMarriage", args: { target: "locri" }, min: 0.5 });
   }
+  // The conquest switches (thread 54): settle the newcomers before they walk out; pay the guard in land when it is owed;
+  // the iron hand gives the rich families' land, the others make citizens; free the slaves in a war with a weak fleet.
+  if (s.island && !settleCheck(s)) out.push({ a: "settleNewcomers", args: { target: uprooted(s)[0].id, second: style.sack ? "lots" : "citizens" }, min: 0.5 });
+  if (s.island && !landCheck(s) && s.guard.owed > 0) out.push({ a: "settleMercs", args: { target: emptyTowns(s)[0].id }, min: 0.5 });
+  if (s.island && !freeCheck(s) && s.island.war && style.sack) out.push({ a: "freeSlaves", min: 0.5 });
+  if (s.island && !termsCheck(s) && termsMods(s).reduce((x, m) => x + m.value, 0) >= 1) out.push({ a: "offerSiegeTerms", min: 0.5 });
   if (!s.island || (!holds(s, PLAYER, "generalship") && !commissionOn(s))) return out;
   const isl = s.island;
   const ya = yourArmy(s);

@@ -10,6 +10,7 @@
     "check": "npm test",
     "sim": "node scripts/sim.ts",
     "war-runs": "node scripts/war-runs.ts",
+    "conquest-runs": "node scripts/conquest-runs.ts",
     "build": "node scripts/build-ui.ts",
     "census": "node scripts/census.ts",
     "museum": "node scripts/museum.ts",

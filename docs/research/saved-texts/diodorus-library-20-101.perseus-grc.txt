@@ -1,0 +1,13 @@
+# Diodorus, Library of History 20.101.1 to 20.101.4, Greek (Agathocles plunders Lipara and loses the treasure ships in a storm)
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0060/tlg001/tlg0060.tlg001.perseus-grc6.xml
+# Edition: Bibliotheca Historica, ed. Bekker, Dindorf and Fischer, vols. 4 and 5 (Teubner, Leipzig), as encoded by Perseus (perseus-grc6)
+# Translator: None: Greek text only. No English is saved for this passage; the English Loeb is on LacusCurtius (see docs/research/source-gaps.md)
+# Year: 1903 to 1906 (Teubner edition; public domain)
+# Licence: Greek text public domain (1903 to 1906); Perseus encoding CC BY-SA 4.0.
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (git clone of PerseusDL/canonical-greekLit at commit a0ba24d), notes stripped by script
+# Note: Year header before it: 20.91.1 (archon Pherecles).
+
+20.101.1	ἡμεῖς δὲ τὰ περὶ τὴν Ἑλλάδα καὶ τὴν Ἀσίαν διευκρινηκότες μεταβιβάσομεν τὸν λόγον ἐπὶ θάτερα μέρη τῆς οἰκουμένης. κατὰ μὲν γὰρ τὴν Σικελίαν Ἀγαθοκλῆς, εἰρήνην ἀγόντων τῶν Λιπαραίων, ἐπιπλεύσας αὐτοῖς ἀπροσδοκήτως εἰσεπράξατο τοὺς μηδʼ ὁτιοῦν προαδικήσαντας ἀργυρίου τάλαντα πεντήκοντα.
+20.101.2	ὅτε δὴ πολλοῖς ἔδοξε θεῖον εἶναι τὸ ῥηθησόμενον, τῆς παρανομίας τυχούσης ἐπισημασίας παρὰ τοῦ δαιμονίου. ἀξιούντων γὰρ τῶν Λιπαραίων εἰς τὰ προσελλείποντα τῶν χρημάτων δοῦναι χρόνον καὶ λεγόντων μηδέποτε τοῖς ἱεροῖς ἀναθήμασι κατακεχρῆσθαι, ὁ Ἀγαθοκλῆς βιασάμενος αὐτοὺς δοῦναι τὰ κατὰ τὸ πρυτανεῖον, ὧν εἶχον ἐπιγραφὴν τὰ μὲν Αἰόλου, τὰ δʼ Ἡφαίστου, λαβὼν παραχρῆμα ἐξέπλευσεν. πνεύματος δʼ ἐπιγενομένου τῶν νεῶν ἕνδεκα συνετρίβησαν αἱ τὰ χρήματα κομίζουσαι.
+20.101.3	διόπερ ἔδοξε πολλοῖς ὁ μὲν λεγόμενος περὶ τοὺς τόπους ἐκείνους εἶναι κύριος τῶν ἀνέμων εὐθὺς κατὰ τὸν πρῶτον πλοῦν λαβεῖν παρʼ αὐτοῦ τιμωρίαν, ὁ δὲ Ἥφαιστος ἐπὶ τῆς τελευτῆς, οἰκείως τῆς ἀσεβείας κολάσας τὸν τύραννον ἐν τῇ πατρίδι, συνωνύμως ἐπὶ θερμοῖς τοῖς ἄνθραξι κατακαύσας ζῶντα· τῆς γὰρ αὐτῆς προαιρέσεως ἦν καὶ δικαιοσύνης τὸ τῶν περὶ τὴν Αἴτνην σωζόντων τοὺς ἑαυτῶν γονεῖς ἀποσχέσθαι καὶ τὸ τοὺς ἀσεβοῦντας εἰς τὸ θεῖον διὰ τῆς ἰδίας δυνάμεως μετελθεῖν.
+20.101.4	οὐ μὴν ἀλλʼ ὑπὲρ μὲν τῆς καταστροφῆς Ἀγαθοκλέους, ὅταν πρὸς τοὺς οἰκείους χρόνους ἔλθωμεν αὐτοῦ, τὸ γενόμενον βεβαιώσει τὸ νῦν εἰρημένον· ἐφεῆς δὲ ῥητέον ἡμῖν τὰ πραχθέντα κατὰ τοὺς συνεχεῖς τῆς Ἰταλίας τόπους.
