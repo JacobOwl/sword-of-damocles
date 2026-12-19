@@ -1,0 +1,12 @@
+# Diodorus, Library of History 15.70.1 to 15.70.3, Greek (2,000 Celts and Iberians from Dionysius land at Corinth to fight for Sparta, paid for five months)
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0060/tlg001/tlg0060.tlg001.perseus-grc4.xml
+# Edition: Greek text of the Loeb Classical Library, Diodorus of Sicily vols. 4 to 8 (Oldfather, Sherman, Welles; Harvard UP; Heinemann), as encoded by Perseus (perseus-grc4)
+# Translator: None: Greek text only. No English is saved for this passage; the English Loeb is on LacusCurtius (see docs/research/source-gaps.md)
+# Year: 1946 to 1963
+# Licence: CC BY-SA 4.0 (Perseus encoding, as stated in the file). The same licence and source as sources/diodorus/book15-6.greek.txt in this repo.
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (git clone of PerseusDL/canonical-greekLit at commit a0ba24d), notes stripped by script
+# Note: Year header before it: 15.61.1 (archon Lysistratus). Xenophon's account is saved beside this file (xenophon-hellenica-7-1-19-29.brownson.txt).
+
+15.70.1	ἐκ δὲ τῆς Σικελίας Κελτοὶ καὶ Ἴβηρες δισχίλιοι κατέπλευσαν εἰς Κόρινθον, ἐκπεμφθέντες ὑπὸ Διονυσίου τοῦ τυράννου συμμαχῆσαι Λακεδαιμονίοις, εἰς μῆνας πέντε τοὺς μισθοὺς εἰληφότες. οἱ δʼ Ἕλληνες πεῖραν αὐτῶν βουλόμενοι λαβεῖν προῆγον αὐτούς, καὶ κατὰ τὰς συμπλοκὰς καὶ μάχας ἀνδραγαθούντων αὐτῶν, πολλοί τε τῶν Βοιωτῶν καὶ τῶν συμμάχων ὑπʼ αὐτῶν ἀνῃροῦντο. διόπερ δόξαντες εὐχειρίᾳ καὶ ἀνδρείᾳ διαφέρειν καὶ πολλὰς χρείας παρασχόμενοι, καὶ τιμηθέντες ὑπὸ τῶν Λακεδαιμονίων τοῦ θέρους λήγοντος ἐξαπεστάλησαν εἰς τὴν Σικελίαν.
+15.70.2	μετὰ δὲ ταῦτα Φιλίσκος μὲν ὑπʼ Ἀρταξέρξου τοῦ βασιλέως ἀποσταλεὶς κατέπλευσεν ἐπὶ τὴν Ἑλλάδα, παρακαλῶν τοὺς Ἕλληνας διαλύσασθαι μὲν τοὺς πολέμους, εἰρήνην δὲ κοινὴν συνθέσθαι. οἱ μὲν οὖν ἄλλοι πάντες ἀσμένως ὑπήκουσαν, Θηβαῖοι δὲ κατὰ τὴν ἰδίαν ὑπόστασιν ὅλην τὴν Βοιωτίαν ὑπὸ μίαν ἀγαγόντες συντέλειαν οὐ προσεδέχθησαν. ἀπογνωσθείσης δὲ τῆς κοινῆς εἰρήνης, ὁ μὲν Φιλίσκος καταλιπὼν τοῖς Λακεδαιμονίοις δισχιλίους ἐπιλέκτους μισθοφόρους ἔχοντας τοὺς μισθούς, ἀπῆλθεν εἰς τὴν Ἀσίαν.
+15.70.3	ἅμα δὲ τούτοις πραττομένοις Εὔφρων ὁ Σικυώνιος, διαφέρων θράσει καὶ ἀπονοίᾳ, συνεργοὺς λαβὼν Ἀργείους ἐπέθετο τυραννίδι. κρατήσας δὲ τῆς ἐπιβολῆς τετταράκοντα τοὺς εὐπορωτάτους τῶν Σικυωνίων ἐφυγάδευσε, δημεύσας αὐτῶν τὰς οὐσίας, καὶ πολλῶν χρημάτων κυριεύσας μισθοφόρους ἤθροισε καὶ τῆς πόλεως ἐδυνάστευσεν.

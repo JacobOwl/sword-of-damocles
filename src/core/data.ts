@@ -10,6 +10,7 @@ import placesJson from "../../data/places.json" with { type: "json" };
 import warningsJson from "../../data/warnings.json" with { type: "json" };
 import startJson from "../../data/start.json" with { type: "json" };
 import rivalsJson from "../../data/rivals.json" with { type: "json" };
+import tyrannyJson from "../../data/tyranny.json" with { type: "json" };
 
 export interface TraitDef { id: string; name: string; actor?: Record<string, number>; target?: Record<string, number>; note?: string }
 export interface ActionDef {
@@ -49,7 +50,9 @@ export const DATA = {
   maxPolitical: rivalsJson.maxPolitical,
 };
 
-export const traitById = (id: string) => DATA.traits.find((t) => t.id === id);
+// Switch "scars": a scar or virtue of the ruler reads like a trait on his rolls.
+const SCAR_TRAITS = [...(tyrannyJson as any).scars, ...(tyrannyJson as any).virtues] as unknown as TraitDef[];
+export const traitById = (id: string) => DATA.traits.find((t) => t.id === id) ?? SCAR_TRAITS.find((t) => t.id === id);
 export const actionById = (id: string) => DATA.actions.find((a) => a.id === id);
 export const agendaById = (id: string) => DATA.agendas.find((a) => a.id === id)!;
 export const lawById = (id: string) => DATA.laws.find((l) => l.id === id);

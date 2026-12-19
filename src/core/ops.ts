@@ -6,6 +6,7 @@ import { PLAYER, activeRivals, capital, moodName, nameOf, officeName, power, ban
 import type { FactionId, GameState, LogEntry, Mod, OfficeId, Scar, Status } from "./types.ts";
 import { FACTIONS } from "./types.ts";
 import { on } from "./switches.ts";
+import { HOOKS } from "./hooks.ts";
 import { chapter, feudOn, feudOf, feudPause, feudStart, feudSurvive } from "./feud.ts";
 
 export function log(s: GameState, e: Omit<LogEntry, "n" | "season" | "step">): LogEntry {
@@ -147,6 +148,7 @@ export function setStatus(s: GameState, pid: string, status: Status, why: string
   }
   if (was === "outside" && status === "free" && feudOf(p)) feudSurvive(s, pid, "came home from exile", "the Returned");
   if (status === "held" || status === "dead") leaveAllPlots(s, pid, status === "dead" ? "dead" : "held under guard");
+  HOOKS.status?.(s, pid, was, status); // switch "nemesisShown": a Marked man comes back
 }
 
 export function leaveAllPlots(s: GameState, pid: string, why: string) {
