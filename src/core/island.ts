@@ -254,6 +254,8 @@ export function generalMods(s: GameState, a: Army): Mod[] {
     if (v) mods.push({ label: `${who} trait ${traitById(t)!.name}`, value: v });
   }
   const sum = mods.reduce((x, m) => x + m.value, 0);
+  const own: Mod[] = HOOKS.ownManMods?.(s, a) ?? []; // switch "ownMan": men follow a known captain
+  if (own.length) return [...(Math.abs(sum) > 2 ? [{ label: "traits (capped at 2)", value: sum > 0 ? 2 : -2 }] : mods), ...own];
   return Math.abs(sum) > 2 ? [{ label: "traits (capped at 2)", value: sum > 0 ? 2 : -2 }] : mods;
 }
 export function battleMods(s: GameState, a: Army): Mod[] {
@@ -336,6 +338,7 @@ export function battleResult(s: GameState, a: Army, b: Army, r: BattleRoll, o: B
   if (win.side === "syracuse" && lose.side === "carthage" && o.winAfter !== "terms") oracleMark(s, "beat:carthage", nodeName(win.at)); // switch "prophecy"
   event(s, "world", `${capital(armyName(s, win))} wins the battle at ${nodeName(win.at)}.`, "the higher roll");
   warBattle(s, win.side, win.at); // switch "warFocus"
+  HOOKS.ownManBattle?.(s, win, true, nodeName(win.at)); HOOKS.ownManBattle?.(s, lose, false, nodeName(win.at)); // switch "ownMan"
   if (lose.side === "syracuse") newsOfDefeat(s, win.at); // switch "townBoards"
   loseMen(s, win, Math.ceil(win.men / 6), "the cost of victory");
   const saved = reserveSaves(s, lose); // switch "battlePlate": the reserve covers the retreat to camp

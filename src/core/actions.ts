@@ -1,6 +1,7 @@
 // The action menu (rules v2). Each action says who it can target, what the odds are (shown before rolling),
 // and what happens. Names, costs and texts live in data/actions.json; the rules live here.
 import { PROPHECY_IMPL, oracleAfterAct, oracleBlocks } from "./prophecy.ts";
+import { NIGHT_IMPL } from "./night.ts";
 import { pendingScene } from "./scenes.ts";
 import { nodeName } from "./island.ts";
 import { flavored, withStock } from "./vary.ts";
@@ -919,7 +920,7 @@ const SECRET_IMPL: Record<string, Impl> = {
   },
 };
 
-Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, POLITICS_IMPL as any, TYRANNY_IMPL as any, SLIDE_IMPL as any, COURT_IMPL as any, PROPHECY_IMPL as any);
+Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, POLITICS_IMPL as any, TYRANNY_IMPL as any, SLIDE_IMPL as any, COURT_IMPL as any, PROPHECY_IMPL as any, NIGHT_IMPL as any);
 // An action belongs to every scenario unless it names one.
 // Switch "exile": in exile only the exile actions are offered, and they are offered nowhere else.
 export const inScenario = (s: GameState, a: { scenario?: string; switch?: string; exile?: boolean }) => (!a.scenario || a.scenario === (s.scenario ?? "citadel")) && (!a.switch || on(s, a.switch)) && !!a.exile === inExile(s);
@@ -1033,7 +1034,7 @@ export interface MenuItem {
 }
 // Switch "mintHabit" (council 2026-11-27): striking coin at your own mint is an order, not one of your three actions.
 export const freeAction = (s: GameState, action: string) => (action === "strikeCoin" && on(s, "mintHabit")) || (action === "battlePlan" && on(s, "battlePlate")) || action === "carryStrain" || action === "setTable" || action === "takeSaying" || FREE_ORDERS.has(action); // switch "strain": where you carry it is a standing choice
-const FREE_ORDERS = new Set(["sceneFight", "sceneAfter", "groundWish", "fleetOrder", "councilSpeak", "debateMove", "crisisChoice", "plotChoice", "libyaLanding", "townFate", "speechAnswer", "hungerChoice", "seizeChoice", "rebelVerdict"]); // switches of test 5: choices inside a scene, and standing orders // the battle plan is an order, not an action
+const FREE_ORDERS = new Set(["sceneFight", "sceneAfter", "groundWish", "fleetOrder", "councilSpeak", "debateMove", "crisisChoice", "plotChoice", "libyaLanding", "townFate", "speechAnswer", "hungerChoice", "seizeChoice", "rebelVerdict", "nightBlame"]); // switches of test 5: choices inside a scene, and standing orders // the battle plan is an order, not an action
 export function menu(s: GameState): MenuItem[] {
   return DATA.actions.filter((a) => !a.aiOnly && !(a as any).sceneOnly && inScenario(s, a)).map((a) => {
     const impl = IMPL[a.id];
@@ -1098,7 +1099,7 @@ export function validate(s: GameState, action: string, args: Args): string | nul
   if (ARMY_ACTIONS.has(action) && s.island && pendingScene(s)) return `a battle is joined at ${nodeName(pendingScene(s)!.at!)}: fight it first`;
   return oracleBlocks(s, action, args) ?? impl.check?.(s, args) ?? null; // switches "prophecy" + "beliefs": not your own blood
 }
-const ARMY_ACTIONS = new Set(["sendArmy", "assault", "forage", "disband", "ravage", "reinforce", "muster", "sailArmy"]);
+const ARMY_ACTIONS = new Set(["sendArmy", "assault", "nightAssault", "forage", "disband", "ravage", "reinforce", "muster", "sailArmy"]);
 
 export function perform(s: GameState, action: string, args: Args): { ok: boolean; error?: string } {
   const why = validate(s, action, args);

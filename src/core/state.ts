@@ -158,6 +158,7 @@ export function defense(s: GameState): { total: number; parts: { label: string; 
   parts.push(...campaignDefense(s)); // switch "commission": the keeper of the citadel while you are away
   parts.push(...(HOOKS.defenseParts?.(s) ?? [])); // switch "circle"
   parts.push(...(HOOKS.courtDefense?.(s) ?? [])); // switches "yourTable", "beliefs", "freedmen"
+  parts.push(...(HOOKS.nightDefense?.(s) ?? [])); // switch "nightAssault": the city has seen you bleed
 
   parts.push(...bondsDefense(s), ...scarDefense(s), ...bookDefense(s)); // switches "twoBonds" and "scars": fear of you, and your scars
   return { total: parts.reduce((a, b) => a + b.value, 0), parts };

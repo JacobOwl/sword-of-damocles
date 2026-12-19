@@ -9,8 +9,9 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Broke:** nothing found. 260 tests pass, typecheck clean, 100 seeds default and on Test 6 plus the oracle with no crash or broken state. Screens checked at 1280 and 390 wide; the ending's oracle part is unit-tested, not looked at in a browser.
 - **Then, with teeth (Jacob: option 1):** traits decide whether the ruler believes it; believed, defying adds strain and heeding eases it; people react by their traits. A game with the oracle no longer plays move for move like one without (opinions move). 263 tests pass; 100 seeds default and Test 6 plus the oracle: 0 crashes, 0 broken states.
 - **Then, as a belief (Jacob: tie traits, beliefs and events together):** with `beliefs` on too, the oracle sits in a belief slot (forced on a fearful ruler, offered to others; letting it go = scorning it). Settled, it closes the deeds it warns of and turns the first fatal blow aside while no reading has come true. 285 tests pass; 100 seeds default and Test 6 + prophecy + beliefs: 0 crashes, 0 broken states. In 120 Test 6 games the blow was turned aside in 30.
-- **Next:** night assault, then the brother (designed, not built), only when Jacob asks.
-- **Questions for Jacob:** add the oracle (and beliefs) to Test 6 by default? Is turning one fatal blow aside too strong (30 of 120 games)? Should the friend you tell be able to leak it?
+- **Then (Jacob: "Build both"):** night assault (`nightAssault`) and the brother (`ownMan`) built, both off, beside each preset; see decisions.md. Not built: the wing that breaks when he dies, standing from a town's command. Fixed: thread 63's court events never drew. 299 tests pass; 100 seeds default, Test 6 + both, Test 6 + every thread 55/63 switch: 0 crashes, 0 broken states. Both now in Test 6 (Jacob: "Yee").
+- **Next:** Jacob plays them; tune only if he asks.
+- **Questions for Jacob:** bots almost never try the night assault (3 in 120 games), so only play will show it. Is turning one fatal blow aside too strong (30 of 120 games)? Should the friend you tell be able to leak the oracle?
 
 ## More beliefs, and the court, beliefs and oracle in Test 6 (thread 63, 2026-12-19, later)
 **Built.** Jacob: "Could we do more" (beliefs), then "Yes" to folding tables, beliefs, sages and the oracle into Test 6.

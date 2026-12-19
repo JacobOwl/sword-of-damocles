@@ -1,0 +1,61 @@
+{
+  "note": "Switch \"nightAssault\" (thread 55, docs/council/2026-12-19-three-story-specs.md, Spec 1). A siege order you can lead yourself: one night can end a siege, and a failure shows every town held by fear that you can be beaten. Situations and quotes are history (Diodorus 14.88.1 to 14.88.5, card docs/research/later-beats-397-354.md); every number and band is invention.",
+  "kind": "invention",
+  "source": "Diodorus 14.88.2 to 14.88.5",
+  "card": "docs/research/later-beats-397-354.md",
+  "knobs": {
+    "youLead": 1,
+    "stormNight": 1,
+    "closeMiss": 2,
+    "thrownOutLoss": 3,
+    "footLoss": 6,
+    "woundOn": 2,
+    "woundStrain": 2,
+    "shameFearAtLeast": 2,
+    "shameLeanAtMost": 0,
+    "shameHoldsOn": 4,
+    "corsletSeasons": 4,
+    "blameOpinion": -2,
+    "shareOpinion": 1,
+    "shareStrain": 1,
+    "strongWalls": 3
+  },
+  "text": {
+    "titleStorm": "A night assault in the storm on {town}",
+    "title": "A night assault on {town}",
+    "climbStorm": "The night is moonless and the wind drives the snow. You climb where the wall is strongest, because there the guard is careless. Your face freezes; you cannot see the man ahead.",
+    "climb": "In the dark your men carry the ladders to the foot of the wall. No torch is lit. Somewhere above, a sentry coughs.",
+    "youClimb": "You climb first. Your men climb because you climb.",
+    "captainClimbs": "{name} leads the climb. You wait below with the rest of the army.",
+    "odds": "The odds were {n} in 6 (rolled {die}, {total} in all, against {need}).",
+    "taken": "The gate is opened from within. By dawn {town} is yours.",
+    "takenFear": "Every town that fears you hears how {town} fell in one night.",
+    "thrownOut": "You are in, and then you are thrown out: the townsmen rally in the streets and drive your men back over the wall. A third of the army is lost.",
+    "foot": "The sentries wake. Stones and fire come down on the ladders, and your men never reach the top. The siege must begin again.",
+    "wounded": "You are struck on the wall and carried down. You saved only your corslet.",
+    "shame": "{town} hears of the night at {where}: it drives out your partisans and asserts its freedom.",
+    "shameWhy": "\"the Acragantini and Messenians banished the partisans of Dionysius, asserted their freedom, and renounced their alliance with the tyrant\" (Diodorus 14.88.5)",
+    "noShame": "No town held by fear turns on you this time.",
+    "corslet": "Saved only his corslet",
+    "corsletDefense": "the city has seen you bleed",
+    "corsletDaring": "your men have seen you climb",
+    "ask": "Who takes the blame?",
+    "blame": "You blame {name} before the army.",
+    "share": "You share the blame with {name}.",
+    "kicker": "The night assault"
+  },
+  "choices": [
+    {
+      "id": "share",
+      "label": "Share the blame",
+      "note": "He thinks better of you; the failure weighs on you.",
+      "kind": "invention"
+    },
+    {
+      "id": "blame",
+      "label": "Blame him before the army",
+      "note": "It costs you nothing, but he will not forget it.",
+      "kind": "invention"
+    }
+  ]
+}
