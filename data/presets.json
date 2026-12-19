@@ -414,6 +414,102 @@
       ]
     },
     {
+      "id": "conquestTest",
+      "kind": "invention",
+      "name": "Conquest test: the cost of taking towns",
+      "recommended": false,
+      "scenario": "island",
+      "tuning": "reapWhatYouSow",
+      "switches": [
+        "clues",
+        "partialBlows",
+        "storyChronicle",
+        "armiesBreak",
+        "escalation",
+        "feud",
+        "coalition",
+        "quarrels",
+        "secrets",
+        "purseDry",
+        "commission",
+        "exile",
+        "bargainDisgraces",
+        "contestedBoard",
+        "guardBattleOnly",
+        "devotedHoldsBack",
+        "carthageHolds",
+        "libyaSpared",
+        "mintHabit",
+        "petitionOffers",
+        "warFocus",
+        "townBoards",
+        "armySupply",
+        "battlePlate",
+        "carthageStays",
+        "aweNeedsMarch",
+        "test5Fixes",
+        "evenBattles",
+        "battleScenes",
+        "groundChoice",
+        "contingents",
+        "carthageReturns",
+        "fleets",
+        "friendsAbroad",
+        "crisisScenes",
+        "assemblyDebates",
+        "libyaCrossing",
+        "townFates",
+        "newcomers",
+        "payInLand",
+        "scarredMap",
+        "theodorusMirror",
+        "cityBread",
+        "citySeized"
+      ],
+      "summary": "Test 5's deeper war, with the conquest rules of thread 54: you decide the fate of every town you take (spare, move its people to Syracuse, sell, ransom, give away, raze), the people you move wait outside the walls until you settle them, mercenaries can be paid in land, the map keeps what you did and Theodorus reads it out, you choose who goes hungry when Syracuse is besieged, and the city can be seized behind you while you are away. Twenty seasons from autumn 400 BC.",
+      "verdictSeason": 20,
+      "checkIns": [
+        7,
+        14
+      ],
+      "opening": {
+        "season": 20,
+        "citadel": true,
+        "walls": true,
+        "silver": 8,
+        "grain": 8,
+        "clock": 5,
+        "guard": 4,
+        "cities": {
+          "catana": {
+            "side": "syracuse"
+          },
+          "leontini": {
+            "side": "syracuse"
+          },
+          "aetna": {
+            "side": "syracuse"
+          },
+          "messana": {
+            "side": "free",
+            "lean": 1
+          }
+        },
+        "text": "Five years after the peace with Carthage, you hold the citadel on the Island, and the new wall runs along Epipolae. Aetna, Catana and Leontini are yours. Messana's people would rather be your friends than your enemies. Carthage is rebuilding, and its anger at you grows each year; if war came, every town that pays it tribute might come over to you.",
+        "why": "the game opens two years before the war of 398 (Diodorus 14.14 to 14.18, 14.40)",
+        "kind": "history",
+        "source": "Diodorus 14.14.2, 14.15.3-4, 14.18.3, 14.40.4-5",
+        "card": "docs/research/opening-398.md"
+      },
+      "watch": [
+        "Did deciding a town's fate feel like a real choice? Which one did you pick, and why?",
+        "Did the people you moved to Syracuse matter to you, or were they just a number?",
+        "Did you notice the map changing, and did Theodorus' speech land?",
+        "Did the city's seizure (if it happened) feel warned, not random?",
+        "Was any screen, word or number confusing? Note where."
+      ]
+    },
+    {
       "id": "firstIslandTest",
       "kind": "invention",
       "name": "First island test",
