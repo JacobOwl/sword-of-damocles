@@ -1,7 +1,7 @@
 // The island scenario (Phase 2): cities, armies with supply, sieges and battles.
 // Content is in data/island.json; every change goes through ops.ts or logs here with its reason.
 // None of this runs in a citadel game, so a citadel game draws exactly the same dice as before.
-import { oracleMark } from "./prophecy.ts";
+import { oracleMark, oracleForbids, PROPHECY } from "./prophecy.ts";
 import islandJson from "../../data/island.json" with { type: "json" };
 import carthageJson from "../../data/carthage.json" with { type: "json" };
 import commissionJson from "../../data/commission.json" with { type: "json" };
@@ -474,6 +474,12 @@ export function takeCity(s: GameState, a: Army, how: "surrendered" | "stormed" |
     } else event(s, "carthage", `${nodeName(id)} submits to Carthage and is spared.`, `it ${how}`);
     for (const f of ["citizens", "family"] as const) if (prev === "syracuse" || prev === "ally") mood(s, f, -1, `${nodeName(id)} fell to Carthage`);
     bloc(s, "people", 1, `${nodeName(id)} was taken`);
+    return;
+  }
+  // Switches "prophecy" + "beliefs": a settled belief will not take the city of the oracle; it is left free, as an ally.
+  if (oracleForbids(s, `take:${id}`)) {
+    setSide(s, id, "ally", "you would not take the city of the oracle");
+    event(s, PLAYER, PROPHECY.belief.asBelief.townFree.replace("{town}", nodeName(id)), "the oracle's word");
     return;
   }
   count(s, "citiesTaken");

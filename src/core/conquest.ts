@@ -23,7 +23,7 @@ import { on } from "./switches.ts";
 import { DATA } from "./data.ts";
 import { HOOKS } from "./hooks.ts";
 import { d6 } from "./rng.ts";
-import { PLAYER, capital, nameOf, seasonName } from "./state.ts";
+import { PLAYER, capital, seasonName } from "./state.ts";
 import { event, grain, log, mood, silver, guardSet, clock, powerChange, setStatus } from "./ops.ts";
 import { NODES, city, lean, nodeName, setSide, yourArmy, path, takeCity } from "./island.ts";
 import { warSack } from "./war.ts";
@@ -606,4 +606,3 @@ export function standingLine(s: GameState): string | null {
   const gone = greek.filter((n) => conquest(s).towns[n.id]?.emptied).length;
   return `Of the ${greek.length} Greek towns of the island beside Syracuse, ${greek.length - gone} still have their own people.`;
 }
-void nameOf;

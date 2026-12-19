@@ -116,3 +116,70 @@ test("Test 6 with the oracle: no broken states, and every ending has a verdict",
     if (s.over) assert.ok(oracleVerdict(s), `${bot} seed ${seed}`);
   }
 });
+
+// ---------- With beliefs (thread 63's slots) ----------
+import { court, offerSaying, sayingDef as courtSaying } from "../src/core/court.ts";
+import { beliefId, oracleBlocks, oracleSpares, oracleForbids } from "../src/core/prophecy.ts";
+const PB = ["prophecy", "beliefs"];
+
+test("with beliefs: a fearful ruler has the oracle forced into a slot; a bold one is offered it and may let it fade", () => {
+  const s = startGame(1, undefined, { switches: PB });
+  const id = beliefId(s.prophecy!.saying);
+  assert.ok(court(s).sayings.some((h) => h.id === id), "Dionysius is suspicious: it is forced on him");
+  assert.equal(s.prophecy!.believed, true);
+  assert.equal(act(s, "scornOracle", {}).ok, false, "with beliefs on, scorning is letting go of the belief");
+  const t = startGame(2, undefined, { switches: PB });
+  t.people[PLAYER].traits = ["bold"];
+  delete t.prophecy; delete t.court;
+  prophecy(t);
+  assert.equal(t.prophecy!.believed, false);
+  assert.ok(court(t).offered.some((o) => o.id === beliefId(t.prophecy!.saying)), "offered, not forced");
+  assert.equal(act(t, "takeSaying", { target: beliefId(t.prophecy!.saying) }).ok, true, "a bold man may still choose to believe");
+  assert.equal(t.prophecy!.believed, true);
+});
+
+test("with beliefs: letting the belief go is scorning the oracle", () => {
+  const s = startGame(1, undefined, { switches: PB });
+  const id = beliefId(s.prophecy!.saying);
+  const r = act(s, "dropSaying", { target: id });
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.equal(s.prophecy!.believed, false);
+});
+
+test("a guest never offers the oracle's saying", () => {
+  const s = startGame(4, undefined, { switches: ["beliefs"] });
+  for (let i = 0; i < 20; i++) offerSaying(s, undefined, "a guest");
+  assert.ok(court(s).offered.length > 0);
+  assert.ok(!court(s).offered.some((o) => o.id.startsWith("oracle-")));
+});
+
+test("settled: the deed is closed, and the first fatal blow is turned aside while no reading has come true", () => {
+  const s = startGame(seedFor("betters"), undefined, { scenario: "island", switches: PB });
+  const kin = Object.values(s.people).find((p) => isKin(s, p.id) && p.status === "free")!;
+  assert.equal(oracleBlocks(s, "execute", { target: kin.id }), null, "not before it settles");
+  court(s).sayings.find((h) => h.id === beliefId("betters"))!.settled = true;
+  assert.ok(oracleForbids(s, "beat:carthage"));
+  assert.ok(oracleBlocks(s, "execute", { target: kin.id }));
+  assert.equal(act(s, "execute", { target: kin.id }).ok, false);
+  assert.equal(oracleSpares(s), true);
+  assert.equal(oracleSpares(s), false, "once a game");
+  const t = startGame(seedFor("betters"), undefined, { scenario: "island", switches: PB });
+  court(t).sayings.find((h) => h.id === beliefId("betters"))!.settled = true;
+  oracleMark(t, "beat:carthage", "at the river");
+  assert.equal(oracleSpares(t), false, "a reading has come true: no protection");
+});
+
+test("Test 6 with the oracle and beliefs: no broken states", () => {
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const o = presetOpts("test6");
+    const s = runBotGame(seed, { ...o, switches: [...(o.switches ?? []), ...PB], bot: seed % 2 ? "careful" : "tyrant", seasons: 20 } as any);
+    assert.deepEqual(brokenState(s), [], `seed ${seed}`);
+  }
+});
+
+test("the oracle's belief cites its passage, and the card has it", async () => {
+  const { readFileSync } = await import("node:fs");
+  const d = courtSaying(beliefId("betters"));
+  assert.equal(d.source, "Diodorus 15.74.3");
+  assert.ok(readFileSync(d.card, "utf8").includes("withdraw in the hour of victory"));
+});

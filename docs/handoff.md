@@ -8,8 +8,9 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Changed:** nothing in games without the switch; with it, the same dice and the same end (tested on three seeds).
 - **Broke:** nothing found. 260 tests pass, typecheck clean, 100 seeds default and on Test 6 plus the oracle with no crash or broken state. Screens checked at 1280 and 390 wide; the ending's oracle part is unit-tested, not looked at in a browser.
 - **Then, with teeth (Jacob: option 1):** traits decide whether the ruler believes it; believed, defying adds strain and heeding eases it; people react by their traits. A game with the oracle no longer plays move for move like one without (opinions move). 263 tests pass; 100 seeds default and Test 6 plus the oracle: 0 crashes, 0 broken states.
-- **Next:** fold the oracle into thread 63's beliefs (PR 161) once it exposes a hook; asked.
-- **Questions for Jacob:** add the oracle to Test 6 by default? Should the friend you tell be able to leak it?
+- **Then, as a belief (Jacob: tie traits, beliefs and events together):** with `beliefs` on too, the oracle sits in a belief slot (forced on a fearful ruler, offered to others; letting it go = scorning it). Settled, it closes the deeds it warns of and turns the first fatal blow aside while no reading has come true. 285 tests pass; 100 seeds default and Test 6 + prophecy + beliefs: 0 crashes, 0 broken states. In 120 Test 6 games the blow was turned aside in 30.
+- **Next:** night assault, then the brother (designed, not built), only when Jacob asks.
+- **Questions for Jacob:** add the oracle (and beliefs) to Test 6 by default? Is turning one fatal blow aside too strong (30 of 120 games)? Should the friend you tell be able to leak it?
 
 ## Syracusan tables, beliefs, wise guests and freedmen (thread 63, 2026-12-19)
 **Built.** Jacob: "Go" (after deciding the order, Plato only near 388, beliefs as a core pillar, the households of the banished rare). Council doc `docs/council/2026-12-19-tables-freedmen-philosophers.md` (section "Built"), card `docs/research/tables-freedmen-philosophers.md`.

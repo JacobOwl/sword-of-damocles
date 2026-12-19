@@ -188,7 +188,7 @@ function relieve(s: GameState, n: number, what: string) {
   if (scarsOn(s) && !hasScar(s, "drinksDeep") && !HOOKS.courtNoSlip?.(s) && d6(s) <= K.reliefSlip) gainScar(s, "drinksDeep", `you drank too deep at ${what}`);
 }
 // Strain eased by something other than a feast (no tavern side effect, no die): the oracle heeded (prophecy.ts).
-export function easeStrain(s: GameState, n: number, why: string) {
+export function calmStrain(s: GameState, n: number, why: string) {
   if (!strainOn(s) || strainTotal(s) <= 0) return;
   const r = ruler(s);
   for (let left = n; left > 0 && strainTotal(s) > 0; left--) r.strain[fullest(r)] -= 1;

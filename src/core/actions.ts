@@ -1,6 +1,6 @@
 // The action menu (rules v2). Each action says who it can target, what the odds are (shown before rolling),
 // and what happens. Names, costs and texts live in data/actions.json; the rules live here.
-import { PROPHECY_IMPL, oracleAfterAct } from "./prophecy.ts";
+import { PROPHECY_IMPL, oracleAfterAct, oracleBlocks } from "./prophecy.ts";
 import { pendingScene } from "./scenes.ts";
 import { nodeName } from "./island.ts";
 import { flavored, withStock } from "./vary.ts";
@@ -1096,7 +1096,7 @@ export function validate(s: GameState, action: string, args: Args): string | nul
     if (opts.length && (!args.option || !opts.some((o) => o.value === args.option))) return `choose ${impl.thirdLabel?.toLowerCase() ?? "an option"}`;
   }
   if (ARMY_ACTIONS.has(action) && s.island && pendingScene(s)) return `a battle is joined at ${nodeName(pendingScene(s)!.at!)}: fight it first`;
-  return impl.check?.(s, args) ?? null;
+  return oracleBlocks(s, action, args) ?? impl.check?.(s, args) ?? null; // switches "prophecy" + "beliefs": not your own blood
 }
 const ARMY_ACTIONS = new Set(["sendArmy", "assault", "forage", "disband", "ravage", "reinforce", "muster", "sailArmy"]);
 

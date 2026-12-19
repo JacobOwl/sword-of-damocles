@@ -28,6 +28,11 @@ for (const x of court.beliefs.sayings) {
   if (!item) throw new Error(`no library item ${x.icon} for the saying ${x.id}`);
   PICTURES[`belief:${x.id}`] = item.file;
 }
+// Switch "prophecy" (thread 55): the oracle's sayings as beliefs share one icon, named in data/prophecy.json.
+const prophecy = JSON.parse(readFileSync("data/prophecy.json", "utf8"));
+const oracleIcon = catalog.find((i) => i.id === prophecy.belief.asBelief.icon);
+if (!oracleIcon) throw new Error(`no library item ${prophecy.belief.asBelief.icon} for the oracle`);
+for (const x of prophecy.sayings) PICTURES[`belief:oracle-${x.id}`] = oracleIcon.file;
 const url = (file) => {
   const svg = readFileSync(`assets/library/${file}`, "utf8").replace(/<\?xml[^>]*>\s*/, "").replace(/\s*\n\s*/g, " ").trim();
   return "data:image/svg+xml," + encodeURIComponent(svg).replace(/%20/g, " ").replace(/%3D/g, "=").replace(/%3A/g, ":").replace(/%2F/g, "/");

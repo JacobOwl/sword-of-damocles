@@ -8,7 +8,7 @@
 //   eases back when the conditions ease. The council is the winding-sheet council of 404 (14.8.4-6), once a game.
 // - The assembly debate: a vote on a seat you hold or seek is a debate of up to three rounds; you answer with the
 //   levers the sources show, each with a price (Griftlands' resolve, Republic of Rome's vote, Disco Elysium's checks).
-import { oracleMark, oracleRemind, oracleHeed, isKin } from "./prophecy.ts";
+import { oracleMark, oracleRemind, oracleHeed, oracleForbids, isKin, PROPHECY } from "./prophecy.ts";
 import crisesJson from "../../data/crises.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { HOOKS } from "./hooks.ts";
@@ -68,7 +68,14 @@ export function plotChoice(s: GameState, id: string, sceneId?: string) {
   const alive = p.members.filter((m) => s.people[m] && s.people[m].status !== "dead");
   const facs = [...new Set(alive.map((m) => s.people[m].faction).filter((f) => f !== "ruler"))] as FactionId[];
   count(s, `guilty_${id}`);
-  if (id === "kill") {
+  if (id === "kill" && oracleForbids(s, "punish:kin") && alive.some((m) => isKin(s, m))) {
+    // Switches "prophecy" + "beliefs": a settled belief keeps your hand from your own blood; they go free.
+    const kin = alive.filter((m) => isKin(s, m));
+    sc.beats.push(PROPHECY.belief.asBelief.kinSent.replace("{names}", capital(kin.map((m) => s.people[m].name).join(" and "))));
+    oracleHeed(s, "punish:kin");
+    alive.splice(0, alive.length, ...alive.filter((m) => !isKin(s, m)));
+  }
+  if (id === "kill" && alive.length) {
     const kin = alive.filter((m) => isKin(s, m));
     if (kin.length) oracleMark(s, "punish:kin", `he put ${kin.map((m) => s.people[m].name).join(" and ")} to death`); // switch "prophecy"
     for (const m of alive) setStatus(s, m, "dead", "put to death for the plot");

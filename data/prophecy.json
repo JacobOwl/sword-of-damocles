@@ -111,6 +111,32 @@
     "boldMenHeed": "{name} thinks you let the enemy go for a priest's riddle",
     "boldMenDefy": "{name} admires a man who laughs at oracles",
     "fearfulMenHeed": "{name} is glad you listened to the god",
-    "citizens": "the city hears you defied the oracle"
+    "citizens": "the city hears you defied the oracle",
+    "asBelief": {
+      "note": "Switch \"beliefs\" (thread 63) on as well: the oracle becomes a belief in one of your three slots. A fearful ruler is given no choice; anyone else is offered it and may take it or let it fade. Settling cost and settled rules are invention; the idea that a settled belief closes a road comes from Diodorus 15.74.3 (Dionysius held back in the hour of victory) and Disco Elysium's Thought Cabinet (a thought that settles changes how you play).",
+      "settle": 3,
+      "icon": "icon-tripod",
+      "from": "the oracle",
+      "forcedWhy": "you are {trait}: the god's word will not leave you",
+      "problem": "doing what it warns of weighs on you (strain), and holding back eases you",
+      "names": {
+        "betters": "The god's word: your betters",
+        "blood": "The god's word: your own blood",
+        "refused": "The god's word: the city that refused you"
+      },
+      "solutions": {
+        "betters": "you never do what the oracle warns of: a beaten army of Carthage is always offered terms, never pursued or sacked, and you cannot put a kinsman to death, imprison him or drive him out (kin among plotters go free); but while no reading has come true, the first blow that should kill you only wounds you",
+        "blood": "you never do what the oracle warns of: you cannot put a kinsman to death, imprison him or drive him out, and kin among plotters go free; but while no reading has come true, the first blow that should kill you only wounds you",
+        "refused": "you never do what the oracle warns of: Rhegium and Motya, if they fall to you, are left free as allies and never taken; but while no reading has come true, the first blow that should kill you only wounds you"
+      },
+      "taken": "You take the oracle's word to heart.",
+      "dropped": "You cast off the oracle's word. Men who fear the gods watch you.",
+      "spared": "The blade should have killed you, but the god's word holds: it is not yet your time. You live, wounded, and lose an action next season.",
+      "noKin": "the oracle's word: you will not raise your hand against your own blood",
+      "kinSent": "{names}: your own blood. You let them go free (the oracle's word).",
+      "termsOnly": "The oracle's word holds you: you offer terms.",
+      "townFree": "{town} opens its gates, but you will not take the city of the oracle: it is left free, as your ally.",
+      "scornWithBeliefs": "with beliefs on, let go of the belief under Court instead"
+    }
   }
 }

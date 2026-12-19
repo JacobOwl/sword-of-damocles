@@ -1,5 +1,5 @@
 // One season runs fixed steps in this order: world, people, factions, player, power, sword check, chronicle.
-import { prophecy, oracleMark, isKin } from "./prophecy.ts";
+import { prophecy, oracleMark, oracleSpares, isKin } from "./prophecy.ts";
 import { DATA, lawById } from "./data.ts";
 import { d6, pick } from "./rng.ts";
 import {
@@ -265,8 +265,10 @@ function strike(s: GameState, pl: Plot) {
   event(s, pl.leader, `The plot strikes. Rolled ${die}${mods.map((m) => ` +${m.value} ${m.label}`).join("")} = ${total}, against your defense of ${def.total} (${def.parts.map((p) => `${p.value} ${p.label}`).join(", ")}). It must beat your defense.`, "the sword check");
   const scene = (out: string) => HOOKS.strikeScene?.(s, pl, { die, total, def, chance, out }); // switch "crisisScenes"
   if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { strainStruck(s, pl, "wounded"); oracleStruck(s, pl); houseStruck(s, pl); scene("wounded"); return; }
-  if (total > def.total) {
-    const fate = d6(s);
+  const fate = total > def.total ? d6(s) : 0;
+  // Switches "prophecy" + "beliefs": a settled belief turns the first fatal blow aside; the plot fails, you are wounded.
+  const spared = fate > 3 && oracleSpares(s);
+  if (total > def.total && !spared) {
     s.counters.blows = (s.counters.blows ?? 0) + 1;
     s.over = fate <= 3
       ? { reason: "exiled", text: `The plotters seize the Island. You escape with your life and go into exile. ${capital(leader.name)} led them.`, season: s.season }

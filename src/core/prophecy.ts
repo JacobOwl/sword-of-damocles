@@ -9,7 +9,8 @@ import prophecyJson from "../../data/prophecy.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { PLAYER, capital } from "./state.ts";
 import { event, log, mood, opinion } from "./ops.ts";
-import { addStrain, easeStrain } from "./tyranny.ts";
+import { addStrain, calmStrain } from "./tyranny.ts";
+import { beliefsOn, registerSayings, offerBelief, forceBelief, onBelief, holdsBelief, settledBelief } from "./court.ts";
 import type { Args, GameState, Person } from "./types.ts";
 
 export const PROPHECY = prophecyJson as any;
@@ -20,6 +21,7 @@ export interface ProphecyState {
   told?: string; // the friend you told
   believed: boolean; // you take it to heart (traits decide, or you choose); scorned, it costs nothing but others watch
   reacted?: number; // the last season the people around you reacted, at most once a season
+  spared?: number; // switch "beliefs": the season the settled belief turned a fatal blow aside (once a game)
 }
 
 export const prophecyOn = (s: GameState) => on(s, "prophecy");
@@ -27,7 +29,10 @@ export const sayingDef = (id: string) => PROPHECY.sayings.find((x: any) => x.id 
 
 // The saying is drawn once, from the seed (no die), the first time it is asked for.
 export function prophecy(s: GameState): ProphecyState {
-  if (!s.prophecy) s.prophecy = { saying: PROPHECY.sayings[Math.abs(s.seed) % PROPHECY.sayings.length].id, marks: [], believed: !rulerScorns(s) };
+  if (!s.prophecy) {
+    s.prophecy = { saying: PROPHECY.sayings[Math.abs(s.seed) % PROPHECY.sayings.length].id, marks: [], believed: !rulerScorns(s) };
+    if (beliefsOn(s)) giveBelief(s, s.prophecy);
+  }
   return s.prophecy;
 }
 export const prophecyIf = (s: GameState): ProphecyState | undefined => (prophecyOn(s) ? prophecy(s) : undefined);
@@ -124,6 +129,7 @@ export const fearfulTrait = (s: GameState) => s.people[PLAYER]?.traits.find((t) 
 
 export function scornCheck(s: GameState): string | null {
   if (!prophecyOn(s)) return "needs the prophecy switch";
+  if (beliefsOn(s)) return AS().scornWithBeliefs;
   if (!prophecy(s).believed) return "you have already put it out of your mind";
   const t = fearfulTrait(s);
   if (t) return `you are ${t}: you cannot put it out of your mind`;
@@ -156,7 +162,63 @@ function defied(s: GameState, st: ProphecyState) {
 export function oracleHeed(s: GameState, key: string) {
   const st = prophecyIf(s);
   if (!st || !sayingDef(st.saying).readings.some((x: any) => x.mark === key && x.remind)) return;
-  if (st.believed) easeStrain(s, BEL().heedEase, BEL().heed);
+  if (st.believed) calmStrain(s, BEL().heedEase, BEL().heed);
   react(s, st, "heed");
   log(s, { actor: PLAYER, text: "You held back, as the oracle warned.", why: "switch \"prophecy\"", visible: false, kind: "change" });
+}
+
+// ---------- As a belief (switch "beliefs", thread 63's slots in src/core/court.ts) ----------
+// With beliefs on, the oracle is a saying in one of your three slots instead of a flag. A fearful ruler has it forced
+// on him; anyone else is offered it (a bold one too: he may choose to believe). Holding it is believing it; letting it
+// go is scorning it. While it settles, defying it costs strain and heeding it eases you (as above). Once settled it
+// changes the run (Jacob, 2026-12-19: "Belief should fundamentally change your run"): the deeds it warns of are closed
+// to you, and while no reading has come true, the first blow that should kill you only wounds you.
+const AS = () => BEL().asBelief;
+export const beliefId = (saying: string) => `oracle-${saying}`;
+// The quote is the saying as the god gave it in this game; for "betters" the passage itself is in its source and card.
+registerSayings(PROPHECY.sayings.map((x: any) => ({
+  id: beliefId(x.id), kind: x.kind, name: AS().names[x.id], quote: x.text, source: x.kind === "history" ? x.source : "the oracle (invention)",
+  ...(x.card ? { card: x.card } : {}), settle: AS().settle, problem: AS().problem, solution: AS().solutions[x.id], icon: AS().icon,
+  easyFor: BEL().fears, hardFor: BEL().scorns, private: true, // never offered by a guest: only the oracle gives it
+})));
+function giveBelief(s: GameState, st: ProphecyState) {
+  const id = beliefId(st.saying);
+  const t = fearfulTrait(s);
+  if (!(t && forceBelief(s, id, AS().forcedWhy.replace("{trait}", t)))) offerBelief(s, id, AS().from);
+  st.believed = holdsBelief(s, id);
+}
+onBelief((s, id, what) => {
+  const st = s.prophecy;
+  if (!st || !prophecyOn(s) || id !== beliefId(st.saying)) return;
+  if (what === "taken") { st.believed = true; log(s, { actor: PLAYER, text: AS().taken, why: "switch \"prophecy\"", visible: false, kind: "change" }); }
+  if (what === "dropped") {
+    st.believed = false;
+    event(s, PLAYER, AS().dropped, "you let go of the belief");
+    react(s, st, "defy");
+  }
+});
+// The belief has settled (the protection from a fatal blow also needs no reading to have come true yet).
+export const oracleSettled = (s: GameState) => {
+  const st = prophecyOn(s) && beliefsOn(s) ? s.prophecy : undefined;
+  return !!st && settledBelief(s, beliefId(st.saying));
+};
+// Is the deed with this key closed to you? Only deeds with a reminder (your own choices), only for your saying.
+export function oracleForbids(s: GameState, key: string): boolean {
+  if (!oracleSettled(s)) return false;
+  return sayingDef(s.prophecy!.saying).readings.some((x: any) => x.mark === key && x.remind);
+}
+// An action against your own blood, refused while the belief holds.
+const PUNISHERS = new Set(["execute", "imprison", "exile"]);
+export function oracleBlocks(s: GameState, action: string, args: Args): string | null {
+  if (!PUNISHERS.has(action) || !args.target || !isKin(s, args.target) || !oracleForbids(s, "punish:kin")) return null;
+  return AS().noKin;
+}
+// The fatal blow, turned aside once while no reading has come true. Returns true if it was.
+export function oracleSpares(s: GameState): boolean {
+  const st = s.prophecy;
+  if (!oracleSettled(s) || st!.marks.length || st!.spared !== undefined) return false;
+  st!.spared = s.season;
+  s.blockedSlots += 1;
+  event(s, PLAYER, AS().spared, "the oracle's word: it is not yet your time");
+  return true;
 }
