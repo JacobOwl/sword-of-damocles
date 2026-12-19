@@ -1,0 +1,69 @@
+{
+ "preset": "test5",
+ "note": "Written by godot/tools/export-states.ts. Seasons played by the simple headless bot.",
+ "files": [
+  {
+   "file": "seed-1-season-01.json",
+   "seed": 1,
+   "seasonsPlayed": 1,
+   "season": "Winter 400/399 BC",
+   "over": false
+  },
+  {
+   "file": "seed-1-season-10.json",
+   "seed": 1,
+   "seasonsPlayed": 10,
+   "season": "Spring 397 BC",
+   "over": false
+  },
+  {
+   "file": "seed-1-season-20.json",
+   "seed": 1,
+   "seasonsPlayed": 20,
+   "season": "Summer 395 BC",
+   "over": true
+  },
+  {
+   "file": "seed-2-season-01.json",
+   "seed": 2,
+   "seasonsPlayed": 1,
+   "season": "Winter 400/399 BC",
+   "over": false
+  },
+  {
+   "file": "seed-2-season-10.json",
+   "seed": 2,
+   "seasonsPlayed": 10,
+   "season": "Spring 397 BC",
+   "over": false
+  },
+  {
+   "file": "seed-2-season-20.json",
+   "seed": 2,
+   "seasonsPlayed": 20,
+   "season": "Winter 396/395 BC",
+   "over": true
+  },
+  {
+   "file": "seed-3-season-01.json",
+   "seed": 3,
+   "seasonsPlayed": 1,
+   "season": "Winter 400/399 BC",
+   "over": false
+  },
+  {
+   "file": "seed-3-season-10.json",
+   "seed": 3,
+   "seasonsPlayed": 10,
+   "season": "Spring 397 BC",
+   "over": false
+  },
+  {
+   "file": "seed-3-season-20.json",
+   "seed": 3,
+   "seasonsPlayed": 20,
+   "season": "Summer 395 BC",
+   "over": true
+  }
+ ]
+}
