@@ -22,6 +22,15 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Checked:** 287 tests pass, typecheck clean; 100 seeds default and Test 6, no crash, no broken state.
 - **Open:** Heraclitus and Theognis not done (no saved text). The bots take nearly every saying offered; Jacob will see how often he wants to.
 
+## More beliefs, and the court, beliefs and oracle in Test 6 (thread 63, 2026-12-19, later)
+**Built.** Jacob: "Could we do more" (beliefs), then "Yes" to folding tables, beliefs, sages and the oracle into Test 6.
+- **14 more sayings** (21 in all), each quoted from a saved text: Thrasymachus (Republic 1.338c), Callicles (Gorgias 483d), Otanes, Megabyzus and Darius (Herodotus 3.80-82), Pericles (Thucydides 2.63.2), Hermocrates (4.64.3), Simonides (Hiero 11.13), Gorgias (Gorgias 452e), Archytas (Diogenes Laertius 8.79), "Know thyself" and "Nothing in excess" (Pausanias 10.24.1), Demeter and Kore (Diodorus 14.63.1), Solon (Plutarch, Solon 14.5). Nine new saved texts. Each has an icon, a cost while it settles and a rule for good (offices, defense, strain, goodwill, faction moods, silver, grain).
+- **Sayings now come when the moment fits** (`comes`: harsh record, many offices, an angry faction, a plot, war, a full treasury, strain, hunger), 1 in 5 a season when none is waiting. In 40 Test 6 bot games: 4.4 offered, 3 taken a game.
+- **Bug fixed:** the court's own events (data/court.json) were never drawn; now they draw once a season when one could fire. Default game unchanged.
+- **Test 6** now also has `yourTable`, `beliefs`, `wiseGuests`, `freedmen`, `yourNature` and `prophecy` (thread 55's oracle, PR 159, merged into this branch).
+- **Checked:** 287 tests pass, typecheck clean; 100 seeds default and Test 6, no crash, no broken state.
+- **Open:** Heraclitus and Theognis not done (no saved text). The bots take nearly every saying offered; Jacob will see how often he wants to.
+
 ## Syracusan tables, beliefs, wise guests and freedmen (thread 63, 2026-12-19)
 **Built.** Jacob: "Go" (after deciding the order, Plato only near 388, beliefs as a core pillar, the households of the banished rare). Council doc `docs/council/2026-12-19-tables-freedmen-philosophers.md` (section "Built"), card `docs/research/tables-freedmen-philosophers.md`.
 - **Five switches, all off by default:** `yourTable` (plain, open-handed, Syracusan or hidden table; lavish eases strain, then fades and softens your hard rule; flatterers make rosy reports come sooner), `beliefs` (seven sayings, three slots, settle with a cost, then change a rule for good), `wiseGuests` (Philoxenus, a Cyrenaic, a Pythagorean; Plato only autumn 390 to summer 386), `freedmen` (needs `newcomers`; grateful, uneasy or betrayed; the rare households of the banished, labelled as Theodorus' charge), `yourNature` (CK3-style event choices that only a ruler with a given trait, scar, virtue or settled belief sees, shown first with the name in brackets).
