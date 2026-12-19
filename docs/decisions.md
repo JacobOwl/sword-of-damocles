@@ -689,6 +689,13 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Retired:** job 7 (court and dynasty), now covered by the city politics (PR #133) and cost of tyranny (PR #136) councils.
 - **Rule for Duet jobs from now on:** new files only, and no edits to `docs/handoff.md`, `decisions.md`, `later.md` or `scope.md`, because the live threads edit them; each job's report carries its own notes, and the merging thread copies what matters. Handoff not rewritten by this thread for the same reason (docs only, no game change).
 
+## 2026-12-19 (thread 60, Godot study)
+- **Done:** a study, nothing built: `docs/godot-study.md` (what Godot would do better and worse, distribution, AI work, how to bring the rules across, timing). It builds on the Duet Godot trial (PR #141, `docs/godot-trial.md`) rather than redoing it.
+- **Checked here:** Godot 4.8 (released 10 to 11 December 2026) runs headless in the cloud; a GDScript copy of `rng.ts` matches Node for 8,000 draws; GDScript is about 80 times slower than Node at raw arithmetic (still a few milliseconds a season); Godot 4.8's web engine file is 32 MB (9.6 MB compressed); C# still has no web export.
+- **Recommended (Jacob's call):** prepare now, move after the Phase 2 gate. Four cheap preparations listed in the study.
+- **Open:** the five questions at the end of the study. Handoff not rewritten (docs only, and thread 58 is merging PRs that edit it).
+- **Added (same day, Jacob: "I would want krita at some point. Maybe during or after godot move"):** an art pipeline section in `docs/godot-study.md` (Krita with the local AI Diffusion plugin, layers into the art library, then animated in Godot) and a timeline that folds code and art together. Jacob's option: a one-evening Krita trial before the move.
+
 ## 2026-12-19 (thread 59, war and battles council)
 - **Done:** council on making war, geopolitics and battles more fun, report only: `docs/council/2026-12-19-war-battles.md`; new history card `docs/research/war-gaps-397-392.md` (Diodorus 14, quotes opened in the saved Loeb text).
 - **Found:** test 5 is still unplayed by Jacob. Biggest gaps: land battles are rare (0.37 a game in test 5 bot runs, PR #140; 47% to 67% of wars with no battle), a battle is one roll, sieges are thin, Carthage's plan is hidden and it has one arm, generals are not people at war, one big army is safe, the island's middle is empty, peace is small.
