@@ -1,0 +1,12 @@
+# Plutarch, Timoleon 6.5 to 6.7, Greek (Aristides of Locri and Dionysius the Elder)
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0007/tlg018/tlg0007.tlg018.perseus-grc2.xml
+# Edition: Loeb Classical Library, Plutarch's Lives vol. 6, Greek text with Perrin's translation (Harvard UP; Heinemann)
+# Translator: None: Greek text (edited for the Loeb by Bernadotte Perrin)
+# Year: 1918
+# Licence: Greek text public domain (1918); Perseus encoding CC BY-SA 4.0.
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (git clone of PerseusDL/canonical-greekLit at commit a0ba24d), notes stripped by script
+# Note: Saved to settle whose children Dionysius killed in 6.7. Perrin's English of the whole Life is already saved in the website repo (sources/plutarch/lives-carthage.perrin.txt).
+
+6.5	διὸ Φωκίων μὲν ὁ Ἀθηναῖος τοῖς ὑπὸ Λεωσθένους πραττομένοις ἐναντιωθείς, ἐπειδὴ κατορθοῦν ἐκεῖνος ἐδόκει καὶ θύοντας ἑώρα καὶ μεγαλαυχουμένους τῇ νίκῃ τοὺς Ἀθηναίους, εἶπεν ὡς ἐβούλετο ἂν αὑτῷ ταῦτα μὲν πραχθῆναι, βεβουλεῦσθαι δʼ ἐκεῖνα·
+6.6	σφοδρότερον δʼ Ἀριστείδης ὁ Λοκρός, εἷς ὢν τῶν Πλάτωνος ἑταίρων, αἰτοῦντος μὲν αὐτὸν γυναῖκα Διονυσίου τοῦ πρεσβυτέρου μίαν τῶν θυγατέρων, ἥδιον ἂν ἔφη νεκρὰν ἰδεῖν τὴν κόρην ἢ τυράννῳ συνοικοῦσαν,
+6.7	ἀποκτείναντος δὲ τοὺς παῖδας αὐτοῦ μετʼ ὀλίγον χρόνον τοῦ Διονυσίου καὶ πυθομένου πρὸς ὕβριν εἰ τὴν αὐτὴν ἔτι γνώμην ἔχοι περὶ τῆς ἐκδόσεως τῶν θυγατέρων, ἀπεκρίνατο τοῖς μὲν γεγενημένοις λυπεῖσθαι, τοῖς δʼ εἰρημένοις μὴ μεταμέλεσθαι. ταῦτα μὲν οὖν ἴσως μείζονος καὶ τελειοτέρας ἀρετῆς ἐστι.

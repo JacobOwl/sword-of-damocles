@@ -643,6 +643,14 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+## 2026-12-18 (thread 56, making the game look better)
+- **Done:** proposal `docs/look/2026-12-18-look-better.md` with two mockups (relief map from elevation data, mosaic shader). No game code, data or rules changed.
+- **Decided (small, here):** recommend art direction, light and motion over a 3D or photoreal route; scripts over driving Photoshop; anything from image models goes through our own mosaic or tondo filter and is labelled invention.
+- **Open:** Jacob picks what, if anything, gets built; tiers 3 and 4 would need a scope change.
+- **Built (Jacob: "Build it"):** step 1 of the look proposal, display only: the relief map from elevation data (`scripts/make-relief.py`, `ui/art/relief.json`) replaces the hand-drawn hills, and `ui/components/motion.ts` animates what changed between draws. Treated as polish on the existing map and screens, so no scope change. Next: the mosaic look on the big scenes.
+- **Jacob (2026-12-18):** has "a decent graphics card" and will install any free art tool, "don't limit yourself to just" Blender.
+- **Built, 2026-12-19 (step 2):** the mosaic look on the big pictures (scene tondos, title panel), `ui/components/mosaic-gl.ts`, display only; small tondos stay drawings.
+
 
 ## 2026-12-18 (thread 54, conquest council)
 
@@ -714,3 +722,13 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Found:** test 5 is still unplayed by Jacob. Biggest gaps: land battles are rare (0.37 a game in test 5 bot runs, PR #140; 47% to 67% of wars with no battle), a battle is one roll, sieges are thin, Carthage's plan is hidden and it has one arm, generals are not people at war, one big army is safe, the island's middle is empty, peace is small.
 - **Recommended (Jacob picks; each a switch):** 0 play test 5 or an 8-season war sampler first; 1 battles in three rounds with a hand of cards (Hannibal, Polis, Six Ages, Lost Battles); 2 sieges as projects (Motya, 14.49-53); 3 Carthage shows its aim, raids by sea, sends envoys (John Company, COIN bots; 14.55.1, 14.61.4); 4 wing commanders and the victorious general (Commands & Colors, Republic of Rome); 5 winter, isolation and disaster numbers (Hannibal, Republic of Rome).
 - **Open:** a scope change for lords in the middle (Agyris, the Campanians); bringing siege engines back from `docs/later.md`.
+
+## 2026-12-19 (thread 59, scope: siege works and two lords)
+- **Decided (Jacob, "Yes" to the coordinator's question):** siege works (a siege as a project over seasons: mole, towers, rams, catapult, relief) and two lords in the middle of the island (the Campanians at Aetna, Agyris of Agyrium) are back in scope, roadmap 0.2 "Siege and Sea". The full Sikel league stays out. `docs/scope.md` and `docs/later.md` updated.
+- **Decided:** Jacob skips test 5 and will play test 6, the combined build.
+- **Open:** battles in rounds with cards (council idea 1). Nothing built yet.
+
+## 2026-12-19 (thread 58, merge the five builds, test 6)
+- **Done:** PRs #132, #136, #133, #134 and #135 merged one by one, each with the latest main merged in first; every switch and preset survived. New preset "Test 6" (`test6`) = test 5 + every switch of the three builds, listed first and recommended. Published to the test link.
+- **Decided (Jacob):** "Merge all"; he skips test 5 and plays test 6.
+- **Open:** whether three builds at once is too much (his verdict after playing).

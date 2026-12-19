@@ -1,9 +1,22 @@
 // The island map's drawing kit (docs/art-direction.md, "For the island map"): an engraved-chart look in the
 // Phoenician-Punic World's map palette. No game logic: ui/island.ts decides what to draw, this decides how.
 // Coast and rivers: Natural Earth, public domain (ui/art/map-art.json, made by scripts/make-map-art.mjs).
-// The hills, Etna, the compass and the cartouche are drawing aids, placed by eye; nothing cites them.
+// Relief: AWS Terrain Tiles (SRTM, public domain), shaded by scripts/make-relief.py; today's land, a drawing aid.
+// Etna's smoke, the compass and the cartouche are drawing aids, placed by eye; nothing cites them.
 import art from "../art/map-art.json" with { type: "json" };
 import sicily from "../art/sicily.json" with { type: "json" };
+// Shaded relief from real elevation data (thread 56, scripts/make-relief.py): hills, ridges and Etna as they are.
+import relief from "../art/relief.json" with { type: "json" };
+// In the browser the picture is decoded once and shared by every redraw; headless (tests) it stays a data URL.
+const RELIEF = (() => {
+  if (typeof document === "undefined" || typeof Blob === "undefined") return relief.href;
+  try {
+    const bin = atob(relief.href.split(",")[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" }));
+  } catch { return relief.href; }
+})();
 import { iconBody } from "./icons.ts";
 
 // ---------- The frame: the same projection the island view has always used ----------
@@ -25,27 +38,12 @@ export const SIDE_COLOR: Record<string, string> = {
 
 const landD = (art.rings as number[][][]).map((r) => `M${r.map(([x, y]) => `${f(X(x))},${f(Y(y))}`).join("L")}Z`).join("");
 
-// ---------- Relief, placed by eye: hill strokes along the north ranges, the Hyblaean and Sicani hills ----------
-const HILLS: [number, number, number][] = [
-  // lon, lat, size
-  [13.95, 37.87, 1], [14.08, 37.9, 1.1], [14.22, 37.93, 1], [14.38, 37.95, 1.1], [14.55, 37.95, 1], [14.72, 37.97, 1], [14.88, 37.98, 1.05],
-  [15.05, 38.0, .95], [15.22, 38.03, .95], [15.38, 38.1, .9], [13.78, 37.84, .9], [13.4, 37.68, .9], [13.25, 37.63, .85], [13.55, 37.7, .85],
-  [14.3, 37.5, .8], [14.45, 37.55, .8], [14.15, 37.55, .75], [14.85, 37.12, .8], [14.98, 37.15, .75], [14.72, 37.1, .7], [12.85, 37.98, .8],
-];
-const hill = ([lon, lat, s]: [number, number, number]) => {
-  const x = X(lon), y = Y(lat), w = 9 * s, h = 6 * s;
-  let d = `M${f(x - w)},${f(y + h * .4)} Q${f(x - w * .3)},${f(y - h)} ${f(x)},${f(y - h)} Q${f(x + w * .4)},${f(y - h)} ${f(x + w)},${f(y + h * .4)}`;
-  for (let i = 1; i <= 3; i++) { const hx = x + (w * i) / 4.5; d += ` M${f(hx)},${f(y - h * (1 - i / 4.2))} L${f(hx + 1.6)},${f(y + h * .3)}`; }
-  return d;
-};
 function etna() {
+  // The mountain itself is in the relief; only its smoke and name are drawn.
   const x = X(14.995), y = Y(37.751);
-  let hatch = "";
-  for (let i = 0; i < 7; i++) hatch += `M${f(x + 3 + i * 3.2)},${f(y - 13 + i * 3.1)} L${f(x + 1 + i * 2.6)},${f(y + 10)} `;
-  return `<g class="etna"><path d="M${f(x - 26)},${f(y + 10)} Q${f(x - 12)},${f(y - 4)} ${f(x - 5)},${f(y - 16)} L${f(x + 5)},${f(y - 16)} Q${f(x + 12)},${f(y - 4)} ${f(x + 26)},${f(y + 10)} Z" class="cone"/>
-    <path d="${hatch}" class="hatch"/>
-    <path d="M${f(x - 2)},${f(y - 18)} C${f(x - 8)},${f(y - 28)} ${f(x + 6)},${f(y - 32)} ${f(x)},${f(y - 42)} C${f(x - 6)},${f(y - 50)} ${f(x + 10)},${f(y - 54)} ${f(x + 6)},${f(y - 62)}" class="smoke"/>
-    <text x="${f(x + 14)}" y="${f(y - 46)}" class="geo">Mount Aetna</text></g>`;
+  return `<g class="etna">
+    <path d="M${f(x - 2)},${f(y - 4)} C${f(x - 8)},${f(y - 14)} ${f(x + 6)},${f(y - 18)} ${f(x)},${f(y - 28)} C${f(x - 6)},${f(y - 36)} ${f(x + 10)},${f(y - 40)} ${f(x + 6)},${f(y - 48)}" class="smoke"/>
+    <text x="${f(x + 12)}" y="${f(y - 34)}" class="geo">Mount Aetna</text></g>`;
 }
 
 function rivers() {
@@ -94,9 +92,9 @@ export function islandBase(id = "isl") {
       <pattern id="${id}-speck" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".6" class="speck"/><circle cx="4.5" cy="4.2" r=".45" class="speck"/></pattern></defs>
     <rect width="${W}" height="${H}" class="sea-bg"/>${seaHatch()}
     <path d="${landD}" class="wl wl3"/><path d="${landD}" class="wl-gap wl3"/><path d="${landD}" class="wl wl2"/><path d="${landD}" class="wl-gap wl2"/><path d="${landD}" class="wl wl1"/><path d="${landD}" class="wl-gap wl1"/>
-    <path d="${landD}" class="land-fill"/><rect width="${W}" height="${H}" fill="url(#${id}-speck)" clip-path="url(#${id}-land)"/>
+    <path d="${landD}" class="land-fill"/>
+    <g clip-path="url(#${id}-land)"><image href="${RELIEF}" x="0" y="0" width="${relief.w}" height="${relief.h}" preserveAspectRatio="none" class="relief"/><rect width="${W}" height="${H}" fill="url(#${id}-speck)"/>${rivers()}</g>
     <path d="${landD}" class="coast"/>
-    <g clip-path="url(#${id}-land)"><path d="${HILLS.map(hill).join(" ")}" class="hills"/>${rivers()}</g>
     ${etna()}
     <text x="${f(X(14.35))}" y="${f(Y(38.33))}" class="sea-name">Tyrrhenian Sea</text>
     <text x="${f(X(15.45))}" y="${f(Y(37.3))}" class="sea-name" transform="rotate(-72 ${f(X(15.45))} ${f(Y(37.3))})">Ionian Sea</text>
@@ -136,12 +134,12 @@ export function cityMark(x: number, y: number, o: CityOpts) {
 }
 
 /** An army: a round shield in its side's colour carrying its emblem (a helmet for Syracuse, a palm for Carthage), and its men. */
-export function armyMark(x: number, y: number, o: { side: string; men: string; label?: string; dir?: 1 | -1 }) {
+export function armyMark(x: number, y: number, o: { side: string; men: string; label?: string; dir?: 1 | -1; key?: string }) {
   const c = o.side === "carthage" ? SIDE_COLOR.carthage : SIDE_COLOR.syracuse;
   const emblem = o.side === "carthage" ? "palm" : "helmet";
   const dir = o.dir ?? (o.side === "carthage" ? -1 : 1);
   const tx = x + dir * 14;
-  return `<g class="army-mark">${o.label ? `<title>${esc(o.label)}</title>` : ""}
+  return `<g class="army-mark"${o.key ? ` data-m="${esc(o.key)}" data-mk="move" data-mv="${f(x)},${f(y)}"` : ""}>${o.label ? `<title>${esc(o.label)}</title>` : ""}
     <circle cx="${f(x)}" cy="${f(y)}" r="10.5" fill="${c}" class="shield"/><circle cx="${f(x)}" cy="${f(y)}" r="8.4" class="shield-rim"/>
     <g transform="translate(${f(x - 7)} ${f(y - 7)}) scale(.5833)" class="emblem">${iconBody(emblem)}</g>
     <text x="${f(tx)}" y="${f(y + 4)}" class="men" style="text-anchor:${dir > 0 ? "start" : "end"}">${esc(o.men)}</text></g>`;
