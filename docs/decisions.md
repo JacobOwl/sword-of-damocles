@@ -643,3 +643,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+
+## 2026-12-19 (thread 57, Duet round 3)
+- **Planned:** 14 Duet jobs for Jacob's spare Duet credit, with a paste order, in `docs/duet-prompts.md` (copy in the project's `duet/` folder). New: 15 bug hunt over every switch, 16 story metrics on Test 5 switch by switch, 17 a library of game mechanics for councils, 18 fill the source gaps, 19 Syracuse the city, 20 coins with usable photos. Updated to Test 5: 6, 8 to 14.
+- **Retired:** job 7 (court and dynasty), now covered by the city politics (PR #133) and cost of tyranny (PR #136) councils.
+- **Rule for Duet jobs from now on:** new files only, and no edits to `docs/handoff.md`, `decisions.md`, `later.md` or `scope.md`, because the live threads edit them; each job's report carries its own notes, and the merging thread copies what matters. Handoff not rewritten by this thread for the same reason (docs only, no game change).
