@@ -8,7 +8,8 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Answers:** `docs/answers/2026-12-19-duet-round-2.md`, 21 of 23 answered as small calls.
 - **Checked:** 253 tests pass, typecheck clean; 100 seeds default and `test6`, 0 crashes, 0 broken states. Test link republished from this main.
 - **Next fix threads (Duet's groups, now with answers):** (1) numbers on screen that don't match the code (`docs/drafts/rulebook-mismatches.md`, fresh-eyes findings); (2) broken text and moods in words (bug hunt, wordings); (3) exile: scenes that never close, exiled men keep office (`src/core/season.ts`, `src/core/ops.ts`); (4) the guard's demand; (5) Libya vow. Then a quick bug hunt (`node scripts/bug-hunt.ts --scale 0.2`) since the hunt ran before the five builds.
-- **Questions for Jacob:** stalled plots and truer whispers in Test 6? A Steam page ever?
+- **Answered:** stalled plots and truer whispers are now in Test 6 (Jacob, "Add both"); Steam "far far future MAYBE".
+- **Questions for Jacob:** after playing Test 6, were the plots too deadly?
 
 ## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
 **Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".
