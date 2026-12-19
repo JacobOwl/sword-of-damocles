@@ -7,6 +7,7 @@ import { addView } from "./app/extras.ts";
 import { grainView } from "./views/grain.ts";
 import { splash } from "./app/shell.ts";
 import { switchById } from "../src/core/index.ts";
+import { watchMosaics } from "./components/mosaic-gl.ts";
 
 addView({ id: "grain", label: "Grain and the sea", render: grainView });
 installTips();
@@ -32,4 +33,5 @@ function tick() {
 }
 new MutationObserver(tick).observe(document.getElementById("app")!, { childList: true });
 splash();
+watchMosaics(); // thread 56: big pictures laid as mosaic stones
 tick();

@@ -2,6 +2,29 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## The new look, step 2: the mosaic look on big pictures (thread 56, 2026-12-19)
+**Built.** Jacob: "Build it". Display only.
+- `ui/components/mosaic-gl.ts` lays the scene tondo (battles, plots, crises, debates) and the title panel as set stones: irregular tesserae, dark grout, slight differences between stones, a bevel that catches a slowly drifting lamp, and a slow push-in on scene tondos (a living tableau). Thin lines (the hair, meanders) survive because a stone splits where the picture changes under it.
+- One shared WebGL context for the page; each picture is copied into its own canvas over the SVG, which stays for screen readers and as the fallback (no WebGL: the old drawing). Reduced motion: one still frame, no push.
+- Also wired into the Workshop pages' entry files.
+- **Checked:** 1280 and 390 wide, title and a scene tondo, no page errors. Small tondos (matters, season cards) are left as drawings: at 76 to 120 px the stones would be mush.
+- **Questions for Jacob:** stones the right size? Want the mosaic on portraits or the season cards next?
+
+## The new look, step 1: relief map and movement (thread 56, 2026-12-18)
+**Built.** Jacob: "Build it" (to the look proposal below). Display only: no rule, data or log change; replays unchanged.
+- **Relief map:** the island map's hills, ridges and Etna now come from real elevation data (AWS Terrain Tiles, SRTM), shaded in the parchment palette by `scripts/make-relief.py` into `ui/art/relief.json` (a 1604x988 JPEG, 86 KB). Clipped to the Natural Earth coast already drawn; the hand-drawn hill strokes and Etna's cone are gone, its smoke and name stay. Rerun-safe (same bytes twice); tiles cached in `.cache/terrain/` (git-ignored).
+- **Movement:** `ui/components/motion.ts` remembers keyed values between draws (`data-m`) and animates what changed: ledger numbers count and flash (green up, red down), action coins flip, Carthage's anger track shudders, a plot that moves up a step shudders and its newest step pulses, a seat that changes hands gets an ink wash and one you lost is struck through in red, faction power and mood flash, armies slide to their new place on the map (also when you open the map after the season). All off for reduced motion; the first draw of a game only remembers.
+- **Checked:** browser at 1280 and 390 wide, no page errors; counts, flips and flashes seen firing. Army slides not seen live (no army in the field in the first seasons of the quick runs).
+- **Broke / known limits:** the relief is today's land (Motya's lagoon and Syracuse's harbours are not ancient). The army slide uses the shield's position including its stacking offset, so two armies swapping order nudge a little.
+- **Questions for Jacob:** relief strong enough, or too strong behind the labels? Any movement too much?
+
+## Making the game look better, a proposal (thread 56, 2026-12-18)
+**Proposal only, no game change.** Jacob: "what can we do to make our game look better?" (like xQc's vibe-coded games), then "can I have you or ChatGPT or another AI... work in Blender, work in Photoshop". Doc: `docs/look/2026-12-18-look-better.md`; mockups in `docs/look/2026-12-18-mockups/`.
+- **Built:** two mockups. A: the island map shaded from real elevation tiles (AWS Terrain Tiles) in the parchment palette, towns and roads on top. B: a WebGL mosaic shader that lays any picture as stones with grout and light.
+- **Found:** xQc's look comes from Unreal Engine 5 and Roblox, not from the AI; for a reading-and-choosing game the gains are light, depth and motion. Tiers cheap / medium / costly; Blender (via Blender MCP or headless scripts), Photoshop or Photopea MCPs and image models covered with limits.
+- **Broke:** nothing. Mockup A uses the modern coastline; town positions there are hand-placed and unverified.
+- **Questions for Jacob:** which starred pick first (relief map, mosaic shader, living scenes)? Modern coastline OK with ancient harbours drawn on top? Try image-model art at all? Graphics card and Blender on his PC?
+
 ## Conquest built: fates of towns, newcomers, sieges, the seizure (thread 54, 2026-12-19)
 **Built, one PR (#134, spec and build), not merged.** Jacob: "All of this sounds good. Begin." Preset **Conquest test** (`conquestTest`) = test 5 plus seven switches: `townFates`, `newcomers`, `payInLand`, `scarredMap`, `theodorusMirror`, `cityBread`, `citySeized`. Code `src/core/conquest.ts`, data `data/conquest.json`, tests `tests/conquest.test.ts` (9), counts `npm run conquest-runs`.
 - **Changed:** the island map draws emptied towns faded with "(empty)" and razed towns struck through "(ruins)"; the city sheet lists what you did and Syracuse's newcomers. The muster counts up to 2 men from the newcomers.

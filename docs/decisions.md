@@ -643,6 +643,14 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+## 2026-12-18 (thread 56, making the game look better)
+- **Done:** proposal `docs/look/2026-12-18-look-better.md` with two mockups (relief map from elevation data, mosaic shader). No game code, data or rules changed.
+- **Decided (small, here):** recommend art direction, light and motion over a 3D or photoreal route; scripts over driving Photoshop; anything from image models goes through our own mosaic or tondo filter and is labelled invention.
+- **Open:** Jacob picks what, if anything, gets built; tiers 3 and 4 would need a scope change.
+- **Built (Jacob: "Build it"):** step 1 of the look proposal, display only: the relief map from elevation data (`scripts/make-relief.py`, `ui/art/relief.json`) replaces the hand-drawn hills, and `ui/components/motion.ts` animates what changed between draws. Treated as polish on the existing map and screens, so no scope change. Next: the mosaic look on the big scenes.
+- **Jacob (2026-12-18):** has "a decent graphics card" and will install any free art tool, "don't limit yourself to just" Blender.
+- **Built, 2026-12-19 (step 2):** the mosaic look on the big pictures (scene tondos, title panel), `ui/components/mosaic-gl.ts`, display only; small tondos stay drawings.
+
 
 ## 2026-12-18 (thread 54, conquest council)
 
