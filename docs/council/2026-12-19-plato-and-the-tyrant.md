@@ -1,6 +1,6 @@
 # Lessons from *Plato and the Tyrant*, chapter "Adamantine Bonds"
 
-Thread 65, 2026-12-19. **A design note, nothing built.** Jacob photographed nine pages of James Romm's *Plato and the Tyrant* (pages 62 to 67 and 71 to 72, from the chapter "Adamantine Bonds") and asked: "What lessons can our game take from this". Then: "Write the design note".
+Thread 65, 2026-12-19. **A design note, nothing built.** Jacob photographed nine pages of James Romm's *Plato and the Tyrant* (pages 62 to 67 and 71 to 72, from the chapter "Adamantine Bonds") and asked: "What lessons can our game take from this". Then: "Write the design note". He then sent five more pages (71 to 77), covered in "The later pages" below.
 
 The book's footnotes are not in the photos, so every story below was traced back to its ancient passage in the saved texts. Where I could not find it, the note says "not found in saved texts". Each game shape is marked *invention*, with the game or passage it borrows from.
 
@@ -177,6 +177,91 @@ So 22 of the 28 stories with an ancient source are in the saved texts (Dion's pl
 | Kin stripped at the door; the borrowed spear | Plutarch, *Dion* 9 | In the game | Leptines "troubled him too, as seen in his later actions" (Romm): the spear can be the first sign in the brother's arc (`later-beats-397-354.md`). |
 | The heir kept shut away | Plutarch, *Dion* 9: "he made little waggons and lampstands and wooden chairs and tables" | Proposed | Already a scar idea; belongs to the heir campaign. |
 
+## The later pages (71 to 77): the end of the reign
+
+Jacob sent five more pages (71, 72, 74, 75 and 77; pages 73 and 76 were not among the photos). **Almost all of this falls after the game's current window of 405 to 395.** The Suniatus affair is about 387 to 368, Isocrates' letter about 368, the Athenian honours 369/8 and 368/7, and the death 367. So these are for later campaigns (the roadmap's 0.5 "Beyond the Strait" and 0.6 "The Heir", `docs/roadmap.md`), or for foreshadowing inside the current decade. Nothing here should change Phase 2.
+
+### Hanno and Suniatus: a traitor inside Carthage
+
+**The story.** Suniatus, a Carthaginian rival of the general Hanno, wrote to Dionysius in Greek to warn him of Hanno's army, hoping Hanno would fail. The letter was intercepted, Suniatus was condemned, and Carthage banned the study of Greek so that no one could talk to the enemy without an interpreter.
+
+**The source.** "The leader in the expedition was Hanno the Carthaginian, whose enemy Suniatus, the most powerful of the Carthaginians at that time, having, from hatred to him, given friendly notice to Dionysius, in a letter written in Greek, of the approach of the army and the inactivity of its leader, was found, through the letter being intercepted, guilty of treason; and a decree of the senate was made, 'that no Carthaginian should thenceforward study the Greek literature or language, so that no one might be able to speak with the enemy, or write to him, without an interpreter'" (Justin 20.5.11 to 20.5.13, Watson; `sources/justin/justin-18.7-19.1.watson.txt` in the website repo). Justin says Suniatus was found guilty of treason; the book says he was killed, which is the likely result but is not in Justin's words.
+
+**Legend?** Plausible, but only one late source tells it (Justin's short version of Trogus), and the date is disputed: Justin puts it in the 380s, others in 368 (`docs/research/carthage-government.md`, no. 7). The ban on Greek may be exaggerated; Romm notes only that the decree set up state interpreters.
+
+**Status.** **Extends** an idea already parked: `docs/research/customs.md` has "No Greek for Carthaginians" as a hook (when your spy in Carthage is caught, Carthage bans Greek and spying there costs more). Not built.
+
+**A possible game shape** (*invention*, from Justin 20.5 and the game's own Carthage council and chronicle, `carthageChronicle`):
+- **A man inside Carthage.** When Carthage's council is split (one bloc wants war, another wants its general to fail), a councillor of the losing bloc can write to you: a season's warning of a landing, the size of the army, the general's weakness. Using his letters helps you; it also puts him at risk every season you use them.
+- **The letter is caught.** If it is caught, he dies, Carthage's council closes ranks behind the general, and the ban on Greek follows: for some years your envoys and agents in Carthage cost more and learn less, because everything passes through the state's interpreters.
+- **Or the letter is bait.** Some letters are planted (see lesson 4: a test returns names, not truth). The player does not know which until the landing.
+- This gives Carthage home politics that react to what you do, which the war council asked for ("Carthage shows its aim", `docs/council/2026-12-19-war-battles.md`).
+
+### The prophecy of "his betters", and what it turned out to mean
+
+**The story.** Told he would die when he defeated "his betters", Dionysius took them to be the Carthaginians and held back from victory. Then in 367 his tragedy, *The Ransoming of Hector*, won first prize at the Lenaea in Athens; he feasted, drank, fell ill and died, and people said he had beaten his betters at last: the better poets of Athens.
+
+**The sources.**
+- The holding back: "he was accustomed to withdraw in the hour of victory and accept defeat willingly, in order that he might not appear to have proved himself 'better' than the stronger foe" (Diodorus 15.74.3).
+- The twist: "though a wretched poet and though judged on this occasion in a competition at Athens, he defeated 'better' poets than himself. So in verbal consistency with the decree of the oracle he met his death as a direct consequence of defeating 'his betters'" (15.74.4).
+- The feast: "he sacrificed to the gods for the good tidings and instituted a drinking bout and great feasts. As he entertained his friends lavishly and during the bout applied himself overzealously to drink, he fell violently ill from the quantity of liquor he had consumed" (15.74.2). All in `sources/diodorus/english/book15-73-74.loeb.txt`.
+
+**Legend?** The oracle is a story told after the fact; Romm calls it a parable "about getting what you wish for", but says the death by drink "may still be true".
+
+**Status.** **Extends** lesson 1's "holding back" and two parked ideas: `docs/research/customs.md` no. 5 (the oracle as a switch) and `docs/research/later-beats-397-354.md` hook (b) (a secret oracle).
+
+**A possible game shape** (*invention*, from Diodorus 15.74):
+- **An oracle with more than one reading.** At the start of a reign (or after a visit to an oracle), the ruler gets one ambiguous prophecy. The player picks how to read it, and the game, by its seeded dice, knows which reading is true. Diodorus' version: "betters" can be Carthage, or rivals in your craving (poetry, in his case), or a man in your own city.
+- **Reading it as Carthage** opens the "hold back" choice in battles from lesson 1, so the prophecy and the politics of an unending war feed each other: the player has a reason to let the enemy go, and Theodorus has a charge to read out.
+- **The reveal.** The chronicle tells the true reading only at the end, in the historian's voice. A cheap, memorable ending line, and an answer to "the end has no verdict" (`docs/council/2026-12-18-cost-of-tyranny.md`).
+
+### The lost war of the 370s and its bill
+
+**The story** (top of page 77). After a crushing defeat Dionysius made another peace that split Sicily and had to pay Carthage's war costs, which meant squeezing his overtaxed citizens again; Romm says they "surely wondered whether, as Theodorus had charged, the tyrant was keeping the conflict going".
+
+**The source.** After the battle where Leptines fell (Cronium, by the usual reading), "peace was declared on the terms that both parties should hold what they previously possessed, the only exception being that the Carthaginians received both the city of the Selinuntians and its territory and that of Acragas as far as the river called Halycus. And Dionysius paid the Carthaginians one thousand talents" (Diodorus 15.17.5; `sources/sicily-tyrants/diodorus-15-13-17.loeb.txt` in the website repo). Romm's "since he'd started the war" is his reading; Diodorus only gives the payment.
+
+**Legend?** No.
+
+**Status.** **New** for the game: a peace you pay for. It answers the war council's "peace is small" (`docs/council/2026-12-19-war-battles.md`, gap 8) from the other side: a peace can also cost you. It ties to lesson 2: the indemnity goes onto the tax clock, and Plato's ladder runs one rung faster.
+
+### Isocrates' letter and the Athenian honours: fame abroad
+
+**The story.** Isocrates, Plato's rival, wrote Dionysius an open letter (it survives only in part), calling him capable of "the salvation of the Hellenes" and hinting that some people had warned him the tyrant "honor[s] flatterers and scorn[s] those who offer advice". Athens, now on Sparta's side, voted him and his sons citizenship and golden crowns in 369 and an alliance "for all time" the next year. Isocrates seems to have hoped Dionysius would finish Carthage and then lead the Greeks against Persia.
+
+**The sources.**
+- Isocrates, *Letter* 1 (to Dionysius): **not found in saved texts.** The two quotes above are Romm's translation (p. 74 to 75).
+- The Athenian decrees: **not found in saved texts.** They are already listed as wanted in `docs/research/source-gaps.md` no. 32: AIO RO 10 (honours, 394/3), IG II² 103 (369/8) and RO 34 (alliance, 368/7 or possibly 372/1). The summary there (not checked word for word) gives RO 34 as "He and his descendants shall be allies of the People of Athens for all time".
+- The other side of fame, which is saved: at Olympia, Lysias warned the Greeks that "our master possesses many ships, and that the despot of Sicily has many also" (Lysias 33.5, `docs/research/saved-texts/lysias-33-olympiacus.lamb.txt`); and the Olympia crowd "laughed Dionysius to scorn" at his poems (Diodorus 14.109.2, quoted in `docs/research/cost-of-tyranny.md`).
+
+**Legend?** No; these are documents. But what Isocrates' letter proposed is partly guessed, because it breaks off (Romm: he "likely proposed").
+
+**Status.** **New.** The game has friends abroad (`friendsAbroad`; Sparta, Corinth, Locri, the Italian league in `data/abroad.json`), but Athens is only a name, and nothing measures how the Greek world sees you. One date matters for the current window: the first Athenian honours, RO 10, are dated 394/3, just after it.
+
+**A possible game shape** (*invention*, from the passages above):
+- **Your name in Greece.** One word for how the Greek world speaks of you: *champion*, *a power*, *a despot*. War against "the barbarian" raises it; sacking Greek towns, selling Greeks and deals with Carthage lower it. It is a resource: a champion hires Greek mercenaries more cheaply, gets envoys and honours (the golden crowns), and finds Sparta and Athens willing; a despot finds Olympia hostile (Lysias) and exiles welcomed abroad.
+- **War as propaganda.** This joins lesson 1: the war with Carthage keeps the city quiet at home and wins fame abroad, two reasons to keep it going, and both are the reasons Theodorus gives.
+- **The flatterer's letter.** Praise from abroad can be one of the rosy reports (`rosyReports`): the higher your name, the more letters tell you what you want to hear.
+
+### Four accounts of his death
+
+**The story.** The ancient writers disagree on how he died: poisoned by doctors to please his heir (Nepos says the heir asked for it; Plutarch blames the doctors), killed by conspirators (Justin), dead in his bed (Cicero), or from drink at the victory feast (Diodorus).
+
+**The sources.**
+- Plutarch: "when Dionysius was sick and seemed likely to die, Dion tried to confer with him in the interests of his children by Aristomache, but the physicians, who wished to ingratiate themselves with the heir apparent, would not permit it; moreover, according to Timaeus, when the sick man asked for a sleeping potion, they gave him one that robbed him of his senses and made death follow sleep" (*Dion* 6, `sources/plutarch/dion.perrin.txt` in the website repo).
+- Justin: "Dionysius ... being reduced and weakened by continual wars, was at last killed by a conspiracy among his own subjects" (Justin 20.5.14).
+- Cicero: "neither did Olympian Jove strike him with his thunder, nor did Æsculapius cause him to die by tedious diseases and a lingering death. He died in his bed, had funeral honors paid to him, and left his power ... as a just and lawful inheritance to his son" (*On the Nature of the Gods* 3.84, Yonge's chapter XXXV).
+- Diodorus: "A little later Dionysius fell sick and died, after ruling as overlord for thirty-eight years" (15.73.5), and the drinking bout above (15.74.2).
+- Nepos (*On Kings* 2): **not found in saved texts.** The book (p. 77) says Nepos has the heir ask the doctors for the fatal drink.
+
+**Legend?** Each version suits its writer's purpose (Cicero's point is that the gods did not punish him), which is why the game should show them side by side and decide none.
+
+**Status.** **Extends.** The reckoning (`reckoning`) already plans two historians who write your reign from the same record, and the cost-of-tyranny card lists three versions of this death. What is new is the sickbed itself.
+
+**A possible game shape** (*invention*, from Plutarch, *Dion* 6):
+- **The sickbed decides the succession.** When the ruler falls ill late in a reign, a short scene: who may see him? The doctors, the heir apparent, a rival heir's kin (Dion for Aristomache's children). Whoever controls the door shapes the will. This belongs to the heir campaign and to the two houses inside your house (`docs/council/2026-12-18-city-politics.md`, heirs by two wives).
+- **A contested end.** When the ruler dies in a game, the end screen gives the cause the dice chose, then the versions the historians tell, chosen from what really happened: a ruler with a rival heir gets the poison story; one with live plots gets the conspiracy; one who drank deep gets the wine. The player sees how the same death becomes different histories.
+
 ## What I'd build first
 
 Suggestions only. Jacob decides, and wants to talk them through before anything is built.
@@ -191,11 +276,12 @@ Runner-up: **tests that catch loyal men** (lesson 4). It would make suspicion a 
 
 1. Which of the three, if any, do you want worked up into a build plan?
 2. Should winning a war be able to make your position worse (lesson 1)? It is the book's point, but it can feel unfair if the game does not warn you. The rule from `CLAUDE.md` stands: warnings before the blow.
-3. The six stories not in the saved texts (above): do you want them saved, so they can be used as history? You could paste the book's notes 28 to 36 and 42, and I can fetch what they point to.
+3. The stories not in the saved texts (above, and Isocrates' letter, the Athenian decrees and Nepos from the later pages): do you want them saved, so they can be used as history? You could paste the book's notes 28 to 36, 42 and 62 to 68, and I can fetch what they point to.
+4. The later pages (Suniatus, the prophecy, fame abroad, the sickbed) are all after 395. Park them for the later campaigns, or use any as foreshadowing now? I'd suggest the prophecy as the one worth trying early, since it ties straight into lesson 1.
 
 ## What is invention
 
-All the game shapes: the city's fear holding plots back, victory without you, the arms at the gate, holding back from victory as a choice, your word and its three steps, the double-drachma matter, Plato's ladder as rules, the pool of able men, the lightning rod, tests returning names, the captain as swing vote and his card. The stories and quotes are history, with the doubts marked above.
+All the game shapes: the man inside Carthage and the ban's effects, the oracle with more than one reading, the paid peace, your name in Greece, the sickbed scene and the contested end, the city's fear holding plots back, victory without you, the arms at the gate, holding back from victory as a choice, your word and its three steps, the double-drachma matter, Plato's ladder as rules, the pool of able men, the lightning rod, tests returning names, the captain as swing vote and his card. The stories and quotes are history, with the doubts marked above.
 
 ## Sources
 
@@ -212,4 +298,6 @@ Ancient passages quoted from the saved texts:
 
 Not found in saved texts (to save before use as history): the Aeschylus and Euripides tablets; Philoxenus' letter; Antiphon and the tyrant-slayers' bronze; the iron speculator (the book cites Aristotle); the promoted drunkards and "someone who's hated more than I am"; the woman of Himera (the book cites Timaeus). The book's own notes are not in the photos.
 
-The book: James Romm, *Plato and the Tyrant*, pages 62 to 67 and 71 to 72, from Jacob's photos. Games: the cards in `docs/research/games-library/` named above (Republic of Rome, Frostpunk, CK3, Dwarf Fortress, Suzerain), each with its own sources and its own notes on what was opened.
+From the later pages: Justin 20.5.11 to 20.5.14 (`sources/justin/justin-18.7-19.1.watson.txt`, website repo, Watson); Diodorus 15.17.5 (`sources/sicily-tyrants/diodorus-15-13-17.loeb.txt`) and 15.73.5 to 15.74.4 (`sources/diodorus/english/book15-73-74.loeb.txt`); Plutarch, *Dion* 6; Cicero, *On the Nature of the Gods* 3.84 (Yonge's chapter XXXV); Lysias 33.5 (`docs/research/saved-texts/lysias-33-olympiacus.lamb.txt`). Not found in saved texts: Isocrates, *Letter* 1; the Athenian decrees RO 10, IG II² 103 and RO 34 (already listed in `docs/research/source-gaps.md` no. 32); Nepos, *On Kings* 2.
+
+The book: James Romm, *Plato and the Tyrant*, pages 62 to 67, 71, 72, 74, 75 and 77, from Jacob's photos. Games: the cards in `docs/research/games-library/` named above (Republic of Rome, Frostpunk, CK3, Dwarf Fortress, Suzerain), each with its own sources and its own notes on what was opened.
