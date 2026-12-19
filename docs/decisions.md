@@ -732,3 +732,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done:** PRs #132, #136, #133, #134 and #135 merged one by one, each with the latest main merged in first; every switch and preset survived. New preset "Test 6" (`test6`) = test 5 + every switch of the three builds, listed first and recommended. Published to the test link.
 - **Decided (Jacob):** "Merge all"; he skips test 5 and plays test 6.
 - **Open:** whether three builds at once is too much (his verdict after playing).
+
+## 2026-12-19 (thread 55, three story specs)
+- **Done (Jacob: "Yes do that"):** specs, nothing built: `docs/council/2026-12-19-three-story-specs.md`. Switches proposed, all off: `prophecy` (a private oracle on the ruler card, Diodorus 15.74.3; Oath's Visions), `nightAssault` (a siege order you can lead yourself; failure makes fear-held towns throw out your partisans, 14.88.2 to 14.88.5), `ownMan` (a commander's standing grows into his own deals, marriages and cheers, 14.102.3, *Dion* 11, 15.17.2). Built on sieges, town fear, scenes, commission, strain and scars, and the war council's idea 4.
+- **Decided (Jacob, 2026-12-19), standing rule:** real events are either in the game or the model for an event; they fire on conditions and a rarity (common, uncommon, rare, once in a game), never as a rule; tagged by core theme (tyranny, democracy, philosophy, ambition); Syracuse first, other Greek cities borrowed and labelled.
+- **Open:** build order (recommended prophecy, night assault, brother); whether a fulfilled prophecy adds danger (recommended no); standing as words or a bar.
