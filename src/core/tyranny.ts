@@ -130,7 +130,7 @@ export function tyrannyAfterAct(s: GameState, action: string, args: Args) {
     }
     if (a.goodwill > 0) r.kindThisYear = true;
     if (action === "build" && a.goodwill > 0 && hasScar(s, "sharesLabour")) bond(s, "goodwill", scarDef("sharesLabour").buildGoodwill, "you worked beside the men, as at the Epipolae wall");
-    if (a.adamant > 0) (r.ledger ??= []).push({ season: s.season, text: actionWords(action, who) });
+    if (a.adamant > 0) (r.ledger ??= []).push({ season: s.season, text: chargeWords(action, who) });
   }
   if (a && strainOn(s)) {
     const n = (a.strain ?? 0) + (friendOf(s, args.target) ? a.friendStrain ?? 0 : 0);
@@ -140,6 +140,15 @@ export function tyrannyAfterAct(s: GameState, action: string, args: Args) {
   // Scar "Stripped at the door": a kinsman given an office takes the searches as an insult.
   if (action === "grantOffice" && hasScar(s, "strippedKin") && args.target && s.people[PLAYER].kin.includes(args.target))
     grudge(s, args.target, "you gave him an office, but still have him stripped at your door");
+}
+// The same act as the city would charge it (build 4's reckoning reads these).
+function chargeWords(action: string, who: string) {
+  const W: Record<string, string> = {
+    imprison: `he has thrown ${who} into prison`, execute: `he has put ${who} to death`, exile: `he has driven ${who} into exile`, seize: `he has taken the property of ${who}`,
+    disarm: "he has taken our arms", hire: "he has hired foreigners to hold us down", grantGuard: "he has given our land to his mercenaries", turnInformer: `he has set ${who} to inform on us`,
+    forceFavor: `he has forced ${who} to his will`, build: "he has built a fortress against his own city",
+  };
+  return W[action] ?? action;
 }
 function actionWords(action: string, who: string) {
   const W: Record<string, string> = {

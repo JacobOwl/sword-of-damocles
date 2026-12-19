@@ -246,3 +246,15 @@ Each scar or virtue is named after one passage above. The gains and costs in the
 
 - **Hermocrates' house bound to yours** (the tie): Diodorus 13.96.3, the double marriage "to make firm the tyranny"; it breaks as Polyxenus' did, Plutarch *Dion* 21, with Theste's answer (Part 1.3).
 - **The unguarded house**: Diodorus 13.112.4 (the riders' reason) and 14.44.5 ("slain"), Plutarch *Dion* 3 (her suicide); the game tells both versions when a wife dies (Part 2.1).
+
+## The measures and the reckoning in the game (builds 3 and 4, `data/measures.json`)
+
+- **Houses for the guard on the Island**: Diodorus 14.7.2-5 (Part 3.1).
+- **The property of the condemned goes to the treasury**: Theodorus' charge, Diodorus 14.65.2 (Part 3.4).
+- **New Citizens: free the slaves and arm them**: Diodorus 14.7.4, 14.58.1 (Part 3.2).
+- **Take the citizens' arms at harvest**: Diodorus 14.10.4 (Part 3.3).
+- **Ears in every street**: Aristotle, *Politics* 5.1313b, the spies and the informers in the home (Part 3.8).
+- **The five-year tax**: Aristotle, *Politics* 5.1313b (Part 3.5).
+- **No clubs, no common meals, no gatherings**: Aristotle, *Politics* 5.1313b (Part 4); the saved file is cut where Aristotle lists clubs and common meals, so this name follows the saved line "preventing study-circles and other conferences" and the full text is to be saved (Part 9).
+- **The Island for the guard alone**: Diodorus 14.7.3-5 and Theodorus, 14.65.3 (Parts 3.1 and 3.4).
+- **Theodorus stands up in the assembly**: Diodorus 14.65.2-4, 14.66.4, 14.70.2, built from the player's own record (Part 3.4).

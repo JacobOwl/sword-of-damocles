@@ -658,3 +658,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 ## 2026-12-19 (thread 52, the cost of tyranny, build 2: the house)
 - **Built:** switch `householdPays`, added to preset `costOfTyranny`. Coordinator relayed Jacob's go for the whole design ("This all sounds promising begin"); order as the council proposed.
 - **Decided (small, here):** the household is the ruler's family record (the wives of 398 join together when Doris enters); the house is unguarded when the guard does not defend, has strength under 2, or you lead the army; the blow falls first on a wife, then Theste, Thearides, Leptines, Heloris; a hurt wife dies on 1 or 2 of a die the next season.
+
+## 2026-12-19 (thread 52, the cost of tyranny, builds 3 and 4: the city's slide and the reckoning)
+- **Built:** switches `tyrantsBook`, `cityLife`, `rosyReports` (needs `cityLife`, `twoBonds`), `reckoning`; action "Sign a measure"; all added to preset `costOfTyranny`. Data `data/measures.json`, card `docs/research/cost-of-tyranny.md` (measure names and their passages).
+- **Decided (small, here):** measures open by crisis and by count signed (0, 0, 1, 1, 2, 3, 4, 5), not strictly in a line, so a game without a citadel is not stuck; the State of the City uses unrest = 3 − the city's word; Theodorus needs the tyrant's title when the two bonds are on; the ledger stores charges in the third person, so his speech and the enemy historian read the same lines.
+- **Open:** whether tyrant-most-of-the-game and Theodorus-in-most-games are too common after Jacob plays.

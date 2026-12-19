@@ -160,3 +160,53 @@ test("the guard grumbles after the second execution", () => {
   assert.ok(s.log.some((e) => (e.why ?? "").includes("the men grumble")));
   assert.ok(s.factions.guard.mood <= m);
 });
+
+// ---------- Builds 3 and 4: the city's slide and the reckoning ----------
+import { measureStates, canSign, slide, lifeNow, lifeReported, reckoningOf, slideSeasonEnd } from "../src/core/slide.ts";
+import { ending } from "../ui/views/ending.ts";
+const BOOK = ["twoBonds", "tyrantsBook", "cityLife", "rosyReports", "reckoning"];
+
+test("the tyrant's book: a measure opens only with its crisis, one a season, and never comes off", () => {
+  const s = startGame(41, undefined, { switches: BOOK });
+  assert.match(validate(s, "seize", { target: "philistus" }) ?? "", /first sign the measure/);
+  s.silver = 0; // the treasury cannot pay the guard: the property of the condemned opens
+  const open = measureStates(s).filter((m) => m.open).map((m) => m.def.id);
+  assert.ok(open.includes("condemnedProperty"));
+  assert.ok(!open.includes("islandAlone"), "the harshest needs others before it");
+  assert.deepEqual(act(s, "signMeasure", { target: "condemnedProperty" }), { ok: true });
+  assert.match(canSign(s) ?? "", /one great decision a season/);
+  assert.equal(validate(s, "seize", { target: "philistus" })?.includes("first sign") ?? false, false);
+  assert.ok(ruler(s).ledger!.some((l) => l.text.includes("together with the lives of their owners")));
+});
+
+test("how the city lives, the State of the City roll, and rosy reports", () => {
+  const s = startGame(42, undefined, { switches: BOOK });
+  assert.equal(lifeNow(s), 3);
+  ruler(s).adamant = 7; // hard rule: the officials flatter
+  s.grain = 1;
+  assert.equal(lifeNow(s), 2);
+  const rep = lifeReported(s);
+  assert.equal(rep.true, false);
+  assert.equal(rep.word, "Getting by");
+  slideSeasonEnd(s);
+  assert.ok(s.log.some((e) => e.text.startsWith("The State of the City:")));
+  act(s, "feast", { target: Object.values(s.people).find((p) => !p.player && p.status === "free")!.id });
+  assert.equal(lifeReported(s).true, true, "a feast takes you among the people");
+});
+
+test("Theodorus reads your own record back to you, once; the end has two historians", () => {
+  const s = startGame(43, undefined, { switches: [...BOOK, "householdPays"] });
+  s.flags.invaded = 0;
+  ruler(s).adamant = 9; ruler(s).goodwill = 0; ruler(s).title = "tyrant";
+  s.grain = 0; s.factions.citizens.disarmed = true;
+  ruler(s).ledger = [{ season: 0, text: "he has put Archonides to death" }, { season: 0, text: "he has taken our arms" }, { season: 0, text: "he has hired foreigners to hold us down" }, { season: 0, text: "he has driven Philistus into exile" }];
+  slideSeasonEnd(s);
+  assert.ok(s.log.some((e) => e.text.includes("Theodorus") && e.text.includes("He has put Archonides to death")));
+  const n = s.log.length;
+  slideSeasonEnd(s);
+  assert.equal(s.log.filter((e, i) => i >= n && e.text.includes("Theodorus")).length, 0, "he speaks once");
+  s.over = { reason: "killed", text: "The sword falls.", season: s.season };
+  const rk = reckoningOf(s)!;
+  assert.ok(rk.friend.length && rk.enemy.length && rk.slides.some((x) => x.includes("Archytas")));
+  assert.match(ending(s), /Two historians/);
+});

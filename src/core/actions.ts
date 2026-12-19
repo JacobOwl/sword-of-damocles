@@ -28,6 +28,7 @@ import { NODES } from "./island.ts";
 import { DINNER_IMPL } from "./dinner.ts";
 import { TYRANNY_IMPL, tyrannyAfterAct, scarBlock } from "./tyranny.ts";
 import { houseAfterAct } from "./house.ts";
+import { SLIDE_IMPL, bookBlock, slideAfterAct } from "./slide.ts";
 import { BOARD_IMPL } from "./board.ts";
 import { bloc } from "./island.ts";
 import { WORKS_IMPL } from "./works.ts";
@@ -913,7 +914,7 @@ const SECRET_IMPL: Record<string, Impl> = {
   },
 };
 
-Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, TYRANNY_IMPL as any);
+Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, TYRANNY_IMPL as any, SLIDE_IMPL as any);
 // An action belongs to every scenario unless it names one.
 // Switch "exile": in exile only the exile actions are offered, and they are offered nowhere else.
 export const inScenario = (s: GameState, a: { scenario?: string; switch?: string; exile?: boolean }) => (!a.scenario || a.scenario === (s.scenario ?? "citadel")) && (!a.switch || on(s, a.switch)) && !!a.exile === inExile(s);
@@ -1074,7 +1075,7 @@ export function validate(s: GameState, action: string, args: Args): string | nul
   if (s.over) return "the game is over";
   if (s.step !== "player") return "not your turn";
   if (s.slots < 1 && !freeAction(s, action)) return "no actions left this season";
-  const scar = scarBlock(s, action); // switch "scars": His own prisoner will not leave the Island
+  const scar = scarBlock(s, action) ?? bookBlock(s, action); // switch "scars": His own prisoner will not leave the Island; switch "tyrantsBook": seize and disarm need their measure
   if (scar) return scar;
   const targets = impl.target?.(s);
   if (targets) {
@@ -1103,10 +1104,11 @@ export function perform(s: GameState, action: string, args: Args): { ok: boolean
   if (!freeAction(s, action)) s.slots -= 1;
   const mods = impl.odds?.(s, args) ?? null;
   const name = actionById(action)!.name;
-  if (mods === null) { impl.run(s, args, true, 0); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); return { ok: true }; }
+  if (mods === null) { impl.run(s, args, true, 0); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); slideAfterAct(s, action, args); return { ok: true }; }
   const r = roll(s, PLAYER, name, mods, impl.need ?? 4);
   impl.run(s, args, r.ok, r.die);
   houseAfterAct(s, action, args); // switch "householdPays"
+  slideAfterAct(s, action, args); // switches "tyrantsBook", "rosyReports"
   tyrannyAfterAct(s, action, args); // switches "twoBonds" and "strain": what the act did to your bonds and to you
   return { ok: true };
 }

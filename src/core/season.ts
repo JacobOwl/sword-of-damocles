@@ -33,6 +33,7 @@ import { escorting } from "./fleets.ts";
 import { HOOKS } from "./hooks.ts";
 import { strainStruck, tyrannySeasonEnd } from "./tyranny.ts";
 import { houseStruck, houseSeasonEnd } from "./house.ts";
+import { rosySeasonBegin, rosyWarning, slideSeasonEnd } from "./slide.ts";
 import { countSign, risingSeason, settleChoices } from "./crises.ts";
 import { beginFallen, exileBeginSeason, exileDecadeEnd, exileEndSeason, exileOn, inExile, maybeExile } from "./exile.ts";
 
@@ -228,6 +229,7 @@ export function warn(s: GameState, pl: Plot) {
   else if (pl.stage === 1) text = `Whispers: ${pick(s, w.whispers)}`;
   else if (pl.stage === 2) text = `Rumors: ${pick(s, w.rumors).replace("{faction}", fname)}`;
   else text = `Named: ${pick(s, w.named).replace("{names}", pl.known.map((k) => s.people[k].name).join(" and "))}`;
+  if (!on(s, "clues")) text = rosyWarning(s, pl.stage, text, w.whispers); // switch "rosyReports": informers sell what you want to hear
   countSign(s, pl); // switch "crisisScenes": each warning is a counted sign on the plot's card
   if (pl.informer) text += ` Your informer says it has ${pl.members.length} members and strength ${plotStrength(s, pl).total}.`;
   log(s, { actor: "world", text, why: `a plot at ${stageName(pl.stage)}`, visible: true, kind: "warning" });
@@ -357,6 +359,7 @@ export function beginSeason(s: GameState) {
   s.step = "people";
   peopleStep(s);
   if (s.over) return finish(s);
+  rosySeasonBegin(s); // switch "rosyReports": a Silent city brings you no requests
   drawEvents(s); // events from data/events.json, at the end of the people step
   if (s.over) return finish(s);
   s.step = "factions";
@@ -387,7 +390,8 @@ export function endSeason(s: GameState) {
   powerStep(s);
   if (!s.over) swordStep(s);
   if (!s.over) houseSeasonEnd(s); // switch "householdPays": a hurt wife lives or dies; the yearly price of your guarding
-  if (!s.over) tyrannySeasonEnd(s); // switches "twoBonds", "strain", "scars": goodwill fades, strain is checked
+  if (!s.over) tyrannySeasonEnd(s);
+  if (!s.over) slideSeasonEnd(s); // switches "tyrantsBook", "cityLife", "reckoning": the tax, the State of the City, Theodorus // switches "twoBonds", "strain", "scars": goodwill fades, strain is checked
   if (!s.over && s.council) councilSeasonEnd(s);
   finish(s);
 }

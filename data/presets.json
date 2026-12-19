@@ -224,7 +224,7 @@
     {
       "id": "costOfTyranny",
       "kind": "invention",
-      "name": "The cost of tyranny: the ruler and his house",
+      "name": "The cost of tyranny",
       "recommended": false,
       "scenario": "island",
       "tuning": "reapWhatYouSow",
@@ -269,9 +269,13 @@
         "twoBonds",
         "strain",
         "scars",
-        "householdPays"
+        "householdPays",
+        "tyrantsBook",
+        "cityLife",
+        "rosyReports",
+        "reckoning"
       ],
-      "summary": "Test 5's island and war, started in autumn 400 BC, with the cost of tyranny so far: the city calls you king or tyrant by your two bonds, fear and goodwill; ruling puts strain on you, checked each season; a worse break leaves a scar named after a real story, or, now and then, a virtue; and your kin pay for your power: a plot that strikes while your house is unguarded lays hands on them. Twenty seasons.",
+      "summary": "Test 5's island and war, started in autumn 400 BC, with the cost of tyranny so far: the city calls you king or tyrant by your two bonds, fear and goodwill; ruling puts strain on you, checked each season; a worse break leaves a scar named after a real story, or, now and then, a virtue; your kin pay for your power; the harshest tools are measures you sign one at a time, each answering a crisis; your officials report the city better than it is; and at the end a friend and an enemy write up your reign. Twenty seasons.",
       "verdictSeason": 20,
       "checkIns": [
         7,
@@ -311,6 +315,7 @@
         "Did you choose where to carry the strain, and did the choice matter?",
         "Did the title king or tyrant feel earned? Did you ever want to renounce the harsh road?",
         "Did any break feel random or unfair, or were you warned in time?",
+        "When did you first notice what the city had become: the empty requests, Theodorus, or the end?",
         "Was any line, word or number on the Yourself card confusing? Note where."
       ]
     },
