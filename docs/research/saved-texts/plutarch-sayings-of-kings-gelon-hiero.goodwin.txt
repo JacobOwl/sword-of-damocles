@@ -1,0 +1,11 @@
+# Plutarch, Sayings of Kings and Commanders (Moralia 175a to 175e): Gelon and Hieron
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0007/tlg081/tlg0007.tlg081.perseus-eng4.xml
+# Edition: Plutarch's Morals, ed. William W. Goodwin (Little, Brown and Co., Boston)
+# Translator: Goodwin's revision of the 17th-century translation by several hands
+# Year: 1874
+# Licence: Public domain (1874). The Perseus encoding is CC BY-SA 4.0.
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (git clone of PerseusDL/canonical-greekLit at commit a0ba24d), notes and modern place-name tags stripped by script
+# Note: Perseus numbers the sayings by king, not by Moralia page: 19 is Gelon, 20 is Hieron. The standard reference for the Gelon saying on child sacrifice is Moralia 175a.
+
+19	GELO. Gelo the tyrant, after he had overcome the Carthaginians at Himera, made peace with them, and among other articles compelled them to subscribe this,—that they should no more sacrifice their children to Saturn. He often marched the Syracusans out to plant their fields, as if it had been to war, that the country might be improved by husbandry, and they might not be corrupted by idleness. When he demanded a sum of money of the citizens, and thereupon a tumult was raised, he told them he would but borrow it; and after the war was ended, he restored it to them again. At a feast, when a harp was offered, and others one after another tuned it and played upon it, he sent for his horse, and with an easy agility leaped upon him.
+20	HIERO. Hiero, who succeeded Gelo in the tyranny, said he was not disturbed by any that freely spoke against him. He judged that those that revealed a secret did an injury to those to whom they revealed it; for we hate not only those who tell, but them also that hear what we would not have disclosed. One upbraided him with his stinking breath, and he blamed his wife that never told him of it; but she said, I thought all men smelt so. To Xenophanes the Colophonian, who said he had much ado to maintain two servants, he replied: But Homer, whom you disparage, maintains above ten thousand, although he is dead. He fined Epicharmus the comedian, for speaking unseemly when his wife was by.
