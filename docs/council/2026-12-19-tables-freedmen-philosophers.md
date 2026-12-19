@@ -59,7 +59,7 @@ Deepens the freed slaves of `newcomers` into a group bound to you, as Plato, Xen
 
 Philosophy as people at your table who will not leave your conscience alone, built on the dinners and circle systems.
 
-- **One guest seat**, filled at most once a year by a visiting wise man for two to four seasons, chosen from who fits the date and what you have done. In 405-395: **Philoxenus** (in period). Date-free stand-ins with a label: **a pleasure philosopher in the manner of Aristippus** (Diogenes 2.66-2.82; which Dionysius is not said), **a Pythagorean from Italy** (Cicero 5.63; Archytas' circle, Diogenes 8.79). As a labelled what-if, or in the Long Game: **Plato** (about 388; *Letter* 7, *Dion* 5).
+- **One guest seat**, filled at most once a year by a visiting wise man for two to four seasons, chosen from who fits the date and what you have done. In 405-395: **Philoxenus** (in period). Date-free stand-ins with a label: **a pleasure philosopher in the manner of Aristippus** (Diogenes 2.66-2.82; which Dionysius is not said), **a Pythagorean from Italy** (Cicero 5.63; Archytas' circle, Diogenes 8.79). Only within a year or two of his real visit (about 388; *Letter* 7, *Dion* 5), so in the Long Game: **Plato** (Jacob, 2026-12-19).
 - **Each speaks in his own voice, reacting to your state**, never generic: the Aristippus guest asks for money and gives relief ("Pay! Pay! and then let us discuss", 2.82), and makes the Syracusan table's relief last; the frank guest (Philoxenus, Plato) tells you the true state of the city for one season (cancels `rosyReports`) and costs you strain or temper; the Pythagorean asks whether you have a friend (the "third friend" virtue of `scars`). [King of Dragon Pass advisors speaking from personality; Hades' reactive dialogue: lines picked by conditions, the most important first, and once heard they leave the pool.]
 - **The choice that matters is what you do with him.** Keep him, send him home with gifts, send him to the quarries (Diodorus 15.6), or sell him into slavery (Plutarch, *Dion* 5; Diogenes 3.19), each with the right consequences: Archytas' Tarentum cools to you if you harm the Pythagorean (8.79), and the chronicle remembers.
 
@@ -123,10 +123,15 @@ Jacob: real events in the game or inspiring events, "rarity could vary". Each wi
 - **Plato in 405-395 is a what-if.** Keep him behind a label or wait for the Long Game, as `docs/later.md` says.
 - **Too much text** was Jacob's complaint in test 1. Wise guests speak one or two lines, and sayings fit on a card.
 
+## Decided (Jacob, 2026-12-19)
+
+- **Order:** "Your order is fine": `yourTable`, then `freedmen`, then `wiseGuests`.
+- **Plato:** "only when he really came or at least close like a year or 2 within". His first visit is about 388 (*Letter* 7.324), so he appears only about 390 to 386: not in the 405-395 game, and not as a what-if. In 405-395 the wise guests are Philoxenus, the Aristippus-like guest and the Pythagorean.
+
 ## Questions for Jacob
 
-1. Which of the five switches first? (Council: `yourTable`, then `freedmen`, then `wiseGuests`.)
-2. Plato in this decade: a labelled what-if now, or only in the Long Game?
+1. (Decided above.)
+2. (Decided above.)
 3. The table on the Yourself card, or a court screen of its own?
 4. Should the households of the banished be in the game at all, labelled as a charge? (Council: yes, rare, always with a way to refuse.)
 
