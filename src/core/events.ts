@@ -71,6 +71,7 @@ export interface RoleCond {
   punic?: PunicRole["punic"]; punicStatus?: string[];
   // Switch "exile": with you in exile, has kin in the city, rules Syracuse now, sworn to you inside.
   where?: string; kinInCity?: boolean; usurper?: boolean; sworn?: boolean;
+  ownMan?: Range & { winner?: boolean }; // switch "ownMan": his standing of his own (src/core/own-man.ts)
 }
 export interface Effect { [k: string]: any }
 export interface RollDef {
@@ -104,6 +105,7 @@ import exileJson from "../../data/exile.json" with { type: "json" };
 import boardJson from "../../data/board.json" with { type: "json" };
 import { HOOKS } from "./hooks.ts";
 import courtJson from "../../data/court.json" with { type: "json" };
+import ownManJson from "../../data/own-man.json" with { type: "json" };
 import { setWarFire, setTownsFire } from "./war.ts";
 import { applyBoardEffect, describeBoardEffect, scoreBoardEffect, seatName } from "./board.ts";
 export const COURT_EVENTS = (eventsJson as any).events as EventDef[];
@@ -117,7 +119,8 @@ export const EXILE_PACING = (exileJson as any).pacing as { draws: number; second
 export const BOARD_EVENTS = (boardJson as any).events as EventDef[];
 // Switches "yourTable", "wiseGuests", "freedmen", "beliefs": matters of your table, your guests and the freed men (src/core/court.ts).
 export const COURT_LIFE_EVENTS = (courtJson as any).events as EventDef[];
-export const EVENTS = [...COURT_EVENTS, ...ISLAND_EVENTS, ...DINNER_EVENTS, ...EXILE_EVENTS, ...BOARD_EVENTS, ...COURT_LIFE_EVENTS];
+export const OWN_MAN_EVENTS = (ownManJson as any).events as EventDef[]; // switch "ownMan" (src/core/own-man.ts)
+export const EVENTS = [...COURT_EVENTS, ...ISLAND_EVENTS, ...DINNER_EVENTS, ...EXILE_EVENTS, ...BOARD_EVENTS, ...COURT_LIFE_EVENTS, ...OWN_MAN_EVENTS];
 export const PACING = (eventsJson as any).pacing as { draws: number; secondChance: number; maxOpen: number; cooldown: number };
 export const ISLAND_PACING = (islandEventsJson as any).pacing as { draws: number; secondChance: number; maxOpen: number };
 export const RUMORS = (islandEventsJson as any).rumors as { falseShare: number; clueAfter: number };
@@ -206,6 +209,7 @@ export function fitsRole(s: GameState, p: Person, r: RoleCond, cast: Record<stri
     if (!other || !(p.kin.includes(other) || s.people[other]?.kin.includes(p.id))) return false;
   }
   if (r.real !== undefined && (DATA.people.find((x) => x.id === p.id)?.kind === "history") !== r.real) return false;
+  if (r.ownMan && !HOOKS.ownManRole?.(s, p, r.ownMan)) return false; // switch "ownMan"
   if (Object.values(cast).includes(p.id)) return false; // one person, one part
   return true;
 }
@@ -335,6 +339,7 @@ export function describe(s: GameState, inst: EventInstance, effects: Effect[]): 
     const isl = describeIslandEffect(s, inst.roles, e);
     if (isl !== null) { out.push(isl); continue; }
     if (e.court !== undefined) { const c = HOOKS.courtDescribe?.(s, e); if (c) out.push(c); continue; } // src/core/court.ts
+    if (e.ownMan !== undefined) { const c = HOOKS.ownManDescribe?.(s, e); if (c) out.push(c); continue; } // src/core/own-man.ts
     const din = describeDinnerEffect(s, inst.roles, e);
     if (din !== null) { out.push(din); continue; }
     const exi = describeExileEffect(s, inst.roles, e);
@@ -472,6 +477,10 @@ export function drawEvents(s: GameState) {
   }
   // Switch "contestedBoard": the board makes its own matters, so the old deck comes rarer (no second draw).
   drawFrom(s, COURT_EVENTS, PACING.draws, s.board ? 0 : PACING.secondChance, PACING.maxOpen);
+  // Switches of threads 55 and 63 ("ownMan"; "yourTable", "beliefs", "wiseGuests", "freedmen"): their events draw on
+  // their own, only when one is eligible, so a game without those switches throws no extra die.
+  const extra = [...COURT_LIFE_EVENTS, ...OWN_MAN_EVENTS].filter((d) => eligible(s, d));
+  if (extra.length && !s.over) drawFrom(s, extra, 1, 0, PACING.maxOpen);
   // The island game draws again from the island's own events, so the court's intrigue is not crowded out.
   if (s.island && !s.over) {
     const islandOpen = () => ev.open.filter((o) => eventById(o.id)?.scenario === "island").length;
@@ -572,6 +581,7 @@ export function apply(s: GameState, inst: EventInstance, effects: Effect[], why:
     if (applyExileEffect(s, inst.roles, e, reason)) continue;
     if (applyBoardEffect(s, inst.roles, e, reason)) continue;
     if (HOOKS.courtEffect?.(s, inst.roles, e, reason)) continue; // src/core/court.ts
+    if (HOOKS.ownManEffect?.(s, inst.roles, e, reason)) continue; // src/core/own-man.ts
     if (e.silver) silver(s, e.silver, reason);
     else if (e.grain) grain(s, e.grain, reason);
     else if (e.land) land(s, e.land, reason);

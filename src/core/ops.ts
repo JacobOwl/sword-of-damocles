@@ -125,6 +125,7 @@ export function setOffice(s: GameState, o: OfficeId, holder: string | null, why:
   if (before === holder) return;
   s.offices[o] = holder;
   if (s.board) boardHooks.onSeat?.(s, o, before, holder);
+  HOOKS.ownManOffice?.(s, o, before, holder); // switch "ownMan": a command taken away
   change(s, holder ?? "world", holder ? `${capital(nameOf(s, holder))} ${holder === PLAYER ? "hold" : "holds"} ${officeName(o)}.` : `${capital(officeName(o))} stands empty.`, why);
 }
 

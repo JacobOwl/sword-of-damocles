@@ -1,0 +1,62 @@
+{
+  "note": "Switch \"ownMan\" (thread 55, docs/council/2026-12-19-three-story-specs.md, Spec 2). A man you give a command builds standing of his own: better at the job, less yours. Four words, no numbers. Leptines is the model (Diodorus 14.60.2, 14.102.3, 15.17.2; Plutarch, Dion 11; card docs/research/later-beats-397-354.md). Republic of Rome (a victorious commander's legions follow him) and CK3 (a powerful vassal who wants more) are the games behind it. Every number is invention.",
+  "kind": "invention",
+  "words": ["your creature", "trusted", "his own man", "a power in the city"],
+  "start": { "leptines": 1 },
+  "commands": ["generalship", "fleet", "citadel"],
+  "knobs": { "max": 3, "skilledAt": 2, "battleBonus": 1, "yearSeasons": 4, "dismissOpinion": -2, "dismissMood": -1, "plotAt": 3 },
+  "text": {
+    "label": "Standing of his own",
+    "rise": "{name} grows in standing: {word}.",
+    "fall": "{name} loses standing: {word}.",
+    "won": "he won the battle at {where} in command",
+    "lost": "he lost the battle at {where} in command",
+    "year": "he has held his command for a year",
+    "dismissed": "you took his command from him",
+    "dismissedMood": "you took {name}'s command from him",
+    "plot": "you took his command, and he was a power in the city",
+    "bonus": "men follow a known captain"
+  },
+  "events": [
+    {
+      "id": "ownPeace", "kind": "history", "art": "herald", "name": "A peace of his own", "weight": 3, "cooldown": 8,
+      "when": { "switchOn": "ownMan" },
+      "roles": { "captain": { "office": true, "ownMan": { "min": 2 } } },
+      "text": "{captain} has made a truce with the enemy on his own terms. It suits him and the towns that now know his name. It brings you nothing.",
+      "why": "a man with standing of his own makes his own deals",
+      "choices": [
+        { "id": "accept", "label": "Let it stand", "default": true, "effects": [ { "ownMan": "captain", "by": 1, "why": "his own peace stood" }, { "opinion": "captain", "by": 1 } ] },
+        { "id": "disown", "label": "Disown it, and say so", "history": true, "effects": [ { "opinion": "captain", "by": -2 }, { "ownMan": "captain", "by": -1, "why": "you disowned his peace" } ] }
+      ],
+      "source": "Diodorus 14.102.3: Leptines made a peace \"to his own advantage, but without any profit to Dionysius\"", "card": "docs/research/later-beats-397-354.md",
+      "invented": ["the choices", "all numbers"]
+    },
+    {
+      "id": "ownWedding", "kind": "history", "art": "wedding", "name": "A wedding you were not told of", "weight": 3, "cooldown": 8,
+      "when": { "switchOn": "ownMan" },
+      "roles": { "captain": { "ownMan": { "min": 2 } }, "groom": { "faction": "rich" } },
+      "text": "{captain} has given his daughter to {groom}, without so much as telling you.",
+      "why": "a man with standing of his own makes his own marriages",
+      "choices": [
+        { "id": "bless", "label": "Bless it", "default": true, "effects": [ { "ownMan": "captain", "by": 1, "why": "he married into a great house" }, { "opinion": "groom", "by": 1 }, { "mood": "rich", "by": 1 } ] },
+        { "id": "punish", "label": "Punish it: his wife to prison, the groom into exile", "history": true, "effects": [ { "status": "groom", "to": "outside" }, { "rival": "groom", "scar": "Exiled", "reason": "you banished him for his marriage" }, { "opinion": "captain", "by": -3 }, { "grudge": "captain", "reason": "you put his wife in prison over his daughter's wedding" }, { "ownMan": "captain", "by": -1, "why": "you shamed him" } ] }
+      ],
+      "source": "Plutarch, Dion 11: Leptines gave a daughter to Philistus \"without so much as telling Dionysius\"", "card": "docs/research/later-beats-397-354.md",
+      "invented": ["any man but Leptines", "all numbers"]
+    },
+    {
+      "id": "ownCheer", "kind": "invention", "art": "arms", "name": "His men cheer him, not you", "weight": 4, "cooldown": 6,
+      "when": { "switchOn": "ownMan", "flag": { "ownManWon": { "within": 1 } } },
+      "roles": { "captain": { "ownMan": { "min": 2, "winner": true } } },
+      "text": "The army comes home from its victory, and the men shout {captain}'s name before yours.",
+      "why": "he won the battle, and the men know who led them",
+      "choices": [
+        { "id": "honour", "label": "Honour him before the city", "default": true, "effects": [ { "mood": "citizens", "by": 1 }, { "ownMan": "captain", "by": 1, "why": "you honoured him before the city" } ] },
+        { "id": "recall", "label": "Recall him to Syracuse", "effects": [ { "ownMan": "captain", "by": -1, "why": "you called him home" }, { "opinion": "captain", "by": -1 } ] },
+        { "id": "far", "label": "Send him to a command far away", "effects": [ { "opinion": "captain", "by": 1 } ] }
+      ],
+      "card": "docs/research/later-beats-397-354.md",
+      "invented": ["everything; after Republic of Rome's victorious commanders"]
+    }
+  ]
+}

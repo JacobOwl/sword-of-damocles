@@ -48,12 +48,14 @@
     {
       "id": "share",
       "label": "Share the blame",
-      "note": "He thinks better of you; the failure weighs on you."
+      "note": "He thinks better of you; the failure weighs on you.",
+      "kind": "invention"
     },
     {
       "id": "blame",
       "label": "Blame him before the army",
-      "note": "It costs you nothing, but he will not forget it."
+      "note": "It costs you nothing, but he will not forget it.",
+      "kind": "invention"
     }
   ]
 }

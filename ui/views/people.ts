@@ -4,6 +4,7 @@ import {
   DATA, PLAYER, agendaById, band, capital, influence, leaderOf, menu, moodName, officeName, officesOf, originById,
   playerInfluence, power, rankTitle, seasonName, traitName, standingOf, standingName, nextStep, attitude, switchOn, pronoun,
 } from "../../src/core/index.ts";
+import { OWN, ownOn, ownStanding, ownWord, commanders } from "../../src/core/index.ts";
 import type { FactionId, GameState, Person } from "../../src/core/index.ts";
 import { tipAttr } from "./help.ts";
 import { portrait } from "../components/portraits.ts";
@@ -75,6 +76,7 @@ export function sheet(s: GameState, id: string) {
       <div class="small">${marker(id)} · <span class="fmark f-${esc(p.faction)}">${icon(FACTION_ICON[p.faction] ?? "")}${esc(factionName(s, p.faction))}</span> · ${esc(statusWord(p))}${offs.length ? ` · holds <b>${esc(offs.map(officeShort).join(", "))}</b>` : ""}</div>
       <div class="small flags">${flags(s, p)}</div>
       ${s.board && !me ? `<div class="small">Standing: <b>${esc(standingName(standingOf(s, id)))}</b>${s.board.captain === id ? " · captain of the guard" : ""}. <span class="muted">${esc(nextStep(s, id))}</span></div>` : ""}
+      ${!me && ownOn(s) && (ownStanding(s, id) > 0 || commanders(s).includes(id)) ? `<div class="small">${esc(OWN.text.label)}: <b>${esc(ownWord(s, id))}</b></div>` : ""}
       ${!me ? loveLine(s, p) : ""}
     </div>
     <button type="button" class="close" id="sheet-close" aria-label="Close">×</button>

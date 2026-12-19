@@ -39,6 +39,7 @@ import { strainStruck, tyrannySeasonEnd } from "./tyranny.ts";
 import { houseStruck, houseSeasonEnd } from "./house.ts";
 import { rosySeasonBegin, rosyWarning, slideSeasonEnd } from "./slide.ts";
 import { courtSeasonEnd } from "./court.ts";
+import { ownManSeasonEnd } from "./own-man.ts";
 import { countSign, risingSeason, settleChoices } from "./crises.ts";
 import { beginFallen, exileBeginSeason, exileDecadeEnd, exileEndSeason, exileOn, inExile, maybeExile } from "./exile.ts";
 
@@ -403,6 +404,7 @@ export function endSeason(s: GameState) {
   if (!s.over) swordStep(s);
   if (!s.over) houseSeasonEnd(s); // switch "householdPays": a hurt wife lives or dies; the yearly price of your guarding
   if (!s.over) courtSeasonEnd(s); // switches "yourTable", "beliefs", "wiseGuests", "freedmen"
+  if (!s.over) ownManSeasonEnd(s); // switch "ownMan": a year in command
   if (!s.over) tyrannySeasonEnd(s);
   if (!s.over) slideSeasonEnd(s); // switches "tyrantsBook", "cityLife", "reckoning": the tax, the State of the City, Theodorus // switches "twoBonds", "strain", "scars": goodwill fades, strain is checked
   if (!s.over && s.council) councilSeasonEnd(s);
