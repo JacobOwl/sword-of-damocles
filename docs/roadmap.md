@@ -13,7 +13,7 @@ Inputs read: `docs/scope.md`, `docs/full-game.md` (six tyrant campaigns), `docs/
 | # | Update | Theme in one line | Biggest pieces | Phase |
 |---|---|---|---|---|
 | | **Now: finish the island** | Make ten seasons worth retelling | Jacob plays test 6 (the combined build); the war council's first picks; choose which switches become the game | 2 |
-| | **The move** (if Jacob picks the recommended timing) | Same game, new home | Godot port, map at the centre, text cut; Krita trial and first painted scenes | between 2 and EA |
+| | **The move** (Jacob's pick: after the gate, before 0.1) | Same game, new home | Godot port, map at the centre, text cut; Krita trial and first painted scenes | between 2 and EA |
 | 0.1 | **Early access launch: "The Sword"** | Rise and fear, 405 to 395 | The island game with the cost of tyranny and city politics on; a guided first year; save, load, settings; the short start "The landing, 397" | 2 (gate passed) |
 | 0.2 | **"Siege and Sea"** | The great war as it was fought | Battles in rounds, sieges as the main stage, Carthage with two arms, generals who matter, fates of taken towns | 2 to 3 |
 | 0.3 | **"The House"** | The family is the court | Two wives on one day, Leptines, heirs, the house pays, a court Jacob actually opens | 3 |
@@ -26,7 +26,7 @@ Inputs read: `docs/scope.md`, `docs/full-game.md` (six tyrant campaigns), `docs/
 | 1.0 | **"The Historian"** | Every game becomes a history | "Your own Syracuse" (any start); the legends browser; biased historians; the reckoning as the book's last page | 4 |
 | after | **Chapters** | Paradox-style themed packs | Carthage's side, Syracuse the city, the board game (Phase 5) | 5+ |
 
-**Godot:** recommended after the Phase 2 gate and before the early-access launch, so 0.1 is the first Godot build (Jacob decides; options at the end). **Art:** a Krita trial now (one evening, optional), painted scenes during the move, then one art pass inside every update.
+**Godot: DECIDED by Jacob (2026-12-19): after the Phase 2 gate and before the early-access launch,** so 0.1 is the first Godot build. **Art:** a Krita trial now (one evening, optional), painted scenes during the move, then one art pass inside every update.
 
 ---
 
@@ -77,7 +77,7 @@ Each line says what the game did, where that was read, and what we take from it.
 - **New player:** One worry: the one-click test link. If a Godot build can't open from a link, every playtest gets slower.
 - **Engine lead:** Unverified today. The first session of the move tests it. If it fails, tests become a download from GitHub or a private itch.io page.
 - **Historian:** No view; the sources don't care which engine.
-- **Recommendation, 5 to 0 with one abstention:** move after the gate, before 0.1. The browser stays the game until the gate. The four cheap preparations in the study go into free threads now. Options for Jacob are at the end.
+- **Recommendation, 5 to 0 with one abstention:** move after the gate, before 0.1. **Jacob chose this (2026-12-19).** The browser stays the game until the gate. The four cheap preparations in the study go into free threads now. Options for Jacob are at the end.
 
 ### 3. What does the first early-access build (0.1) need?
 
@@ -166,7 +166,7 @@ Jacob: "we'll eventually want other starts."
 - Optional Krita trial.
 - **Ends when:** the gate is passed and Jacob picks the 0.1 default switches.
 
-### The move (if Jacob picks the recommended timing)
+### The move (decided: after the gate, before 0.1)
 
 - First session: the bundled engine inside Godot (GodotJS with QuickJS), the conformance replays inside Godot, one season on the trial's map, and a test of whether a build can be opened from a link.
 - Then the screens, with the map at the centre and text cut; sound through Godot's mixer; the first painted scenes lit and animated.
@@ -255,7 +255,7 @@ Written for 0.1, so we can check it's honest.
 
 ## Decisions for Jacob
 
-1. **When to move to Godot** (asked separately): after the gate and before 0.1 (recommended), after 0.1 as its own update, now, or stay in the browser.
+1. ~~When to move to Godot~~ **Decided (Jacob, 2026-12-19): after the gate, before 0.1.**
 2. **The order of updates:** does war (0.2) before the house (0.3) match what you want most?
 3. **The 0.1 default switches:** to be picked after you play test 6.
 4. **Steam:** is a real Steam page ever a goal? It only changes the last mile.
