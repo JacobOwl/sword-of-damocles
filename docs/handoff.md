@@ -28,6 +28,12 @@ The thread that finishes a session writes this, not Jacob. Rewrite it at the end
 - **Corrected from the book as Jacob remembered it:** the marriage to Hermocrates' daughter came right after Dionysius took power (406/405), and was his first; the sources split on her end (Diodorus "slain", Plutarch suicide).
 - **Questions for Jacob:** which build first (the council says the ruler); four strain columns or three; can the first wife's fate happen in the 405 start; Archytas only as a yardstick in the ending, or a card abroad?
 
+## Story from *Plato and the Tyrant* (thread 55, 2026-12-18)
+**Docs only, nothing built.** Proposal: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`; facts: `docs/research/rise-408-405.md`.
+- **Built:** nothing in code. **Changed:** nothing in play. **Broke:** nothing.
+- **Jacob, same day:** park "The follower" as a definite later prologue and tutorial (`docs/later.md`); find later beats instead. Done: `docs/research/later-beats-397-354.md`, six arcs from 397 to 354 with hooks.
+- **Questions for Jacob:** which of the six arcs to design first? Paste Diodorus 15.6 to 15.7 if wanted (not saved).
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.
