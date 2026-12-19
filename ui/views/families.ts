@@ -6,7 +6,7 @@ import type { GameState } from "../../src/core/index.ts";
 import { DATA, censusKin, censusPersonName, censusLook } from "../../src/core/index.ts";
 import { CENSUS_DATA, ageOf, placeName } from "../../src/core/census.ts";
 import { esc } from "../lib/text.ts";
-import { initial } from "../components/portraits.ts";
+import { initial, PORTRAITS } from "../components/portraits.ts";
 import looks from "../art/portrait-looks.json" with { type: "json" };
 import { makeMosaic } from "../lib/mosaic-runtime.ts";
 
@@ -20,7 +20,7 @@ const keyOf = (L: any) => [L.id, L.age, L.hairCol, L.hair, L.beard].join("/");
 
 export function face(s: GameState, id: string, dead: boolean) {
   const L = censusLook(s, id) as any;
-  const url = done.get(keyOf(L));
+  const url = PORTRAITS[id] ?? done.get(keyOf(L)); // a fixed face first (switch townCasts: ui/art/town-faces/)
   const tint = TINT[L.field ?? L.faction] ?? "#5b2a63";
   const inner = url ? `<img src="${url}" alt="">` : `<span class="mono-initial">${esc(initial(censusPersonName(s, id)))}</span>`;
   return `<span class="portrait m ${dead ? "dead" : ""} ${url ? "has-img" : ""}" style="--tint:${tint}" role="img" aria-label="Portrait of ${esc(censusPersonName(s, id))}" ${url ? "" : `data-census-face="${esc(id)}"`}>${inner}</span>`;
@@ -43,7 +43,7 @@ function personCard(s: GameState, id: string) {
       <span class="small muted card-role">${esc(p.role ? cap(p.role) : p.sex === "m" ? `Son of ${p.fatherName}` : "")}${p.role || p.sex === "m" ? ", " : ""}${p.alive ? `aged ${age}` : `died aged ${p.died!.age}, of ${esc(p.died!.cause)}`}</span>
       ${bits ? `<span class="small">${esc(cap(bits))}.</span>` : ""}
       ${kin.length ? `<span class="small muted">${cap(kin.join("; "))}.</span>` : ""}
-      <span class="small"><span class="marker invented">invented</span></span>
+      <span class="small">${c.people[id].kind === "history" ? `<span class="marker real">real person</span>` : `<span class="marker invented">invented</span>`}</span>
     </span>
   </div>`;
 }
@@ -64,7 +64,7 @@ export function familiesView(s: GameState) {
     `<section class="court-faction"><div class="fhead"><h2>Captains hired by ${side === "syracuse" ? "Syracuse" : "Carthage"}</h2></div><div class="cards">${capts.filter((p) => p.side === side).map((p) => personCard(s, p.id)).join("")}</div></section>`).join("");
   const dead = Object.values(c.people).filter((p) => !p.alive && p.died && (p.died.age >= 16));
   return `<div class="court census">
-    <p class="small muted">The leading families of the island's towns and of Carthage, and the hired captains. Every one of them is invented; their names are borne by real people in the ancient sources. They are born, marry, inherit and die as the seasons pass.</p>
+    <p class="small muted">The leading families of the island's towns and of Carthage, and the hired captains. ${Object.values(s.census!.people).some((p) => p.kind === "history" && p.alive) ? "Most of them are invented, with names borne by real people in the ancient sources; those marked real person are in the sources themselves." : "Every one of them is invented; their names are borne by real people in the ancient sources."} They are born, marry, inherit and die as the seasons pass.</p>
     ${sections}${captains}
     ${dead.length ? `<p class="small muted">Died since the story began: ${dead.map((p) => `${esc(censusPersonName(s, p.id, true))}, aged ${p.died!.age}`).join("; ")}.</p>` : ""}
   </div>`;

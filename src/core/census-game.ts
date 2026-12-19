@@ -1,13 +1,19 @@
 // The generated cast inside a game (island scenario only). The census itself is src/core/census.ts; this file only
 // creates it from the game's one random stream and writes what happens each season to the one log, with its reason.
-import { generateCensus, stepCensus, censusLeader, censusCouncil, censusCaptain, censusAt, censusName, censusFamily, lookOf } from "./census.ts";
+import { generateCensus, seatTownCasts, yearOf, stepCensus, censusLeader, censusCouncil, censusCaptain, censusAt, censusName, censusFamily, lookOf } from "./census.ts";
 import type { Census, CensusNote } from "./census.ts";
 import { nextRandom } from "./rng.ts";
 import { log } from "./ops.ts";
+import { on } from "./switches.ts";
 import type { GameState } from "./types.ts";
 
 export function newCensus(s: GameState): Census {
   return generateCensus(() => nextRandom(s), s.season);
+}
+
+// Switch "townCasts": once the game's start season is set (after a preset's opening), seat the fixed town casts.
+export function castTowns(s: GameState) {
+  if (s.census && on(s, "townCasts")) seatTownCasts(s.census, yearOf(s.season));
 }
 
 // Which notes the player sees in the season feed: what changes who leads (the death of a head of a house or a captain,

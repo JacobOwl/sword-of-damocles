@@ -9,6 +9,7 @@
 import censusJson from "../../data/census.json" with { type: "json" };
 import namesJson from "../../data/names.json" with { type: "json" };
 import peopleJson from "../../data/people.json" with { type: "json" };
+import townCastsJson from "../../data/town-casts.json" with { type: "json" };
 
 export type Rand = () => number;
 export type Sex = "m" | "f";
@@ -28,7 +29,7 @@ export interface Genes {
 
 export interface CensusPerson {
   id: string;
-  kind: "invention";
+  kind: "invention" | "history"; // history: a real person from the fixed town casts (switch townCasts)
   given: string | null; // null: known only as someone's daughter, as women often are in the sources
   fatherName: string;
   sex: Sex;
@@ -132,7 +133,7 @@ export function censusName(c: Census, id: string, long = false): string {
   if (!p) return "someone";
   const where = placeName(p.place);
   const at = long && where ? `, of ${where}` : "";
-  if (p.sex === "m") return p.given ? (long ? `${p.given} son of ${p.fatherName}${at}` : p.given) : "someone";
+  if (p.sex === "m") return p.given ? (long ? `${p.given}${p.fatherName ? ` son of ${p.fatherName}` : ""}${at}` : p.given) : "someone";
   // A woman is named by her father and, once married, her husband, as the sources name them. Some are known only as
   // someone's daughter; her husband's or her father's full name tells two such women apart.
   const husband = p.spouse ? c.people[p.spouse] : p.widowOf ? c.people[p.widowOf] : undefined;
@@ -180,7 +181,7 @@ function chooseGiven(c: Census, r: Rand, group: string, sex: Sex, father?: Censu
   const pool = all.filter((n) => !taken.has(n));
   // About half of eldest sons are named after their father's father.
   if (sex === "m" && father && father.children.every((k) => c.people[k]?.sex !== "m") && chance(r, N.grandfatherName)) {
-    if (!RESERVED.has(father.fatherName) && !taken.has(father.fatherName)) return father.fatherName;
+    if (father.fatherName && !RESERVED.has(father.fatherName) && !taken.has(father.fatherName)) return father.fatherName; // a real man may have no known father (switch townCasts)
   }
   if (pool.length) return pick(r, pool);
   if (sex === "f") return null;
@@ -347,6 +348,36 @@ export function generateCensus(r: Rand, season = 0): Census {
   for (const def of CENSUS_DATA.captains) for (let i = 0; i < def.count; i++) makeCaptain(c, r, def, year);
   return c;
 }
+
+// Switch "townCasts": the eight map towns start with fixed houses (data/town-casts.json, from Duet's town-cast draft),
+// the ones on stage in the year the game starts. The heads are named people, some real; they have no wives or children
+// in the census. A town with fewer than three cast houses that year keeps its highest generated houses to make three.
+// No dice: the generated houses are made first, as always, and then swapped out, so the random stream is untouched.
+export const TOWN_CASTS = townCastsJson as any;
+export function seatTownCasts(c: Census, year: number) {
+  for (const [town, t] of Object.entries(TOWN_CASTS.towns) as [string, any][]) {
+    const body = CENSUS_DATA.bodies.find((b) => b.id === town && b.tie.kind === "city");
+    if (!body) continue;
+    const cast = (t.houses as any[]).filter((h) => h.from >= year && h.to <= year && !c.people[h.head.id]);
+    if (!cast.length) continue;
+    const keep = Object.values(c.houses).filter((h) => h.body === body.id)
+      .sort((a, b) => b.standing - a.standing || (a.id < b.id ? -1 : 1)).slice(0, Math.max(0, 3 - cast.length)).map((h) => h.id);
+    for (const h of Object.values(c.houses)) if (h.body === body.id && !keep.includes(h.id)) delete c.houses[h.id];
+    for (const p of Object.values(c.people)) if (p.body === body.id && !keep.includes(p.house ?? "")) delete c.people[p.id];
+    for (const h of cast) {
+      const x = h.head;
+      c.people[x.id] = {
+        id: x.id, kind: x.kind, given: x.given, fatherName: x.fatherName ?? "", sex: x.sex, born: x.born, group: x.group, body: body.id,
+        place: body.place, house: h.id, children: [], traits: [...x.traits], ambition: x.ambition, role: x.role, alive: true, genes: { ...x.genes },
+      };
+      c.houses[h.id] = { id: h.id, body: body.id, place: body.place, head: x.id, standing: h.standing, group: x.group, founded: x.id };
+    }
+  }
+}
+// The lean a cast house starts with (docs/drafts/town-casts.md), and the draft's own board for 405.
+export const castLean = (town: string, house: string): "you" | "carthage" | "town" | undefined =>
+  TOWN_CASTS.towns[town]?.houses.find((h: any) => h.id === house)?.lean;
+export const castBoard405 = (town: string): string[] => TOWN_CASTS.towns[town]?.board405 ?? [];
 
 // ---- a season of life: deaths, births, marriages, coming of age, a new head for a house ----
 
@@ -540,7 +571,7 @@ export function censusProblems(c: Census, season: number): string[] {
   const seen = new Map<string, string>();
   for (const p of alive) {
     const nm = censusName(c, p.id, true);
-    if (!p.fatherName || p.given === undefined) out.push(`${p.id} has no name`);
+    if ((!p.fatherName && p.kind !== "history") || p.given === undefined) out.push(`${p.id} has no name`);
     if (p.given && CAST_NAMES.has(p.given)) out.push(`${nm} carries the name of a person in the starting cast`);
     if (seen.has(nm)) out.push(`two living people called ${nm}`);
     seen.set(nm, p.id);
