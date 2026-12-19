@@ -475,7 +475,9 @@ export function takeCity(s: GameState, a: Army, how: "surrendered" | "stormed" |
   count(s, "citiesTaken");
   setSide(s, id, "syracuse", how === "surrendered" ? "it opened its gates to you" : how === "starved" ? "it starved and gave in" : "your army stormed it");
   seatFriend(s, id, "syracuse", "you"); // switch "townBoards"
-  if (a.onTake === "sack") {
+  if (HOOKS.townFate?.(s, id, how, prev, a.onTake)) {
+    // switch "townFates" (src/core/conquest.ts): the town's fate waits for your answer on a card
+  } else if (a.onTake === "sack") {
     const loot = prev === "carthage" ? 4 : 2;
     silver(s, loot, `the sack of ${nodeName(id)}`);
     c.men = 0; c.grain = 0; c.sacked = true; c.lean = -3;
@@ -554,7 +556,7 @@ export function islandWorld(s: GameState) {
       if (n.id === "syracuse") continue;
       const c = city(s, n.id);
       const besieged = isl.armies.some((a) => a.siege === n.id);
-      if (!besieged && !c.sacked && !((c.ravagedUntil ?? -1) >= s.season)) cityGrainChange(s, n.id, 4, "the summer harvest"); // ravagedUntil: switch "armySupply"
+      if (!besieged && !c.sacked && !((c.ravagedUntil ?? -1) >= s.season)) cityGrainChange(s, n.id, HOOKS.harvest ? HOOKS.harvest(s, n.id, 4) : 4, "the summer harvest"); // ravagedUntil: switch "armySupply"
       if (besieged) continue;
       if (c.side === "tributary") { isl.carthage.silver += R.tributeSilver; }
       const sends = sendsSupport(s, n.id); // switch "townBoards": a divided town, or one with no friend of yours, sends nothing
@@ -563,7 +565,7 @@ export function islandWorld(s: GameState) {
     }
     const trib = NODES.filter((n) => city(s, n.id).side === "tributary" && !isl.armies.some((a) => a.siege === n.id)).length;
     if (trib) event(s, "carthage", `The tribute of ${trib} Sicilian ${trib === 1 ? "town" : "towns"} reaches Carthage.`, "the peace of 405 made them pay");
-    for (const n of NODES) { const c = city(s, n.id); if (c.sacked && c.since <= s.season - 4) { c.sacked = false; c.men = Math.max(c.men, 1); } }
+    for (const n of NODES) { const c = city(s, n.id); if (c.sacked && c.since <= s.season - 4 && !HOOKS.stayEmpty?.(s, n.id)) { c.sacked = false; c.men = Math.max(c.men, 1); } }
   }
   // Armies eat. In a friendly city they refill from its stores; Carthage's ships feed an army in a port.
   for (const a of isl.armies.slice()) {
@@ -772,7 +774,8 @@ export function musterSize(s: GameState, withGuard: boolean) {
   const cit = s.factions.citizens.mood >= 2 ? Math.max(1, Math.floor(power(s, "citizens") / 2)) : 0;
   const allies = NODES.filter((n) => n.id !== "syracuse" && ["ally", "syracuse"].includes(city(s, n.id).side) && city(s, n.id).men >= 2 && sendsSupport(s, n.id).ok).map((n) => n.id);
   const guard = withGuard ? s.guard.strength : 0;
-  return { citizens: cit, allies, guard, total: cit + allies.length + guard + 1 };
+  const newcomers: number = HOOKS.newcomerMen?.(s) ?? 0; // switch "newcomers": the people you brought to Syracuse
+  return { citizens: cit, allies, guard, newcomers, total: cit + allies.length + guard + newcomers + 1 };
 }
 export function muster(s: GameState, withGuard: boolean) {
   const m = musterSize(s, withGuard);
@@ -781,7 +784,7 @@ export function muster(s: GameState, withGuard: boolean) {
   s.island!.armies.push(a);
   HOOKS.muster?.(s, a, m); // switch "contingents": the army marches in named parts
   count(s, "musters");
-  const parts = [`${m.citizens} from the citizens' levy`, ...(m.allies.length ? [`${m.allies.length} from ${m.allies.map(nodeName).join(" and ")}`] : []), ...(m.guard ? [`${m.guard} of the guard`] : []), "1 of your household"];
+  const parts = [`${m.citizens} from the citizens' levy`, ...(m.allies.length ? [`${m.allies.length} from ${m.allies.map(nodeName).join(" and ")}`] : []), ...(m.guard ? [`${m.guard} of the guard`] : []), ...(m.newcomers ? [`${m.newcomers} from the newcomers`] : []), "1 of your household"];
   event(s, PLAYER, `You muster the army at Syracuse: ${menWords(a.men)} (${parts.join(", ")}).`, "Muster the army");
   if (m.guard) event(s, "guard", "The guard marches with the army. It will not stand at your door while it is away.", "you took the guard to war");
   if (s.factions.citizens.mood < 2) event(s, "citizens", "The citizens are too angry to march for you.", "their mood is Angry or worse");

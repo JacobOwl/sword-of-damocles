@@ -18,6 +18,7 @@ import type { FactionId, GameState, Mod, OfficeId, Person, Plot } from "./types.
 import { FACTIONS } from "./types.ts";
 import { T } from "./tuning.ts";
 import { on } from "./switches.ts";
+import { measureStates } from "./slide.ts";
 import { deed } from "./clues.ts";
 import { feudOn } from "./feud.ts";
 import { secretsOn, digForYou, useOnYou, useHold, usable } from "./secrets.ts";
@@ -562,6 +563,7 @@ function botChoices(s: GameState): { a: string; args: Args }[] {
     if (sus.length) push("watch", { target: sus[0].id });
     for (const p of free) if (p.rival && officesOf(s, p.id).length) push("revokeOffice", { target: p.id, second: officesOf(s, p.id)[0] });
     if (s.silver >= 2 + s.guard.upkeep) push("hire");
+    if (on(s, "tyrantsBook")) for (const m of measureStates(s).filter((x) => x.open)) push("signMeasure", { target: m.def.id }); // switch "tyrantsBook": a bot in danger signs the next measure when its crisis has come
   }
   // Answer petitions with something cheap where it can.
   for (const r of s.requests) {

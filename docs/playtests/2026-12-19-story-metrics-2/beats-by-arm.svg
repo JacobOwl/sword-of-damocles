@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 582" width="800" height="582" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+<style>
+  .bg{fill:#ffffff} .t1{fill:#191919} .t2{fill:#666666} .grid{stroke:#e7e7e7} .axis{stroke:#c2c2c2}
+  .s1{fill:#257de0} .s2{fill:#f47230} .s3{fill:#00b894} .l1{stroke:#257de0} .l2{stroke:#f47230} .l3{stroke:#00b894} .w1{stroke:#257de0} .w2{stroke:#f47230} .hit{fill:transparent}
+  @media (prefers-color-scheme: dark){ .bg{fill:#191919} .t1{fill:#efefef} .t2{fill:#9c9c9c} .grid{stroke:#303030} .axis{stroke:#474747}
+    .s1{fill:#338ced} .s2{fill:#e76624} .s3{fill:#00a888} .l1{stroke:#338ced} .l2{stroke:#e76624} .l3{stroke:#00a888} .w1{stroke:#338ced} .w2{stroke:#e76624} }
+</style>
+<title id="t">Beats per game in each arm</title>
+<desc id="d">Average beats per game over 20 seasons, all three players together: round one's eight kinds and the six war beats. Second island test: 12.6 beats, 0.0 of them war beats. Test 5: 17.5 beats, 3.8 of them war beats. Test 5 without "Test 4 fixes": 17.6 beats, 3.8 of them war beats. Test 5 without "Battles closer to even": 17.5 beats, 3.8 of them war beats. Test 5 without "Battle scenes": 17.6 beats, 3.8 of them war beats. Test 5 without "The ground and the general": 17.5 beats, 3.8 of them war beats. Test 5 without "Town contingents": 17.2 beats, 3.5 of them war beats. Test 5 without "Carthage comes back": 17.8 beats, 4.0 of them war beats. Test 5 without "A small navy": 17.7 beats, 3.5 of them war beats. Test 5 without "Friends across the sea": 15.7 beats, 1.7 of them war beats. Test 5 without "Plot and crisis scenes": 17.5 beats, 3.8 of them war beats. Test 5 without "Assembly debates": 17.5 beats, 3.9 of them war beats. Test 5 without "Carry the war to Libya": 17.3 beats, 3.5 of them war beats. Test 5 with all eleven off: 15.0 beats, 0.1 of them war beats.</desc>
+<rect class="bg" width="800" height="582"/>
+<text class="t1" x="24" y="32" font-size="17" font-weight="600">Beats per game in each arm</text>
+<text class="t2" x="24" y="54" font-size="13">Average over 20 seasons, the careful ruler, the patron and the iron hand together, 450 games an arm.</text>
+<text class="t2" x="24" y="71" font-size="13">The Second island test starts in 405 BC; every Test 5 arm starts in autumn 400 BC, two years before the war.</text>
+<rect class="s1" x="24" y="86" width="12" height="12" rx="2"/><text class="t1" x="42" y="96" font-size="13">Round one's eight kinds</text>
+<rect class="s2" x="210" y="86" width="12" height="12" rx="2"/><text class="t1" x="228" y="96" font-size="13">The six war beats</text>
+<line class="grid" x1="300.0" x2="300.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="343.0" x2="343.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="386.0" x2="386.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="429.0" x2="429.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="472.0" x2="472.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="515.0" x2="515.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="558.0" x2="558.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="601.0" x2="601.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="644.0" x2="644.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="687.0" x2="687.0" y1="106" y2="532" stroke-width="1"/>
+<line class="grid" x1="730.0" x2="730.0" y1="106" y2="532" stroke-width="1"/>
+<g><title>Second island test: 12.6 beats a game, 12.6 of round one's kinds and 0.0 war beats</title>
+<text class="t1" x="288" y="132" font-size="13" text-anchor="end">Second island test</text>
+<path class="s1" d="M300.0,119h266.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-266.5z"/>
+<path class="s2" d="M571.5,119h-0.0a0.6655555555555566,0.6655555555555566 0 0 0 -0.6655555555555566,0.6655555555555566v14.7a0.6655555555555566,0.6655555555555566 0 0 0 0.6655555555555566,0.6655555555555566h0.0z"/>
+<text class="t2" x="576.8" y="132" font-size="12">12.6</text>
+<rect class="hit" x="0" y="112" width="800" height="30"/></g>
+<g><title>Test 5: 17.5 beats a game, 13.7 of round one's kinds and 3.8 war beats</title>
+<text class="t1" x="288" y="162" font-size="13" text-anchor="end" font-weight="600">Test 5</text>
+<path class="s1" d="M300.0,149h293.4a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-293.4z"/>
+<path class="s2" d="M595.4,149h76.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-76.5z"/>
+<text class="t2" x="681.9" y="162" font-size="12">17.5</text>
+<rect class="hit" x="0" y="142" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Test 4 fixes&quot;: 17.6 beats a game, 13.8 of round one's kinds and 3.8 war beats</title>
+<text class="t1" x="288" y="192" font-size="13" text-anchor="end">… without Test 4 fixes</text>
+<path class="s1" d="M300.0,179h295.4a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-295.4z"/>
+<path class="s2" d="M597.4,179h76.6a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-76.6z"/>
+<text class="t2" x="684.0" y="192" font-size="12">17.6</text>
+<rect class="hit" x="0" y="172" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Battles closer to even&quot;: 17.5 beats a game, 13.7 of round one's kinds and 3.8 war beats</title>
+<text class="t1" x="288" y="222" font-size="13" text-anchor="end">… without battles closer to even</text>
+<path class="s1" d="M300.0,209h293.5a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-293.5z"/>
+<path class="s2" d="M595.5,209h76.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-76.7z"/>
+<text class="t2" x="682.3" y="222" font-size="12">17.5</text>
+<rect class="hit" x="0" y="202" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Battle scenes&quot;: 17.6 beats a game, 13.8 of round one's kinds and 3.8 war beats</title>
+<text class="t1" x="288" y="252" font-size="13" text-anchor="end">… without battle scenes</text>
+<path class="s1" d="M300.0,239h295.4a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-295.4z"/>
+<path class="s2" d="M597.4,239h76.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-76.0z"/>
+<text class="t2" x="683.4" y="252" font-size="12">17.6</text>
+<rect class="hit" x="0" y="232" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;The ground and the general&quot;: 17.5 beats a game, 13.7 of round one's kinds and 3.8 war beats</title>
+<text class="t1" x="288" y="282" font-size="13" text-anchor="end">… without the ground and the general</text>
+<path class="s1" d="M300.0,269h293.3a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-293.3z"/>
+<path class="s2" d="M595.3,269h76.4a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-76.4z"/>
+<text class="t2" x="681.7" y="282" font-size="12">17.5</text>
+<rect class="hit" x="0" y="262" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Town contingents&quot;: 17.2 beats a game, 13.7 of round one's kinds and 3.5 war beats</title>
+<text class="t1" x="288" y="312" font-size="13" text-anchor="end">… without town contingents</text>
+<path class="s1" d="M300.0,299h293.8a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-293.8z"/>
+<path class="s2" d="M595.8,299h69.2a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-69.2z"/>
+<text class="t2" x="675.1" y="312" font-size="12">17.2</text>
+<rect class="hit" x="0" y="292" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Carthage comes back&quot;: 17.8 beats a game, 13.8 of round one's kinds and 4.0 war beats</title>
+<text class="t1" x="288" y="342" font-size="13" text-anchor="end">… without Carthage comes back</text>
+<path class="s1" d="M300.0,329h294.6a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-294.6z"/>
+<path class="s2" d="M596.6,329h81.8a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-81.8z"/>
+<text class="t2" x="688.4" y="342" font-size="12">17.8</text>
+<rect class="hit" x="0" y="322" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;A small navy&quot;: 17.7 beats a game, 14.2 of round one's kinds and 3.5 war beats</title>
+<text class="t1" x="288" y="372" font-size="13" text-anchor="end">… without a small navy</text>
+<path class="s1" d="M300.0,359h304.3a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-304.3z"/>
+<path class="s2" d="M606.3,359h71.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-71.3z"/>
+<text class="t2" x="687.5" y="372" font-size="12">17.7</text>
+<rect class="hit" x="0" y="352" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Friends across the sea&quot;: 15.7 beats a game, 14.0 of round one's kinds and 1.7 war beats</title>
+<text class="t1" x="288" y="402" font-size="13" text-anchor="end">… without friends across the sea</text>
+<path class="s1" d="M300.0,389h300.6a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-300.6z"/>
+<path class="s2" d="M602.6,389h31.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-31.7z"/>
+<text class="t2" x="644.3" y="402" font-size="12">15.7</text>
+<rect class="hit" x="0" y="382" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Plot and crisis scenes&quot;: 17.5 beats a game, 13.7 of round one's kinds and 3.8 war beats</title>
+<text class="t1" x="288" y="432" font-size="13" text-anchor="end">… without plot and crisis scenes</text>
+<path class="s1" d="M300.0,419h293.7a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-293.7z"/>
+<path class="s2" d="M595.7,419h76.9a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-76.9z"/>
+<text class="t2" x="682.6" y="432" font-size="12">17.5</text>
+<rect class="hit" x="0" y="412" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Assembly debates&quot;: 17.5 beats a game, 13.6 of round one's kinds and 3.9 war beats</title>
+<text class="t1" x="288" y="462" font-size="13" text-anchor="end">… without assembly debates</text>
+<path class="s1" d="M300.0,449h290.9a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-290.9z"/>
+<path class="s2" d="M592.9,449h79.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-79.0z"/>
+<text class="t2" x="681.9" y="462" font-size="12">17.5</text>
+<rect class="hit" x="0" y="442" width="800" height="30"/></g>
+<g><title>Test 5 without &quot;Carry the war to Libya&quot;: 17.3 beats a game, 13.7 of round one's kinds and 3.5 war beats</title>
+<text class="t1" x="288" y="492" font-size="13" text-anchor="end">… without carry the war to Libya</text>
+<path class="s1" d="M300.0,479h294.1a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-294.1z"/>
+<path class="s2" d="M596.1,479h71.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-71.0z"/>
+<text class="t2" x="677.1" y="492" font-size="12">17.3</text>
+<rect class="hit" x="0" y="472" width="800" height="30"/></g>
+<g><title>Test 5 with all eleven off: 15.0 beats a game, 14.9 of round one's kinds and 0.1 war beats</title>
+<text class="t1" x="288" y="522" font-size="13" text-anchor="end">Test 5, all eleven off</text>
+<path class="s1" d="M300.0,509h318.7a0,0 0 0 1 0,0v16.0a0,0 0 0 1 -0,0h-318.7z"/>
+<path class="s2" d="M620.7,509h0.0a1.9144444444444844,1.9144444444444844 0 0 1 1.9144444444444844,1.9144444444444844v12.2a1.9144444444444844,1.9144444444444844 0 0 1 -1.9144444444444844,1.9144444444444844h-0.0z"/>
+<text class="t2" x="628.6" y="522" font-size="12">15.0</text>
+<rect class="hit" x="0" y="502" width="800" height="30"/></g>
+<line class="axis" x1="300" x2="300" y1="106" y2="532" stroke-width="1"/>
+<text class="t2" x="300.0" y="550" font-size="12" text-anchor="middle">0</text>
+<text class="t2" x="343.0" y="550" font-size="12" text-anchor="middle">2</text>
+<text class="t2" x="386.0" y="550" font-size="12" text-anchor="middle">4</text>
+<text class="t2" x="429.0" y="550" font-size="12" text-anchor="middle">6</text>
+<text class="t2" x="472.0" y="550" font-size="12" text-anchor="middle">8</text>
+<text class="t2" x="515.0" y="550" font-size="12" text-anchor="middle">10</text>
+<text class="t2" x="558.0" y="550" font-size="12" text-anchor="middle">12</text>
+<text class="t2" x="601.0" y="550" font-size="12" text-anchor="middle">14</text>
+<text class="t2" x="644.0" y="550" font-size="12" text-anchor="middle">16</text>
+<text class="t2" x="687.0" y="550" font-size="12" text-anchor="middle">18</text>
+<text class="t2" x="730.0" y="550" font-size="12" text-anchor="middle">20</text>
+<text class="t2" x="515" y="570" font-size="12" text-anchor="middle">beats per game</text>
+</svg>
