@@ -127,13 +127,15 @@ Jacob: real events in the game or inspiring events, "rarity could vary". Each wi
 
 - **Order:** "Your order is fine": `yourTable`, then `freedmen`, then `wiseGuests`.
 - **Plato:** "only when he really came or at least close like a year or 2 within". His first visit is about 388 (*Letter* 7.324), so he appears only about 390 to 386: not in the 405-395 game, and not as a what-if. In 405-395 the wise guests are Philoxenus, the Aristippus-like guest and the Pythagorean.
+- **Beliefs:** "Beliefs sound amazing and should be a core pillar of our character." `beliefs` is to be treated as a core part of who the ruler is (with `strain` and `scars`), not a side switch. It stays a switch, off by default, until Jacob turns it on.
+- **The households of the banished:** "Keep it as a rare thing" (read as the answer to question 4): in, as a rare scene, labelled as Theodorus' charge, always with a way to refuse.
 
 ## Questions for Jacob
 
 1. (Decided above.)
 2. (Decided above.)
 3. The table on the Yourself card, or a court screen of its own?
-4. Should the households of the banished be in the game at all, labelled as a charge? (Council: yes, rare, always with a way to refuse.)
+4. (Decided above: in, rare.)
 
 ## Games pages opened this session
 
