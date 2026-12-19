@@ -83,6 +83,7 @@ export interface ChoiceDef {
   id: string; label: string; text?: string; effects?: Effect[]; roll?: RollDef;
   cost?: { silver?: number; grain?: number; land?: number; slots?: number };
   if?: Cond; needs?: string[]; default?: boolean; history?: boolean; note?: string;
+  you?: string[]; // CK3-style: shown only to a ruler with one of these traits, scars, virtues or settled beliefs (src/core/court.ts youHave)
 }
 export interface EventDef {
   id: string; kind: "history" | "invention"; name: string; text: string; why: string;
@@ -101,6 +102,8 @@ import islandEventsJson from "../../data/island-events.json" with { type: "json"
 import dinnersJson from "../../data/dinners.json" with { type: "json" };
 import exileJson from "../../data/exile.json" with { type: "json" };
 import boardJson from "../../data/board.json" with { type: "json" };
+import { HOOKS } from "./hooks.ts";
+import courtJson from "../../data/court.json" with { type: "json" };
 import { setWarFire, setTownsFire } from "./war.ts";
 import { applyBoardEffect, describeBoardEffect, scoreBoardEffect, seatName } from "./board.ts";
 export const COURT_EVENTS = (eventsJson as any).events as EventDef[];
@@ -112,7 +115,9 @@ export const EXILE_EVENTS = ((exileJson as any).events as EventDef[]).map((e) =>
 export const EXILE_PACING = (exileJson as any).pacing as { draws: number; secondChance: number; maxOpen: number };
 // Switch "contestedBoard": the matters of the board, all chained, fired by board.ts.
 export const BOARD_EVENTS = (boardJson as any).events as EventDef[];
-export const EVENTS = [...COURT_EVENTS, ...ISLAND_EVENTS, ...DINNER_EVENTS, ...EXILE_EVENTS, ...BOARD_EVENTS];
+// Switches "yourTable", "wiseGuests", "freedmen", "beliefs": matters of your table, your guests and the freed men (src/core/court.ts).
+export const COURT_LIFE_EVENTS = (courtJson as any).events as EventDef[];
+export const EVENTS = [...COURT_EVENTS, ...ISLAND_EVENTS, ...DINNER_EVENTS, ...EXILE_EVENTS, ...BOARD_EVENTS, ...COURT_LIFE_EVENTS];
 export const PACING = (eventsJson as any).pacing as { draws: number; secondChance: number; maxOpen: number; cooldown: number };
 export const ISLAND_PACING = (islandEventsJson as any).pacing as { draws: number; secondChance: number; maxOpen: number };
 export const RUMORS = (islandEventsJson as any).rumors as { falseShare: number; clueAfter: number };
@@ -161,6 +166,8 @@ export function checkCond(s: GameState, c: Cond | undefined): boolean {
   if (c.switchOn && !on(s, c.switchOn)) return false;
   if (c.switchOff && on(s, c.switchOff)) return false;
   if (c.exile && !checkExileCond(s, c.exile)) return false;
+  if ((c as any).court && !HOOKS.courtCond?.(s, (c as any).court)) return false; // src/core/court.ts
+  if ((c as any).you && !HOOKS.youHave?.(s, (c as any).you)) return false; // a trait, scar, virtue or settled belief of yours
   return true;
 }
 
@@ -254,6 +261,7 @@ export function fill(s: GameState, text: string, cast: Record<string, string>): 
 // ---------- Choices: what you can pick, and what it will do ----------
 
 export function choiceBlocked(s: GameState, inst: EventInstance, c: ChoiceDef): string | null {
+  if (c.you && !HOOKS.youHave?.(s, c.you)) return "not in your nature";
   for (const r of c.needs ?? []) if (!inst.roles[r]) return "that person is not here";
   if (c.if && !checkCond(s, c.if)) return "not possible now";
   const k = c.cost ?? {};
@@ -299,7 +307,8 @@ export function viewChoice(s: GameState, inst: EventInstance, c: ChoiceDef): Cho
   if (c.cost?.grain) cost.push(`${c.cost.grain} months of grain`);
   if (c.cost?.land) cost.push(`${c.cost.land} portion${c.cost.land > 1 ? "s" : ""} of land`);
   if (c.cost?.slots) cost.push(`${c.cost.slots} action${c.cost.slots > 1 ? "s" : ""}`);
-  const v: ChoiceView = { id: c.id, label: fill(s, c.label, inst.roles), blocked: choiceBlocked(s, inst, c), cost, effects: describe(s, inst, c.effects ?? []) };
+  const tag = c.you ? HOOKS.youHave?.(s, c.you) : undefined; // the trait or belief that opens this choice, shown first, as CK3 does
+  const v: ChoiceView = { id: c.id, label: (tag ? `[${tag}] ` : "") + fill(s, c.label, inst.roles), blocked: choiceBlocked(s, inst, c), cost, effects: describe(s, inst, c.effects ?? []) };
   if (c.roll) {
     const mods = choiceMods(s, inst, c.roll);
     const need = c.roll.need ?? 4;
@@ -325,6 +334,7 @@ export function describe(s: GameState, inst: EventInstance, effects: Effect[]): 
     if (typeof target === "string" && target !== "you" && !inst.roles[target] && !s.people[target]) continue;
     const isl = describeIslandEffect(s, inst.roles, e);
     if (isl !== null) { out.push(isl); continue; }
+    if (e.court !== undefined) { const c = HOOKS.courtDescribe?.(s, e); if (c) out.push(c); continue; } // src/core/court.ts
     const din = describeDinnerEffect(s, inst.roles, e);
     if (din !== null) { out.push(din); continue; }
     const exi = describeExileEffect(s, inst.roles, e);
@@ -501,7 +511,7 @@ export function openEvents(s: GameState) {
     const def = eventById(inst.id)!;
     const d = defaultChoice(s, inst);
     const note = def.rumor && on(s, "falseRumors") ? ` This is a rumor: about ${Math.round(RUMORS.falseShare * 3)} in 3 such stories prove false, and you will learn which in time.` : "";
-    return { inst, def, title: def.name, text: fill(s, def.text, inst.roles) + note, choices: (def.choices ?? []).map((c) => ({ ...viewChoice(s, inst, c), isDefault: c === d })) };
+    return { inst, def, title: def.name, text: fill(s, def.text, inst.roles) + note, choices: (def.choices ?? []).filter((c) => !c.you || HOOKS.youHave?.(s, c.you)).map((c) => ({ ...viewChoice(s, inst, c), isDefault: c === d })) };
   });
 }
 
@@ -561,6 +571,7 @@ export function apply(s: GameState, inst: EventInstance, effects: Effect[], why:
     if (applyDinnerEffect(s, inst.roles, e, reason)) continue;
     if (applyExileEffect(s, inst.roles, e, reason)) continue;
     if (applyBoardEffect(s, inst.roles, e, reason)) continue;
+    if (HOOKS.courtEffect?.(s, inst.roles, e, reason)) continue; // src/core/court.ts
     if (e.silver) silver(s, e.silver, reason);
     else if (e.grain) grain(s, e.grain, reason);
     else if (e.land) land(s, e.land, reason);
@@ -669,6 +680,9 @@ function scoreEffects(s: GameState, inst: EventInstance, es: Effect[]): number {
     if (e.walls) v += 3;
     if (e.payArrears) v += 2;
     if (e.end) v -= 100;
+    if (e.court === "strain") v -= e.by * 0.6; // src/core/court.ts
+    if (e.court === "goodwill") v += e.by;
+    if (e.court === "households") v += 0.5;
   }
   return v;
 }

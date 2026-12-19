@@ -1,5 +1,6 @@
 // The people and factions the game controls. They use the same menu as you, through short priority lists,
 // and every move records its reason so you can read why it happened.
+import { botCourtChoices } from "./court.ts";
 import { flavored, withStock } from "./vary.ts";
 import { pronoun } from "./pronouns.ts";
 import { DATA, agendaById } from "./data.ts";
@@ -550,6 +551,7 @@ function botChoices(s: GameState): { a: string; args: Args }[] {
   const out: { a: string; args: Args }[] = [];
   const push = (a: string, args: Args = {}) => out.push({ a, args });
   const free = others(s).filter((p) => p.status === "free");
+  for (const c of botCourtChoices(s)) push(c.a, c.args); // switches "beliefs", "yourTable"
   if (s.building) push("build", { target: s.building.what });
   if (s.guard.owed > 0) push("payGuard");
   if (s.grain <= 4) { push("buyGrain"); push("buyGrain"); }

@@ -67,9 +67,10 @@
         "cityBread",
         "citySeized",
         "plotsBreak",
-        "truerWhispers"
+        "truerWhispers",
+        "townCasts"
       ],
-      "summary": "Test 5's island and deeper war, started in autumn 400 BC, with all three new builds at once. The cost of tyranny: fear and goodwill decide whether the city calls you king or tyrant, ruling puts strain on you and can leave scars, your house pays for what you do, harsh tools become measures in the tyrant's book, the city slides from Thriving to Broken, your officials start to report it rosier than it is, and Theodorus may stand up in the assembly. City politics: your circle of up to seven on the city screen, ties you can call on, patrons who expect payment, houses that follow their head when you marry into them, and the nemesis you can see. Conquest: you choose the fate of each town you take, moved people arrive as newcomers, soldiers can be paid in land, the map keeps its scars, and the city itself can be seized. From the polish pass of 2026-12-06 (added by Jacob, 2026-12-19): a plot that stops growing breaks instead of waiting forever, and whispers come only when a plot does something new.",
+      "summary": "Test 5's island and deeper war, started in autumn 400 BC, with all three new builds at once. The cost of tyranny: fear and goodwill decide whether the city calls you king or tyrant, ruling puts strain on you and can leave scars, your house pays for what you do, harsh tools become measures in the tyrant's book, the city slides from Thriving to Broken, your officials start to report it rosier than it is, and Theodorus may stand up in the assembly. City politics: your circle of up to seven on the city screen, ties you can call on, patrons who expect payment, houses that follow their head when you marry into them, and the nemesis you can see. Conquest: you choose the fate of each town you take, moved people arrive as newcomers, soldiers can be paid in land, the map keeps its scars, and the city itself can be seized. From the polish pass of 2026-12-06 (added by Jacob, 2026-12-19): a plot that stops growing breaks instead of waiting forever, and whispers come only when a plot does something new. The towns' leading houses are named people with faces (Duet's town casts).",
       "verdictSeason": 20,
       "checkIns": [
         7,
@@ -112,6 +113,124 @@
         "When you took a town, was its fate a real choice? Did the newcomers matter later?",
         "Did the three builds together feel like too much at once? Which part would you keep if you could keep only one?",
         "Was any screen, word or number confusing? Note where."
+      ]
+    },
+    {
+      "id": "tablesAndSages",
+      "kind": "invention",
+      "name": "Tables, beliefs and sages",
+      "recommended": false,
+      "scenario": "island",
+      "tuning": "reapWhatYouSow",
+      "switches": [
+        "clues",
+        "partialBlows",
+        "storyChronicle",
+        "armiesBreak",
+        "escalation",
+        "feud",
+        "coalition",
+        "quarrels",
+        "secrets",
+        "purseDry",
+        "commission",
+        "exile",
+        "bargainDisgraces",
+        "contestedBoard",
+        "guardBattleOnly",
+        "devotedHoldsBack",
+        "carthageHolds",
+        "libyaSpared",
+        "mintHabit",
+        "petitionOffers",
+        "warFocus",
+        "townBoards",
+        "armySupply",
+        "battlePlate",
+        "carthageStays",
+        "aweNeedsMarch",
+        "test5Fixes",
+        "evenBattles",
+        "battleScenes",
+        "groundChoice",
+        "contingents",
+        "carthageReturns",
+        "fleets",
+        "friendsAbroad",
+        "crisisScenes",
+        "assemblyDebates",
+        "libyaCrossing",
+        "twoBonds",
+        "strain",
+        "scars",
+        "householdPays",
+        "tyrantsBook",
+        "cityLife",
+        "rosyReports",
+        "reckoning",
+        "ties",
+        "patrons",
+        "marriageHouses",
+        "nemesisShown",
+        "circle",
+        "townFates",
+        "newcomers",
+        "payInLand",
+        "scarredMap",
+        "theodorusMirror",
+        "cityBread",
+        "citySeized",
+        "plotsBreak",
+        "truerWhispers",
+        "townCasts",
+        "yourTable",
+        "beliefs",
+        "wiseGuests",
+        "freedmen",
+        "yourNature"
+      ],
+      "summary": "Test 6 as it stands, plus the five switches of thread 63: your table (plain, open-handed or Syracusan, with flatterers and a slow softening), beliefs (rare sayings in three slots that settle and change a rule), wise guests (Philoxenus, a Cyrenaic and a Pythagorean; Plato only near 388, so not in these years), choices only your nature allows (Crusader Kings style, from traits and settled beliefs), and the freedmen bound to your fate, with the rare households of the banished.",
+      "verdictSeason": 20,
+      "checkIns": [
+        7,
+        14
+      ],
+      "opening": {
+        "season": 20,
+        "citadel": true,
+        "walls": true,
+        "silver": 8,
+        "grain": 8,
+        "clock": 5,
+        "guard": 4,
+        "cities": {
+          "catana": {
+            "side": "syracuse"
+          },
+          "leontini": {
+            "side": "syracuse"
+          },
+          "aetna": {
+            "side": "syracuse"
+          },
+          "messana": {
+            "side": "free",
+            "lean": 1
+          }
+        },
+        "text": "Five years after the peace with Carthage, you hold the citadel on the Island, and the new wall runs along Epipolae. Aetna, Catana and Leontini are yours. Messana's people would rather be your friends than your enemies. Carthage is rebuilding, and its anger at you grows each year; if war came, every town that pays it tribute might come over to you.",
+        "why": "the game opens two years before the war of 398 (Diodorus 14.14 to 14.18, 14.40)",
+        "kind": "history",
+        "source": "Diodorus 14.14.2, 14.15.3-4, 14.18.3, 14.40.4-5",
+        "card": "docs/research/opening-398.md"
+      },
+      "watch": [
+        "Did the Syracusan table tempt you, and did you notice when it stopped pleasing you?",
+        "Did any belief change what kind of ruler you were? Which did you keep, and which did you refuse?",
+        "Did a choice that only your nature allows (a trait or a belief in brackets) feel like you?",
+        "Did a wise guest feel like a person with a voice, or like a popup?",
+        "Did the freed men feel like yours, and did sending them back (or the households of the banished) feel heavy?",
+        "Was anything here too much text?"
       ]
     },
     {

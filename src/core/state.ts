@@ -5,7 +5,7 @@ import { T, DEFAULT_TUNING, knobsFor } from "./tuning.ts";
 import type { Faction, FactionId, GameOpts, GameState, OfficeId, Person, Plot } from "./types.ts";
 import { checkSwitches } from "./switches.ts";
 import { newIsland } from "./island.ts";
-import { newCensus } from "./census-game.ts";
+import { newCensus, castTowns } from "./census-game.ts";
 import { initSecrets } from "./secrets.ts";
 import secretsKnobs from "../../data/secrets.json" with { type: "json" };
 const SECRET_INFLUENCE = secretsKnobs.knobs.influencePerSecret ?? 1;
@@ -80,6 +80,7 @@ export function newGame(seed: number, tuning: string = DEFAULT_TUNING, opts: Gam
   if (opts.scenario === "island") { s.scenario = "island"; s.island = newIsland(); s.census = newCensus(s); }
   const opening = presetById(opts.preset)?.opening;
   if (opening) applyOpening(s, opening, PLAYER);
+  castTowns(s); // switch "townCasts": the fixed town houses on stage in the start year
   if (s.island) HOOKS.abroadStart?.(s); // switch "friendsAbroad": the powers and Rhegium, set up with no dice
   if (switches.includes("secrets")) initSecrets(s); // no dice: the same seed plays the same with the switch off
   if (switches.includes("council")) initCouncil(s);
@@ -156,6 +157,7 @@ export function defense(s: GameState): { total: number; parts: { label: string; 
   if (watched && k.watchDefense) parts.push({ label: "watches on plotters", value: watched * k.watchDefense });
   parts.push(...campaignDefense(s)); // switch "commission": the keeper of the citadel while you are away
   parts.push(...(HOOKS.defenseParts?.(s) ?? [])); // switch "circle"
+  parts.push(...(HOOKS.courtDefense?.(s) ?? [])); // switches "yourTable", "beliefs", "freedmen"
 
   parts.push(...bondsDefense(s), ...scarDefense(s), ...bookDefense(s)); // switches "twoBonds" and "scars": fear of you, and your scars
   return { total: parts.reduce((a, b) => a + b.value, 0), parts };
@@ -190,6 +192,7 @@ export function plotStrength(s: GameState, plot: Plot): { total: number; parts: 
   if (plot.bonus) parts.push({ label: plot.bonus > 0 ? "preparations" : "disarmed citizens", value: plot.bonus });
   parts.push(...campaignPlotParts(s, plot)); // switch "commission": you are away, the citizens are armed
   parts.push(...(HOOKS.plotParts?.(s, plot) ?? [])); // switch "marriageHouses": a house follows its head
+  parts.push(...(HOOKS.courtPlotParts?.(s, plot) ?? [])); // switches "yourTable", "freedmen": contempt for a feasting ruler; freed men betrayed
 
   parts.push(...bondsPlotParts(s, plot)); // switch "twoBonds": hatred, goodwill, contempt
   parts.push(...housePlotParts(s, plot), ...bookPlotParts(s, plot)); // switch "tyrantsBook": informers, bans, outrage // switch "householdPays": Hermocrates' house stands with you

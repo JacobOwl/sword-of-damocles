@@ -311,6 +311,7 @@ export interface GameState {
 
   ruler?: import("./tyranny.ts").RulerState;
   prophecy?: import("./prophecy.ts").ProphecyState; // switch "prophecy": what the oracle told you
+  court?: import("./court.ts").CourtState; // switches "yourTable", "beliefs", "wiseGuests", "freedmen"
   house?: import("./house.ts").HouseState;
   slide?: import("./slide.ts").SlideState; // switches "tyrantsBook", "cityLife", "rosyReports", "reckoning" // switch "householdPays": your kin, the tie with Hermocrates' house // switches "twoBonds", "strain", "scars": what ruling has made of you
 }

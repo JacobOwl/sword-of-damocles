@@ -412,7 +412,12 @@
     },
     "femaleFallback": {
       "italiote": "siceliot",
-      "sikel": "siceliot"
+      "sikel": "siceliot",
+      "campanian": "siceliot",
+      "iberian": "siceliot",
+      "celt": "siceliot",
+      "greekAbroad": "siceliot",
+      "libyan": "punic"
     },
     "maleFallback": {
       "italiote": "siceliot",
