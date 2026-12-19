@@ -31,6 +31,9 @@ import { boardSeason, initBoard } from "./board.ts";
 import { settleScenes } from "./scenes.ts";
 import { escorting } from "./fleets.ts";
 import { HOOKS } from "./hooks.ts";
+import { strainStruck, tyrannySeasonEnd } from "./tyranny.ts";
+import { houseStruck, houseSeasonEnd } from "./house.ts";
+import { rosySeasonBegin, rosyWarning, slideSeasonEnd } from "./slide.ts";
 import { countSign, risingSeason, settleChoices } from "./crises.ts";
 import { beginFallen, exileBeginSeason, exileDecadeEnd, exileEndSeason, exileOn, inExile, maybeExile } from "./exile.ts";
 
@@ -226,6 +229,7 @@ export function warn(s: GameState, pl: Plot) {
   else if (pl.stage === 1) text = `Whispers: ${pick(s, w.whispers)}`;
   else if (pl.stage === 2) text = `Rumors: ${pick(s, w.rumors).replace("{faction}", fname)}`;
   else text = `Named: ${pick(s, w.named).replace("{names}", pl.known.map((k) => s.people[k].name).join(" and "))}`;
+  if (!on(s, "clues")) text = rosyWarning(s, pl.stage, text, w.whispers); // switch "rosyReports": informers sell what you want to hear
   countSign(s, pl); // switch "crisisScenes": each warning is a counted sign on the plot's card
   if (pl.informer) text += ` Your informer says it has ${pl.members.length} members and strength ${plotStrength(s, pl).total}.`;
   log(s, { actor: "world", text, why: `a plot at ${stageName(pl.stage)}`, visible: true, kind: "warning" });
@@ -253,7 +257,7 @@ function strike(s: GameState, pl: Plot) {
   s.counters.strikeDeathChance = (s.counters.strikeDeathChance ?? 0) + [1, 2, 3, 4, 5, 6].filter((d) => d + add > def.total + worst).length / 6;
   event(s, pl.leader, `The plot strikes. Rolled ${die}${mods.map((m) => ` +${m.value} ${m.label}`).join("")} = ${total}, against your defense of ${def.total} (${def.parts.map((p) => `${p.value} ${p.label}`).join(", ")}). It must beat your defense.`, "the sword check");
   const scene = (out: string) => HOOKS.strikeScene?.(s, pl, { die, total, def, chance, out }); // switch "crisisScenes"
-  if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { scene("wounded"); return; }
+  if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { strainStruck(s, pl, "wounded"); houseStruck(s, pl); scene("wounded"); return; }
   if (total > def.total) {
     const fate = d6(s);
     s.counters.blows = (s.counters.blows ?? 0) + 1;
@@ -266,6 +270,8 @@ function strike(s: GameState, pl: Plot) {
     return;
   }
   s.counters.plotsFailed = (s.counters.plotsFailed ?? 0) + 1;
+  strainStruck(s, pl, "failed"); // switch "strain": men tried to kill you, and some may have been close to you
+  houseStruck(s, pl); // switch "householdPays": if your house was unguarded, your kin pay
   event(s, pl.leader, `The plot fails. Every plotter is named: ${pl.members.map((m) => s.people[m].name).join(", ")}.`, "your defense held");
   for (const m of pl.members) s.people[m].exposed = true;
   for (const f of pl.backers) { powerChange(s, f, -2, "its plot was exposed"); s.factions[f].backing = undefined; }
@@ -353,6 +359,7 @@ export function beginSeason(s: GameState) {
   s.step = "people";
   peopleStep(s);
   if (s.over) return finish(s);
+  rosySeasonBegin(s); // switch "rosyReports": a Silent city brings you no requests
   drawEvents(s); // events from data/events.json, at the end of the people step
   if (s.over) return finish(s);
   s.step = "factions";
@@ -382,6 +389,9 @@ export function endSeason(s: GameState) {
   if (s.campaign) campaignCheck(s); // switch "commission": the homecoming, before the plots are weighed
   powerStep(s);
   if (!s.over) swordStep(s);
+  if (!s.over) houseSeasonEnd(s); // switch "householdPays": a hurt wife lives or dies; the yearly price of your guarding
+  if (!s.over) tyrannySeasonEnd(s);
+  if (!s.over) slideSeasonEnd(s); // switches "tyrantsBook", "cityLife", "reckoning": the tax, the State of the City, Theodorus // switches "twoBonds", "strain", "scars": goodwill fades, strain is checked
   if (!s.over && s.council) councilSeasonEnd(s);
   finish(s);
 }
