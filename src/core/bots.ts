@@ -2,6 +2,7 @@
 // looks only at what the screen shows you: plot warnings and the names you have uncovered, grudges, opinions,
 // moods, power and your own stores. None of them peeks at hidden plot members or strengths.
 // They draw their own random numbers from a separate stream, so the game's dice are the same dice a person gets.
+import { botCourtChoices } from "./court.ts";
 import {
   PLAYER, alive, band, defense, holds, influence, leaderOf, officesOf, others, playerInfluence, plotOf, power,
 } from "./state.ts";
@@ -70,6 +71,7 @@ function outside(s: GameState, out: Choice[], minMarch: number, sack = false) {
   if (hunted && s.guard.arrearsSeasons === 0) for (const pl of DATA.places.filter((p) => p.exiles)) out.push({ a: "march", args: { target: pl.id }, min: minMarch });
 }
 function basics(s: GameState, out: Choice[]) {
+  for (const c of botCourtChoices(s)) out.push(c); // switches "beliefs", "yourTable"
   if (s.building) out.push({ a: "build", args: { target: s.building.what } });
   if (s.guard.owed > 0) out.push({ a: "payGuard" });
   // Grain falls 2 at the start of next season and the citizens riot under 3, so end each season on 5 or more

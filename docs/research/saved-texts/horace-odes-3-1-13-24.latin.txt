@@ -1,0 +1,21 @@
+# Horace, Odes 3.1.13 to 3.1.24 (Latin): 'non Siculae dapes', the sword over the impious neck
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/ec4cd4eacc2fb15239e769bb45e8cc4770ee2412/data/phi0893/phi001/phi0893.phi001.perseus-lat2.xml
+# Edition: Q. Horatius Flaccus, Carmina (Perseus Latin text)
+# Translator: none (Latin); the English on the research card is the game's own rendering
+# Year: 23 BC (poem); edition per Perseus header
+# Licence: CC BY-SA 4.0 (Perseus Digital Library encoding). 
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (raw.githubusercontent.com), notes stripped by script
+# Note: Book.poem.line.
+
+3.1.13	contendat, illi turba clientium
+3.1.14	sit maior: aequa lege Necessitas
+3.1.15	sortitur insignis et imos,
+3.1.16	omne capax movet urna nomen.
+3.1.17	destrictus ensis cui super inpia
+3.1.18	cervice pendet, non Siculae dapes
+3.1.19	dulcem elaborabunt saporem,
+3.1.20	non avium citharaeque cantus
+3.1.21	somnum reducent: somnus agrestium
+3.1.22	lenis virorum non humilis domos
+3.1.23	fastidit umbrosamque ripam,
+3.1.24	non Zephyris agitata Tempe.

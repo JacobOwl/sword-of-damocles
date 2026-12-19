@@ -1,0 +1,886 @@
+{
+  "note": "Thread 63: your table, beliefs, wise guests and the freedmen. Design: docs/council/2026-12-19-tables-freedmen-philosophers.md; history card: docs/research/tables-freedmen-philosophers.md. Numbers are invention. Each saying and guest names the passage behind it.",
+  "table": {
+    "id": "table",
+    "kind": "invention",
+    "after": "CK3 Royal Court food amenity; Xenophon, Hiero 1.17-1.25; Aristotle, Politics 5.1314b; Plutarch, Dion 7",
+    "start": "plain",
+    "changeEvery": 4,
+    "options": [
+      {
+        "id": "plain",
+        "name": "A plain table",
+        "short": "plain",
+        "cost": 0,
+        "says": "the Dorian way: bread, a little meat, watered wine",
+        "source": "Cicero, Tusculans 5.57: \"remarkably temperate in his manner of living\"; Plato, Letter 7.336: \"the Dorian fashion of his forefathers\"",
+        "kind": "invention"
+      },
+      {
+        "id": "open",
+        "name": "An open-handed table",
+        "short": "open-handed",
+        "cost": 1,
+        "says": "public dinners for soldiers and citizens",
+        "source": "Diodorus 14.45.1: \"a series of public dinners for the soldiers and the larger part of the citizens\"",
+        "kind": "invention"
+      },
+      {
+        "id": "syracusan",
+        "name": "A Syracusan table, for all to see",
+        "short": "Syracusan (on show)",
+        "cost": 2,
+        "shown": true,
+        "says": "rich dishes twice a day, and the city sees it",
+        "source": "Plato, Republic 3.404d: \"a Syracusan table and Sicilian variety of made dishes\"; Letter 7.326",
+        "kind": "invention"
+      },
+      {
+        "id": "hidden",
+        "name": "A Syracusan table, behind closed doors",
+        "short": "Syracusan (behind doors)",
+        "cost": 3,
+        "says": "the same table, kept from the city's eyes at a price",
+        "source": "Aristotle, Politics 5.1314b: \"he must at all events avoid displaying his indulgences\"",
+        "kind": "invention"
+      }
+    ],
+    "plainDefense": 1,
+    "openGoodwillYearly": 1,
+    "lavishSeasonRelief": 1,
+    "lavishSeasonReliefUntil": 4,
+    "extraRelief": [
+      {
+        "until": 2,
+        "value": 2
+      },
+      {
+        "until": 4,
+        "value": 1
+      },
+      {
+        "until": 6,
+        "value": 0
+      },
+      {
+        "until": 999,
+        "value": -1
+      }
+    ],
+    "shownContempt": 1,
+    "softenEvery": 4,
+    "flattererEvery": 4,
+    "flattererMax": 2,
+    "flatterers": [
+      {
+        "name": "Mithaecus' pupil, your cook",
+        "says": "says there is no table in Greece like yours",
+        "source": "Plato, Gorgias 518b: \"Mithaecus, the author of the book on Sicilian cookery\"",
+        "kind": "invention"
+      },
+      {
+        "name": "your steward, who shows off your new floors",
+        "says": "says the city has never been happier",
+        "source": "Diogenes Laertius 2.75: Simus, \"the steward of Dionysius\", shows \"costly houses with tesselated pavements\"",
+        "kind": "invention"
+      },
+      {
+        "name": "a poet who praises your verses",
+        "says": "says your verses will outlive Homer's",
+        "source": "Diodorus 14.109.1: Dionysius \"was madly addicted to poetry\"",
+        "kind": "invention"
+      }
+    ],
+    "rosyEarlier": 1
+  },
+  "beliefs": {
+    "id": "beliefs",
+    "kind": "invention",
+    "after": "Disco Elysium's Thought Cabinet: a thought found in conversation, held in a slot, a problem while it settles, a lasting change after",
+    "slots": 3,
+    "offerLasts": 4,
+    "dropStrain": 1,
+    "sayings": [
+      {
+        "id": "prizes",
+        "kind": "history",
+        "name": "Keep the prizes, give away the punishing",
+        "quote": "a great ruler should delegate to others the task of punishing those who require to be coerced, and should reserve to himself the privilege of awarding the prizes",
+        "source": "Xenophon, Hiero 9.3",
+        "settle": 3,
+        "problem": "your officers resent the dirty work: the guard thinks worse of you while it settles",
+        "solution": "imprisoning, exiling or seizing costs you no goodwill, because your officers are seen to do it; but each time the man who holds the generalship grows in standing, and after three such tasks he wants more than standing",
+        "ambition": true,
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "ambitionAfter": 3,
+        "icon": "icon-trophy",
+        "easyFor": [
+          "harsh",
+          "cautious"
+        ],
+        "hardFor": [
+          "generous"
+        ]
+      },
+      {
+        "id": "mastery",
+        "kind": "history",
+        "name": "Master pleasure, don't flee it",
+        "quote": "it is not abstinence from pleasures that is best, but mastery over them without ever being worsted",
+        "source": "Aristippus, in Diogenes Laertius 2.75",
+        "settle": 2,
+        "problem": "1 silver a season while it settles: the philosopher's fee",
+        "solution": "a Syracusan table never stops easing you and no longer softens your rule by fear, and a feast or dinner can no longer leave you drinking deep",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "icon": "icon-grapes",
+        "easyFor": [
+          "drinksDeep",
+          "showy"
+        ],
+        "hardFor": [
+          "grim"
+        ]
+      },
+      {
+        "id": "justBlessed",
+        "kind": "history",
+        "name": "The just man's life is blessed",
+        "quote": "the life of the just was blessed, while that of the unjust was wretched",
+        "source": "Plato, in Plutarch, Dion 5",
+        "settle": 3,
+        "problem": "every harsh act weighs one strain more while it settles",
+        "solution": "a pardon or a grain handout eases one strain and earns one more goodwill; while your rule by fear stays at 4 or less, every plot is 1 weaker; but every harsh act weighs one strain more, for good",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "icon": "icon-scales",
+        "easyFor": [
+          "dutiful",
+          "generous",
+          "thirdFriend"
+        ],
+        "hardFor": [
+          "harsh",
+          "angerAlive"
+        ]
+      },
+      {
+        "id": "menOfSense",
+        "kind": "history",
+        "name": "Beware the friend with sense",
+        "quote": "he was on his guard against his friends who were men of sense, because he knew that they would rather be tyrants than subjects of a tyrant",
+        "source": "Plutarch, Dion 9",
+        "settle": 2,
+        "problem": "everyone who thinks well of you cools a little when you take it",
+        "solution": "+2 to your defense; but able men keep away: −1 to petitions and envoys, and each year a shrewd or ambitious man in office thinks less of you",
+        "actor": {
+          "petition": -1,
+          "envoy": -1
+        },
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "icon": "icon-ear",
+        "easyFor": [
+          "suspicious",
+          "trustsNoMan"
+        ],
+        "hardFor": [
+          "wellConnected"
+        ]
+      },
+      {
+        "id": "greatestState",
+        "kind": "history",
+        "name": "The saviour of Sicily",
+        "quote": "taking charge of Sicily when the rest of it had been devastated by war and when his own country, Syracuse, was in a state of siege, not only delivered it from the dangers which then threatened, but also made it the greatest of Hellenic states",
+        "source": "Isocrates, Nicocles 23",
+        "settle": 2,
+        "problem": "none: it costs only a slot",
+        "solution": "each battle you win against Carthage earns goodwill (or the citizens' favour); each you lose costs twice as much; and each year of peace the city asks what its saviour is for (goodwill −1)",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "icon": "icon-citywalls",
+        "easyFor": [
+          "ambitious",
+          "bold",
+          "proud"
+        ],
+        "hardFor": [
+          "cautious"
+        ]
+      },
+      {
+        "id": "purge",
+        "kind": "history",
+        "name": "Leave no one of worth",
+        "quote": "the tyrant must do away with all such if he is to maintain his rule, until he has left no one of any worth, friend or foe",
+        "source": "Plato, Republic 8.567b (Plato's account of the tyrant, not advice)",
+        "settle": 2,
+        "problem": "the city's goodwill falls by 1 when you take it",
+        "solution": "striking at a rival weighs nothing on you and adds one more link of fear; but every such blow costs one more goodwill",
+        "ambition": true,
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "icon": "icon-sickle",
+        "easyFor": [
+          "vengeful",
+          "angerAlive",
+          "harsh"
+        ],
+        "hardFor": [
+          "loyal"
+        ]
+      },
+      {
+        "id": "friendSaying",
+        "kind": "history",
+        "name": "A friend worth dying for",
+        "quote": "you would admit me as the third in your friendship",
+        "source": "Cicero, Tusculans 5.63",
+        "settle": 3,
+        "problem": "you let a friend come to you unsearched: +1 strain when you take it",
+        "solution": "the next time ruling breaks something in you, it is the virtue of the third friend instead (once)",
+        "card": "docs/research/tables-freedmen-philosophers.md",
+        "icon": "icon-handshake",
+        "easyFor": [
+          "loyal",
+          "generous"
+        ],
+        "hardFor": [
+          "suspicious",
+          "trustsNoMan"
+        ]
+      }
+    ],
+    "note": "Beliefs are rare and change the run (Jacob, 2026-12-19: \"Traits give you extra modification or option. Belief should fundamentally change your run\")."
+  },
+  "guests": {
+    "id": "guests",
+    "kind": "invention",
+    "after": "King of Dragon Pass advisers who speak from their own nature; Hades' reactive lines",
+    "chance": 3,
+    "gapSeasons": 4,
+    "stay": 3,
+    "list": [
+      {
+        "id": "philoxenus",
+        "kind": "history",
+        "name": "Philoxenus of Cythera",
+        "what": "a poet who will not praise bad verses",
+        "voice": "frank",
+        "saying": "justBlessed",
+        "from": "autumn-404",
+        "source": "Diodorus 14.46.6 (named among the best poets); 15.6 (the quarries)",
+        "arrives": "Philoxenus of Cythera, the dithyramb poet, comes to your court. He is famous for saying what he thinks.",
+        "speaks": [
+          "Philoxenus listens to your news and says the city is not as happy as your officials tell you.",
+          "Philoxenus asks, in front of the table, why so many good men are in exile.",
+          "Philoxenus will not praise a dish he does not like, or a poem."
+        ],
+        "card": "docs/research/tables-freedmen-philosophers.md"
+      },
+      {
+        "id": "cyrenaic",
+        "kind": "history",
+        "name": "a philosopher from Cyrene",
+        "what": "a pupil of Socrates who lives for pleasure, in the manner of Aristippus",
+        "voice": "pleasure",
+        "saying": "mastery",
+        "source": "Diogenes Laertius 2.66-2.82 (Aristippus at the court of \"Dionysius\"; which Dionysius is not said)",
+        "arrives": "A philosopher from Cyrene arrives, a pupil of Socrates. He likes good wine, good company and your silver, and says so.",
+        "speaks": [
+          "The Cyrenaic asks for money. \"You told me the wise man would never be in want,\" you say. \"Pay! Pay!\" he answers, \"and then let us discuss the question.\" (Diogenes Laertius 2.82)",
+          "The Cyrenaic says he came to Socrates for wisdom and to you for recreation. (2.80)",
+          "The Cyrenaic says a man can enjoy everything and be ruled by nothing."
+        ],
+        "card": "docs/research/tables-freedmen-philosophers.md"
+      },
+      {
+        "id": "pythagorean",
+        "kind": "history",
+        "name": "a Pythagorean from Tarentum",
+        "what": "one of the brotherhood of Archytas' city, sworn to friendship",
+        "voice": "friend",
+        "saying": "friendSaying",
+        "source": "Cicero, Tusculans 5.63 (the two Pythagoreans); Diogenes Laertius 8.79 (Archytas)",
+        "arrives": "A Pythagorean from Tarentum comes to your court. He eats no meat, keeps silence at the table, and asks who your friends are.",
+        "speaks": [
+          "The Pythagorean asks you, quietly, which man in Syracuse would stand surety for you.",
+          "The Pythagorean watches your guards search your brother at the door, and says nothing.",
+          "The Pythagorean says friends hold all things in common."
+        ],
+        "card": "docs/research/tables-freedmen-philosophers.md"
+      },
+      {
+        "id": "plato",
+        "kind": "history",
+        "name": "Plato of Athens",
+        "what": "the philosopher, about forty, on his first visit to Sicily",
+        "voice": "frank",
+        "saying": "justBlessed",
+        "from": "autumn-390",
+        "until": "summer-386",
+        "source": "Plato, Letter 7.324-326 (about forty on his first visit); Plutarch, Dion 5; Diogenes Laertius 3.18-3.19. Only within a year or two of his real visit (about 388), by Jacob's rule.",
+        "arrives": "Plato of Athens comes to Syracuse, about forty years old, brought by Dion. He does not like the Syracusan life: \"gorging food twice a day and never sleeping alone at night\" (Letter 7.326).",
+        "speaks": [
+          "Plato says that tyrants least of all men have courage, and the table goes quiet. (Plutarch, Dion 5)",
+          "Plato says the life of the just is blessed and the life of the unjust wretched. Your guests admire him, and you notice.",
+          "You ask Plato why he came to Sicily. \"To seek a virtuous man,\" he says. (Dion 5)"
+        ],
+        "card": "docs/research/tables-freedmen-philosophers.md"
+      }
+    ],
+    "sends": [
+      {
+        "id": "gifts",
+        "label": "Send him home with gifts",
+        "note": "1 silver; he speaks well of you abroad",
+        "cost": 1,
+        "kind": "invention"
+      },
+      {
+        "id": "quarries",
+        "label": "Send him to the quarries",
+        "note": "as Philoxenus was (Diodorus 15.6): fear grows, the city hears of it",
+        "kind": "invention"
+      },
+      {
+        "id": "sell",
+        "label": "Have him sold as a slave on the voyage home",
+        "note": "as Plato was said to be (Plutarch, Dion 5; Diogenes Laertius 3.19): fear grows, goodwill falls, and the story never leaves you",
+        "kind": "invention"
+      }
+    ]
+  },
+  "freedmen": {
+    "id": "freedmen",
+    "kind": "invention",
+    "after": "Plato, Republic 8.567e; Xenophon, Hiero 6.5; Aristotle, Politics 5.1313b; Songs of Syx (a group on a visible fuse); Sulla's Cornelii (Appian, Civil Wars 1.100, not saved)",
+    "words": {
+      "grateful": "grateful",
+      "uneasy": "uneasy",
+      "betrayed": "betrayed",
+      "bound": "bound to you for good"
+    },
+    "defense": 1,
+    "betrayedPlot": 1,
+    "betrayedSeasons": 6,
+    "richYearly": -1
+  },
+  "events": [
+    {
+      "id": "courtTasters",
+      "kind": "history",
+      "art": "hearth",
+      "name": "The tasters",
+      "weight": 2,
+      "cooldown": 8,
+      "when": {
+        "switchOn": "yourTable",
+        "court": {
+          "table": [
+            "syracusan",
+            "hidden"
+          ]
+        },
+        "plotStage": {
+          "min": 2
+        }
+      },
+      "text": "A plot is afoot, and every dish on your rich table comes from a kitchen full of strangers.",
+      "why": "a lavish table and a plot against you",
+      "source": "Xenophon, Hiero 4.2: tyrants \"bid their servitors taste them first ... because of their misgiving that they may sup poison\"",
+      "choices": [
+        {
+          "id": "cookFirst",
+          "label": "Make the cook eat first, from your own plate, every night",
+          "you": [
+            "suspicious",
+            "trustsNoMan",
+            "menOfSense"
+          ],
+          "text": "The cook eats from your plate before you do. He grows thinner; you grow calmer.",
+          "effects": [
+            {
+              "plotBonus": -1,
+              "why": "no poison reaches your plate"
+            }
+          ]
+        },
+        {
+          "id": "tasters",
+          "label": "Have every dish tasted before you eat",
+          "history": true,
+          "text": "A slave tastes each dish before you touch it. The court notices, and talks.",
+          "effects": [
+            {
+              "plotBonus": -1,
+              "why": "no poison reaches your plate"
+            },
+            {
+              "court": "strain",
+              "by": 1,
+              "why": "you eat watching another man's face"
+            }
+          ]
+        },
+        {
+          "id": "eat",
+          "label": "Eat as you always have",
+          "default": true,
+          "text": "You eat, and nothing happens. This time.",
+          "effects": [
+            {
+              "plotBonus": 1,
+              "why": "your kitchen is open to anyone with silver"
+            }
+          ]
+        }
+      ],
+      "card": "docs/research/tables-freedmen-philosophers.md"
+    },
+    {
+      "id": "courtRobe",
+      "kind": "history",
+      "art": "coins",
+      "name": "The robe of Alcisthenes",
+      "weight": 1,
+      "once": true,
+      "when": {
+        "switchOn": "yourTable",
+        "from": "spring-401"
+      },
+      "text": "Among the spoils brought to you is a famous robe, made for Alcisthenes of Sybaris, so rich that all Italy came to see it at the festival of Hera. Merchants from Carthage have already asked about it.",
+      "why": "a treasure of the old luxury of Sybaris has come into your hands",
+      "source": "Athenaeus 12.58 (12.541), citing pseudo-Aristotle: Dionysius the elder \"afterwards became master of it, and sold it to the Carthaginians for a hundred and twenty talents\"",
+      "choices": [
+        {
+          "id": "wearSell",
+          "label": "Wear it to one great dinner, then sell it",
+          "you": [
+            "mastery"
+          ],
+          "text": "You wear the robe of Sybaris for one night, enjoy it, and sell it in the morning.",
+          "effects": [
+            {
+              "silver": 3,
+              "why": "the robe sold to Carthage"
+            },
+            {
+              "court": "strain",
+              "by": -1,
+              "why": "one night of it was enough"
+            }
+          ]
+        },
+        {
+          "id": "sell",
+          "label": "Sell it to the Carthaginians for a fortune",
+          "history": true,
+          "text": "The robe goes to Carthage, and a ship of silver comes back.",
+          "effects": [
+            {
+              "silver": 4,
+              "why": "the robe sold to Carthage"
+            },
+            {
+              "mood": "citizens",
+              "by": -1,
+              "why": "a Greek treasure sold to the enemy"
+            }
+          ]
+        },
+        {
+          "id": "dedicate",
+          "label": "Dedicate it to the gods",
+          "text": "The robe hangs in the temple, and the city comes to look.",
+          "effects": [
+            {
+              "court": "goodwill",
+              "by": 1,
+              "why": "you gave a treasure to the gods"
+            }
+          ]
+        },
+        {
+          "id": "wear",
+          "label": "Keep it, and wear it at your table",
+          "default": true,
+          "text": "You wear the robe of Sybaris at dinner. The guests stare.",
+          "effects": [
+            {
+              "court": "table",
+              "to": "syracusan",
+              "why": "a robe like that needs a table to match"
+            }
+          ]
+        }
+      ],
+      "card": "docs/research/tables-freedmen-philosophers.md"
+    },
+    {
+      "id": "courtSteward",
+      "kind": "history",
+      "art": "hearth",
+      "name": "Spit on the floor",
+      "weight": 2,
+      "once": true,
+      "when": {
+        "switchOn": "wiseGuests",
+        "court": {
+          "table": [
+            "syracusan",
+            "hidden"
+          ],
+          "guest": "cyrenaic"
+        }
+      },
+      "text": "Your steward shows the philosopher from Cyrene round your new rooms and their fine pebbled floors. The philosopher coughs, and spits in the steward's face. \"I could not find any place more suitable,\" he says.",
+      "why": "a guest who mocks your luxury to its face",
+      "source": "Diogenes Laertius 2.75 (Simus, steward of Dionysius)",
+      "choices": [
+        {
+          "id": "laugh",
+          "label": "Laugh with him",
+          "default": true,
+          "history": true,
+          "text": "You laugh, and the court laughs after you. The steward wipes his face.",
+          "effects": [
+            {
+              "court": "strain",
+              "by": -1,
+              "why": "a good joke at your own expense"
+            }
+          ]
+        },
+        {
+          "id": "plain",
+          "label": "Take the point, and make your table plain",
+          "text": "You order the floors covered and the kitchen cut back.",
+          "effects": [
+            {
+              "court": "table",
+              "to": "plain",
+              "why": "a philosopher shamed your steward"
+            }
+          ]
+        },
+        {
+          "id": "punish",
+          "label": "Have the philosopher whipped",
+          "text": "The philosopher is whipped in the courtyard, and leaves your court.",
+          "effects": [
+            {
+              "court": "guestLeaves",
+              "why": "you had him whipped"
+            },
+            {
+              "court": "adamant",
+              "by": 1,
+              "why": "you whipped a guest"
+            }
+          ]
+        }
+      ],
+      "card": "docs/research/tables-freedmen-philosophers.md"
+    },
+    {
+      "id": "courtLastPlace",
+      "kind": "history",
+      "art": "hearth",
+      "name": "The last place at the table",
+      "weight": 2,
+      "once": true,
+      "when": {
+        "switchOn": "wiseGuests",
+        "court": {
+          "guestVoice": [
+            "pleasure",
+            "frank"
+          ]
+        }
+      },
+      "text": "You order your guest to say something philosophical for the table. He answers that it would be ridiculous for you to learn from him what to say, and yet to tell him when to say it.",
+      "why": "a guest who will not speak on command",
+      "source": "Diogenes Laertius 2.73",
+      "choices": [
+        {
+          "id": "joke",
+          "label": "Answer with a joke of your own, about pleasure",
+          "you": [
+            "mastery"
+          ],
+          "text": "You answer him in his own coin, and the table laughs with you this time.",
+          "effects": [
+            {
+              "court": "goodwill",
+              "by": 1,
+              "why": "a ruler who can trade wit with a philosopher"
+            },
+            {
+              "court": "strain",
+              "by": -1,
+              "why": "a good evening"
+            }
+          ]
+        },
+        {
+          "id": "lastPlace",
+          "label": "Send him to recline at the end of the table",
+          "history": true,
+          "text": "He takes the last couch. \"You must have wished to confer distinction on the last place,\" he says, and the table laughs.",
+          "effects": [
+            {
+              "court": "strain",
+              "by": 1,
+              "why": "the table laughed, and not with you"
+            }
+          ]
+        },
+        {
+          "id": "laugh",
+          "label": "Laugh, and let it go",
+          "default": true,
+          "text": "You laugh, and he speaks when he likes.",
+          "effects": [
+            {
+              "court": "goodwill",
+              "by": 1,
+              "why": "a ruler who can take a joke"
+            }
+          ]
+        }
+      ],
+      "card": "docs/research/tables-freedmen-philosophers.md"
+    },
+    {
+      "id": "courtEars",
+      "kind": "history",
+      "art": "trial",
+      "name": "Ears in his feet",
+      "weight": 2,
+      "once": true,
+      "when": {
+        "switchOn": "wiseGuests",
+        "court": {
+          "guest": "any",
+          "anyHeld": true
+        }
+      },
+      "roles": {
+        "friend": {
+          "status": "held"
+        }
+      },
+      "text": "Your guest asks you to free {friend}. When you refuse, he throws himself at your feet. Someone jeers. \"It is not I who am to blame,\" he says, \"but a man who has his ears in his feet.\"",
+      "why": "a guest begs for a prisoner",
+      "source": "Diogenes Laertius 2.79",
+      "choices": [
+        {
+          "id": "free",
+          "label": "Free {friend}, for his sake",
+          "history": true,
+          "text": "You let {friend} go. The court says the philosopher moved you.",
+          "effects": [
+            {
+              "status": "friend",
+              "to": "free",
+              "why": "freed at a philosopher's plea"
+            },
+            {
+              "opinion": "friend",
+              "by": 1
+            },
+            {
+              "court": "goodwill",
+              "by": 1,
+              "why": "a pardon"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse him",
+          "default": true,
+          "text": "You refuse. He gets up and dusts his knees.",
+          "effects": []
+        }
+      ],
+      "card": "docs/research/tables-freedmen-philosophers.md"
+    },
+    {
+      "id": "courtHouseholds",
+      "kind": "history",
+      "art": "assembly",
+      "name": "The households of the banished",
+      "weight": 1,
+      "once": true,
+      "when": {
+        "switchOn": "freedmen",
+        "court": {
+          "freed": [
+            "grateful",
+            "uneasy"
+          ]
+        }
+      },
+      "roles": {
+        "banished": {
+          "status": "outside",
+          "faction": "rich"
+        }
+      },
+      "text": "{banished} is in exile, and his house, his land and his wife are still in Syracuse. Your freed men, who have nothing of their own, are watching what you do. His enemies will later say that Dionysius gave the wives of the banished to slaves.",
+      "why": "the houses of the banished stand empty, and the freed men have none",
+      "source": "Theodorus' charge in the assembly, Diodorus 14.66.5: \"he gave the wives of the banished in marriage to slaves and to a motley throng\" (one side's speech, not the narrator); land to New Citizens, 14.7.4",
+      "choices": [
+        {
+          "id": "justly",
+          "label": "Give his land to the freed men, and his household back to his kin",
+          "you": [
+            "justBlessed"
+          ],
+          "text": "The freed men get land; the banished man's family keeps its house and its women. Both sides call it just, a little grudgingly.",
+          "effects": [
+            {
+              "court": "freedGrateful",
+              "why": "land of their own"
+            },
+            {
+              "court": "goodwill",
+              "by": 1,
+              "why": "a just settlement"
+            }
+          ]
+        },
+        {
+          "id": "households",
+          "label": "Give the households of the banished to your freed men",
+          "history": true,
+          "text": "The freed men move into the houses of the banished, and take their households for their own. They are yours now, for good: if you fall, they fall.",
+          "effects": [
+            {
+              "court": "households",
+              "who": "banished",
+              "why": "you gave his household to the freed men"
+            },
+            {
+              "mood": "rich",
+              "by": -2,
+              "why": "the households of the banished were given to slaves"
+            },
+            {
+              "mood": "citizens",
+              "by": -1,
+              "why": "free women married to slaves"
+            }
+          ]
+        },
+        {
+          "id": "land",
+          "label": "Give them only his land, in lots",
+          "text": "His land is cut into lots for the freed men. His family keeps the house.",
+          "effects": [
+            {
+              "court": "freedGrateful",
+              "why": "land of their own"
+            },
+            {
+              "mood": "rich",
+              "by": -1,
+              "why": "a rich man's land cut into lots for freed slaves"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "label": "Leave his family in peace",
+          "default": true,
+          "text": "You leave the family of {banished} alone. The freed men grumble.",
+          "effects": []
+        }
+      ],
+      "card": "docs/research/tables-freedmen-philosophers.md"
+    },
+    {
+      "id": "courtPeaceSlaves",
+      "kind": "history",
+      "art": "assembly",
+      "name": "Peace, and the freed men",
+      "weight": 2,
+      "once": true,
+      "when": {
+        "switchOn": "freedmen",
+        "court": {
+          "freed": [
+            "grateful",
+            "uneasy"
+          ]
+        },
+        "island": {
+          "war": false
+        }
+      },
+      "text": "The war is over. The rich families come to you together: their slaves, freed for the war, should come back to them now. The freed men are listening.",
+      "why": "peace, and the masters want their slaves back",
+      "source": "Diodorus 14.96.3: he \"proclaimed freedom for the slaves, but later ... sent back the slaves to their masters\"",
+      "choices": [
+        {
+          "id": "back",
+          "label": "Send the freed men back to their masters",
+          "history": true,
+          "text": "The freed men are handed back. Some go quietly. Some do not forget.",
+          "effects": [
+            {
+              "court": "sendBack",
+              "why": "the war is over"
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "label": "They stay free",
+          "default": true,
+          "text": "You tell the rich families no. The freed men hear of it.",
+          "effects": [
+            {
+              "mood": "rich",
+              "by": -1,
+              "why": "you would not return their slaves"
+            },
+            {
+              "court": "freedGrateful",
+              "why": "you kept your word to them"
+            }
+          ]
+        }
+      ],
+      "card": "docs/research/tables-freedmen-philosophers.md"
+    },
+    {
+      "id": "courtSaying",
+      "kind": "invention",
+      "art": "assembly",
+      "name": "Something said at dinner",
+      "weight": 1,
+      "cooldown": 12,
+      "when": {
+        "switchOn": "beliefs",
+        "court": {
+          "canOffer": true
+        }
+      },
+      "text": "Late at night, after the guests have gone, a line someone said at dinner comes back to you.",
+      "why": "a saying stays with you",
+      "choices": [
+        {
+          "id": "think",
+          "label": "Turn it over in your mind",
+          "default": true,
+          "text": "You remember the words. You could live by them, if you chose.",
+          "effects": [
+            {
+              "court": "offerSaying",
+              "why": "it was said at your table"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

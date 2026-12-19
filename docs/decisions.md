@@ -732,6 +732,25 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done:** PRs #132, #136, #133, #134 and #135 merged one by one, each with the latest main merged in first; every switch and preset survived. New preset "Test 6" (`test6`) = test 5 + every switch of the three builds, listed first and recommended. Published to the test link.
 - **Decided (Jacob):** "Merge all"; he skips test 5 and plays test 6.
 - **Open:** whether three builds at once is too much (his verdict after playing).
+
+## 2026-12-19 (thread 63, Syracusan tables, freed slaves and philosophers)
+- **Done:** council, docs only, no code: `docs/council/2026-12-19-tables-freedmen-philosophers.md`; history card `docs/research/tables-freedmen-philosophers.md`. Five texts fetched from Perseus on GitHub and saved in `docs/research/saved-texts/` (Plato *Republic* 3.404 and *Gorgias* 518, Xenophon *Hiero* selections, Diogenes Laertius 2.65-2.83 on Aristippus, Horace *Odes* 3.1.13-24).
+- **Found:** "Syracusan table" is Plato's phrase (*Republic* 3.404d, *Letter* 7.326) and is about the city's way of life; Cicero calls the elder Dionysius "remarkably temperate" (5.57), the debauched one is the son (*Dion* 7). The freed slaves got land as New Citizens (Diodorus 14.7.4); the marriages to "the wives of the banished" are only in Theodorus' hostile speech (14.66.5), and no saved text says they married their own masters' wives.
+- **Proposed (Jacob picks; all switches, off):** `yourTable` (Plain, Open-handed or Syracusan table; relief that wears off, contempt if on show, softening), `freedmen` (a group bound to your fate; the households of the banished as a labelled charge), `wiseGuests` (a visiting philosopher's seat: Philoxenus in period, an Aristippus-like and a Pythagorean guest, Plato as a what-if), `beliefs` (sayings in three slots, after Disco Elysium's Thought Cabinet), `wiseLines` (quoted lines under fitting scenes); plus a list of real events with rarities.
+- **Open:** the four questions at the end of the council doc. Handoff gets a short section only (docs only; other threads are editing it).
+- **Decided (Jacob, same day):** the council's order stands (`yourTable`, `freedmen`, `wiseGuests`). Plato appears only within a year or two of his real visit (about 388), so not in the 405-395 game and not as a what-if. Still open: the table's screen, and whether the households of the banished are in.
+- **Decided (Jacob, same day):** beliefs "should be a core pillar of our character". The households of the banished stay in as a rare, labelled scene ("Keep it as a rare thing", read as the answer to that question). Still open: where the table lives on screen.
+
+## 2026-12-19 (thread 63, tables, beliefs, guests, freedmen built)
+
+- Built behind five switches, off by default: yourTable, beliefs, wiseGuests, freedmen, yourNature; preset tablesAndSages = test 6 + those. Why: Jacob said "Go" after the council (PR #161).
+- Beliefs change the run (a rule for good once settled); traits only open extra choices or modifiers. Why: Jacob, "Beliefs are more important than traits. Traits give you extra modification or option. Belief should fundamentally change your run."
+- CK3-style choices gated by your nature got their own switch (yourNature), because they change the default game's event answers. Why: rules changes stay behind switches; the default digest stays the same.
+- Plato appears only from autumn 390 to summer 386. Why: Jacob, "Plato only when he really came or at least close like a year or 2 within".
+- Belief icons are library pictures on a bronze coin flan (no unverified city coins). Why: art library first; triskeles dropped because its note says "general knowledge, unverified".
+- Fixed a Test 6 crash: women of groups with no women's names (Campanian, Iberian, Celtic, Greek abroad, Libyan) take names from the Sicilian Greek pool (Libyans: Punic), `data/census.json` femaleFallback. Why: 5 of 100 careful-bot Test 6 games crashed; Diodorus 14.9.9 has Campanians marrying the Greek women of Entella.
+- Thread 55's oracle prophecy plugs in through the beliefs API (registerSayings, forceBelief for suspicious or cautious rulers, offerBelief otherwise). Why: Jacob, "Not everyone would fear a prophecy".
+
 ## 2026-12-19 (thread 61, early-access roadmap council)
 - **Done:** a roadmap council, nothing built: `docs/roadmap.md`. Studied Hades, Slay the Spire, Darkest Dungeon, Manor Lords, Kenshi, Against the Storm, Frostpunk 2, CK3's Chapters and Valve's early-access rules, each cited.
 - **Recommended (Jacob's call):** named updates from 0.1 "The Sword" to 1.0 "The Historian", one theme each (system, story arc, art pass, fixes, playtest); starts arrive with the system they need (397 landing in 0.1, the follower in 0.4, the heir in 0.6, Hieron II in 0.7, Agathocles in 0.8, Gelon and Hieron I in 0.9, your own Syracuse in 1.0); the Godot move after the Phase 2 gate and before 0.1 (the Manor Lords lesson: no big rebuild mid-early-access); a Krita trial now, painted scenes during the move, an art pass per update. No dates, sizes only.

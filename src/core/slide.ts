@@ -11,6 +11,7 @@
 //   charges are your own record (Diodorus 14.65 to 14.70); at the end, two historians write up your reign.
 import measuresJson from "../../data/measures.json" with { type: "json" };
 import { on } from "./switches.ts";
+import { HOOKS } from "./hooks.ts";
 import { PLAYER, capital } from "./state.ts";
 import { event, log, mood, silver, guardSet, powerChange } from "./ops.ts";
 import { d6, pick } from "./rng.ts";
@@ -144,7 +145,8 @@ export const lifeWord = (n: number) => L.words[Math.max(0, Math.min(4, n))] as s
 export function rosyActive(s: GameState): boolean {
   if (!rosyOn(s)) return false;
   const m = s.slide?.signed.length ?? 0;
-  return (s.ruler?.adamant ?? 0) >= RO.adamantAt || m >= RO.measuresAt;
+  const early = HOOKS.flatterers?.(s) ? 1 : 0; // switch "yourTable": a flatterer at your table, a step earlier
+  return (s.ruler?.adamant ?? 0) >= RO.adamantAt - early || m >= RO.measuresAt - early;
 }
 export function lifeReported(s: GameState): { word: string; true: boolean } {
   const n = lifeNow(s);
@@ -256,6 +258,7 @@ export function reckoningOf(s: GameState): Reckoning | null {
   }
   if (lifeOn(s)) slides.push(`The city, at the end: ${lifeWord(lifeNow(s))}.`);
   if (r) slides.push(`What Syracuse called him: ${r.title === "tyrant" ? "a tyrant" : r.title === "king" ? "a king" : "neither king nor tyrant"}.`);
+  slides.push(...(HOOKS.courtSlides?.(s) ?? [])); // switches "yourTable", "beliefs", "wiseGuests", "freedmen"
   slides.push(MEASURES.archytas.line);
   return { friend, enemy, slides };
 }

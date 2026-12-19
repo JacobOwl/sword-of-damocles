@@ -11,6 +11,7 @@ import warningsJson from "../../data/warnings.json" with { type: "json" };
 import startJson from "../../data/start.json" with { type: "json" };
 import rivalsJson from "../../data/rivals.json" with { type: "json" };
 import tyrannyJson from "../../data/tyranny.json" with { type: "json" };
+import courtJson from "../../data/court.json" with { type: "json" };
 
 export interface TraitDef { id: string; name: string; actor?: Record<string, number>; target?: Record<string, number>; note?: string }
 export interface ActionDef {
@@ -51,7 +52,7 @@ export const DATA = {
 };
 
 // Switch "scars": a scar or virtue of the ruler reads like a trait on his rolls.
-const SCAR_TRAITS = [...(tyrannyJson as any).scars, ...(tyrannyJson as any).virtues] as unknown as TraitDef[];
+const SCAR_TRAITS = [...(tyrannyJson as any).scars, ...(tyrannyJson as any).virtues, ...(courtJson as any).beliefs.sayings.filter((x: any) => x.actor)] as unknown as TraitDef[]; // switch "beliefs": a settled saying with an "actor" reads like a trait too
 export const traitById = (id: string) => DATA.traits.find((t) => t.id === id) ?? SCAR_TRAITS.find((t) => t.id === id);
 export const actionById = (id: string) => DATA.actions.find((a) => a.id === id);
 export const agendaById = (id: string) => DATA.agendas.find((a) => a.id === id)!;

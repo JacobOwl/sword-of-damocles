@@ -1,0 +1,12 @@
+# Plato, Gorgias 518a to 518c (Mithaecus, author of the book on Sicilian cookery)
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg023/tlg0059.tlg023.perseus-eng2.xml
+# Edition: Loeb Classical Library, Plato vol. 3
+# Translator: W. R. M. Lamb
+# Year: 1925
+# Licence: CC BY-SA 4.0 (Perseus Digital Library encoding). Translation published 1925.
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (raw.githubusercontent.com), notes stripped by script
+# Note: Stephanus sections.
+
+518a	to bodily excellence, whereas all those others know it not; Soc. and hence it is that, while those other arts are slavish and menial and illiberal in dealing with the body, gymnastics and medicine can fairly claim to be their mistresses. Now, that the very same is the case as regards the soul you appear to me at one time to understand to be my meaning, and you admit it as though you knew what I meant; but a little later you come and tell me that men have shown themselves upright and honorable citizens in our city, and when I ask you
+518b	who, you seem to me to be putting forward men of exactly the same sort in public affairs; as if, on my asking you who in gymnastics have ever been or now are good trainers of the body, you were to tell me, in all seriousness, Thearion, the baker, Mithaecus, the author of the book on Sicilian cookery, Sarambus, the vintner—these have shown themselves wonderful ministers of the body;
+518c	the first providing admirable loaves, the second tasty dishes, and the third wine. Now perhaps you would be indignant should I then say to you: Sir, you know nothing about gymnastics; servants you tell me of, and caterers to appetites, fellows who have no proper and respectable knowledge of them, and who peradventure will first stuff and fatten men’s bodies to the tune of their praises, and then cause them to lose even the flesh they had to start with;
