@@ -1,0 +1,4134 @@
+{
+ "note": "The key of docs/drafts/syracuse-plan/plan.svg, written by scripts/draw-syracuse-plan.mjs. 'what' says whether the thing is history (a source says it) or invention (a guess or a reading); 'where' says whether its place is known on the ground or guessed. 'era': both (405 and 385), 405 only, 385 (new by then), 396 (Carthage's siege), later. Coordinates are longitude, latitude (WGS84). Research picture only: nothing here is game data.",
+ "places": [
+  {
+   "n": 1,
+   "id": "ortygia",
+   "name": "The Island (Ortygia; Nasos)",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.2922,
+    37.0588
+   ],
+   "sources": "Diodorus 14.7.2; Livy 25.24.8 ('which they themselves call Nasos'); Cicero, Verr. 2.4.118; Pleiades 462402"
+  },
+  {
+   "n": 2,
+   "id": "islandWall",
+   "name": "Wall across the Island, high towers (404/403)",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.2961,
+    37.0649
+   ],
+   "sources": "Diodorus 14.7.2: 'divided it from the rest of the city by an expensive wall, and in this he set high towers at close intervals'"
+  },
+  {
+   "n": 3,
+   "id": "acropolis",
+   "name": "Acropolis and dockyards for sixty triremes",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.2931,
+    37.0675
+   ],
+   "sources": "Diodorus 14.7.3 (60 triremes, an entrance one ship wide); 14.10.4 (a second wall about the acropolis); position after Mignosa 2020, pp. 283-285 (isthmus, Small Harbour)"
+  },
+  {
+   "n": 4,
+   "id": "stoas",
+   "name": "Shops and stoas before the Island wall",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.2872,
+    37.0652
+   ],
+   "sources": "Diodorus 14.7.2: 'before it he built places of business and stoas capable of accommodating a multitude'"
+  },
+  {
+   "n": 5,
+   "id": "islandHouses",
+   "name": "Houses of his friends and the guard",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.295,
+    37.0612
+   ],
+   "sources": "Diodorus 14.7.5: the dwellings 'on the island, which he gave to his friends and the mercenaries'"
+  },
+  {
+   "n": 6,
+   "id": "apollo",
+   "name": "Temple of Apollo",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.293,
+    37.06402
+   ],
+   "sources": "Remains (OpenStreetMap); built about 575 BC by Epicles, after the inscription on its step (Livius.org, second-hand)"
+  },
+  {
+   "n": 7,
+   "id": "athena",
+   "name": "Temple of Athena (the cathedral)",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.29381,
+    37.05957
+   ],
+   "sources": "Cicero, Verr. 2.4.118 (temple of Minerva on the Island); remains inside the cathedral (Livius.org, second-hand: perhaps built after Himera, 480)"
+  },
+  {
+   "n": 8,
+   "id": "arethusa",
+   "name": "Spring of Arethusa",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.2929,
+    37.05729
+   ],
+   "sources": "Cicero, Verr. 2.4.118; Strabo 6.2.4; Diodorus 16.18.3 (Nypsius 'anchored off Arethusa', 356); Pleiades 462101"
+  },
+  {
+   "n": 9,
+   "id": "portaUrbica",
+   "name": "Ancient gate remains (Porta Urbica)",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.29168,
+    37.06365
+   ],
+   "sources": "Remains named in OpenStreetMap; date not checked. Govan 2016 (after Karlsson) describes two towers, 1a and 1b, flanking an old gate on Ortygia: whether these are the same is not checked"
+  },
+  {
+   "n": 10,
+   "id": "granaries",
+   "name": "Public granaries (Livy, for 214 BC)",
+   "what": "history",
+   "where": "guessed",
+   "era": "later",
+   "at": [
+    15.2938,
+    37.0565
+   ],
+   "sources": "Livy 24.21.11-12: on the Island 'the public granaries', 'walled about with squared stone and made strong like a citadel' (214 BC)"
+  },
+  {
+   "n": 11,
+   "id": "sundial",
+   "name": "Sun-dial below the acropolis and the Five Gates",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2886,
+    37.067
+   ],
+   "sources": "Plutarch, Dion 29: 'there stood below the acropolis and the Pentapyla a tall and conspicuous sun-dial, which Dionysius had set up' (357; which Dionysius is not said)"
+  },
+  {
+   "n": 12,
+   "id": "smallHarbour",
+   "name": "Small Harbour (Laccius)",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.2958,
+    37.0694
+   ],
+   "sources": "Diodorus 14.7.3 ('the small harbour that is known as Laccium'); Thucydides 7.22.1 (the lesser harbour, 'where they had their arsenal'); the ancient basin reached further west into marsh (Mignosa 2020, p. 284)"
+  },
+  {
+   "n": 13,
+   "id": "arsenal",
+   "name": "Greek ship-sheds found here (late 5th to early 4th c.)",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.29007,
+    37.06938
+   ],
+   "sources": "Excavated ship-sheds (OpenStreetMap 'Arsenale greco'); Mignosa 2020, fig. 37, after Basile 2012: sheds of the end of the 5th to start of the 4th century in viale Armando Diaz"
+  },
+  {
+   "n": 14,
+   "id": "navalStation",
+   "name": "Dionysius' house in the naval station (405)",
+   "what": "history",
+   "where": "guessed",
+   "era": "405",
+   "at": [
+    15.2903,
+    37.0688
+   ],
+   "sources": "Diodorus 13.96.2 ('he took up his quarters in the naval station'); 13.112.4 (the cavalry plundered it)"
+  },
+  {
+   "n": 15,
+   "id": "greatHarbour",
+   "name": "Great Harbour",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.2835,
+    37.0455
+   ],
+   "sources": "Diodorus 14.42.5, 14.62.2; Strabo 6.2.4 ('eighty stadia in circuit'); Thucydides 7.59.3 (its mouth 'nearly a mile wide')"
+  },
+  {
+   "n": 16,
+   "id": "oldSheds",
+   "name": "Ship-sheds round the Great Harbour: 150 old",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2805,
+    37.0651
+   ],
+   "sources": "Diodorus 14.42.5 ('repaired the one hundred and fifty which were already there'); Thucydides 7.25.5 (stakes 'in front of the old docks', 413)"
+  },
+  {
+   "n": 17,
+   "id": "newSheds",
+   "name": "Ship-sheds: 160 new (about 399)",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.2738,
+    37.0605
+   ],
+   "sources": "Diodorus 14.42.5: 'one hundred and sixty costly ship-sheds' about the Great Harbour"
+  },
+  {
+   "n": 18,
+   "id": "mouth",
+   "name": "Harbour mouth, 'nearly a mile wide'",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.3035,
+    37.0445
+   ],
+   "sources": "Thucydides 7.59.3"
+  },
+  {
+   "n": 19,
+   "id": "plemmyrium",
+   "name": "Plemmyrium",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.31929,
+    37.02303
+   ],
+   "sources": "Thucydides 7.4.4; Diodorus 14.63.3; Pleiades 462452 (usually the Maddalena peninsula; Pleiades notes scholars differ)"
+  },
+  {
+   "n": 20,
+   "id": "achradina",
+   "name": "Achradina",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2826,
+    37.0758
+   ],
+   "sources": "Diodorus 11.67.8, 13.113.1-2, 14.63.1; Cicero, Verr. 2.4.119; its bounds are not known, and it lay further north and west than modern Acradina because of floods (Mignosa 2020, p. 49)"
+  },
+  {
+   "n": 21,
+   "id": "agora",
+   "name": "Agora (market-place)",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.28483,
+    37.06718
+   ],
+   "sources": "Diodorus 13.113.2, 16.10.4; Cicero, Verr. 2.4.119 ('a very large forum'); placed at the Roman forum, where Mignosa 2020, p. 194 thinks the classical agora 'plausible'"
+  },
+  {
+   "n": 22,
+   "id": "achradinaGate",
+   "name": "Gate of Achradina (burnt by Dionysius, 405)",
+   "what": "history",
+   "where": "guessed",
+   "era": "405",
+   "at": [
+    15.2716,
+    37.07
+   ],
+   "sources": "Diodorus 13.113.1 ('the gates of Achradinê'); 13.75.7 ('the gate on Achradinê', Hermocrates, 408/407)"
+  },
+  {
+   "n": 23,
+   "id": "demeterKore",
+   "name": "Sanctuary of Demeter and Kore (Piazza della Vittoria)",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.28583,
+    37.07326
+   ],
+   "sources": "Excavated sanctuary (OpenStreetMap); out of use in the early 4th century, offerings found neatly stacked (Govan 2016, after Frederiksen). Whether it is the temple Himilcon plundered (Diodorus 14.63.1) is disputed"
+  },
+  {
+   "n": 24,
+   "id": "demeterPolacco",
+   "name": "Or here? Gelon's temples of Demeter and Kore",
+   "what": "invention",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2492,
+    37.056
+   ],
+   "sources": "Diodorus 11.26.7 (Gelon's temples), 14.63.1 ('the suburb of Achradinê'); Polacco's view, reported by Mignosa 2020, p. 56: outside the walls on the Anapus plain toward the Cyane"
+  },
+  {
+   "n": 25,
+   "id": "tyche",
+   "name": "Tyche",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2878,
+    37.0842
+   ],
+   "sources": "Diodorus 11.68.1 (466 BC); Cicero, Verr. 2.4.119 ('an ancient temple of Fortune', 'a spacious gymnasium', 'the most populous'); Livy 24.21.7, 25.25.5"
+  },
+  {
+   "n": 26,
+   "id": "temenites",
+   "name": "Temenites (later Neapolis)",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2742,
+    37.0728
+   ],
+   "sources": "Thucydides 6.75.1, 6.100.2, 7.3.3 (Apollo Temenites); Plutarch, Dion 29 (the Temenitid gate); Cicero, Verr. 2.4.119 and Livy 25.25.5 name Neapolis, both much later; when the name began is not settled"
+  },
+  {
+   "n": 27,
+   "id": "theatre",
+   "name": "Theatre",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.27505,
+    37.076
+   ],
+   "sources": "Remains (OpenStreetMap). Built under Hiero I, architect Democopus, enlarged later (Livius.org, second-hand); an earlier theatre is possible (Mignosa 2020, p. 194)"
+  },
+  {
+   "n": 28,
+   "id": "quarries",
+   "name": "Stone quarries (latomiai): the prison",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.2801,
+    37.07769
+   ],
+   "sources": "Thucydides 7.86.2-7.87.2 and Diodorus 13.33.1 (the Athenian prisoners, 413); Diodorus 15.6.2 (Philoxenus led off 'εἰς τὰς λατομίας'); Cicero, Verr. 2.5.143 ('that prison which was built at Syracuse, by that most cruel tyrant Dionysius, which is called the stone-quarries'). Which quarry is meant is not known"
+  },
+  {
+   "n": 29,
+   "id": "ear",
+   "name": "'Ear of Dionysius' (named in 1608)",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.27552,
+    37.07634
+   ],
+   "sources": "A cave cut in the Temenites hill, probably an old quarry; the name is Caravaggio's (1608) and the tyrant's eavesdropping is a legend (Wikipedia, second-hand)"
+  },
+  {
+   "n": 30,
+   "id": "aqueduct",
+   "name": "Nymphaeum: an aqueduct comes out here",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.27471,
+    37.07652
+   ],
+   "sources": "Outlet of the Galermi aqueduct, said to be Gelon's (Wikipedia, second-hand, not checked); Thucydides 6.100.1: in 414 the Athenians 'destroyed their pipes of drinking-water carried underground into the city'"
+  },
+  {
+   "n": 31,
+   "id": "fusco",
+   "name": "Fusco cemetery: the city's western edge",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.26923,
+    37.07586
+   ],
+   "sources": "Mignosa 2020, p. 194 (after Orsi): the Fusco burial ground 'marked the city's boundary to the west' in the 6th and 5th centuries"
+  },
+  {
+   "n": 32,
+   "id": "richHouses",
+   "name": "the best houses? near the agora",
+   "what": "invention",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2812,
+    37.0722
+   ],
+   "sources": "No source places the rich. Diodorus 16.20.3 has 'the houses by the market-place' looted in 356; 14.41.6 arms made 'in the most distinguished homes'; Mignosa 2020, p. 310 suggests the better quarters were in Achradina near the Island (for Gelon's time). A reading, not a fact"
+  },
+  {
+   "n": 33,
+   "id": "workshops",
+   "name": "arms made in porticoes, temples, gymnasia (399)",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.2808,
+    37.0697
+   ],
+   "sources": "Diodorus 14.41.6: 'the porticoes and back rooms of the temples as well as the gymnasia and colonnades of the market place, crowded with workers'"
+  },
+  {
+   "n": 34,
+   "id": "outerWall",
+   "name": "Walls of the outer city, with the wall of 415",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2714,
+    37.0755
+   ],
+   "sources": "Thucydides 6.3.2 ('the outer town also was taken within the walls'); 6.75.1 (in 415 a wall 'so as to take in the statue of Apollo Temenites, all along the side looking towards Epipolae'); Diodorus 11.73.1 (Achradina and the Island 'having their own well-built fortifications', 461)"
+  },
+  {
+   "n": 35,
+   "id": "epipolae",
+   "name": "Epipolae ('Overtown')",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.259,
+    37.093
+   ],
+   "sources": "Thucydides 6.96.1-2 ('the place is called by the Syracusans Epipolae or Overtown'); Diodorus 14.18.2; Pleiades 462198"
+  },
+  {
+   "n": 36,
+   "id": "northWall",
+   "name": "Epipolae wall, north side: '30 stades in 20 days' (about 402/401)",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.247,
+    37.1022
+   ],
+   "sources": "Diodorus 14.18.3-8 ('thirty stades in length', 'completion in twenty days', 'lofty towers at frequent intervals'). The line follows the plateau's edge in the height data, not a survey"
+  },
+  {
+   "n": 37,
+   "id": "hexapylon",
+   "name": "The Wall with Six Gates (Hexapylon)",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.27,
+    37.1036
+   ],
+   "sources": "Diodorus 14.18.3 ('where there stands now the Wall with the Six Gates'); Livy 24.21.7, 25.24.3, 25.24.7. Pleiades 462241 puts 'Hexapyla' at a point marked 'check' in our saved notes; the place here is a guess"
+  },
+  {
+   "n": 38,
+   "id": "southWall",
+   "name": "Epipolae wall, south side: 'the greatest circuit' (about 385? or by 396)",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.244,
+    37.0822
+   ],
+   "sources": "Diodorus 15.13.5 (about 385): 'threw about the city a wall of such size that its circuit was the greatest possessed by any Greek city'. Govan 2016 argues the south side was built by 396. The line follows the plateau's edge"
+  },
+  {
+   "n": 39,
+   "id": "seaWall",
+   "name": "Sea wall along the cliffs",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.2966,
+    37.096
+   ],
+   "sources": "Livy 24.34.4 ('the wall of Achradina, which ... is washed by the sea', 214 BC); for the stretch along Epipolae the line simply follows today's coast"
+  },
+  {
+   "n": 40,
+   "id": "euryalus",
+   "name": "Euryalus fort (date disputed)",
+   "what": "history",
+   "where": "known",
+   "era": "385",
+   "at": [
+    15.22344,
+    37.0916
+   ],
+   "sources": "Thucydides 6.97.2 and 7.43.3 (a Syracusan fort at Euryelus in 413); Livy 25.25.2. First phase 402-397 under Dionysius (Livius.org; Govan 2016), or mostly Agathocles (Winter, Karlsson), or Archimedes (Lawrence), as reported by Govan 2016"
+  },
+  {
+   "n": 41,
+   "id": "euryalus413",
+   "name": "A Syracusan fort at Euryelus (413)",
+   "what": "history",
+   "where": "guessed",
+   "era": "405",
+   "at": [
+    15.2232,
+    37.0905
+   ],
+   "sources": "Thucydides 7.43.3: the Athenians 'went up to the fort which the Syracusans had there, and took it' (413). Its place on the Euryalus hill is not known"
+  },
+  {
+   "n": 42,
+   "id": "scea",
+   "name": "Gate remains in the north wall ('Porta Scea')",
+   "what": "history",
+   "where": "known",
+   "era": "385",
+   "at": [
+    15.26054,
+    37.10193
+   ],
+   "sources": "Remains named in OpenStreetMap ('Porta Scea', a modern name); not checked against a saved source"
+  },
+  {
+   "n": 43,
+   "id": "anapus",
+   "name": "River Anapus",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.238,
+    37.0645
+   ],
+   "sources": "Thucydides 6.66.2, 6.96.3; Plutarch, Dion 27 ('ten furlongs distant from the city'); Diodorus 15.13.5; OpenStreetMap"
+  },
+  {
+   "n": 44,
+   "id": "gymnasia",
+   "name": "Gymnasia along the Anapus (about 385)",
+   "what": "history",
+   "where": "guessed",
+   "era": "385",
+   "at": [
+    15.264,
+    37.0602
+   ],
+   "sources": "Diodorus 15.13.5: 'he also constructed large gymnasia along the Anapus River'"
+  },
+  {
+   "n": 45,
+   "id": "marsh",
+   "name": "The marsh by the Great Harbour",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.27,
+    37.0478
+   ],
+   "sources": "Diodorus 14.70.5 ('the terrain was marshy and in a hollow'); Thucydides 6.101.1. Today's saltmarsh is drawn; the ancient marsh was larger (Polacco and Mirisola, via Mignosa 2020, pp. 47-54)"
+  },
+  {
+   "n": 46,
+   "id": "olympieion",
+   "name": "Temple of Olympian Zeus",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.25727,
+    37.05168
+   ],
+   "sources": "Diodorus 14.62.3 (Himilcon 'took up his quarters in the temple of Zeus'), 14.63.3, 14.74.5; Thucydides 6.75.1, 7.4.6; remains (OpenStreetMap)"
+  },
+  {
+   "n": 47,
+   "id": "polichna",
+   "name": "Polichna, 'the little town'",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.26,
+    37.0538
+   ],
+   "sources": "Diodorus 14.72.3 ('the fort known as Polichna'); Thucydides 7.4.6 ('the little town of Olympieum'); Pleiades 465980 has no place for it"
+  },
+  {
+   "n": 48,
+   "id": "cyane",
+   "name": "Spring and temple of Cyane",
+   "what": "history",
+   "where": "known",
+   "era": "both",
+   "at": [
+    15.23537,
+    37.04221
+   ],
+   "sources": "Diodorus 14.72.1 ('passing by the temple of Cyanê'); Pleiades 462177 (the spring; the temple's place is not known)"
+  },
+  {
+   "n": 49,
+   "id": "dascon",
+   "name": "Dascon",
+   "what": "history",
+   "where": "guessed",
+   "era": "both",
+   "at": [
+    15.2748,
+    37.0405
+   ],
+   "sources": "Diodorus 14.72.3, 14.73.2; Thucydides 6.66.2; the south-west shore of the Great Harbour (Mignosa 2020, p. 54, after Giangiulio)"
+  },
+  {
+   "n": 50,
+   "id": "punicCamp",
+   "name": "Carthage's camp, 396: 'twelve stades from the city'",
+   "what": "history",
+   "where": "guessed",
+   "era": "396",
+   "at": [
+    15.256,
+    37.0572
+   ],
+   "sources": "Diodorus 14.62.3 ('encamped in the neighbourhood twelve stades from the city'), 14.63.3 (the camp wall; Gelon's tomb destroyed), 14.70.5 (the marsh)"
+  },
+  {
+   "n": 51,
+   "id": "punicForts",
+   "name": "Carthage's three forts, 396",
+   "what": "history",
+   "where": "guessed",
+   "era": "396",
+   "at": [
+    15.2738,
+    37.047
+   ],
+   "sources": "Diodorus 14.63.3: 'one at Plemmyrium, one at the middle of the harbour, and one by the temple of Zeus'. The middle one's place is a guess"
+  },
+  {
+   "n": 52,
+   "id": "altar",
+   "name": "Altar of Hiero II (3rd c.)",
+   "what": "history",
+   "where": "known",
+   "era": "later",
+   "at": [
+    15.27719,
+    37.07452
+   ],
+   "sources": "Remains (OpenStreetMap); Hiero II, 3rd century (Livius.org, second-hand)"
+  },
+  {
+   "n": 53,
+   "id": "maniace",
+   "name": "Castello Maniace (13th c.)",
+   "what": "history",
+   "where": "known",
+   "era": "later",
+   "at": [
+    15.2925,
+    37.0534
+   ],
+   "sources": "OpenStreetMap; a medieval castle, for finding your way"
+  }
+ ],
+ "lines": {
+  "northWall": {
+   "kind": "invention",
+   "lengthKm": 5.49,
+   "points": [
+    [
+     15.22344,
+     37.0916
+    ],
+    [
+     15.228,
+     37.0967
+    ],
+    [
+     15.23,
+     37.09733
+    ],
+    [
+     15.232,
+     37.09873
+    ],
+    [
+     15.234,
+     37.09953
+    ],
+    [
+     15.236,
+     37.10013
+    ],
+    [
+     15.238,
+     37.1004
+    ],
+    [
+     15.24,
+     37.10027
+    ],
+    [
+     15.242,
+     37.09993
+    ],
+    [
+     15.244,
+     37.09973
+    ],
+    [
+     15.246,
+     37.09973
+    ],
+    [
+     15.248,
+     37.10007
+    ],
+    [
+     15.25,
+     37.10047
+    ],
+    [
+     15.252,
+     37.10067
+    ],
+    [
+     15.254,
+     37.10067
+    ],
+    [
+     15.256,
+     37.1006
+    ],
+    [
+     15.258,
+     37.10087
+    ],
+    [
+     15.26,
+     37.10147
+    ],
+    [
+     15.262,
+     37.10187
+    ],
+    [
+     15.264,
+     37.1026
+    ],
+    [
+     15.266,
+     37.10333
+    ],
+    [
+     15.268,
+     37.1048
+    ],
+    [
+     15.27,
+     37.1053
+    ],
+    [
+     15.2725,
+     37.1052
+    ],
+    [
+     15.2748,
+     37.1075
+    ],
+    [
+     15.2766,
+     37.1093
+    ]
+   ]
+  },
+  "southWall": {
+   "kind": "invention",
+   "lengthKm": 4.87,
+   "points": [
+    [
+     15.22344,
+     37.0916
+    ],
+    [
+     15.228,
+     37.0889
+    ],
+    [
+     15.23,
+     37.0881
+    ],
+    [
+     15.232,
+     37.0863
+    ],
+    [
+     15.234,
+     37.08523
+    ],
+    [
+     15.236,
+     37.08457
+    ],
+    [
+     15.238,
+     37.08417
+    ],
+    [
+     15.24,
+     37.08357
+    ],
+    [
+     15.242,
+     37.0831
+    ],
+    [
+     15.244,
+     37.08277
+    ],
+    [
+     15.246,
+     37.08203
+    ],
+    [
+     15.248,
+     37.08117
+    ],
+    [
+     15.25,
+     37.08043
+    ],
+    [
+     15.252,
+     37.07963
+    ],
+    [
+     15.254,
+     37.0787
+    ],
+    [
+     15.256,
+     37.07803
+    ],
+    [
+     15.258,
+     37.07757
+    ],
+    [
+     15.26,
+     37.07723
+    ],
+    [
+     15.262,
+     37.07683
+    ],
+    [
+     15.264,
+     37.07657
+    ],
+    [
+     15.266,
+     37.0765
+    ],
+    [
+     15.268,
+     37.0765
+    ],
+    [
+     15.2705,
+     37.0786
+    ],
+    [
+     15.2722,
+     37.0786
+    ]
+   ]
+  },
+  "outerWall": {
+   "kind": "invention",
+   "lengthKm": 3.92,
+   "points": [
+    [
+     15.2762,
+     37.0637
+    ],
+    [
+     15.2736,
+     37.067
+    ],
+    [
+     15.2716,
+     37.0712
+    ],
+    [
+     15.2714,
+     37.0745
+    ],
+    [
+     15.274,
+     37.0766
+    ],
+    [
+     15.276,
+     37.07703
+    ],
+    [
+     15.278,
+     37.07763
+    ],
+    [
+     15.28,
+     37.07977
+    ],
+    [
+     15.282,
+     37.08083
+    ],
+    [
+     15.284,
+     37.08177
+    ],
+    [
+     15.286,
+     37.08103
+    ],
+    [
+     15.288,
+     37.0809
+    ],
+    [
+     15.29,
+     37.08037
+    ],
+    [
+     15.292,
+     37.0795
+    ],
+    [
+     15.294,
+     37.0789
+    ],
+    [
+     15.2968,
+     37.079
+    ]
+   ]
+  },
+  "islandWall": {
+   "kind": "invention",
+   "lengthKm": 0.49,
+   "points": [
+    [
+     15.2906,
+     37.0651
+    ],
+    [
+     15.2934,
+     37.0652
+    ],
+    [
+     15.2961,
+     37.0649
+    ]
+   ]
+  },
+  "acropolis": {
+   "kind": "invention",
+   "lengthKm": 2.57,
+   "points": [
+    [
+     15.2878,
+     37.07
+    ],
+    [
+     15.2906,
+     37.0703
+    ],
+    [
+     15.2924,
+     37.069
+    ],
+    [
+     15.2931,
+     37.0671
+    ],
+    [
+     15.2962,
+     37.0651
+    ],
+    [
+     15.2957,
+     37.0631
+    ],
+    [
+     15.2916,
+     37.0629
+    ],
+    [
+     15.2898,
+     37.0644
+    ],
+    [
+     15.2875,
+     37.0663
+    ],
+    [
+     15.2878,
+     37.07
+    ]
+   ]
+  },
+  "oldSheds": {
+   "kind": "invention",
+   "lengthKm": 1.02,
+   "points": [
+    [
+     15.2768,
+     37.0641
+    ],
+    [
+     15.2805,
+     37.0651
+    ],
+    [
+     15.2843,
+     37.0646
+    ],
+    [
+     15.2879,
+     37.0638
+    ]
+   ]
+  },
+  "newSheds": {
+   "kind": "invention",
+   "lengthKm": 0.73,
+   "points": [
+    [
+     15.2762,
+     37.0632
+    ],
+    [
+     15.2738,
+     37.0605
+    ],
+    [
+     15.2718,
+     37.0577
+    ]
+   ]
+  },
+  "seaWall": {
+   "kind": "invention",
+   "lengthKm": 6.79,
+   "points": [
+    [
+     15.27772,
+     37.10638
+    ],
+    [
+     15.27777,
+     37.10644
+    ],
+    [
+     15.27791,
+     37.10655
+    ],
+    [
+     15.2779,
+     37.10664
+    ],
+    [
+     15.27788,
+     37.10666
+    ],
+    [
+     15.27779,
+     37.1067
+    ],
+    [
+     15.27776,
+     37.10675
+    ],
+    [
+     15.27776,
+     37.10683
+    ],
+    [
+     15.27777,
+     37.10688
+    ],
+    [
+     15.27774,
+     37.10693
+    ],
+    [
+     15.27779,
+     37.10697
+    ],
+    [
+     15.27786,
+     37.10699
+    ],
+    [
+     15.27793,
+     37.10697
+    ],
+    [
+     15.27791,
+     37.10705
+    ],
+    [
+     15.27786,
+     37.10707
+    ],
+    [
+     15.27781,
+     37.10713
+    ],
+    [
+     15.27801,
+     37.10709
+    ],
+    [
+     15.27819,
+     37.10709
+    ],
+    [
+     15.27828,
+     37.10719
+    ],
+    [
+     15.27828,
+     37.10737
+    ],
+    [
+     15.27832,
+     37.10745
+    ],
+    [
+     15.27828,
+     37.10757
+    ],
+    [
+     15.27825,
+     37.10772
+    ],
+    [
+     15.27816,
+     37.10796
+    ],
+    [
+     15.27815,
+     37.10817
+    ],
+    [
+     15.27848,
+     37.10837
+    ],
+    [
+     15.27867,
+     37.10847
+    ],
+    [
+     15.2787,
+     37.10867
+    ],
+    [
+     15.27895,
+     37.10892
+    ],
+    [
+     15.27916,
+     37.10922
+    ],
+    [
+     15.27948,
+     37.10921
+    ],
+    [
+     15.27959,
+     37.10927
+    ],
+    [
+     15.2796,
+     37.10934
+    ],
+    [
+     15.27974,
+     37.10943
+    ],
+    [
+     15.27979,
+     37.1096
+    ],
+    [
+     15.27988,
+     37.10963
+    ],
+    [
+     15.27996,
+     37.10973
+    ],
+    [
+     15.28008,
+     37.10975
+    ],
+    [
+     15.28026,
+     37.10973
+    ],
+    [
+     15.28041,
+     37.10964
+    ],
+    [
+     15.28042,
+     37.10963
+    ],
+    [
+     15.28051,
+     37.10961
+    ],
+    [
+     15.2806,
+     37.10967
+    ],
+    [
+     15.28077,
+     37.10978
+    ],
+    [
+     15.28097,
+     37.10987
+    ],
+    [
+     15.281,
+     37.10998
+    ],
+    [
+     15.28219,
+     37.10999
+    ],
+    [
+     15.28274,
+     37.10994
+    ],
+    [
+     15.28268,
+     37.10986
+    ],
+    [
+     15.28271,
+     37.10983
+    ],
+    [
+     15.28279,
+     37.10981
+    ],
+    [
+     15.28292,
+     37.1098
+    ],
+    [
+     15.28311,
+     37.10977
+    ],
+    [
+     15.28318,
+     37.10973
+    ],
+    [
+     15.28323,
+     37.10971
+    ],
+    [
+     15.28326,
+     37.10973
+    ],
+    [
+     15.28317,
+     37.10981
+    ],
+    [
+     15.283,
+     37.10983
+    ],
+    [
+     15.28295,
+     37.10985
+    ],
+    [
+     15.28292,
+     37.10989
+    ],
+    [
+     15.28301,
+     37.10993
+    ],
+    [
+     15.28308,
+     37.10991
+    ],
+    [
+     15.28312,
+     37.10994
+    ],
+    [
+     15.28313,
+     37.10991
+    ],
+    [
+     15.28305,
+     37.10988
+    ],
+    [
+     15.28307,
+     37.10984
+    ],
+    [
+     15.28317,
+     37.10983
+    ],
+    [
+     15.28319,
+     37.10986
+    ],
+    [
+     15.28323,
+     37.10993
+    ],
+    [
+     15.28332,
+     37.10998
+    ],
+    [
+     15.28344,
+     37.10996
+    ],
+    [
+     15.28353,
+     37.10994
+    ],
+    [
+     15.28355,
+     37.10989
+    ],
+    [
+     15.2836,
+     37.10984
+    ],
+    [
+     15.28357,
+     37.10981
+    ],
+    [
+     15.2835,
+     37.10979
+    ],
+    [
+     15.28342,
+     37.10982
+    ],
+    [
+     15.28343,
+     37.10977
+    ],
+    [
+     15.28345,
+     37.10975
+    ],
+    [
+     15.28346,
+     37.10972
+    ],
+    [
+     15.28342,
+     37.10971
+    ],
+    [
+     15.28345,
+     37.10968
+    ],
+    [
+     15.28352,
+     37.10967
+    ],
+    [
+     15.28361,
+     37.10965
+    ],
+    [
+     15.28367,
+     37.10961
+    ],
+    [
+     15.28363,
+     37.10954
+    ],
+    [
+     15.28366,
+     37.1095
+    ],
+    [
+     15.28373,
+     37.10948
+    ],
+    [
+     15.28386,
+     37.10939
+    ],
+    [
+     15.28401,
+     37.10934
+    ],
+    [
+     15.28413,
+     37.1093
+    ],
+    [
+     15.2843,
+     37.10931
+    ],
+    [
+     15.28449,
+     37.10925
+    ],
+    [
+     15.28473,
+     37.10921
+    ],
+    [
+     15.2853,
+     37.10913
+    ],
+    [
+     15.28564,
+     37.10927
+    ],
+    [
+     15.28605,
+     37.10926
+    ],
+    [
+     15.28623,
+     37.10935
+    ],
+    [
+     15.28643,
+     37.10927
+    ],
+    [
+     15.28656,
+     37.10918
+    ],
+    [
+     15.28665,
+     37.10915
+    ],
+    [
+     15.28668,
+     37.10919
+    ],
+    [
+     15.28675,
+     37.10919
+    ],
+    [
+     15.28683,
+     37.10904
+    ],
+    [
+     15.28695,
+     37.109
+    ],
+    [
+     15.28707,
+     37.10896
+    ],
+    [
+     15.28726,
+     37.10907
+    ],
+    [
+     15.28736,
+     37.10901
+    ],
+    [
+     15.28741,
+     37.10891
+    ],
+    [
+     15.28747,
+     37.1089
+    ],
+    [
+     15.2875,
+     37.10895
+    ],
+    [
+     15.28754,
+     37.10897
+    ],
+    [
+     15.28772,
+     37.10897
+    ],
+    [
+     15.28782,
+     37.1089
+    ],
+    [
+     15.2879,
+     37.10888
+    ],
+    [
+     15.28798,
+     37.10878
+    ],
+    [
+     15.28809,
+     37.10885
+    ],
+    [
+     15.28822,
+     37.10882
+    ],
+    [
+     15.28828,
+     37.10883
+    ],
+    [
+     15.28842,
+     37.1088
+    ],
+    [
+     15.28844,
+     37.1087
+    ],
+    [
+     15.28852,
+     37.1087
+    ],
+    [
+     15.28856,
+     37.10873
+    ],
+    [
+     15.28865,
+     37.10873
+    ],
+    [
+     15.28871,
+     37.10866
+    ],
+    [
+     15.2888,
+     37.10864
+    ],
+    [
+     15.28887,
+     37.10866
+    ],
+    [
+     15.28883,
+     37.10854
+    ],
+    [
+     15.28883,
+     37.10841
+    ],
+    [
+     15.28884,
+     37.10829
+    ],
+    [
+     15.28892,
+     37.1083
+    ],
+    [
+     15.28896,
+     37.1082
+    ],
+    [
+     15.28906,
+     37.10823
+    ],
+    [
+     15.28924,
+     37.10826
+    ],
+    [
+     15.28932,
+     37.10822
+    ],
+    [
+     15.28929,
+     37.10808
+    ],
+    [
+     15.28926,
+     37.10798
+    ],
+    [
+     15.28941,
+     37.108
+    ],
+    [
+     15.28953,
+     37.108
+    ],
+    [
+     15.28953,
+     37.10791
+    ],
+    [
+     15.28957,
+     37.10784
+    ],
+    [
+     15.28972,
+     37.10785
+    ],
+    [
+     15.28982,
+     37.1079
+    ],
+    [
+     15.2899,
+     37.10792
+    ],
+    [
+     15.28994,
+     37.10778
+    ],
+    [
+     15.29003,
+     37.10776
+    ],
+    [
+     15.29013,
+     37.10762
+    ],
+    [
+     15.29021,
+     37.10759
+    ],
+    [
+     15.29032,
+     37.10766
+    ],
+    [
+     15.29057,
+     37.10772
+    ],
+    [
+     15.29063,
+     37.10761
+    ],
+    [
+     15.29072,
+     37.10763
+    ],
+    [
+     15.29085,
+     37.10768
+    ],
+    [
+     15.29104,
+     37.10774
+    ],
+    [
+     15.29113,
+     37.10764
+    ],
+    [
+     15.29114,
+     37.1077
+    ],
+    [
+     15.29118,
+     37.10775
+    ],
+    [
+     15.29133,
+     37.10777
+    ],
+    [
+     15.29147,
+     37.10774
+    ],
+    [
+     15.29158,
+     37.10774
+    ],
+    [
+     15.29166,
+     37.10776
+    ],
+    [
+     15.29169,
+     37.10781
+    ],
+    [
+     15.29192,
+     37.10786
+    ],
+    [
+     15.29199,
+     37.10782
+    ],
+    [
+     15.29198,
+     37.10775
+    ],
+    [
+     15.2923,
+     37.10777
+    ],
+    [
+     15.2924,
+     37.10769
+    ],
+    [
+     15.29243,
+     37.10764
+    ],
+    [
+     15.29256,
+     37.10762
+    ],
+    [
+     15.29267,
+     37.10765
+    ],
+    [
+     15.29285,
+     37.10767
+    ],
+    [
+     15.29292,
+     37.10774
+    ],
+    [
+     15.29298,
+     37.10781
+    ],
+    [
+     15.29301,
+     37.10791
+    ],
+    [
+     15.29314,
+     37.10792
+    ],
+    [
+     15.29324,
+     37.10786
+    ],
+    [
+     15.29329,
+     37.10782
+    ],
+    [
+     15.29338,
+     37.10756
+    ],
+    [
+     15.29347,
+     37.10751
+    ],
+    [
+     15.29357,
+     37.1073
+    ],
+    [
+     15.29358,
+     37.10717
+    ],
+    [
+     15.2937,
+     37.10713
+    ],
+    [
+     15.29399,
+     37.10688
+    ],
+    [
+     15.2941,
+     37.10681
+    ],
+    [
+     15.29423,
+     37.10679
+    ],
+    [
+     15.29437,
+     37.10679
+    ],
+    [
+     15.29439,
+     37.1067
+    ],
+    [
+     15.29439,
+     37.10664
+    ],
+    [
+     15.29453,
+     37.10666
+    ],
+    [
+     15.29468,
+     37.10672
+    ],
+    [
+     15.2949,
+     37.10671
+    ],
+    [
+     15.295,
+     37.10672
+    ],
+    [
+     15.29509,
+     37.10668
+    ],
+    [
+     15.2952,
+     37.10666
+    ],
+    [
+     15.29527,
+     37.1066
+    ],
+    [
+     15.29539,
+     37.10651
+    ],
+    [
+     15.29559,
+     37.10649
+    ],
+    [
+     15.29567,
+     37.10626
+    ],
+    [
+     15.2958,
+     37.10601
+    ],
+    [
+     15.29585,
+     37.1059
+    ],
+    [
+     15.29598,
+     37.10578
+    ],
+    [
+     15.29607,
+     37.1056
+    ],
+    [
+     15.29612,
+     37.10538
+    ],
+    [
+     15.29622,
+     37.10537
+    ],
+    [
+     15.29624,
+     37.10514
+    ],
+    [
+     15.29632,
+     37.10511
+    ],
+    [
+     15.29633,
+     37.10509
+    ],
+    [
+     15.29626,
+     37.10501
+    ],
+    [
+     15.29618,
+     37.10502
+    ],
+    [
+     15.29609,
+     37.10507
+    ],
+    [
+     15.29605,
+     37.10511
+    ],
+    [
+     15.296,
+     37.10511
+    ],
+    [
+     15.29596,
+     37.1051
+    ],
+    [
+     15.29596,
+     37.10508
+    ],
+    [
+     15.29599,
+     37.10505
+    ],
+    [
+     15.29611,
+     37.10496
+    ],
+    [
+     15.29612,
+     37.10492
+    ],
+    [
+     15.29608,
+     37.10489
+    ],
+    [
+     15.29603,
+     37.10488
+    ],
+    [
+     15.29583,
+     37.10495
+    ],
+    [
+     15.29567,
+     37.10489
+    ],
+    [
+     15.29558,
+     37.10474
+    ],
+    [
+     15.29546,
+     37.10448
+    ],
+    [
+     15.29561,
+     37.10411
+    ],
+    [
+     15.2957,
+     37.10374
+    ],
+    [
+     15.29575,
+     37.10342
+    ],
+    [
+     15.29596,
+     37.10336
+    ],
+    [
+     15.29622,
+     37.10307
+    ],
+    [
+     15.29642,
+     37.10245
+    ],
+    [
+     15.29663,
+     37.10194
+    ],
+    [
+     15.29678,
+     37.10187
+    ],
+    [
+     15.29704,
+     37.10187
+    ],
+    [
+     15.29729,
+     37.10187
+    ],
+    [
+     15.29739,
+     37.10178
+    ],
+    [
+     15.29719,
+     37.1017
+    ],
+    [
+     15.29727,
+     37.10163
+    ],
+    [
+     15.29742,
+     37.10156
+    ],
+    [
+     15.29743,
+     37.10156
+    ],
+    [
+     15.29777,
+     37.10145
+    ],
+    [
+     15.29759,
+     37.10125
+    ],
+    [
+     15.29755,
+     37.10103
+    ],
+    [
+     15.29767,
+     37.10098
+    ],
+    [
+     15.29789,
+     37.10099
+    ],
+    [
+     15.29804,
+     37.10096
+    ],
+    [
+     15.29804,
+     37.10081
+    ],
+    [
+     15.29812,
+     37.10063
+    ],
+    [
+     15.29807,
+     37.10046
+    ],
+    [
+     15.29814,
+     37.10033
+    ],
+    [
+     15.29816,
+     37.1002
+    ],
+    [
+     15.29809,
+     37.10007
+    ],
+    [
+     15.29814,
+     37.09991
+    ],
+    [
+     15.29816,
+     37.09974
+    ],
+    [
+     15.29826,
+     37.09962
+    ],
+    [
+     15.29822,
+     37.09935
+    ],
+    [
+     15.29839,
+     37.09934
+    ],
+    [
+     15.29844,
+     37.09914
+    ],
+    [
+     15.29856,
+     37.09896
+    ],
+    [
+     15.29854,
+     37.09885
+    ],
+    [
+     15.29862,
+     37.09864
+    ],
+    [
+     15.29884,
+     37.09836
+    ],
+    [
+     15.29899,
+     37.09829
+    ],
+    [
+     15.29895,
+     37.09813
+    ],
+    [
+     15.29906,
+     37.09802
+    ],
+    [
+     15.299,
+     37.09788
+    ],
+    [
+     15.29904,
+     37.09767
+    ],
+    [
+     15.29901,
+     37.09752
+    ],
+    [
+     15.29917,
+     37.09733
+    ],
+    [
+     15.29906,
+     37.0972
+    ],
+    [
+     15.29899,
+     37.09702
+    ],
+    [
+     15.29921,
+     37.09663
+    ],
+    [
+     15.29924,
+     37.09626
+    ],
+    [
+     15.29936,
+     37.09587
+    ],
+    [
+     15.29942,
+     37.09568
+    ],
+    [
+     15.29947,
+     37.09551
+    ],
+    [
+     15.29959,
+     37.09537
+    ],
+    [
+     15.29952,
+     37.09509
+    ],
+    [
+     15.29955,
+     37.09482
+    ],
+    [
+     15.29949,
+     37.09449
+    ],
+    [
+     15.29964,
+     37.09413
+    ],
+    [
+     15.29979,
+     37.09345
+    ],
+    [
+     15.29975,
+     37.09311
+    ],
+    [
+     15.29973,
+     37.09296
+    ],
+    [
+     15.29978,
+     37.09277
+    ],
+    [
+     15.29986,
+     37.09279
+    ],
+    [
+     15.29996,
+     37.09286
+    ],
+    [
+     15.29997,
+     37.09286
+    ],
+    [
+     15.3001,
+     37.09289
+    ],
+    [
+     15.3002,
+     37.09294
+    ],
+    [
+     15.30041,
+     37.09295
+    ],
+    [
+     15.30045,
+     37.09293
+    ],
+    [
+     15.30044,
+     37.09285
+    ],
+    [
+     15.30047,
+     37.09285
+    ],
+    [
+     15.30051,
+     37.09291
+    ],
+    [
+     15.30062,
+     37.09292
+    ],
+    [
+     15.30065,
+     37.09285
+    ],
+    [
+     15.30058,
+     37.09276
+    ],
+    [
+     15.3007,
+     37.09263
+    ],
+    [
+     15.30076,
+     37.09241
+    ],
+    [
+     15.30068,
+     37.09234
+    ],
+    [
+     15.30068,
+     37.09228
+    ],
+    [
+     15.30072,
+     37.09223
+    ],
+    [
+     15.30068,
+     37.09215
+    ],
+    [
+     15.30068,
+     37.09208
+    ],
+    [
+     15.30062,
+     37.0919
+    ],
+    [
+     15.30061,
+     37.09183
+    ],
+    [
+     15.30058,
+     37.0918
+    ],
+    [
+     15.30033,
+     37.09171
+    ],
+    [
+     15.3002,
+     37.09173
+    ],
+    [
+     15.30014,
+     37.09176
+    ],
+    [
+     15.30011,
+     37.09179
+    ],
+    [
+     15.30004,
+     37.0918
+    ],
+    [
+     15.30004,
+     37.09173
+    ],
+    [
+     15.30001,
+     37.09173
+    ],
+    [
+     15.30001,
+     37.09174
+    ],
+    [
+     15.29998,
+     37.09175
+    ],
+    [
+     15.29998,
+     37.09172
+    ],
+    [
+     15.3,
+     37.09169
+    ],
+    [
+     15.30004,
+     37.09165
+    ],
+    [
+     15.30004,
+     37.09165
+    ],
+    [
+     15.3001,
+     37.09161
+    ],
+    [
+     15.30014,
+     37.09153
+    ],
+    [
+     15.30016,
+     37.09153
+    ],
+    [
+     15.30019,
+     37.09145
+    ],
+    [
+     15.30004,
+     37.09144
+    ],
+    [
+     15.30001,
+     37.09132
+    ],
+    [
+     15.30024,
+     37.09078
+    ],
+    [
+     15.30034,
+     37.09037
+    ],
+    [
+     15.30034,
+     37.08995
+    ],
+    [
+     15.30009,
+     37.08982
+    ],
+    [
+     15.2999,
+     37.08962
+    ],
+    [
+     15.29959,
+     37.08936
+    ],
+    [
+     15.2994,
+     37.0891
+    ],
+    [
+     15.29928,
+     37.08907
+    ],
+    [
+     15.29918,
+     37.08892
+    ],
+    [
+     15.29919,
+     37.08871
+    ],
+    [
+     15.29915,
+     37.08852
+    ],
+    [
+     15.29906,
+     37.08831
+    ],
+    [
+     15.29902,
+     37.08808
+    ],
+    [
+     15.299,
+     37.08785
+    ],
+    [
+     15.29895,
+     37.0877
+    ],
+    [
+     15.29894,
+     37.08728
+    ],
+    [
+     15.29897,
+     37.08707
+    ],
+    [
+     15.29919,
+     37.08685
+    ],
+    [
+     15.29925,
+     37.08668
+    ],
+    [
+     15.29937,
+     37.08655
+    ],
+    [
+     15.29938,
+     37.08654
+    ],
+    [
+     15.29955,
+     37.08618
+    ],
+    [
+     15.29973,
+     37.086
+    ],
+    [
+     15.29987,
+     37.08585
+    ],
+    [
+     15.29998,
+     37.08563
+    ],
+    [
+     15.3,
+     37.08548
+    ],
+    [
+     15.30007,
+     37.0854
+    ],
+    [
+     15.30011,
+     37.0854
+    ],
+    [
+     15.3002,
+     37.08544
+    ],
+    [
+     15.30032,
+     37.08548
+    ],
+    [
+     15.30037,
+     37.08546
+    ],
+    [
+     15.30022,
+     37.08534
+    ],
+    [
+     15.30011,
+     37.08531
+    ],
+    [
+     15.30015,
+     37.08517
+    ],
+    [
+     15.3003,
+     37.08496
+    ],
+    [
+     15.30044,
+     37.08476
+    ],
+    [
+     15.30047,
+     37.08468
+    ],
+    [
+     15.30057,
+     37.0846
+    ],
+    [
+     15.30074,
+     37.08451
+    ],
+    [
+     15.30085,
+     37.0842
+    ],
+    [
+     15.30087,
+     37.08403
+    ],
+    [
+     15.30092,
+     37.08361
+    ],
+    [
+     15.30082,
+     37.0836
+    ],
+    [
+     15.3008,
+     37.08374
+    ],
+    [
+     15.30075,
+     37.08387
+    ],
+    [
+     15.30063,
+     37.08387
+    ],
+    [
+     15.30053,
+     37.08382
+    ],
+    [
+     15.30052,
+     37.0837
+    ],
+    [
+     15.30047,
+     37.08361
+    ],
+    [
+     15.30039,
+     37.0835
+    ],
+    [
+     15.30037,
+     37.08337
+    ],
+    [
+     15.30059,
+     37.08296
+    ],
+    [
+     15.30089,
+     37.08257
+    ],
+    [
+     15.30081,
+     37.08228
+    ],
+    [
+     15.30086,
+     37.08187
+    ],
+    [
+     15.30082,
+     37.08161
+    ],
+    [
+     15.30071,
+     37.08165
+    ],
+    [
+     15.30069,
+     37.08159
+    ],
+    [
+     15.30071,
+     37.08147
+    ],
+    [
+     15.30085,
+     37.08133
+    ],
+    [
+     15.3009,
+     37.08118
+    ],
+    [
+     15.30088,
+     37.08091
+    ],
+    [
+     15.30083,
+     37.08074
+    ],
+    [
+     15.30088,
+     37.08053
+    ],
+    [
+     15.30098,
+     37.08032
+    ],
+    [
+     15.30105,
+     37.08002
+    ],
+    [
+     15.3009,
+     37.07998
+    ],
+    [
+     15.30078,
+     37.08004
+    ],
+    [
+     15.30064,
+     37.08
+    ],
+    [
+     15.30056,
+     37.08007
+    ],
+    [
+     15.3005,
+     37.08018
+    ],
+    [
+     15.30043,
+     37.08016
+    ],
+    [
+     15.30042,
+     37.08004
+    ],
+    [
+     15.30034,
+     37.08003
+    ],
+    [
+     15.3003,
+     37.08023
+    ],
+    [
+     15.30024,
+     37.08022
+    ],
+    [
+     15.30026,
+     37.08009
+    ],
+    [
+     15.30015,
+     37.08009
+    ],
+    [
+     15.30016,
+     37.08006
+    ],
+    [
+     15.30024,
+     37.08002
+    ],
+    [
+     15.30027,
+     37.07992
+    ],
+    [
+     15.30029,
+     37.07975
+    ],
+    [
+     15.30034,
+     37.07958
+    ],
+    [
+     15.30031,
+     37.07954
+    ],
+    [
+     15.30007,
+     37.07962
+    ],
+    [
+     15.29994,
+     37.07963
+    ],
+    [
+     15.29986,
+     37.07976
+    ],
+    [
+     15.29985,
+     37.07983
+    ],
+    [
+     15.29979,
+     37.07989
+    ],
+    [
+     15.29968,
+     37.07988
+    ],
+    [
+     15.29976,
+     37.07975
+    ],
+    [
+     15.29978,
+     37.07964
+    ],
+    [
+     15.29978,
+     37.07953
+    ],
+    [
+     15.29968,
+     37.07941
+    ],
+    [
+     15.29957,
+     37.07936
+    ],
+    [
+     15.29953,
+     37.07932
+    ],
+    [
+     15.29939,
+     37.07927
+    ],
+    [
+     15.29937,
+     37.0792
+    ],
+    [
+     15.29942,
+     37.0792
+    ],
+    [
+     15.29943,
+     37.07912
+    ],
+    [
+     15.29909,
+     37.0791
+    ],
+    [
+     15.29874,
+     37.0791
+    ],
+    [
+     15.29867,
+     37.07916
+    ],
+    [
+     15.29863,
+     37.07917
+    ],
+    [
+     15.29863,
+     37.07903
+    ]
+   ]
+  },
+  "outerSea": {
+   "kind": "invention",
+   "lengthKm": 2.37,
+   "points": [
+    [
+     15.29816,
+     37.07892
+    ],
+    [
+     15.29807,
+     37.07897
+    ],
+    [
+     15.29798,
+     37.07895
+    ],
+    [
+     15.29792,
+     37.0789
+    ],
+    [
+     15.29793,
+     37.07884
+    ],
+    [
+     15.29786,
+     37.07874
+    ],
+    [
+     15.29769,
+     37.0787
+    ],
+    [
+     15.2974,
+     37.07861
+    ],
+    [
+     15.29714,
+     37.07848
+    ],
+    [
+     15.29702,
+     37.07853
+    ],
+    [
+     15.2969,
+     37.07854
+    ],
+    [
+     15.29686,
+     37.07859
+    ],
+    [
+     15.29679,
+     37.07861
+    ],
+    [
+     15.29669,
+     37.07862
+    ],
+    [
+     15.29659,
+     37.07861
+    ],
+    [
+     15.29645,
+     37.07849
+    ],
+    [
+     15.2964,
+     37.07846
+    ],
+    [
+     15.29642,
+     37.07838
+    ],
+    [
+     15.29647,
+     37.07834
+    ],
+    [
+     15.29655,
+     37.07835
+    ],
+    [
+     15.29658,
+     37.07834
+    ],
+    [
+     15.2966,
+     37.07832
+    ],
+    [
+     15.29666,
+     37.07832
+    ],
+    [
+     15.29667,
+     37.07829
+    ],
+    [
+     15.2967,
+     37.07826
+    ],
+    [
+     15.2967,
+     37.07823
+    ],
+    [
+     15.29668,
+     37.07821
+    ],
+    [
+     15.29665,
+     37.07819
+    ],
+    [
+     15.29661,
+     37.07814
+    ],
+    [
+     15.29665,
+     37.07808
+    ],
+    [
+     15.29676,
+     37.07799
+    ],
+    [
+     15.2969,
+     37.0779
+    ],
+    [
+     15.29687,
+     37.0778
+    ],
+    [
+     15.29704,
+     37.0778
+    ],
+    [
+     15.2972,
+     37.07784
+    ],
+    [
+     15.29721,
+     37.07777
+    ],
+    [
+     15.29712,
+     37.07771
+    ],
+    [
+     15.29696,
+     37.07773
+    ],
+    [
+     15.29688,
+     37.0777
+    ],
+    [
+     15.2968,
+     37.07769
+    ],
+    [
+     15.29673,
+     37.07771
+    ],
+    [
+     15.29662,
+     37.07773
+    ],
+    [
+     15.29657,
+     37.07774
+    ],
+    [
+     15.29651,
+     37.0778
+    ],
+    [
+     15.29636,
+     37.07778
+    ],
+    [
+     15.29629,
+     37.07773
+    ],
+    [
+     15.29618,
+     37.07775
+    ],
+    [
+     15.29606,
+     37.07774
+    ],
+    [
+     15.29596,
+     37.07771
+    ],
+    [
+     15.29585,
+     37.0777
+    ],
+    [
+     15.2958,
+     37.07765
+    ],
+    [
+     15.29574,
+     37.0776
+    ],
+    [
+     15.29558,
+     37.07737
+    ],
+    [
+     15.29556,
+     37.07732
+    ],
+    [
+     15.29557,
+     37.07725
+    ],
+    [
+     15.29561,
+     37.0772
+    ],
+    [
+     15.29572,
+     37.07711
+    ],
+    [
+     15.29575,
+     37.07704
+    ],
+    [
+     15.29578,
+     37.07704
+    ],
+    [
+     15.29579,
+     37.07698
+    ],
+    [
+     15.29582,
+     37.07697
+    ],
+    [
+     15.29591,
+     37.07701
+    ],
+    [
+     15.29598,
+     37.07705
+    ],
+    [
+     15.29604,
+     37.07705
+    ],
+    [
+     15.29611,
+     37.07704
+    ],
+    [
+     15.29615,
+     37.07701
+    ],
+    [
+     15.29611,
+     37.07692
+    ],
+    [
+     15.29609,
+     37.07689
+    ],
+    [
+     15.29609,
+     37.07685
+    ],
+    [
+     15.29613,
+     37.07679
+    ],
+    [
+     15.29606,
+     37.07676
+    ],
+    [
+     15.2958,
+     37.07663
+    ],
+    [
+     15.29564,
+     37.0766
+    ],
+    [
+     15.2956,
+     37.07657
+    ],
+    [
+     15.29558,
+     37.07652
+    ],
+    [
+     15.29553,
+     37.0765
+    ],
+    [
+     15.29551,
+     37.07653
+    ],
+    [
+     15.29552,
+     37.0766
+    ],
+    [
+     15.29543,
+     37.0766
+    ],
+    [
+     15.29539,
+     37.07654
+    ],
+    [
+     15.29551,
+     37.07645
+    ],
+    [
+     15.29557,
+     37.07645
+    ],
+    [
+     15.29556,
+     37.07639
+    ],
+    [
+     15.2955,
+     37.07637
+    ],
+    [
+     15.29544,
+     37.07641
+    ],
+    [
+     15.29538,
+     37.07637
+    ],
+    [
+     15.29538,
+     37.07628
+    ],
+    [
+     15.29541,
+     37.07625
+    ],
+    [
+     15.29544,
+     37.07625
+    ],
+    [
+     15.29552,
+     37.07627
+    ],
+    [
+     15.2956,
+     37.07633
+    ],
+    [
+     15.29568,
+     37.07637
+    ],
+    [
+     15.29576,
+     37.07639
+    ],
+    [
+     15.29588,
+     37.07642
+    ],
+    [
+     15.29597,
+     37.07638
+    ],
+    [
+     15.29603,
+     37.07635
+    ],
+    [
+     15.29607,
+     37.07633
+    ],
+    [
+     15.29607,
+     37.0763
+    ],
+    [
+     15.29601,
+     37.07628
+    ],
+    [
+     15.29593,
+     37.07628
+    ],
+    [
+     15.29586,
+     37.07627
+    ],
+    [
+     15.29579,
+     37.07625
+    ],
+    [
+     15.29571,
+     37.07621
+    ],
+    [
+     15.29562,
+     37.07618
+    ],
+    [
+     15.2955,
+     37.07615
+    ],
+    [
+     15.29529,
+     37.07606
+    ],
+    [
+     15.29524,
+     37.07603
+    ],
+    [
+     15.29523,
+     37.07597
+    ],
+    [
+     15.29527,
+     37.07595
+    ],
+    [
+     15.29533,
+     37.07595
+    ],
+    [
+     15.29547,
+     37.07597
+    ],
+    [
+     15.29563,
+     37.07594
+    ],
+    [
+     15.29569,
+     37.0759
+    ],
+    [
+     15.29572,
+     37.07586
+    ],
+    [
+     15.29568,
+     37.0758
+    ],
+    [
+     15.29561,
+     37.07574
+    ],
+    [
+     15.29558,
+     37.07566
+    ],
+    [
+     15.29549,
+     37.07556
+    ],
+    [
+     15.29532,
+     37.07546
+    ],
+    [
+     15.29527,
+     37.07544
+    ],
+    [
+     15.29522,
+     37.07544
+    ],
+    [
+     15.29509,
+     37.07543
+    ],
+    [
+     15.29496,
+     37.07546
+    ],
+    [
+     15.29486,
+     37.07543
+    ],
+    [
+     15.2948,
+     37.07537
+    ],
+    [
+     15.29484,
+     37.07532
+    ],
+    [
+     15.29488,
+     37.07532
+    ],
+    [
+     15.29493,
+     37.0753
+    ],
+    [
+     15.29494,
+     37.07528
+    ],
+    [
+     15.29492,
+     37.07526
+    ],
+    [
+     15.29489,
+     37.07525
+    ],
+    [
+     15.29496,
+     37.07516
+    ],
+    [
+     15.29494,
+     37.07512
+    ],
+    [
+     15.29495,
+     37.07504
+    ],
+    [
+     15.29499,
+     37.07503
+    ],
+    [
+     15.29507,
+     37.07504
+    ],
+    [
+     15.29511,
+     37.07505
+    ],
+    [
+     15.29517,
+     37.07507
+    ],
+    [
+     15.29521,
+     37.07511
+    ],
+    [
+     15.29525,
+     37.07513
+    ],
+    [
+     15.29531,
+     37.07511
+    ],
+    [
+     15.29539,
+     37.0751
+    ],
+    [
+     15.29545,
+     37.07511
+    ],
+    [
+     15.29556,
+     37.07508
+    ],
+    [
+     15.29556,
+     37.07504
+    ],
+    [
+     15.29551,
+     37.075
+    ],
+    [
+     15.29544,
+     37.07497
+    ],
+    [
+     15.29534,
+     37.07497
+    ],
+    [
+     15.29524,
+     37.07497
+    ],
+    [
+     15.29516,
+     37.07496
+    ],
+    [
+     15.2951,
+     37.07493
+    ],
+    [
+     15.29502,
+     37.07489
+    ],
+    [
+     15.29499,
+     37.07487
+    ],
+    [
+     15.29502,
+     37.07486
+    ],
+    [
+     15.29506,
+     37.07483
+    ],
+    [
+     15.29503,
+     37.07479
+    ],
+    [
+     15.29498,
+     37.07474
+    ],
+    [
+     15.29497,
+     37.07473
+    ],
+    [
+     15.29493,
+     37.07473
+    ],
+    [
+     15.29492,
+     37.07471
+    ],
+    [
+     15.29503,
+     37.07469
+    ],
+    [
+     15.29504,
+     37.07472
+    ],
+    [
+     15.29508,
+     37.0747
+    ],
+    [
+     15.29508,
+     37.07462
+    ],
+    [
+     15.29506,
+     37.07456
+    ],
+    [
+     15.29514,
+     37.07456
+    ],
+    [
+     15.29538,
+     37.07464
+    ],
+    [
+     15.29543,
+     37.07465
+    ],
+    [
+     15.29552,
+     37.07465
+    ],
+    [
+     15.29556,
+     37.07464
+    ],
+    [
+     15.29558,
+     37.07458
+    ],
+    [
+     15.29562,
+     37.07456
+    ],
+    [
+     15.29564,
+     37.07453
+    ],
+    [
+     15.29562,
+     37.07447
+    ],
+    [
+     15.29558,
+     37.07446
+    ],
+    [
+     15.29552,
+     37.07448
+    ],
+    [
+     15.29545,
+     37.07449
+    ],
+    [
+     15.2954,
+     37.07447
+    ],
+    [
+     15.29535,
+     37.07443
+    ],
+    [
+     15.29531,
+     37.07433
+    ],
+    [
+     15.29525,
+     37.0743
+    ],
+    [
+     15.29524,
+     37.07422
+    ],
+    [
+     15.29528,
+     37.07412
+    ],
+    [
+     15.29531,
+     37.07409
+    ],
+    [
+     15.29544,
+     37.07417
+    ],
+    [
+     15.29552,
+     37.07416
+    ],
+    [
+     15.2956,
+     37.07416
+    ],
+    [
+     15.29565,
+     37.07414
+    ],
+    [
+     15.2957,
+     37.07413
+    ],
+    [
+     15.29574,
+     37.0741
+    ],
+    [
+     15.29568,
+     37.07405
+    ],
+    [
+     15.29563,
+     37.07402
+    ],
+    [
+     15.29564,
+     37.07394
+    ],
+    [
+     15.29559,
+     37.07387
+    ],
+    [
+     15.29556,
+     37.07379
+    ],
+    [
+     15.29558,
+     37.07374
+    ],
+    [
+     15.29561,
+     37.07371
+    ],
+    [
+     15.29557,
+     37.07368
+    ],
+    [
+     15.29556,
+     37.07357
+    ],
+    [
+     15.29558,
+     37.07351
+    ],
+    [
+     15.29554,
+     37.07344
+    ],
+    [
+     15.29551,
+     37.07341
+    ],
+    [
+     15.29553,
+     37.07332
+    ],
+    [
+     15.2956,
+     37.07331
+    ],
+    [
+     15.29564,
+     37.07327
+    ],
+    [
+     15.29568,
+     37.07324
+    ],
+    [
+     15.2957,
+     37.07326
+    ],
+    [
+     15.29574,
+     37.07327
+    ],
+    [
+     15.2958,
+     37.07329
+    ],
+    [
+     15.29586,
+     37.07332
+    ],
+    [
+     15.2959,
+     37.07332
+    ],
+    [
+     15.29595,
+     37.07332
+    ],
+    [
+     15.29604,
+     37.07332
+    ],
+    [
+     15.296,
+     37.07326
+    ],
+    [
+     15.29601,
+     37.07321
+    ],
+    [
+     15.29595,
+     37.07319
+    ],
+    [
+     15.29591,
+     37.07318
+    ],
+    [
+     15.29585,
+     37.07317
+    ],
+    [
+     15.29578,
+     37.0732
+    ],
+    [
+     15.29574,
+     37.07321
+    ],
+    [
+     15.29569,
+     37.0732
+    ],
+    [
+     15.29566,
+     37.07319
+    ],
+    [
+     15.2956,
+     37.07318
+    ],
+    [
+     15.29555,
+     37.07311
+    ],
+    [
+     15.2955,
+     37.07308
+    ],
+    [
+     15.29536,
+     37.07304
+    ],
+    [
+     15.29529,
+     37.07302
+    ],
+    [
+     15.29526,
+     37.07305
+    ],
+    [
+     15.29526,
+     37.07314
+    ],
+    [
+     15.29526,
+     37.07318
+    ],
+    [
+     15.29521,
+     37.0732
+    ],
+    [
+     15.29517,
+     37.07319
+    ],
+    [
+     15.29512,
+     37.07314
+    ],
+    [
+     15.2951,
+     37.07313
+    ],
+    [
+     15.29506,
+     37.0731
+    ],
+    [
+     15.29505,
+     37.07307
+    ],
+    [
+     15.29502,
+     37.073
+    ],
+    [
+     15.29505,
+     37.07275
+    ],
+    [
+     15.29506,
+     37.07269
+    ],
+    [
+     15.29512,
+     37.07267
+    ],
+    [
+     15.29516,
+     37.07265
+    ],
+    [
+     15.29516,
+     37.0726
+    ],
+    [
+     15.29511,
+     37.07262
+    ],
+    [
+     15.29507,
+     37.07259
+    ],
+    [
+     15.29507,
+     37.07256
+    ],
+    [
+     15.29508,
+     37.07252
+    ],
+    [
+     15.29512,
+     37.07249
+    ],
+    [
+     15.29513,
+     37.07244
+    ],
+    [
+     15.29515,
+     37.07239
+    ],
+    [
+     15.29518,
+     37.07235
+    ],
+    [
+     15.29517,
+     37.0723
+    ],
+    [
+     15.29513,
+     37.0723
+    ],
+    [
+     15.29508,
+     37.07233
+    ],
+    [
+     15.29505,
+     37.07238
+    ],
+    [
+     15.29504,
+     37.07244
+    ],
+    [
+     15.29504,
+     37.07249
+    ],
+    [
+     15.29498,
+     37.07251
+    ],
+    [
+     15.29493,
+     37.07251
+    ],
+    [
+     15.29489,
+     37.07249
+    ],
+    [
+     15.29488,
+     37.07245
+    ],
+    [
+     15.29491,
+     37.07241
+    ],
+    [
+     15.29484,
+     37.07235
+    ],
+    [
+     15.29481,
+     37.07232
+    ],
+    [
+     15.29475,
+     37.0723
+    ],
+    [
+     15.29474,
+     37.07226
+    ],
+    [
+     15.29476,
+     37.07221
+    ],
+    [
+     15.2948,
+     37.07221
+    ],
+    [
+     15.29488,
+     37.07225
+    ],
+    [
+     15.29492,
+     37.07226
+    ],
+    [
+     15.29496,
+     37.07226
+    ],
+    [
+     15.29497,
+     37.07222
+    ],
+    [
+     15.29494,
+     37.07217
+    ],
+    [
+     15.29492,
+     37.07214
+    ],
+    [
+     15.29489,
+     37.07213
+    ],
+    [
+     15.29485,
+     37.0721
+    ],
+    [
+     15.29486,
+     37.07207
+    ],
+    [
+     15.29489,
+     37.07202
+    ],
+    [
+     15.29495,
+     37.07199
+    ],
+    [
+     15.29497,
+     37.07194
+    ],
+    [
+     15.29503,
+     37.07194
+    ],
+    [
+     15.29508,
+     37.07193
+    ],
+    [
+     15.29512,
+     37.0719
+    ],
+    [
+     15.29511,
+     37.07184
+    ],
+    [
+     15.2951,
+     37.07178
+    ],
+    [
+     15.29511,
+     37.07173
+    ],
+    [
+     15.29504,
+     37.07176
+    ],
+    [
+     15.29498,
+     37.07178
+    ],
+    [
+     15.29492,
+     37.07182
+    ],
+    [
+     15.29485,
+     37.07184
+    ],
+    [
+     15.29481,
+     37.07188
+    ],
+    [
+     15.29481,
+     37.07192
+    ],
+    [
+     15.29482,
+     37.07195
+    ],
+    [
+     15.29482,
+     37.07199
+    ],
+    [
+     15.29478,
+     37.07205
+    ],
+    [
+     15.29474,
+     37.07206
+    ],
+    [
+     15.29471,
+     37.07205
+    ],
+    [
+     15.29464,
+     37.07204
+    ],
+    [
+     15.29456,
+     37.07207
+    ],
+    [
+     15.29447,
+     37.07209
+    ],
+    [
+     15.29446,
+     37.0721
+    ],
+    [
+     15.29437,
+     37.07208
+    ],
+    [
+     15.29437,
+     37.07206
+    ],
+    [
+     15.29433,
+     37.07205
+    ],
+    [
+     15.29429,
+     37.07205
+    ],
+    [
+     15.29428,
+     37.07204
+    ],
+    [
+     15.29425,
+     37.07205
+    ],
+    [
+     15.29422,
+     37.07206
+    ],
+    [
+     15.29414,
+     37.07196
+    ],
+    [
+     15.29404,
+     37.07187
+    ],
+    [
+     15.29394,
+     37.07183
+    ],
+    [
+     15.29387,
+     37.0718
+    ],
+    [
+     15.29386,
+     37.07173
+    ],
+    [
+     15.29365,
+     37.0716
+    ],
+    [
+     15.2936,
+     37.07161
+    ],
+    [
+     15.29359,
+     37.07161
+    ],
+    [
+     15.29354,
+     37.07162
+    ],
+    [
+     15.29351,
+     37.07161
+    ],
+    [
+     15.29347,
+     37.07155
+    ],
+    [
+     15.29348,
+     37.07137
+    ],
+    [
+     15.29348,
+     37.07133
+    ],
+    [
+     15.29348,
+     37.07122
+    ],
+    [
+     15.29335,
+     37.07105
+    ],
+    [
+     15.29338,
+     37.07099
+    ],
+    [
+     15.2934,
+     37.07098
+    ],
+    [
+     15.29347,
+     37.07096
+    ],
+    [
+     15.29345,
+     37.07088
+    ],
+    [
+     15.29341,
+     37.07086
+    ],
+    [
+     15.29338,
+     37.07084
+    ],
+    [
+     15.29333,
+     37.07086
+    ],
+    [
+     15.29327,
+     37.07084
+    ]
+   ]
+  }
+ }
+}
