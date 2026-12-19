@@ -2,6 +2,10 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Syracusan tables, freed slaves and philosophers, a proposal (thread 63, 2026-12-19)
+**Built:** nothing (docs only). Council doc `docs/council/2026-12-19-tables-freedmen-philosophers.md`, history card `docs/research/tables-freedmen-philosophers.md`, five new saved texts.
+- **Questions for Jacob:** which switch first (council: `yourTable`, then `freedmen`, then `wiseGuests`)? Plato in 405-395 as a labelled what-if, or only in the Long Game? The table on the Yourself card or a court screen? The households of the banished in or out?
+
 ## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
 **Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".
 - **Merged** (squash, each after merging the latest main into it): story proposal (#132, docs), cost of tyranny (#136), city politics (#133), conquest (#134), the new look (#135). Conflicts were in the logs (both sides kept), in `data/presets.json` and `data/switches.json` (every preset and switch kept), and in the hook lines of `actions.ts`, `state.ts`, `season.ts`, `types.ts`, `index.ts` and `ui/views/city.ts` (both kept; the city column shows Yourself first, then your circle).

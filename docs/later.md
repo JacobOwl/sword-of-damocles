@@ -134,3 +134,7 @@ New ideas land here, not in the build. Tag each with the phase it might belong t
 
 - [For sure later, Jacob 2026-12-18] "The follower": a guided prologue and tutorial from 408, as Hermocrates' man, through the night at the gate, the climb and the revolt, joining the 405 game. Jacob: "a great guided prologue tutorial but I don't want that right now. Save that as a for sure later thing." Design: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`, Proposal A.
 - [Sources] Diodorus 15.6 to 15.7 (Philoxenus and the quarries in Diodorus' version; Leptines and Philistus exiled, Leptines recalled) is not saved in the PPW repo. Ask Jacob to paste it (`docs/research/later-beats-397-354.md`).
+
+- [Thread 63, proposal] Syracusan tables, freed slaves and philosophers: five switches proposed in `docs/council/2026-12-19-tables-freedmen-philosophers.md`, none built; Jacob to pick.
+- [Later decade, thread 63] The ninety-day drinking bout of Dionysius II (Plutarch, *Dion* 7) and the gold tents laughed at in Olympia, 388 (Diodorus 14.109): events for the Long Game, or a very rare what-if.
+- [Source to save, thread 63] Appian, *Civil Wars* 1.100 (Sulla frees ten thousand slaves of the proscribed and names them Cornelii), English: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/1*.html (blocked from the cloud). Plutarch's sayings of the elder Dionysius (*Moralia* 175-176) and Athenaeus on Sicilian cooks are not saved either.
