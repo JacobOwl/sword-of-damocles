@@ -651,3 +651,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Open:** Jacob's three questions at the end of the proposal.
 - **Decided (Jacob, same day):** "The follower" is parked as a definite later item, a guided prologue and tutorial: "I don't want that right now. Save that as a for sure later thing" (`docs/later.md`).
 - **Done:** later story beats, `docs/research/later-beats-397-354.md`: six arcs (Leptines; the snow night at Tauromenium, 14.88; Olympia, the oracle and the death, 14.109 and 15.74; the two families and the succession; the heir and Plato; Dion and Callippus), each with a hook. What is already in the game is listed so it is not redone.
+
+## 2026-12-19 (thread 57, Duet round 3)
+- **Planned:** 14 Duet jobs for Jacob's spare Duet credit, with a paste order, in `docs/duet-prompts.md` (copy in the project's `duet/` folder). New: 15 bug hunt over every switch, 16 story metrics on Test 5 switch by switch, 17 a library of game mechanics for councils, 18 fill the source gaps, 19 Syracuse the city, 20 coins with usable photos. Updated to Test 5: 6, 8 to 14.
+- **Retired:** job 7 (court and dynasty), now covered by the city politics (PR #133) and cost of tyranny (PR #136) councils.
+- **Rule for Duet jobs from now on:** new files only, and no edits to `docs/handoff.md`, `decisions.md`, `later.md` or `scope.md`, because the live threads edit them; each job's report carries its own notes, and the merging thread copies what matters. Handoff not rewritten by this thread for the same reason (docs only, no game change).
