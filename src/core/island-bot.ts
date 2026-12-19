@@ -3,6 +3,7 @@
 import { PLAYER, holds } from "./state.ts";
 import { NODES, battleMods, carthageArmy, city, friendly, path, reachable, yourArmy, cityWalls } from "./island.ts";
 import type { Args, GameState } from "./types.ts";
+import { on } from "./switches.ts";
 import { townHold } from "./secrets.ts";
 import { commanderOptions, commissionOn, keeperOptions } from "./commission.ts";
 import { LANDINGS, autoContractor, contractors, convoysOn } from "./convoys.ts";
@@ -72,6 +73,8 @@ export function islandChoices(s: GameState, style: IslandStyle = {}): IslandChoi
   if (libyaOn(s) && armyInLibya(s)) return [...out, ...libyaChoices(s)];
   if (libyaOn(s) && !crossCheck(s) && ya.men >= 4 && (!ca || edge(s, ya, ca) < 1)) out.push({ a: "crossLibya", min: 0.5 }); // as Agathocles left the stronger army before Syracuse
   const near = (id: string) => reachable(s, ya.at).includes(id);
+  // Switch "nightAssault": in a winter storm, or against a strong wall, a bot tries the night first (with a little less hope).
+  if (ya.siege && on(s, "nightAssault") && (s.season % 4 === 1 || cityWalls(s, ya.siege) >= 3)) out.push({ a: "nightAssault", args: { target: ya.commander }, min: 0.34 });
   if (ya.siege) out.push({ a: "assault", min: 0.5 });
   if (ya.food <= 0 && !friendly("syracuse", city(s, ya.at).side)) out.push({ a: "forage" });
   if (ca) {
