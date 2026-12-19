@@ -2,6 +2,16 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## The prophecy, built (thread 55, 2026-12-19)
+**Built, switch `prophecy`, off by default; a "new" tickbox beside each preset.** Spec 3 of `docs/council/2026-12-19-three-story-specs.md` (the other two specs, the night assault and the brother, are designed and not built; Jacob's order: prophecy, night assault, brother).
+- **Built:** a saying on the Yourself card (from the seed, no die), reminders in three scenes, a friend you can tell, and "The oracle" on the ending page. 7 tests.
+- **Changed:** nothing in games without the switch; with it, the same dice and the same end (tested on three seeds).
+- **Broke:** nothing found. 260 tests pass, typecheck clean, 100 seeds default and on Test 6 plus the oracle with no crash or broken state. Screens checked at 1280 and 390 wide; the ending's oracle part is unit-tested, not looked at in a browser.
+- **Then, with teeth (Jacob: option 1):** traits decide whether the ruler believes it; believed, defying adds strain and heeding eases it; people react by their traits. A game with the oracle no longer plays move for move like one without (opinions move). 263 tests pass; 100 seeds default and Test 6 plus the oracle: 0 crashes, 0 broken states.
+- **Then, as a belief (Jacob: tie traits, beliefs and events together):** with `beliefs` on too, the oracle sits in a belief slot (forced on a fearful ruler, offered to others; letting it go = scorning it). Settled, it closes the deeds it warns of and turns the first fatal blow aside while no reading has come true. 285 tests pass; 100 seeds default and Test 6 + prophecy + beliefs: 0 crashes, 0 broken states. In 120 Test 6 games the blow was turned aside in 30.
+- **Next:** night assault, then the brother (designed, not built), only when Jacob asks.
+- **Questions for Jacob:** add the oracle (and beliefs) to Test 6 by default? Is turning one fatal blow aside too strong (30 of 120 games)? Should the friend you tell be able to leak it?
+
 ## Syracusan tables, beliefs, wise guests and freedmen (thread 63, 2026-12-19)
 **Built.** Jacob: "Go" (after deciding the order, Plato only near 388, beliefs as a core pillar, the households of the banished rare). Council doc `docs/council/2026-12-19-tables-freedmen-philosophers.md` (section "Built"), card `docs/research/tables-freedmen-philosophers.md`.
 - **Five switches, all off by default:** `yourTable` (plain, open-handed, Syracusan or hidden table; lavish eases strain, then fades and softens your hard rule; flatterers make rosy reports come sooner), `beliefs` (seven sayings, three slots, settle with a cost, then change a rule for good), `wiseGuests` (Philoxenus, a Cyrenaic, a Pythagorean; Plato only autumn 390 to summer 386), `freedmen` (needs `newcomers`; grateful, uneasy or betrayed; the rare households of the banished, labelled as Theodorus' charge), `yourNature` (CK3-style event choices that only a ruler with a given trait, scar, virtue or settled belief sees, shown first with the name in brackets).

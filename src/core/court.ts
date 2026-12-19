@@ -166,14 +166,15 @@ export function settleFor(s: GameState, d: any): number {
   const hard = (d.hardFor ?? []).some((x: string) => mine.includes(x)) ? 1 : 0;
   return Math.max(1, d.settle - easy + hard);
 }
-function candidates(s: GameState): string[] {
+function candidates(s: GameState, named = false): string[] {
   const c = court(s);
-  return BL.sayings.map((x: any) => x.id).filter((id: string) => !c.sayings.some((h) => h.id === id) && !c.offered.some((o) => o.id === id) && !c.offeredEver.includes(id));
+  // "private": registered by another module and offered only by name (thread 55's oracle), never at random by a guest
+  return BL.sayings.filter((x: any) => named || !x.private).map((x: any) => x.id).filter((id: string) => !c.sayings.some((h) => h.id === id) && !c.offered.some((o) => o.id === id) && !c.offeredEver.includes(id));
 }
 export function offerSaying(s: GameState, id: string | undefined, from: string) {
   if (!beliefsOn(s)) return;
   const c = court(s);
-  const pickId = id && candidates(s).includes(id) ? id : id ? undefined : candidates(s).length ? pick(s, candidates(s)) : undefined;
+  const pickId = id && candidates(s, true).includes(id) ? id : id ? undefined : candidates(s).length ? pick(s, candidates(s)) : undefined;
   if (!pickId) return;
   const d = sayingDef(pickId);
   c.offered.push({ id: pickId, until: s.season + BL.offerLasts, from });

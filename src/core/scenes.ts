@@ -4,6 +4,7 @@
 // fought in your player step in stages: the ground (switch "groundChoice"), your plan, one turning point picked from
 // the state of the game, the roll, and a choice after it. Battles you leave unfought take the safe choices when the
 // season ends, so bots and the 100-seed runs play them too. Words and numbers: data/scenes.json, data/ground.json.
+import { oracleRemind, oracleHeed, oracleForbids, PROPHECY } from "./prophecy.ts";
 import scenesJson from "../../data/scenes.json" with { type: "json" };
 import groundJson from "../../data/ground.json" with { type: "json" };
 import { on } from "./switches.ts";
@@ -234,6 +235,7 @@ export function fightScene(s: GameState, pick?: string, refuse = false) {
     return finish(s, sc, a, b, mine, foe, undefined);
   }
   sc.won = tMine > tFoe;
+  if (sc.won && foe.side === "carthage") sc.beats.push(...oracleRemind(s, "beat:carthage")); // switch "prophecy"
   sc.stage = "after";
   sc.ask = sc.won ? "You have won the field. What now?" : "Your line is breaking. What now?";
   sc.options = afterOptions(s, sc, mine, foe);
@@ -241,7 +243,13 @@ export function fightScene(s: GameState, pick?: string, refuse = false) {
 function trapped(s: GameState, foe: Army) { return foe.side === "carthage" && (foe.food <= 0 || !nearestFriendly(s, foe, foe.at)); }
 function afterOptions(s: GameState, sc: Scene, mine: Army, foe: Army): SceneOpt[] {
   const A = SCENES.after;
-  if (sc.won) return A.win.filter((x: any) => (x.id !== "terms" || (s.island!.war && foe.side === "carthage")) && (x.id !== "silver" || trapped(s, foe)));
+  if (sc.won) {
+    const opts = A.win.filter((x: any) => (x.id !== "terms" || (s.island!.war && foe.side === "carthage")) && (x.id !== "silver" || trapped(s, foe)));
+    // Switches "prophecy" + "beliefs": a settled belief in "your betters" leaves only terms (or the silver) against Carthage.
+    const held = foe.side === "carthage" && oracleForbids(s, "beat:carthage") ? opts.filter((x: any) => x.id === "terms" || x.id === "silver") : [];
+    if (held.length) { sc.beats.push(PROPHECY.belief.asBelief.termsOnly); return held; }
+    return opts;
+  }
   if (mine.reserve && on(s, "battlePlate")) return [{ id: "fight", label: "Go on", note: "Your reserve covers the retreat to camp." }];
   return A.lose;
 }
@@ -256,6 +264,7 @@ export function afterScene(s: GameState, pick?: string) {
 }
 function defaultAfter(s: GameState, sc: Scene, mine: Army, foe: Army) {
   if (!sc.won) return "fight";
+  if (sc.options?.length && !sc.options.some((x) => x.id === "pursue" || x.id === "sack")) return sc.options[0].id; // the oracle's word
   return carthageReserve(s, foe) ? "sack" : "pursue";
 }
 // Switch "evenBattles": a careful general of Carthage keeps a reserve, so a hard pursuit can be caught in disorder.
@@ -280,6 +289,7 @@ function finish(s: GameState, sc: Scene, a: Army, b: Army, mine: Army, foe: Army
   const out = battleResult(s, a, b, sc.roll!, o);
   inScene = false;
   // What the choices did besides the losses.
+  if (myWin && foe.side === "carthage" && (pick === "terms" || pick === "silver")) oracleHeed(s, "beat:carthage"); // switch "prophecy"
   if (myWin && pick === "sack") { silver(s, K.spoils, `the spoils of ${armyName(s, foe)}'s camp`); mood(s, "guard", 1, "they shared the spoils of the camp"); }
   if (myWin && pick === "terms" && card(s)) {
     weary(s, "carthage", 1, "you stopped the killing and offered terms");

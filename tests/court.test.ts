@@ -129,7 +129,7 @@ test("freedmen: grateful and defending; sent back, they remember; the households
 test("the new events and sayings name their passages, and the card has them", () => {
   const card = readFileSync("docs/research/tables-freedmen-philosophers.md", "utf8");
   for (const e of COURT.events.filter((x: any) => x.kind === "history")) assert.ok(e.source, `${e.id}: no source`);
-  for (const x of COURT.beliefs.sayings) assert.ok(card.includes(x.quote.slice(0, 30)), `${x.id}: quote not on the card`);
+  for (const x of COURT.beliefs.sayings.filter((y: any) => !y.private)) assert.ok(card.includes(x.quote.slice(0, 30)), `${x.id}: quote not on the card`);
 });
 
 test("100 bot games with the new preset: no crash, no broken state, and the run replays", () => {
@@ -215,4 +215,4 @@ test("a saying that fits the moment comes on its own, now and then", () => {
   }
   assert.ok(offered >= 20, `only ${offered} sayings offered in 20 games`);
 });
-const PLAYER_ID = (s: any) => Object.values(s.people).find((p: any) => p.player)!.id as string;
+const PLAYER_ID = (s: any): string => (Object.values(s.people) as any[]).find((p) => p.player).id;

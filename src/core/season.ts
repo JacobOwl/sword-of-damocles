@@ -1,4 +1,5 @@
 // One season runs fixed steps in this order: world, people, factions, player, power, sword check, chronicle.
+import { prophecy, oracleMark, oracleSpares, isKin } from "./prophecy.ts";
 import { DATA, lawById } from "./data.ts";
 import { d6, pick } from "./rng.ts";
 import {
@@ -263,19 +264,23 @@ function strike(s: GameState, pl: Plot) {
   HOOKS.strikeLine?.(s, pl.leader); // switch "nemesisShown": a Marked man says why
   event(s, pl.leader, `The plot strikes. Rolled ${die}${mods.map((m) => ` +${m.value} ${m.label}`).join("")} = ${total}, against your defense of ${def.total} (${def.parts.map((p) => `${p.value} ${p.label}`).join(", ")}). It must beat your defense.`, "the sword check");
   const scene = (out: string) => HOOKS.strikeScene?.(s, pl, { die, total, def, chance, out }); // switch "crisisScenes"
-  if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { strainStruck(s, pl, "wounded"); houseStruck(s, pl); scene("wounded"); return; }
-  if (total > def.total) {
-    const fate = d6(s);
+  if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { strainStruck(s, pl, "wounded"); oracleStruck(s, pl); houseStruck(s, pl); scene("wounded"); return; }
+  const fate = total > def.total ? d6(s) : 0;
+  // Switches "prophecy" + "beliefs": a settled belief turns the first fatal blow aside; the plot fails, you are wounded.
+  const spared = fate > 3 && oracleSpares(s);
+  if (total > def.total && !spared) {
     s.counters.blows = (s.counters.blows ?? 0) + 1;
     s.over = fate <= 3
       ? { reason: "exiled", text: `The plotters seize the Island. You escape with your life and go into exile. ${capital(leader.name)} led them.`, season: s.season }
       : { reason: "killed", text: `The sword falls. You are killed by men you trusted. ${capital(leader.name)} led them.`, season: s.season };
     s.over.by = leader.id;
+    oracleStruck(s, pl); // switch "prophecy"
     event(s, pl.leader, s.over.text, "the plot beat your defense");
     scene(s.over.reason);
     return;
   }
   s.counters.plotsFailed = (s.counters.plotsFailed ?? 0) + 1;
+  oracleStruck(s, pl); // switch "prophecy": your own blood stood against you
   strainStruck(s, pl, "failed"); // switch "strain": men tried to kill you, and some may have been close to you
   houseStruck(s, pl); // switch "householdPays": if your house was unguarded, your kin pay
   event(s, pl.leader, `The plot fails. Every plotter is named: ${pl.members.map((m) => s.people[m].name).join(", ")}.`, "your defense held");
@@ -422,6 +427,7 @@ export function startGame(seed: number, tuning?: string, opts: GameOpts = {}): G
   const opening = presetById(s.preset)?.opening;
   if (opening) log(s, { actor: "world", text: opening.text, why: opening.why, visible: true, kind: "event" });
   if (on(s, "contestedBoard")) initBoard(s); // no dice: the same seed plays the same until the board acts
+  if (on(s, "prophecy")) prophecy(s); // switch "prophecy": the saying is drawn from the seed, no die
   initPolitics(s); // switches "ties", "patrons", "marriageHouses", "nemesisShown", "circle" (no dice)
   if (exileOn(s) && on(s, "exileStart")) beginFallen(s); // switch "exileStart": the game opens in exile
   beginSeason(s);
@@ -468,4 +474,10 @@ export function runBotGame(seed: number, opts: { bot?: string; tuning?: string; 
     endSeason(s);
   }
   return s;
+}
+
+// Switch "prophecy": a plot with your own blood in it struck at you.
+function oracleStruck(s: GameState, pl: Plot) {
+  const kin = pl.members.filter((m) => isKin(s, m));
+  if (kin.length) oracleMark(s, "struck:kin", kin.map((m) => s.people[m].name).join(" and "));
 }

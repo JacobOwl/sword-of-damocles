@@ -1,0 +1,142 @@
+{
+  "note": "Switch \"prophecy\" (thread 55, docs/council/2026-12-19-three-story-specs.md, Spec 3). At the start you are given one saying, drawn from the seed (no die is thrown, so the rest of the game plays the same). The player sees the saying, never its meaning. When a choice could fulfil one reading, the scene shows a quiet reminder; nothing else changes and no fate is forced. What you did that fits a reading is remembered, and the ending says which reading came true, if any. The first saying is Diodorus'; the other two are invention, built on the game's own events. Every rule here is invention.",
+  "sayings": [
+    {
+      "id": "betters",
+      "kind": "history",
+      "text": "You will die when you have conquered your betters.",
+      "source": "Diodorus 15.74.3",
+      "quote": "he had an oracle the gods had given him that he should die when he had conquered \"his betters,\" but he interpreted the oracle as referring to the Carthaginians",
+      "file": "sources/diodorus/english/book15-73-74.loeb.txt",
+      "card": "docs/research/later-beats-397-354.md",
+      "readings": [
+        {
+          "id": "carthage",
+          "mark": "beat:carthage",
+          "remind": "You have the Carthaginians beaten. You remember what the oracle said: you will die when you have conquered your betters.",
+          "died": "He had conquered his betters at last: the Carthaginians at {where}, as he had always feared.",
+          "fell": "He lost his city after he had beaten the Carthaginians at {where}; some said that was the oracle's meaning, and that it had only been slow."
+        },
+        {
+          "id": "kin",
+          "mark": "punish:kin",
+          "remind": "The guilty include men of your own house. You remember what the oracle said: you will die when you have conquered your betters.",
+          "died": "Some said his betters were never the Carthaginians but the men of his own house: {where}.",
+          "fell": "Some said his betters were the men of his own house ({where}), and that his fall began there."
+        }
+      ]
+    },
+    {
+      "id": "blood",
+      "kind": "invention",
+      "text": "You will fall when your own blood stands against you.",
+      "source": "invention, after the house of Dionysius (Plutarch, Dion 21: Polyxenus, \"his enemy\")",
+      "readings": [
+        {
+          "id": "kinStruck",
+          "mark": "struck:kin",
+          "died": "His own blood had stood against him: {where} was among the men who came for him.",
+          "fell": "His own blood had stood against him: {where} was among the men who came for him, and after that the end came quickly."
+        },
+        {
+          "id": "kinPunished",
+          "mark": "punish:kin",
+          "remind": "The guilty include men of your own house. You remember what the oracle said: you will fall when your own blood stands against you.",
+          "died": "Men said the oracle came true the day he turned on his own house: {where}.",
+          "fell": "Men said the oracle came true the day he turned on his own house: {where}."
+        }
+      ]
+    },
+    {
+      "id": "refused",
+      "kind": "invention",
+      "text": "The city that refused you will be your grave.",
+      "source": "invention, after Rhegium's refusal (Diodorus 14.107.3) and the risings of 405 and 404",
+      "readings": [
+        {
+          "id": "rhegium",
+          "mark": "take:rhegium",
+          "remind": "Rhegium is in your hands. You remember what the oracle said: the city that refused you will be your grave.",
+          "died": "He had taken Rhegium, the city that refused him; men said its curse followed him home.",
+          "fell": "He had taken Rhegium, the city that refused him; men said its curse followed him home."
+        },
+        {
+          "id": "syracuse",
+          "mark": "rose:syracuse",
+          "died": "The city that refused him was his own: Syracuse, which rose against him {where}.",
+          "fell": "The city that refused him was his own: Syracuse, which rose against him {where}."
+        },
+        {
+          "id": "motya",
+          "mark": "take:motya",
+          "remind": "Motya is in your hands. You remember what the oracle said: the city that refused you will be your grave.",
+          "died": "Some said the grave was Motya, which he took and which never forgave him.",
+          "fell": "Some said the grave was Motya, which he took and which never forgave him."
+        }
+      ]
+    }
+  ],
+  "unfulfilled": {
+    "died": "The oracle, men said afterwards, had lied, or been misheard.",
+    "fell": "The oracle had not come true. Men said its day had not yet come.",
+    "survived": "The oracle never came due. He had held back in time, or the god had meant something else."
+  },
+  "survivedMarked": "He did what the oracle warned of, and lived to the end of the decade. The priests said its day had not yet come.",
+  "friend": {
+    "press": "{name}, who knows the oracle, says: \"Press on. The god meant someone else.\"",
+    "hold": "{name}, who knows the oracle, says: \"Let them go. Do not tempt it.\""
+  },
+  "belief": {
+    "note": "How the ruler takes the oracle, and who around him fears or scorns it. Trait lists and numbers are invention. The oracle's power over a man came from what he believed: Diodorus says Dionysius feared his enough to hold back in the hour of victory (15.74.3).",
+    "fears": [
+      "suspicious",
+      "cautious",
+      "grim",
+      "dutiful"
+    ],
+    "scorns": [
+      "bold",
+      "proud",
+      "fiery",
+      "brave"
+    ],
+    "defyStrain": 2,
+    "heedEase": 1,
+    "heldText": "You believe it. Holding back from what it warns of eases you; doing it weighs on you.",
+    "scornedText": "You have put it out of your mind. It costs you nothing, but men who fear the gods watch what you do.",
+    "fearfulRuler": "You are {trait}: you cannot put it out of your mind.",
+    "defy": "You did what the oracle warned of",
+    "heed": "You held back, as the oracle warned",
+    "fearfulMen": "{name} fears the gods' warning and sees you defy it",
+    "boldMenHeed": "{name} thinks you let the enemy go for a priest's riddle",
+    "boldMenDefy": "{name} admires a man who laughs at oracles",
+    "fearfulMenHeed": "{name} is glad you listened to the god",
+    "citizens": "the city hears you defied the oracle",
+    "asBelief": {
+      "note": "Switch \"beliefs\" (thread 63) on as well: the oracle becomes a belief in one of your three slots. A fearful ruler is given no choice; anyone else is offered it and may take it or let it fade. Settling cost and settled rules are invention; the idea that a settled belief closes a road comes from Diodorus 15.74.3 (Dionysius held back in the hour of victory) and Disco Elysium's Thought Cabinet (a thought that settles changes how you play).",
+      "settle": 3,
+      "icon": "icon-tripod",
+      "from": "the oracle",
+      "forcedWhy": "you are {trait}: the god's word will not leave you",
+      "problem": "doing what it warns of weighs on you (strain), and holding back eases you",
+      "names": {
+        "betters": "The god's word: your betters",
+        "blood": "The god's word: your own blood",
+        "refused": "The god's word: the city that refused you"
+      },
+      "solutions": {
+        "betters": "you never do what the oracle warns of: a beaten army of Carthage is always offered terms, never pursued or sacked, and you cannot put a kinsman to death, imprison him or drive him out (kin among plotters go free); but while no reading has come true, the first blow that should kill you only wounds you",
+        "blood": "you never do what the oracle warns of: you cannot put a kinsman to death, imprison him or drive him out, and kin among plotters go free; but while no reading has come true, the first blow that should kill you only wounds you",
+        "refused": "you never do what the oracle warns of: Rhegium and Motya, if they fall to you, are left free as allies and never taken; but while no reading has come true, the first blow that should kill you only wounds you"
+      },
+      "taken": "You take the oracle's word to heart.",
+      "dropped": "You cast off the oracle's word. Men who fear the gods watch you.",
+      "spared": "The blade should have killed you, but the god's word holds: it is not yet your time. You live, wounded, and lose an action next season.",
+      "noKin": "the oracle's word: you will not raise your hand against your own blood",
+      "kinSent": "{names}: your own blood. You let them go free (the oracle's word).",
+      "termsOnly": "The oracle's word holds you: you offer terms.",
+      "townFree": "{town} opens its gates, but you will not take the city of the oracle: it is left free, as your ally.",
+      "scornWithBeliefs": "with beliefs on, let go of the belief under Court instead"
+    }
+  }
+}

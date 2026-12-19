@@ -58,6 +58,7 @@ test("test 6 is listed first and recommended: test 5 with every switch of the th
   for (const id of t5.switches) assert.ok(p.switches.includes(id), id);
   for (const id of ["twoBonds", "strain", "scars", "householdPays", "tyrantsBook", "cityLife", "rosyReports", "reckoning", "ties", "patrons", "marriageHouses", "nemesisShown", "circle", "townFates", "newcomers", "payInLand", "scarredMap", "theodorusMirror", "cityBread", "citySeized"]) assert.ok(p.switches.includes(id), id);
   for (const id of ["plotsBreak", "truerWhispers"]) assert.ok(p.switches.includes(id), `${id} (Jacob, 2026-12-19: "Add both")`);
+  for (const id of ["yourTable", "beliefs", "wiseGuests", "freedmen", "yourNature", "prophecy"]) assert.ok(p.switches.includes(id), `${id} (Jacob, 2026-12-19: "Yes" to folding the court, beliefs and oracle into Test 6)`);
   for (const id of p.switches) assert.ok(switchById(id), id);
   assert.equal(PRESETS.filter((x) => x.recommended).length, 1);
   const html = startScreen(null, 7);
