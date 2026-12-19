@@ -101,3 +101,24 @@ The game's names for its sayings (switch `beliefs`), guests (`wiseGuests`) and e
 - Event **Ears in his feet**: Diogenes Laertius 2.79.
 - Event **The households of the banished**: Theodorus' charge in the assembly, Diodorus 14.66.5: "he gave the wives of the banished in marriage to slaves and to a motley throng" (one side's speech, not the narrator); land to New Citizens, 14.7.4.
 - Event **Peace, and the freed men**: Diodorus 14.96.3: he "proclaimed freedom for the slaves, but later ... sent back the slaves to their masters".
+
+## 7. More beliefs (thread 63, second batch, 2026-12-19)
+
+Jacob asked for more beliefs ("Could we do more"). Fourteen more sayings, each quoted from a saved text in `docs/research/saved-texts/`. Several are speeches a historian or philosopher put in someone's mouth (Herodotus' Persian debate, Thucydides' speeches, Plato's dialogues): they are what the author wrote, not a record of words spoken. Herodotus himself says some Greeks doubted the Persian debate (3.80.1).
+
+- **Justice is the advantage of the stronger** (mightIsRight): "I affirm that the just is nothing else than the advantage of the stronger" (Thrasymachus, in Plato, Republic 1.338c; `docs/research/saved-texts/plato-republic-1-338.shorey.txt`).
+- **The stronger should have more** (strongerHaveMore): "right has been decided to consist in the sway and advantage of the stronger over the weaker" (Callicles, in Plato, Gorgias 483d; `docs/research/saved-texts/plato-gorgias-452-483.lamb.txt`).
+- **Equality, the loveliest name** (equality): "the rule of the multitude has in the first place the loveliest name of all, equality" (Otanes, in Herodotus 3.80.6; `docs/research/saved-texts/herodotus-histories-3-80-82.godley.txt`).
+- **Power to the best few** (bestCounsel): "let us choose a group of the best men and invest these with the power" (Megabyzus, in Herodotus 3.81.3; `docs/research/saved-texts/herodotus-histories-3-80-82.godley.txt`).
+- **The rule of the one best man** (oneBest): "One could describe nothing better than the rule of the one best man" (Darius, in Herodotus 3.82.2; `docs/research/saved-texts/herodotus-histories-3-80-82.godley.txt`).
+- **What you hold is a tyranny** (empireTyranny): "For what you hold is, to speak somewhat plainly, a tyranny; to take it perhaps was wrong, but to let it go is unsafe" (Pericles, in Thucydides 2.63.2; `docs/research/saved-texts/thucydides-history-2-37-40-63.crawley.txt`).
+- **We are all Sicilians** (sicilians): "we are neighbors, live in the same country, are girt by the same sea, and go by the same name of Sicilians" (Hermocrates of Syracuse, in Thucydides 4.64.3; `docs/research/saved-texts/thucydides-history-4-64.crawley.txt`).
+- **Enrich your friends** (enrichFriends): "enrich your friends, for so you will enrich yourself" (Simonides, in Xenophon, Hiero 11.13; `docs/research/saved-texts/xenophon-hiero-11.marchant.txt`).
+- **The power of speech** (persuasion): "I call it the ability to persuade with speeches" (Gorgias of Leontini, in Plato, Gorgias 452e; `docs/research/saved-texts/plato-gorgias-452-483.lamb.txt`).
+- **The philosopher general** (archytas): "he was generalissimo of his city seven times, while the law excluded all others even from a second year of command" (Archytas of Tarentum, in Diogenes Laertius 8.79; `docs/research/saved-texts/diogenes-laertius-lives-8-79-83.hicks.txt`).
+- **Know thyself** (knowThyself): "Know thyself" (Delphic maxim, in Pausanias 10.24.1; `docs/research/saved-texts/pausanias-10-24-1.jones.txt`).
+- **Nothing in excess** (nothingInExcess): "Nothing in excess" (Delphic maxim, in Pausanias 10.24.1; `docs/research/saved-texts/pausanias-10-24-1.jones.txt`).
+- **The goddesses keep the city** (goddesses): "for which acts of impiety against the divinity he quickly suffered a fitting penalty" (Diodorus 14.63.1 (Himilcon and the temple of Demeter and Kore, 396); `docs/research/saved-texts/diodorus-14-63-70-77-demeter.oldfather.txt`).
+- **No way down** (noWayDown): "a tyranny was a lovely place, but there was no way down from it" (Solon, in Plutarch, Solon 14.5; `docs/research/saved-texts/plutarch-solon-14.perrin.txt`).
+
+Not done: Heraclitus and Theognis (no saved text yet; not searched for). The Delphic maxims here are quoted from Pausanias, 2nd century AD; his note points to Plato, Protagoras 343a, which is not saved.

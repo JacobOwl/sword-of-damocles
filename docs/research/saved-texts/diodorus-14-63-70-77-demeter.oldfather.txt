@@ -1,0 +1,11 @@
+# Diodorus, Library 14.63.1, 14.70.4, 14.77.4-5 (the temple of Demeter and Kore at Syracuse, 396 BC)
+# Copied from: JacobOwl/phoenician-punic-world sources/diodorus/english/book14.loeb.txt (read-only background project)
+# Edition: Loeb Classical Library, Diodorus vol. 6
+# Translator: C. H. Oldfather
+# Year: 1954
+# Note: Diodorus blames the plague partly on the goddesses and partly on crowding, season and heat (14.70.4).
+
+14.63.1	Himilcon seized the suburb of Achradinê; and he also plundered the temples of both Demeter and Corê, for which acts of impiety against the divinity he quickly suffered a fitting penalty. For his fortune quickly worsened from day to day, and whenever Dionysius made bold to skirmish with him, the Syracusans had the better of it.
+14.70.4	After the Carthaginians had seized the suburb and pillaged the temple of Demeter and Corê, a plague struck the army. Over and above the disaster sent by influence of the city, there were contributing causes: that myriads of people were gathered together, that it was the time of year which is most productive of plagues, and that the particular summer had brought unusually hot water.
+14.77.4	The Carthaginians, against whom the gods were clearly fighting, at first gathered in small groups and in great confusion and besought the deity to put an end to its wrath; thereupon the entire city was seized by superstitious fear and dread, as every man anticipated in imagination the enslavement of the city. Consequently they voted by every means to propitiate the gods who had been sinned against.
+14.77.5	Since they had included neither Corê nor Demeter in their rites, they appointed their most renowned citizens to be priests of these goddesses, and consecrating statues of them with all solemnity, they conducted their rites, following the ritual used by the Greeks. They also chose out the most prominent Greeks who lived among them and assigned them to the service of the goddesses. After this they constructed ships and made careful provision of supplies for the war.

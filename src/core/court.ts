@@ -14,7 +14,7 @@
 import courtJson from "../../data/court.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { PLAYER, capital, seasonIndex } from "./state.ts";
-import { event, log, mood, silver, opinion, grudge } from "./ops.ts";
+import { event, log, mood, silver, opinion, grudge, grain } from "./ops.ts";
 import { nextRandom } from "./rng.ts";
 import { HOOKS } from "./hooks.ts";
 import { addStrain, easeStrain, changeBond, bondsOn, strainOn, TYRANNY } from "./tyranny.ts";
@@ -81,6 +81,24 @@ function strain(s: GameState, d: number, why: string) {
   else if (d < 0) easeStrain(s, -d, why);
 }
 const pick = <X>(s: GameState, xs: X[]): X => xs[Math.floor(nextRandom(s) * xs.length)];
+const officesHeld = (s: GameState) => Object.values(s.offices).filter((h) => h === PLAYER).length;
+const strainTotal = (s: GameState) => (s.ruler ? Object.values(s.ruler.strain).reduce((a, b) => a + b, 0) : 0);
+const low = (s: GameState, f: string) => ["Rebellious", "Angry"].includes((s.factions as any)[f]?.mood);
+// What a saying's "comes" asks of the moment (data/court.json beliefs.contextNote).
+function comesNow(s: GameState, k: string): boolean {
+  switch (k) {
+    case "harsh": return (s.ruler?.ledger?.length ?? 0) >= 2;
+    case "offices": return officesHeld(s) >= 4;
+    case "citizensLow": return low(s, "citizens");
+    case "richLow": return low(s, "rich");
+    case "plotted": return s.plots.length > 0;
+    case "war": return !!s.island?.war;
+    case "silverRich": return s.silver >= 6;
+    case "strained": return strainTotal(s) >= 3 || lavish(s);
+    case "hungry": return s.grain <= 2 || !!s.island?.war;
+    default: return false;
+  }
+}
 
 // ---------- Your table ----------
 export function tableCheck(s: GameState, id?: string): string | null {
@@ -184,6 +202,13 @@ export function takeSaying(s: GameState, id: string, forcedWhy?: string) {
   if (id === "menOfSense") for (const p of Object.values(s.people)) if (!p.player && p.status === "free" && p.opinion >= 1) opinion(s, p.id, -1, "you trust no man of sense now", false);
   if (id === "purge") goodwill(s, -1, "the city hears you mean to leave no one of worth");
   if (id === "friendSaying") strain(s, 1, "you let a friend come to you unsearched");
+  if (id === "mightIsRight") mood(s, "citizens", -1, "they hear you call justice the advantage of the stronger");
+  if (id === "strongerHaveMore" ) mood(s, "rich", -1, "they hear you mean the stronger to have more, and know who is stronger");
+  if (id === "equality") mood(s, "guard", -1, "the guard hears that you think of the people");
+  if (id === "bestCounsel") mood(s, "citizens", -1, "they hear you would give power to the best few");
+  if (id === "oneBest") { const h = s.offices.assembly; if (h && h !== PLAYER && s.people[h]) opinion(s, h, -1, "you mean to rule alone", false); }
+  if (id === "empireTyranny" || id === "knowThyself") strain(s, 1, id === "knowThyself" ? "you look at yourself, and do not like all you see" : "you say it to yourself: what you hold is a tyranny");
+  if (id === "enrichFriends" || id === "goddesses") silver(s, -1, id === "goddesses" ? "the first rites for Demeter and Kore" : "gifts for your friends");
   tellBelief(s, id, "taken");
 }
 export const dropCheck = (s: GameState): string | null => (!beliefsOn(s) ? "needs the switch \"Beliefs\"" : court(s).sayings.length ? null : "you hold no beliefs");
@@ -205,6 +230,7 @@ function beliefsSeason(s: GameState) {
     const d = sayingDef(h.id);
     if (h.settled) continue;
     if (h.id === "mastery") silver(s, -1, "the philosopher's fee, while you learn to master pleasure");
+    if (h.id === "archytas") silver(s, -1, "books and teachers, while you learn to command as Archytas did");
     if (s.season - h.since + 1 >= settleFor(s, d)) {
       h.settled = true;
       count(s, "sayingsSettled");
@@ -213,6 +239,13 @@ function beliefsSeason(s: GameState) {
       tellBelief(s, h.id, "settled");
     }
   }
+  // A saying that fits the moment (data/court.json beliefs.contextChance).
+  if (!c.offered.length && BL.contextChance && 1 + Math.floor(nextRandom(s) * BL.contextChance) === 1) {
+    const fit = candidates(s).filter((id) => sayingDef(id).comes && comesNow(s, sayingDef(id).comes));
+    if (fit.length) { const id = pick(s, fit); offerSaying(s, id, sayingDef(id).from ?? "someone at your table"); }
+  }
+  if (believes(s, "archytas")) { const won = (s.counters.battlesWon ?? 0) - c.wonSeen; if (won > 0) strain(s, -won, "you won in the field, as Archytas never lost"); }
+  if (believes(s, "knowThyself") && s.slide) s.slide.seenTrue = s.season; // no rosy report fools you
   if (believes(s, "greatestState")) {
     const won = (s.counters.battlesWon ?? 0) - c.wonSeen, lost = (s.counters.battlesLost ?? 0) - c.lostSeen;
     if (won > 0) goodwill(s, won, "you saved Sicily from Carthage again (Isocrates, Nicocles 23)");
@@ -222,6 +255,40 @@ function beliefsSeason(s: GameState) {
   if (s.season % 4 === 3) {
     if (believes(s, "greatestState") && s.island && !s.island.war) goodwill(s, -1, "a year of peace: the city asks what its saviour is for");
     if (believes(s, "menOfSense")) for (const p of Object.values(s.people)) if (!p.player && p.status === "free" && (p.traits.includes("shrewd") || p.traits.includes("ambitious")) && Object.values(s.offices).includes(p.id)) opinion(s, p.id, -1, "you watch him as you watch every able man", false);
+    yearlyBeliefs(s);
+  }
+}
+// Once a year (the same season as the others above): what the newer sayings do.
+function yearlyBeliefs(s: GameState) {
+  const n = officesHeld(s);
+  if (believes(s, "strongerHaveMore")) {
+    if (n) silver(s, n, `the stronger takes more: a silver for each office you hold (Callicles, Gorgias 483d)`);
+    mood(s, "rich", -1, "you take more each year, as the stronger should");
+  }
+  if (believes(s, "equality")) mood(s, "citizens", 1, "you speak of equality, the loveliest name (Herodotus 3.80)");
+  if (believes(s, "bestCounsel")) { mood(s, "rich", 1, "you give power to the best few"); mood(s, "citizens", -1, "you give power to the best few, and they are not the few"); }
+  if (believes(s, "oneBest")) for (const [, h] of Object.entries(s.offices)) if (h && h !== PLAYER && s.people[h]?.status === "free") opinion(s, h, -1, "you share nothing with the men who serve you", false);
+  if (believes(s, "sicilians") && s.island?.war) goodwill(s, 1, "a war of all Sicilians against Carthage (Hermocrates, Thucydides 4.64)");
+  if (believes(s, "enrichFriends")) {
+    const friends = Object.values(s.people).filter((p) => !p.player && p.status === "free" && p.opinion >= 1);
+    if (s.silver >= 1) { silver(s, -1, "gifts to your friends (Simonides, Hiero 11.13)"); for (const p of friends) opinion(s, p.id, 1, "your gifts", false); }
+    else for (const p of friends) opinion(s, p.id, -1, "you promised to enrich your friends, and the treasury is empty", false);
+  }
+  if (believes(s, "persuasion") && s.offices.assembly === PLAYER) goodwill(s, 1, "you hold the assembly with words (Gorgias)");
+  if (believes(s, "archytas")) {
+    if (s.offices.generalship === PLAYER && n < 5) goodwill(s, 1, "the city trusts its general, as Tarentum trusted Archytas");
+    else if (n >= 5) goodwill(s, -1, "a philosopher general who holds everything is no philosopher");
+  }
+  if (believes(s, "knowThyself")) strain(s, -1, "you look clearly at what you have done");
+  if (believes(s, "nothingInExcess")) {
+    if (bondsOn(s) && (s.ruler?.adamant ?? 0) > 6) changeBond(s, "adamant", -1, "nothing in excess: your fear ebbs back");
+    if (bondsOn(s) && (s.ruler?.goodwill ?? 0) > 6) changeBond(s, "goodwill", -1, "nothing in excess: the city's love ebbs back");
+    strain(s, -1, "nothing in excess");
+  }
+  if (believes(s, "goddesses")) { grain(s, 1, "the goddesses keep the city (Demeter and Kore)"); silver(s, -1, "the rites of Demeter and Kore"); }
+  if (believes(s, "noWayDown")) {
+    if (n <= 3) { goodwill(s, 1, "you take less than you could, as Solon did"); strain(s, -1, "you rest easier holding less"); }
+    else if (n >= 5) strain(s, 1, "a tyranny is a lovely place, but there is no way down from it (Solon)");
   }
 }
 // tyranny.ts: what your table and your beliefs change in an act's cost.
@@ -231,7 +298,7 @@ HOOKS.courtAdjust = (s: GameState, action: string, args: Args, a: any) => {
   const out: { goodwill?: number; strain?: number; relief?: number; noStrain?: boolean } = {};
   const harsh = (a.adamant ?? 0) > 0;
   if (tableOn(s) && (action === "feast" || action === "hostDinner")) {
-    if (lavish(s)) out.relief = lavishRelief(s);
+    if (lavish(s)) out.relief = holds(s, "nothingInExcess") ? (believes(s, "nothingInExcess") ? Math.min(1, lavishRelief(s)) : 0) : lavishRelief(s);
     else if (court(s).table === "plain" && action === "hostDinner") out.relief = -1;
   }
   if (believes(s, "prizes") && HARSH_GOODWILL.has(action) && a.goodwill < 0) {
@@ -252,9 +319,24 @@ HOOKS.courtAdjust = (s: GameState, action: string, args: Args, a: any) => {
   if (holds(s, "justBlessed") && harsh) out.strain = (out.strain ?? 0) + 1;
   if (believes(s, "justBlessed") && (action === "pardon" || action === "grainHandout")) { out.relief = (out.relief ?? 0) + 1; out.goodwill = (out.goodwill ?? 0) + 1; }
   const t = args.target && s.people[args.target];
+  if (believes(s, "mightIsRight") && harsh) out.noStrain = true;
+  if (believes(s, "mightIsRight") && (action === "pardon" || action === "grainHandout")) { out.goodwill = (out.goodwill ?? 0) - (a.goodwill ?? 0); out.strain = (out.strain ?? 0) + 1; }
+  if (believes(s, "equality") && harsh) { out.goodwill = (out.goodwill ?? 0) - 1; out.strain = (out.strain ?? 0) + 1; }
   if (believes(s, "purge") && harsh && t && t.rival) { out.noStrain = true; out.goodwill = (out.goodwill ?? 0) - 1; changeBond(s, "adamant", 1, "you leave no one of worth (Plato, Republic 8.567b)"); }
   return out;
 };
+// actions.ts: what your beliefs do after any act (the tyranny list covers only some acts).
+export function courtAfterAct(s: GameState, action: string, args: Args) {
+  if (!courtOn(s) || !beliefsOn(s)) return;
+  const t = args.target && s.people[args.target];
+  const harsh = ["imprison", "execute", "exile", "seize", "disarm", "forceFavor"].includes(action);
+  if (believes(s, "bestCounsel") && action === "grantOffice" && t && t.faction === "rich") { strain(s, -1, "you gave power to one of the best"); mood(s, "rich", 1, `you gave an office to ${t.name}, one of the best`); }
+  if (believes(s, "empireTyranny") && action === "grantOffice") strain(s, 2, "you let something go, and to let it go is unsafe (Thucydides 2.63)");
+  if (believes(s, "empireTyranny") && (action === "offerPeace" || action === "acceptPeace")) strain(s, 1, "peace feels like letting go");
+  if (believes(s, "sicilians") && (action === "assault" || action === "ravage")) strain(s, 2, "you turned on Sicilians, who go by the same name as you");
+  if (believes(s, "enrichFriends") && ["grantOffice", "bribe", "lend"].includes(action)) strain(s, -1, "you enriched a friend");
+  if (believes(s, "persuasion") && harsh) mood(s, "citizens", -1, "you were to rule by words, and used force");
+}
 HOOKS.courtNoSlip = (s: GameState) => believes(s, "mastery");
 HOOKS.courtVirtue = (s: GameState) => {
   if (!believes(s, "friendSaying") || court(s).friendUsed) return undefined;
@@ -361,6 +443,9 @@ export function courtDefense(s: GameState): Mod[] {
   const out: Mod[] = [];
   if (tableOn(s) && court(s).table === "plain") out.push({ label: "a sober ruler, hard to catch off guard", value: T.plainDefense });
   if (believes(s, "menOfSense")) out.push({ label: "you trust no man of sense", value: 2 });
+  if (believes(s, "equality")) out.push({ label: "you keep a smaller watch, for equality's sake", value: -1 });
+  if (believes(s, "oneBest") && s.offices.generalship === PLAYER && s.offices.treasury === PLAYER) out.push({ label: "the one best man holds the sword and the purse", value: 2 });
+  if (believes(s, "empireTyranny") && s.offices.citadel === PLAYER) out.push({ label: "what you hold is a tyranny, and you hold it hard", value: 2 });
   const w = freedWord(s);
   if (w === "grateful" || w === "bound") out.push({ label: "the freed men, who have no one but you", value: F.defense });
   return out;
@@ -371,6 +456,7 @@ export function courtPlotParts(s: GameState, _pl: Plot): Mod[] {
   if (tableOn(s) && tableDef(court(s).table).shown) out.push({ label: "contempt for a ruler who feasts for all to see", value: T.shownContempt });
   if (freedWord(s) === "betrayed") out.push({ label: "the freed men you sent back", value: F.betrayedPlot });
   if (believes(s, "justBlessed") && (s.ruler?.adamant ?? 0) <= 4) out.push({ label: "men find it hard to strike a just ruler", value: -1 });
+  if (believes(s, "goddesses")) out.push({ label: "men fear an oath sworn by Demeter and Kore", value: -1 });
   return out;
 }
 HOOKS.courtDefense = courtDefense;

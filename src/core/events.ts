@@ -477,10 +477,11 @@ export function drawEvents(s: GameState) {
   }
   // Switch "contestedBoard": the board makes its own matters, so the old deck comes rarer (no second draw).
   drawFrom(s, COURT_EVENTS, PACING.draws, s.board ? 0 : PACING.secondChance, PACING.maxOpen);
-  // Switches of threads 55 and 63 ("ownMan"; "yourTable", "beliefs", "wiseGuests", "freedmen"): their events draw on
-  // their own, only when one is eligible, so a game without those switches throws no extra die.
-  const extra = [...COURT_LIFE_EVENTS, ...OWN_MAN_EVENTS].filter((d) => eligible(s, d));
-  if (extra.length && !s.over) drawFrom(s, extra, 1, 0, PACING.maxOpen);
+  // Switches "yourTable", "wiseGuests", "freedmen", "beliefs" (data/court.json) and "ownMan" (data/own-man.json): the
+  // court's own life draws once more, only when one of its events could fire, so a game without those switches throws
+  // no extra die.
+  const courtLife = [...COURT_LIFE_EVENTS, ...OWN_MAN_EVENTS].filter((d) => eligible(s, d));
+  if (courtLife.length && !s.over) drawFrom(s, courtLife, 1, 0, PACING.maxOpen);
   // The island game draws again from the island's own events, so the court's intrigue is not crowded out.
   if (s.island && !s.over) {
     const islandOpen = () => ev.open.filter((o) => eventById(o.id)?.scenario === "island").length;
