@@ -727,3 +727,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Decided (Jacob, "Yes" to the coordinator's question):** siege works (a siege as a project over seasons: mole, towers, rams, catapult, relief) and two lords in the middle of the island (the Campanians at Aetna, Agyris of Agyrium) are back in scope, roadmap 0.2 "Siege and Sea". The full Sikel league stays out. `docs/scope.md` and `docs/later.md` updated.
 - **Decided:** Jacob skips test 5 and will play test 6, the combined build.
 - **Open:** battles in rounds with cards (council idea 1). Nothing built yet.
+
+## 2026-12-19 (thread 58, merge the five builds, test 6)
+- **Done:** PRs #132, #136, #133, #134 and #135 merged one by one, each with the latest main merged in first; every switch and preset survived. New preset "Test 6" (`test6`) = test 5 + every switch of the three builds, listed first and recommended. Published to the test link.
+- **Decided (Jacob):** "Merge all"; he skips test 5 and plays test 6.
+- **Open:** whether three builds at once is too much (his verdict after playing).
