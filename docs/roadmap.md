@@ -12,7 +12,7 @@ Inputs read: `docs/scope.md`, `docs/full-game.md` (six tyrant campaigns), `docs/
 
 | # | Update | Theme in one line | Biggest pieces | Phase |
 |---|---|---|---|---|
-| | **Now: finish the island** | Make ten seasons worth retelling | Jacob plays test 5 and the cost-of-tyranny preset; the war council's first picks; choose which switches become the game | 2 |
+| | **Now: finish the island** | Make ten seasons worth retelling | Jacob plays test 6 (the combined build); the war council's first picks; choose which switches become the game | 2 |
 | | **The move** (if Jacob picks the recommended timing) | Same game, new home | Godot port, map at the centre, text cut; Krita trial and first painted scenes | between 2 and EA |
 | 0.1 | **Early access launch: "The Sword"** | Rise and fear, 405 to 395 | The island game with the cost of tyranny and city politics on; a guided first year; save, load, settings; the short start "The landing, 397" | 2 (gate passed) |
 | 0.2 | **"Siege and Sea"** | The great war as it was fought | Battles in rounds, sieges as the main stage, Carthage with two arms, generals who matter, fates of taken towns | 2 to 3 |
@@ -91,7 +91,7 @@ The council argued over whether 0.1 should be small and sharp or hold everything
 
 **Decided: the 0.1 checklist.**
 
-1. **The gate is passed:** Jacob has played ten seasons that make a story he'd retell, and said go. (Today Test 5 and the cost-of-tyranny preset are both unplayed by him.)
+1. **The gate is passed:** Jacob has played ten seasons that make a story he'd retell, and said go. (Jacob skips test 5; his next playtest is test 6, the combined build of the current work, 2026-12-19.)
 2. **One default game:** Jacob chooses which built switches are on in 0.1, after playing. Candidates: the cost of tyranny parts he likes (two bonds, strain, scars, the house, the tyrant's book, the reckoning), city politics (ties, patrons, houses, the visible nemesis, the circle), the war switches from test 5, and conquest's fates of towns. The rest stay switches.
 3. **The fixes the tests named:** not too easy, less text, a memorable moment in most games (the war council's picks 0, 5, 1 and 2 address the war; the cost of tyranny addresses "my character doesn't change").
 4. **A guided first year:** a few prompts in the first four seasons that point at the board, the ledger and the danger. Not the prologue.
@@ -159,7 +159,7 @@ Jacob: "we'll eventually want other starts."
 
 ### Now: finish the island (Phase 2)
 
-- Jacob plays test 5 and the cost-of-tyranny preset (both unplayed by him); debrief.
+- Jacob plays test 6, the combined build of the current work (he said 2026-12-19: "I don't want to play test 5 tbh I'll playtest 6 which is our current work"); debrief.
 - Review and merge the open design PRs he wants (city politics, conquest, the look, cost of tyranny are built behind switches).
 - The war council's first picks if Jacob says go: winter and isolation numbers (cheap), then battles in rounds and sieges as projects.
 - The study's four cheap Godot preparations in any free thread.
@@ -257,7 +257,7 @@ Written for 0.1, so we can check it's honest.
 
 1. **When to move to Godot** (asked separately): after the gate and before 0.1 (recommended), after 0.1 as its own update, now, or stay in the browser.
 2. **The order of updates:** does war (0.2) before the house (0.3) match what you want most?
-3. **The 0.1 default switches:** to be picked after you play test 5 and the cost-of-tyranny preset.
+3. **The 0.1 default switches:** to be picked after you play test 6.
 4. **Steam:** is a real Steam page ever a goal? It only changes the last mile.
 5. **Krita trial:** do you want to try it before the move?
 
