@@ -654,3 +654,37 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - Jacob: "Build all 5" (the council's starred five). Built as switches, off by default: `ties`, `patrons`, `marriageHouses`, `nemesisShown`, `circle` (each turns on what it needs; `ties` needs `contestedBoard`). Code `src/core/politics.ts`, data `data/politics.json`, screen `ui/components/circle.ts` (top of the city column), tests `tests/politics.test.ts`. New ready-made setup `cityPolitics` ("Test 5 with city politics") = test 5 plus the five.
 - Calls made in the build (small, Jacob can change): the circle starts with Leptines, Philistus, Heloris, Polyxenus and Theste (your first wife is shown as gone); Polyxenus leads Hermocrates' men; a granted petition is a favour owed to you; a house's men count up to +2 at a vote and +1 in a plot; a Marked man left alone for a year grows his following, three times at most; the brother of Demarchus is named Megacles and the Aetna exiles' leader Execestes (both invented, names from `data/names.json`). The circle's voice line is words only and uses no dice.
 - Measured (200 games each, careful bot, test 5 switches, 40 seasons from 405): no crashes, no broken states. Killed 24 without the five, 37 with them (30 without houses, 39 without patrons, 40 without the circle). Hipparinus ends your rule 12 times (6 before): his house votes and plots with him. Per game: ties called 5.4, favours gained 3.3, patrons repaid 1.4 of 2, soured 0.5, houses you claimed 0.8, claimed by others 0.2, Marked men 1.4, their returns 0.4, climbs 2.2, Nemeses 0.35 (0.28 before), circle joins 3.3 and leaves 3.0, 5.3 in the circle at the end. Not tuned.
+
+
+## 2026-12-18 (thread 52, the cost of tyranny, design council)
+- **Done:** a two-seat council (games, history) on Jacob's ask that tyranny cost the ruler, his house and the city, with the philosopher-king axis, the chronicle as a verdict and fewer, heavier choices. Proposal `docs/council/2026-12-18-cost-of-tyranny.md`, games seat in its folder, history card `docs/research/cost-of-tyranny.md`. No code.
+- **Decided (small, here):** proposals are eight optional switches, off by default; the wife's end is shown with both sources (Diodorus 14.44.5, Plutarch *Dion* 3) and never decided; Archytas is a yardstick, not a player, in Phase 2, because his years in charge fall after 395.
+- **Open:** Jacob's pick of build order and the four questions in the doc. Nothing moves into `scope.md` until he says go.
+
+## 2026-12-18 (thread 52, the cost of tyranny, part one built)
+- **Decided by Jacob:** "This all sounds promising begin". Build order taken from the council's advice: the ruler first. `scope.md` gains the line for part one.
+- **Built:** switches `twoBonds`, `strain`, `scars` (data in `data/tyranny.json`, rules in `src/core/tyranny.ts`, the Yourself card in `ui/components/ruler.ts`), actions "Choose where you carry the strain" (free) and "Renounce the harsh road" (once, in war), preset `costOfTyranny`. Tests in `tests/tyranny.test.ts`. Default game and pinned digests unchanged.
+- **Decided (small, here):** the starting bonds are fear 2, goodwill 3; a harsh act after the vow adds no fear but costs goodwill 2 and strain 2; a virtue clears all strain; scars without the strain switch do nothing (scars requires strain).
+- **Open:** Jacob's play of the preset; parts 3 to 6 next.
+
+## 2026-12-19 (thread 52, the cost of tyranny, build 2: the house)
+- **Built:** switch `householdPays`, added to preset `costOfTyranny`. Coordinator relayed Jacob's go for the whole design ("This all sounds promising begin"); order as the council proposed.
+- **Decided (small, here):** the household is the ruler's family record (the wives of 398 join together when Doris enters); the house is unguarded when the guard does not defend, has strength under 2, or you lead the army; the blow falls first on a wife, then Theste, Thearides, Leptines, Heloris; a hurt wife dies on 1 or 2 of a die the next season.
+
+## 2026-12-19 (thread 52, the cost of tyranny, builds 3 and 4: the city's slide and the reckoning)
+- **Built:** switches `tyrantsBook`, `cityLife`, `rosyReports` (needs `cityLife`, `twoBonds`), `reckoning`; action "Sign a measure"; all added to preset `costOfTyranny`. Data `data/measures.json`, card `docs/research/cost-of-tyranny.md` (measure names and their passages).
+- **Decided (small, here):** measures open by crisis and by count signed (0, 0, 1, 1, 2, 3, 4, 5), not strictly in a line, so a game without a citadel is not stuck; the State of the City uses unrest = 3 − the city's word; Theodorus needs the tyrant's title when the two bonds are on; the ledger stores charges in the third person, so his speech and the enemy historian read the same lines.
+- **Open:** whether tyrant-most-of-the-game and Theodorus-in-most-games are too common after Jacob plays.
+
+## 2026-12-18 (thread 55, story from *Plato and the Tyrant*)
+- **Done:** a story proposal, nothing built: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`, with a new card `docs/research/rise-408-405.md` (quotes opened in Diodorus 13 to 16, Plutarch *Dion*, Plato *Letter* 7, Aristotle *Politics* 5). Jacob: "this book honestly has a better story."
+- **Found:** every beat Jacob named (Hermocrates, playing dead, the marriage, the revolt and the wife) happens before the game's start in autumn 405.
+- **Proposed:** a new opening "The follower" (408 to 405, three acts, about 12 seasons, behind a switch, joins the 405 game); eleven story hooks that can happen to anyone; a life in chapters with passions (Wildermyth, Pendragon). Romm's book was not opened; only reviews, so the game cites the ancient passages.
+- **Open:** Jacob's three questions at the end of the proposal.
+- **Decided (Jacob, same day):** "The follower" is parked as a definite later item, a guided prologue and tutorial: "I don't want that right now. Save that as a for sure later thing" (`docs/later.md`).
+- **Done:** later story beats, `docs/research/later-beats-397-354.md`: six arcs (Leptines; the snow night at Tauromenium, 14.88; Olympia, the oracle and the death, 14.109 and 15.74; the two families and the succession; the heir and Plato; Dion and Callippus), each with a hook. What is already in the game is listed so it is not redone.
+
+## 2026-12-19 (thread 57, Duet round 3)
+- **Planned:** 14 Duet jobs for Jacob's spare Duet credit, with a paste order, in `docs/duet-prompts.md` (copy in the project's `duet/` folder). New: 15 bug hunt over every switch, 16 story metrics on Test 5 switch by switch, 17 a library of game mechanics for councils, 18 fill the source gaps, 19 Syracuse the city, 20 coins with usable photos. Updated to Test 5: 6, 8 to 14.
+- **Retired:** job 7 (court and dynasty), now covered by the city politics (PR #133) and cost of tyranny (PR #136) councils.
+- **Rule for Duet jobs from now on:** new files only, and no edits to `docs/handoff.md`, `decisions.md`, `later.md` or `scope.md`, because the live threads edit them; each job's report carries its own notes, and the merging thread copies what matters. Handoff not rewritten by this thread for the same reason (docs only, no game change).

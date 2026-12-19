@@ -13,6 +13,9 @@ import { initCouncil } from "./council.ts";
 import { presetById } from "./presets.ts";
 import { applyOpening } from "./opening.ts";
 import { campaignDefense, campaignPlotParts, keeperInfluence } from "./commission.ts";
+import { bondsDefense, bondsPlotParts, scarDefense } from "./tyranny.ts";
+import { housePlotParts } from "./house.ts";
+import { bookDefense, bookPlotParts } from "./slide.ts";
 import { FACTIONS, MOODS, OFFICES } from "./types.ts";
 
 export const PLAYER = "dionysius";
@@ -153,6 +156,8 @@ export function defense(s: GameState): { total: number; parts: { label: string; 
   if (watched && k.watchDefense) parts.push({ label: "watches on plotters", value: watched * k.watchDefense });
   parts.push(...campaignDefense(s)); // switch "commission": the keeper of the citadel while you are away
   parts.push(...(HOOKS.defenseParts?.(s) ?? [])); // switch "circle"
+
+  parts.push(...bondsDefense(s), ...scarDefense(s), ...bookDefense(s)); // switches "twoBonds" and "scars": fear of you, and your scars
   return { total: parts.reduce((a, b) => a + b.value, 0), parts };
 }
 
@@ -185,6 +190,9 @@ export function plotStrength(s: GameState, plot: Plot): { total: number; parts: 
   if (plot.bonus) parts.push({ label: plot.bonus > 0 ? "preparations" : "disarmed citizens", value: plot.bonus });
   parts.push(...campaignPlotParts(s, plot)); // switch "commission": you are away, the citizens are armed
   parts.push(...(HOOKS.plotParts?.(s, plot) ?? [])); // switch "marriageHouses": a house follows its head
+
+  parts.push(...bondsPlotParts(s, plot)); // switch "twoBonds": hatred, goodwill, contempt
+  parts.push(...housePlotParts(s, plot), ...bookPlotParts(s, plot)); // switch "tyrantsBook": informers, bans, outrage // switch "householdPays": Hermocrates' house stands with you
   return { total: Math.max(0, parts.reduce((a, b) => a + b.value, 0)), parts };
 }
 

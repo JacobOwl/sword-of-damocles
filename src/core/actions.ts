@@ -26,6 +26,9 @@ import { COUNCIL_IMPL, councilChecked, councilHeard } from "./council.ts";
 import { leaderOfCity, councilOf, censusPersonName } from "./census-game.ts";
 import { NODES } from "./island.ts";
 import { DINNER_IMPL } from "./dinner.ts";
+import { TYRANNY_IMPL, tyrannyAfterAct, scarBlock } from "./tyranny.ts";
+import { houseAfterAct } from "./house.ts";
+import { SLIDE_IMPL, bookBlock, slideAfterAct } from "./slide.ts";
 import { BOARD_IMPL } from "./board.ts";
 import { POLITICS_IMPL } from "./politics.ts";
 import { HOOKS } from "./hooks.ts";
@@ -914,7 +917,7 @@ const SECRET_IMPL: Record<string, Impl> = {
   },
 };
 
-Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, POLITICS_IMPL as any);
+Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, POLITICS_IMPL as any, TYRANNY_IMPL as any, SLIDE_IMPL as any);
 // An action belongs to every scenario unless it names one.
 // Switch "exile": in exile only the exile actions are offered, and they are offered nowhere else.
 export const inScenario = (s: GameState, a: { scenario?: string; switch?: string; exile?: boolean }) => (!a.scenario || a.scenario === (s.scenario ?? "citadel")) && (!a.switch || on(s, a.switch)) && !!a.exile === inExile(s);
@@ -1027,7 +1030,7 @@ export interface MenuItem {
   targets?: Option[]; targetLabel?: string; secondLabel?: string; thirdLabel?: string; blocked: string | null;
 }
 // Switch "mintHabit" (council 2026-11-27): striking coin at your own mint is an order, not one of your three actions.
-export const freeAction = (s: GameState, action: string) => (action === "strikeCoin" && on(s, "mintHabit")) || (action === "battlePlan" && on(s, "battlePlate")) || FREE_ORDERS.has(action);
+export const freeAction = (s: GameState, action: string) => (action === "strikeCoin" && on(s, "mintHabit")) || (action === "battlePlan" && on(s, "battlePlate")) || action === "carryStrain" || FREE_ORDERS.has(action); // switch "strain": where you carry it is a standing choice
 const FREE_ORDERS = new Set(["sceneFight", "sceneAfter", "groundWish", "fleetOrder", "councilSpeak", "debateMove", "crisisChoice", "plotChoice", "libyaLanding"]); // switches of test 5: choices inside a scene, and standing orders // the battle plan is an order, not an action
 export function menu(s: GameState): MenuItem[] {
   return DATA.actions.filter((a) => !a.aiOnly && !(a as any).sceneOnly && inScenario(s, a)).map((a) => {
@@ -1075,6 +1078,8 @@ export function validate(s: GameState, action: string, args: Args): string | nul
   if (s.over) return "the game is over";
   if (s.step !== "player") return "not your turn";
   if (s.slots < 1 && !freeAction(s, action)) return "no actions left this season";
+  const scar = scarBlock(s, action) ?? bookBlock(s, action); // switch "scars": His own prisoner will not leave the Island; switch "tyrantsBook": seize and disarm need their measure
+  if (scar) return scar;
   const targets = impl.target?.(s);
   if (targets) {
     const opts = targets;
@@ -1102,9 +1107,12 @@ export function perform(s: GameState, action: string, args: Args): { ok: boolean
   if (!freeAction(s, action)) s.slots -= 1;
   const mods = impl.odds?.(s, args) ?? null;
   const name = actionById(action)!.name;
-  if (mods === null) { impl.run(s, args, true, 0); return { ok: true }; }
+  if (mods === null) { impl.run(s, args, true, 0); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); slideAfterAct(s, action, args); return { ok: true }; }
   const r = roll(s, PLAYER, name, mods, impl.need ?? 4);
   impl.run(s, args, r.ok, r.die);
+  houseAfterAct(s, action, args); // switch "householdPays"
+  slideAfterAct(s, action, args); // switches "tyrantsBook", "rosyReports"
+  tyrannyAfterAct(s, action, args); // switches "twoBonds" and "strain": what the act did to your bonds and to you
   return { ok: true };
 }
 
