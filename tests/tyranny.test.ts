@@ -102,3 +102,61 @@ test("the preset plays twenty seasons and the Yourself card shows the ruler", ()
   assert.match(html, /Rule by fear/);
   assert.match(html, /Strain/);
 });
+
+// ---------- Build 2: the house pays ----------
+import { household, stateWord, houseStruck, houseSeasonEnd, houseWarning, tieHolds, house } from "../src/core/house.ts";
+
+const plotOf = (s: ReturnType<typeof startGame>, leader: string) => ({ id: "px", leader, members: [leader], backers: [], stage: 3, stageSince: 0, namedSince: 0, bonus: 0, known: [], started: 0, guardBacking: false });
+
+test("the household: your kin with one word each, and Hermocrates' house makes plots weaker", () => {
+  const s = startGame(31, undefined, { switches: ["householdPays"] });
+  const ids = household(s).map((m) => m.id);
+  assert.ok(ids.includes("theste") && ids.includes("leptines") && ids.includes("polyxenus"));
+  assert.ok(!ids.includes("doris"), "the wives of 398 are not yet in the house");
+  assert.equal(stateWord(s, "theste"), "safe");
+  assert.ok(tieHolds(s) || s.people.polyxenus.opinion < 0);
+  if (tieHolds(s)) { const pl = plotOf(s, "hipparinus"); assert.ok(plotStrength(s, pl).parts.some((p) => p.label === "the house of Hermocrates stands with you")); }
+});
+
+test("a plot that strikes at an unguarded house lays hands on your kin, and the tie breaks", () => {
+  const s = startGame(32, undefined, { switches: ["householdPays", "strain", "scars"] });
+  s.guard.arrearsSeasons = 1; // unpaid: not at your door
+  s.plots.push(plotOf(s, "hipparinus"));
+  assert.match(houseWarning(s)!, /unguarded/);
+  houseStruck(s, s.plots[0]);
+  assert.equal(stateWord(s, "theste"), "hurt");
+  assert.notEqual(house(s).tieBroken, undefined);
+  assert.equal(s.people.polyxenus.status, "outside");
+  assert.ok(s.log.some((e) => e.text.includes("the wife of Polyxenus the exile")));
+  assert.ok(s.ruler!.scars.includes("angerAlive"));
+  // A guarded house is not touched.
+  const g = startGame(33, undefined, { switches: ["householdPays"] });
+  g.plots.push(plotOf(g, "hipparinus"));
+  houseStruck(g, g.plots[0]);
+  assert.equal(Object.keys(house(g).hurt).length, 0);
+});
+
+test("a wife hurt in the house lives or dies the next season, and the line tells both sources", () => {
+  let died = false, lived = false;
+  for (let seed = 1; seed <= 30 && !(died && lived); seed++) {
+    const s = startGame(seed, undefined, { switches: ["householdPays"] });
+    s.people.doris.status = "free";
+    house(s).hurt.doris = s.season;
+    s.season += 1;
+    houseSeasonEnd(s);
+    if ((s.people.doris.status as string) === "dead") { died = true; assert.ok(s.log.some((e) => e.text.includes("Plutarch") && e.text.includes("Diodorus"))); }
+    else lived = true;
+  }
+  assert.ok(died && lived);
+});
+
+test("the guard grumbles after the second execution", () => {
+  const s = startGame(34, undefined, { switches: ["householdPays"] });
+  house(s).killings = 2;
+  const m = s.factions.guard.mood;
+  s.slots = 3;
+  s.people.hipparinus.status = "held";
+  assert.deepEqual(act(s, "execute", { target: "hipparinus" }), { ok: true });
+  assert.ok(s.log.some((e) => (e.why ?? "").includes("the men grumble")));
+  assert.ok(s.factions.guard.mood <= m);
+});

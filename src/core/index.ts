@@ -73,3 +73,4 @@ export { LIBYA_NODES, isLibya } from "./island.ts";
 export { ABROAD_NODES } from "./island.ts";
 export { pendingChoice, signsOf, crisisOn, risingOf, CRISES } from "./crises.ts";
 export { COLUMNS, B_MAX, TYRANNY, adamantWord, goodwillWord, columnName, columnSays, scarDef, strainTotal, titleWords, rulerIf, bondsOn, strainOn, scarsOn, tyrannyOn, strainWarnAt } from "./tyranny.ts";
+export { HOUSE, houseOn, household, stateWord, houseGuarded, houseWarning, tieHolds } from "./house.ts";

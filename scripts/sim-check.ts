@@ -19,6 +19,7 @@ export function brokenState(s: GameState): string[] {
     if (new Set(s.ruler.scars).size !== s.ruler.scars.length) bad.push("a scar twice");
     if (s.ruler.turned !== undefined && s.ruler.turned > s.season) bad.push("renounced the harsh road in the future");
   }
+  if (s.house) for (const [id, v] of Object.entries(s.house.fear)) { num(v, 0, 2, `${id} fear of you`); if (!s.people[id]) bad.push(`house fear for unknown ${id}`); }
   if (s.island) {
     for (const c of Object.values(s.island.cities)) { num(c.grain, 0, 10, `${c.id} grain`); num(c.men, 0, 10, `${c.id} men`); num(c.lean, -3, 3, `${c.id} lean`); num(c.fear, 0, 3, `${c.id} fear`); }
     const sides = new Set(["syracuse", "ally", "free", "tributary", "carthage", "exiles"]);

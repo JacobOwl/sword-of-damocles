@@ -307,5 +307,6 @@ export interface GameState {
   exile?: import("./exile.ts").ExileState; // switch "exile": your exile, while it lasts, and the record of it after
   quarrels?: import("./quarrels.ts").QuarrelState; // switch "quarrels": oaths sworn before the assembly
   board?: import("./board.ts").BoardState; // switch "contestedBoard": seats, how dug in, standing, matters
-  ruler?: import("./tyranny.ts").RulerState; // switches "twoBonds", "strain", "scars": what ruling has made of you
+  ruler?: import("./tyranny.ts").RulerState;
+  house?: import("./house.ts").HouseState; // switch "householdPays": your kin, the tie with Hermocrates' house // switches "twoBonds", "strain", "scars": what ruling has made of you
 }

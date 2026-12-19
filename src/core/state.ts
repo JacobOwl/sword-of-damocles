@@ -14,6 +14,7 @@ import { presetById } from "./presets.ts";
 import { applyOpening } from "./opening.ts";
 import { campaignDefense, campaignPlotParts, keeperInfluence } from "./commission.ts";
 import { bondsDefense, bondsPlotParts, scarDefense } from "./tyranny.ts";
+import { housePlotParts } from "./house.ts";
 import { FACTIONS, MOODS, OFFICES } from "./types.ts";
 
 export const PLAYER = "dionysius";
@@ -186,6 +187,7 @@ export function plotStrength(s: GameState, plot: Plot): { total: number; parts: 
   if (plot.bonus) parts.push({ label: plot.bonus > 0 ? "preparations" : "disarmed citizens", value: plot.bonus });
   parts.push(...campaignPlotParts(s, plot)); // switch "commission": you are away, the citizens are armed
   parts.push(...bondsPlotParts(s, plot)); // switch "twoBonds": hatred, goodwill, contempt
+  parts.push(...housePlotParts(s, plot)); // switch "householdPays": Hermocrates' house stands with you
   return { total: Math.max(0, parts.reduce((a, b) => a + b.value, 0)), parts };
 }
 

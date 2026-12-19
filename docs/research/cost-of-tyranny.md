@@ -241,3 +241,8 @@ Each scar or virtue is named after one passage above. The gains and costs in the
 - **The third friend** (virtue): Cicero, *Tusculans* 5.63, the two Pythagoreans (Part 2.5).
 - **Shares the labour** (virtue): Diodorus 14.18.7, he "reduced himself to the ranks" at the Epipolae wall (Part 3.6).
 - **The turn of 398** (virtue): Diodorus 14.45.1, he "renounced the oppressive aspect of his tyranny" (Part 4).
+
+## The house in the game (build 2, `data/household.json`)
+
+- **Hermocrates' house bound to yours** (the tie): Diodorus 13.96.3, the double marriage "to make firm the tyranny"; it breaks as Polyxenus' did, Plutarch *Dion* 21, with Theste's answer (Part 1.3).
+- **The unguarded house**: Diodorus 13.112.4 (the riders' reason) and 14.44.5 ("slain"), Plutarch *Dion* 3 (her suicide); the game tells both versions when a wife dies (Part 2.1).

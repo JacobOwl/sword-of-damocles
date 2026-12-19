@@ -224,7 +224,7 @@
     {
       "id": "costOfTyranny",
       "kind": "invention",
-      "name": "The cost of tyranny, part one: the ruler",
+      "name": "The cost of tyranny: the ruler and his house",
       "recommended": false,
       "scenario": "island",
       "tuning": "reapWhatYouSow",
@@ -268,9 +268,10 @@
         "libyaCrossing",
         "twoBonds",
         "strain",
-        "scars"
+        "scars",
+        "householdPays"
       ],
-      "summary": "Test 5's island and war, started in autumn 400 BC, with the first part of the cost of tyranny: the city calls you king or tyrant by your two bonds, fear and goodwill; ruling puts strain on you, checked each season; and a worse break leaves a scar named after a real story, or, now and then, a virtue. Twenty seasons.",
+      "summary": "Test 5's island and war, started in autumn 400 BC, with the cost of tyranny so far: the city calls you king or tyrant by your two bonds, fear and goodwill; ruling puts strain on you, checked each season; a worse break leaves a scar named after a real story, or, now and then, a virtue; and your kin pay for your power: a plot that strikes while your house is unguarded lays hands on them. Twenty seasons.",
       "verdictSeason": 20,
       "checkIns": [
         7,

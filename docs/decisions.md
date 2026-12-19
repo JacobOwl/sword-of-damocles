@@ -654,3 +654,7 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built:** switches `twoBonds`, `strain`, `scars` (data in `data/tyranny.json`, rules in `src/core/tyranny.ts`, the Yourself card in `ui/components/ruler.ts`), actions "Choose where you carry the strain" (free) and "Renounce the harsh road" (once, in war), preset `costOfTyranny`. Tests in `tests/tyranny.test.ts`. Default game and pinned digests unchanged.
 - **Decided (small, here):** the starting bonds are fear 2, goodwill 3; a harsh act after the vow adds no fear but costs goodwill 2 and strain 2; a virtue clears all strain; scars without the strain switch do nothing (scars requires strain).
 - **Open:** Jacob's play of the preset; parts 3 to 6 next.
+
+## 2026-12-19 (thread 52, the cost of tyranny, build 2: the house)
+- **Built:** switch `householdPays`, added to preset `costOfTyranny`. Coordinator relayed Jacob's go for the whole design ("This all sounds promising begin"); order as the council proposed.
+- **Decided (small, here):** the household is the ruler's family record (the wives of 398 join together when Doris enters); the house is unguarded when the guard does not defend, has strength under 2, or you lead the army; the blow falls first on a wife, then Theste, Thearides, Leptines, Heloris; a hurt wife dies on 1 or 2 of a die the next season.

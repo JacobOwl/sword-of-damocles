@@ -27,6 +27,7 @@ import { leaderOfCity, councilOf, censusPersonName } from "./census-game.ts";
 import { NODES } from "./island.ts";
 import { DINNER_IMPL } from "./dinner.ts";
 import { TYRANNY_IMPL, tyrannyAfterAct, scarBlock } from "./tyranny.ts";
+import { houseAfterAct } from "./house.ts";
 import { BOARD_IMPL } from "./board.ts";
 import { bloc } from "./island.ts";
 import { WORKS_IMPL } from "./works.ts";
@@ -1102,9 +1103,10 @@ export function perform(s: GameState, action: string, args: Args): { ok: boolean
   if (!freeAction(s, action)) s.slots -= 1;
   const mods = impl.odds?.(s, args) ?? null;
   const name = actionById(action)!.name;
-  if (mods === null) { impl.run(s, args, true, 0); tyrannyAfterAct(s, action, args); return { ok: true }; }
+  if (mods === null) { impl.run(s, args, true, 0); tyrannyAfterAct(s, action, args); houseAfterAct(s, action, args); return { ok: true }; }
   const r = roll(s, PLAYER, name, mods, impl.need ?? 4);
   impl.run(s, args, r.ok, r.die);
+  houseAfterAct(s, action, args); // switch "householdPays"
   tyrannyAfterAct(s, action, args); // switches "twoBonds" and "strain": what the act did to your bonds and to you
   return { ok: true };
 }
