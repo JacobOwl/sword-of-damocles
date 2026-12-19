@@ -11,6 +11,8 @@ import { DATA } from "./data.ts";
 import type { Args, FactionId, GameState, OfficeId, Person } from "./types.ts";
 import { FACTIONS } from "./types.ts";
 import { islandChoices } from "./island-bot.ts";
+import { measureStates } from "./slide.ts";
+import { on } from "./switches.ts";
 import { atSea, convoysOn } from "./convoys.ts";
 import { worksChoices } from "./works.ts";
 import { holdsDeadly, seenHolders, silenceCost } from "./secrets.ts";
@@ -239,6 +241,7 @@ const tyrant: Bot = {
       out.push({ a: "imprison", args: { target: p.id }, min: 0.5 });
     outside(s, out, 0.34, true);
     if (!s.factions.citizens.disarmed && s.factions.guard.mood >= 3) out.push({ a: "disarm", min: 0.5 });
+    if (on(s, "tyrantsBook")) for (const m of measureStates(s).filter((x) => x.open)) out.push({ a: "signMeasure", args: { target: m.def.id }, min: 0.5 }); // switch "tyrantsBook": the tyrant signs what the crisis allows
     if (s.grain <= 4) out.push({ a: "buyGrain" });
     income(s, out, true);
     if (s.factions.guard.mood <= 2 && s.land > 0) out.push({ a: "grantGuard" });
