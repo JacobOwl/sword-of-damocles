@@ -650,3 +650,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - Council (three seats: strategy video-game designer, board and tabletop-RPG designer, historian card) on conquest and its aftermath: `docs/council/2026-12-18-conquest.md`, seats in `docs/council/2026-12-18-conquest/`, card `docs/research/conquest-aftermath.md`. Proposed five switches, all off, none built: `townFates`, `newcomers`, `payInLand`, `cityBread`, `scarredMap` (with `theodorusMirror`). Why: Jacob's ask for resettlement and a visible cost of tyranny, with every rule from a game or a passage.
 - Calls made by the council (Jacob can overturn): a town's fate is chosen after it falls unless terms were promised; newcomers are named groups with a walkout clock, not a population number; no morality meter.
 - Open for Jacob: the three questions at the end of the council doc; whether to build, and in which order.
+
+## 2026-12-19 (thread 54, conquest build)
+
+- Built the conquest council's proposals after Jacob's "All of this sounds good. Begin": seven switches, off by default, all on in the new preset `conquestTest` (test 5's rules plus these). The council's calls stand: a town's fate is chosen after it falls (unanswered, it follows the march order: a sack means a sale); outrage by kind is in `scarredMap`; the seizure is its own switch `citySeized` so it can be turned off alone.
+- Old games unchanged: the standard digest and the 100-seed summary match main exactly (one clash, an action id `offerTerms` already used by the citadel game, was caught by the digest and renamed `offerSiegeTerms`).

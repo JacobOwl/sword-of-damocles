@@ -2,6 +2,13 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Conquest built: fates of towns, newcomers, sieges, the seizure (thread 54, 2026-12-19)
+**Built, one PR (#134, spec and build), not merged.** Jacob: "All of this sounds good. Begin." Preset **Conquest test** (`conquestTest`) = test 5 plus seven switches: `townFates`, `newcomers`, `payInLand`, `scarredMap`, `theodorusMirror`, `cityBread`, `citySeized`. Code `src/core/conquest.ts`, data `data/conquest.json`, tests `tests/conquest.test.ts` (9), counts `npm run conquest-runs`.
+- **Changed:** the island map draws emptied towns faded with "(empty)" and razed towns struck through "(ruins)"; the city sheet lists what you did and Syracuse's newcomers. The muster counts up to 2 men from the newcomers.
+- **Measured (100 games each, conquest preset):** 0 crashes, 0 broken states for careful, iron hand, patron, careless. The city was seized in 13 careful and 11 iron-hand games; the rest of the new paths are rare in bot runs because bots never answer a fate (it follows the march order), so the unit tests drive each fate directly.
+- **Broke:** nothing found. Standard digest and 100-seed sim unchanged.
+- **Questions for Jacob:** is a seizure in about one game in eight (when you march far while the rich hate you) too often? Should the 398 opening start with Catana given away and the Leontines already in Syracuse? Want it on the test link?
+
 ## Conquest council: resettlement, fates of towns, sieges (thread 54, 2026-12-18)
 **Spec only, no code.** Jacob, after reading Romm's *Plato and the Tyrant*: "do we have the population resettlement mechanics ... you take over a city and then you move all the people back to Syracuse?" Answer: no (spare or sack before the march only). Council: `docs/council/2026-12-18-conquest.md`; seats in `docs/council/2026-12-18-conquest/`; card `docs/research/conquest-aftermath.md`.
 - **Proposed switches:** `townFates` (a verdict card when a town falls: spare, bring to Syracuse, sell, ransom, give the land away, raze), `newcomers` (named groups in Syracuse that wait outside the walls with a walkout clock until settled), `payInLand` (mercenary colonies, unparked from later.md), `cityBread` (bread counts both sides; who goes hungry when Syracuse is besieged; the city seized while you are away, 405), `scarredMap` + `theodorusMirror` (marks that stay, the island flips, Theodorus' speech with your own list).
