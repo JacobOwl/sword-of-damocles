@@ -129,7 +129,7 @@ test("freedmen: grateful and defending; sent back, they remember; the households
 test("the new events and sayings name their passages, and the card has them", () => {
   const card = readFileSync("docs/research/tables-freedmen-philosophers.md", "utf8");
   for (const e of COURT.events.filter((x: any) => x.kind === "history")) assert.ok(e.source, `${e.id}: no source`);
-  for (const x of COURT.beliefs.sayings) assert.ok(card.includes(x.quote.slice(0, 30)), `${x.id}: quote not on the card`);
+  for (const x of COURT.beliefs.sayings.filter((y: any) => !y.private)) assert.ok(card.includes(x.quote.slice(0, 30)), `${x.id}: quote not on the card`);
 });
 
 test("100 bot games with the new preset: no crash, no broken state, and the run replays", () => {

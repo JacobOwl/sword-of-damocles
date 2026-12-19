@@ -187,6 +187,13 @@ function relieve(s: GameState, n: number, what: string) {
   // Darkest Dungeon's tavern: relief can leave a mark (not once you have mastered pleasure: switch "beliefs").
   if (scarsOn(s) && !hasScar(s, "drinksDeep") && !HOOKS.courtNoSlip?.(s) && d6(s) <= K.reliefSlip) gainScar(s, "drinksDeep", `you drank too deep at ${what}`);
 }
+// Strain eased by something other than a feast (no tavern side effect, no die): the oracle heeded (prophecy.ts).
+export function calmStrain(s: GameState, n: number, why: string) {
+  if (!strainOn(s) || strainTotal(s) <= 0) return;
+  const r = ruler(s);
+  for (let left = n; left > 0 && strainTotal(s) > 0; left--) r.strain[fullest(r)] -= 1;
+  log(s, { actor: PLAYER, text: `You feel easier: strain ${strainTotal(s)}.`, why, visible: true, kind: "change" });
+}
 const fullest = (r: RulerState): Column => COLUMNS.reduce((a, c) => (r.strain[c] > r.strain[a] ? c : a), COLUMNS[0]);
 
 export function setCarry(s: GameState, c: Column) {

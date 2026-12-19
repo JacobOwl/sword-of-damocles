@@ -1,6 +1,7 @@
 // The island scenario (Phase 2): cities, armies with supply, sieges and battles.
 // Content is in data/island.json; every change goes through ops.ts or logs here with its reason.
 // None of this runs in a citadel game, so a citadel game draws exactly the same dice as before.
+import { oracleMark, oracleForbids, PROPHECY } from "./prophecy.ts";
 import islandJson from "../../data/island.json" with { type: "json" };
 import carthageJson from "../../data/carthage.json" with { type: "json" };
 import commissionJson from "../../data/commission.json" with { type: "json" };
@@ -332,6 +333,7 @@ export function battleResult(s: GameState, a: Army, b: Army, r: BattleRoll, o: B
     return report({ result: "draw", margin: 0, ...lostOf(), destroyed: gone() });
   }
   const [win, lose] = ta > tb ? [a, b] : [b, a];
+  if (win.side === "syracuse" && lose.side === "carthage" && o.winAfter !== "terms") oracleMark(s, "beat:carthage", nodeName(win.at)); // switch "prophecy"
   event(s, "world", `${capital(armyName(s, win))} wins the battle at ${nodeName(win.at)}.`, "the higher roll");
   warBattle(s, win.side, win.at); // switch "warFocus"
   if (lose.side === "syracuse") newsOfDefeat(s, win.at); // switch "townBoards"
@@ -474,7 +476,14 @@ export function takeCity(s: GameState, a: Army, how: "surrendered" | "stormed" |
     bloc(s, "people", 1, `${nodeName(id)} was taken`);
     return;
   }
+  // Switches "prophecy" + "beliefs": a settled belief will not take the city of the oracle; it is left free, as an ally.
+  if (oracleForbids(s, `take:${id}`)) {
+    setSide(s, id, "ally", "you would not take the city of the oracle");
+    event(s, PLAYER, PROPHECY.belief.asBelief.townFree.replace("{town}", nodeName(id)), "the oracle's word");
+    return;
+  }
   count(s, "citiesTaken");
+  oracleMark(s, `take:${id}`, nodeName(id)); // switch "prophecy"
   setSide(s, id, "syracuse", how === "surrendered" ? "it opened its gates to you" : how === "starved" ? "it starved and gave in" : "your army stormed it");
   seatFriend(s, id, "syracuse", "you"); // switch "townBoards"
   if (HOOKS.townFate?.(s, id, how, prev, a.onTake)) {

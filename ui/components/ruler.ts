@@ -1,6 +1,6 @@
 // Switches "twoBonds", "strain", "scars" (thread 52): yourself, at the top of the city column. What the city calls
 // you, your two bonds in words, the strain you carry and where, and the scars and virtues ruling has given you.
-import { COURT, court, courtOn, tableOn, beliefsOn, guestsOn, freedmenOn, tableDef, sayingDef, guestDef, slotsFree, freedWord, lifeOn, bookOn, lifeReported, lifeParts, nextMeasure, measureDef, houseOn, household, stateWord, houseGuarded, tieHolds, HOUSE, capital, COLUMNS, B_MAX, adamantWord, goodwillWord, columnName, columnSays, scarDef, strainTotal, titleWords, rulerIf, bondsOn, strainOn, strainWarnAt } from "../../src/core/index.ts";
+import { prophecyIf, oracleSayingDef, PROPHECY, fearfulTrait, COURT, court, courtOn, tableOn, beliefsOn, guestsOn, freedmenOn, tableDef, sayingDef, guestDef, slotsFree, freedWord, lifeOn, bookOn, lifeReported, lifeParts, nextMeasure, measureDef, houseOn, household, stateWord, houseGuarded, tieHolds, HOUSE, capital, COLUMNS, B_MAX, adamantWord, goodwillWord, columnName, columnSays, scarDef, strainTotal, titleWords, rulerIf, bondsOn, strainOn, strainWarnAt } from "../../src/core/index.ts";
 import type { GameState } from "../../src/core/index.ts";
 import { esc } from "../lib/text.ts";
 import { LIBRARY_PICTURES } from "./library-pictures.ts";
@@ -10,7 +10,7 @@ export function rulerBlock(g: GameState): string {
 }
 function yourselfBlock(g: GameState): string {
   const r = rulerIf(g);
-  const kin = houseBlock(g) + courtBlock(g);
+  const kin = houseBlock(g) + courtBlock(g) + oracleBlock(g);
   if (!r) return kin ? `<div class="yourself"><h2>Yourself</h2>${kin}</div>` : "";
   const parts: string[] = [];
   if (bondsOn(g)) {
@@ -31,6 +31,19 @@ function yourselfBlock(g: GameState): string {
   if (marks.length) parts.push(`<ul class="ladder">${marks.join("")}</ul>`);
   if (kin) parts.push(kin);
   return `<div class="yourself"><h2>Yourself</h2>${parts.join("")}</div>`;
+}
+
+// Switch "prophecy": what the oracle told you, in a closed fold (the saying, never its meaning).
+function oracleBlock(g: GameState): string {
+  const p = prophecyIf(g);
+  if (!p) return "";
+  const d = oracleSayingDef(p.saying);
+  const told = p.told ? `<p class="small muted">You told ${esc(capital(g.people[p.told]?.name ?? "a friend"))}.</p>` : `<p class="small muted">No one else knows. You may tell one friend (Court).</p>`;
+  const src = d.kind === "history" ? `<p class="small muted">Diodorus tells of this saying given to Dionysius, who, he says, held back from beating Carthage for fear of it (${esc(d.source)}).</p>` : "";
+  const B = PROPHECY.belief;
+  const t = fearfulTrait(g);
+  const how = `<p class="small">${esc(p.believed ? B.heldText : B.scornedText)}${p.believed && t ? ` ${esc(B.fearfulRuler.replace("{trait}", t))}` : ""}</p>`;
+  return `<details class="oracle"><summary>What the oracle told you</summary><p><i>&ldquo;${esc(d.text)}&rdquo;</i></p>${how}${src}${told}</details>`;
 }
 
 // Switches "yourTable", "beliefs", "wiseGuests", "freedmen" (thread 63): your table, what you believe, your guest, the freed men.

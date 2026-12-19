@@ -8,11 +8,12 @@
 //   eases back when the conditions ease. The council is the winding-sheet council of 404 (14.8.4-6), once a game.
 // - The assembly debate: a vote on a seat you hold or seek is a debate of up to three rounds; you answer with the
 //   levers the sources show, each with a price (Griftlands' resolve, Republic of Rome's vote, Disco Elysium's checks).
+import { oracleMark, oracleRemind, oracleHeed, oracleForbids, isKin, PROPHECY } from "./prophecy.ts";
 import crisesJson from "../../data/crises.json" with { type: "json" };
 import { on } from "./switches.ts";
 import { HOOKS } from "./hooks.ts";
 import { d6 } from "./rng.ts";
-import { PLAYER, capital, nameOf } from "./state.ts";
+import { PLAYER, capital, nameOf, seasonName } from "./state.ts";
 import { event, grain, log, mood, silver, setStatus, grudge, guardSet, opinion, powerChange } from "./ops.ts";
 import { addScene, allScenes } from "./scenes.ts";
 import type { Scene } from "./scenes.ts";
@@ -53,6 +54,7 @@ HOOKS.strikeScene = (s: GameState, pl: Plot, x: { die: number; total: number; de
     (sc as any).choices = opts(CRISES.guilty, "plotChoice");
     (sc as any).open = true;
     (sc as any).plot = { leader: pl.leader, members: [...pl.members], backers: [...pl.backers] };
+    if (pl.members.some((m) => isKin(s, m))) sc.beats.push(...oracleRemind(s, "punish:kin")); // switch "prophecy"
     sc.ask = "What will you do with the guilty?";
   }
   count(s, "plotScenes");
@@ -66,12 +68,22 @@ export function plotChoice(s: GameState, id: string, sceneId?: string) {
   const alive = p.members.filter((m) => s.people[m] && s.people[m].status !== "dead");
   const facs = [...new Set(alive.map((m) => s.people[m].faction).filter((f) => f !== "ruler"))] as FactionId[];
   count(s, `guilty_${id}`);
-  if (id === "kill") {
+  if (id === "kill" && oracleForbids(s, "punish:kin") && alive.some((m) => isKin(s, m))) {
+    // Switches "prophecy" + "beliefs": a settled belief keeps your hand from your own blood; they go free.
+    const kin = alive.filter((m) => isKin(s, m));
+    sc.beats.push(PROPHECY.belief.asBelief.kinSent.replace("{names}", capital(kin.map((m) => s.people[m].name).join(" and "))));
+    oracleHeed(s, "punish:kin");
+    alive.splice(0, alive.length, ...alive.filter((m) => !isKin(s, m)));
+  }
+  if (id === "kill" && alive.length) {
+    const kin = alive.filter((m) => isKin(s, m));
+    if (kin.length) oracleMark(s, "punish:kin", `he put ${kin.map((m) => s.people[m].name).join(" and ")} to death`); // switch "prophecy"
     for (const m of alive) setStatus(s, m, "dead", "put to death for the plot");
     for (const f of facs) mood(s, f, -1, "its men were put to death for the plot");
     s.counters.executions = (s.counters.executions ?? 0) + alive.length;
     sc.beats.push(`The guilty die: ${alive.map((m) => s.people[m].name).join(", ")}.`);
   } else if (id === "spare") {
+    if (alive.some((m) => isKin(s, m))) oracleHeed(s, "punish:kin"); // switch "prophecy": you spared your own blood
     if (s.people[p.leader]?.status !== "dead") setStatus(s, p.leader, "outside", "spared, and sent into exile");
     silver(s, alive.length, "the spared plotters pay for their lives");
     for (const f of facs) mood(s, f, 1, "you spared their men");
@@ -110,6 +122,7 @@ export function risingSeason(s: GameState) {
   }
   if (r.phase >= 3) return breakRoll(s, false);
   r.phase += 1; r.since = s.season;
+  if (r.phase === 1) oracleMark(s, "rose:syracuse", `in ${seasonName(s.season)}`); // switch "prophecy"
   const ph = CRISES.phases[r.phase];
   count(s, "risingPhases");
   if (r.phase === 1) silver(s, -Math.min(s.silver, K.unrestSilver), "the shops are shut");

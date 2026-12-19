@@ -2,7 +2,7 @@
 
 kind: history. Jacob, 2026-12-18: "Can we find later good story beats?" (thread 55). "The follower" opening is parked as a definite later item (`docs/later.md`). This card lists the strongest beats from 397 on, says which are already in the game, and gives each new one a story hook. A hook is a proposal, not built.
 
-Quotes opened on 2026-12-18 in the saved texts in Jacob's Phoenician-Punic World repo (read-only): Diodorus, Loeb (`sources/diodorus/english/book14.loeb.txt`, `book14-1-18-97-117.loeb.txt`, `book15.loeb.txt`, `book16-5-20.loeb.txt`), Plutarch, *Dion*, Perrin (`sources/plutarch/dion.perrin.txt`), Plato, *Letter* 7, Bury (`sources/sicily-tyrants/plato-letters-7-8.bury.txt`). Diodorus counts by archon years, so every date is "about".
+Quotes opened on 2026-12-18 in the saved texts in Jacob's Phoenician-Punic World repo (read-only): Diodorus, Loeb (`sources/diodorus/english/book14.loeb.txt`, `book14-1-18-97-117.loeb.txt`, `book15.loeb.txt`, `book15-73-74.loeb.txt`, `book16-5-20.loeb.txt`), Plutarch, *Dion*, Perrin (`sources/plutarch/dion.perrin.txt`), Plato, *Letter* 7, Bury (`sources/sicily-tyrants/plato-letters-7-8.bury.txt`). Diodorus counts by archon years, so every date is "about".
 
 ## Already in the game (no new work)
 
