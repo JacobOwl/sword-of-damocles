@@ -7,7 +7,7 @@ import { brokenState } from "../scripts/sim-check.ts";
 
 const EFFECT_KEYS = new Set(["silver", "grain", "land", "clock", "mood", "power", "opinion", "grudge", "clearGrudge", "rival", "rank", "status", "guard",
   "influence", "favor", "clearFavor", "bound", "informer", "reveal", "revealPlots", "revealPlotOf", "leavePlots", "startPlot", "plotBonus", "office",
-  "marry", "walls", "disarm", "payArrears", "flag", "clearFlag", "then", "end", "say"]);
+  "marry", "walls", "disarm", "payArrears", "flag", "clearFlag", "then", "end", "say", "court"]);
 const people = new Set(DATA.people.map((p) => p.id));
 const factions = new Set(DATA.factions.map((f) => f.id));
 const scars = new Set(DATA.origins.map((o) => o.id));

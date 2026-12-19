@@ -14,6 +14,7 @@ import { on } from "./switches.ts";
 import { PLAYER, capital } from "./state.ts";
 import { event, log, mood, grudge } from "./ops.ts";
 import { nextRandom, d6 } from "./rng.ts";
+import { HOOKS } from "./hooks.ts";
 import type { Args, FactionId, GameState, Mod, Plot } from "./types.ts";
 
 export const TYRANNY = tyrannyJson as any;
@@ -119,6 +120,8 @@ export function tyrannyAfterAct(s: GameState, action: string, args: Args) {
   const opt = action === "build" ? args.target : undefined;
   const a = TYRANNY.acts.find((x: any) => x.id === action && (!x.option || x.option === opt));
   const who = args.target && s.people[args.target] ? s.people[args.target].name : "";
+  // Switches "yourTable" and "beliefs" (src/core/court.ts): your table and what you believe change what an act costs you.
+  const adj: { goodwill?: number; strain?: number; relief?: number; noStrain?: boolean } = a ? HOOKS.courtAdjust?.(s, action, args, a) ?? {} : {};
   if (a && bondsOn(s)) {
     if (a.adamant > 0 && r.turned !== undefined) {
       // A harsh act after the vow: no new links of fear, but the city sees the vow broken, and it weighs on you.
@@ -126,16 +129,18 @@ export function tyrannyAfterAct(s: GameState, action: string, args: Args) {
       if (strainOn(s)) addStrain(s, B.vowStrain, `you broke your vow to rule gently`);
     } else {
       if (a.adamant) bond(s, "adamant", a.adamant, actionWords(action, who));
-      if (a.goodwill) bond(s, "goodwill", a.goodwill, actionWords(action, who));
+      const gw = a.goodwill + (adj.goodwill ?? 0);
+      if (gw) bond(s, "goodwill", gw, actionWords(action, who));
     }
     if (a.goodwill > 0) r.kindThisYear = true;
     if (action === "build" && a.goodwill > 0 && hasScar(s, "sharesLabour")) bond(s, "goodwill", scarDef("sharesLabour").buildGoodwill, "you worked beside the men, as at the Epipolae wall");
     if (a.adamant > 0) (r.ledger ??= []).push({ season: s.season, text: chargeWords(action, who) });
   }
   if (a && strainOn(s)) {
-    const n = (a.strain ?? 0) + (friendOf(s, args.target) ? a.friendStrain ?? 0 : 0);
-    if (n) addStrain(s, n, friendOf(s, args.target) ? `you struck at ${who}, who was close to you` : `blood on your hands (${actionWords(action, who)})`);
-    if (a.relief) relieve(s, a.relief + (hasScar(s, "drinksDeep") ? scarDef("drinksDeep").relief : 0), action === "feast" ? "the feast" : "the dinner");
+    const n = adj.noStrain ? 0 : (a.strain ?? 0) + (friendOf(s, args.target) ? a.friendStrain ?? 0 : 0) + (adj.strain ?? 0);
+    if (n > 0) addStrain(s, n, friendOf(s, args.target) ? `you struck at ${who}, who was close to you` : `blood on your hands (${actionWords(action, who)})`);
+    const ease = a.relief ? a.relief + (hasScar(s, "drinksDeep") ? scarDef("drinksDeep").relief : 0) + (adj.relief ?? 0) : adj.relief ?? 0;
+    if (ease > 0) relieve(s, ease, action === "feast" ? "the feast" : action === "hostDinner" ? "the dinner" : actionWords(action, who));
   }
   // Scar "Stripped at the door": a kinsman given an office takes the searches as an insult.
   if (action === "grantOffice" && hasScar(s, "strippedKin") && args.target && s.people[PLAYER].kin.includes(args.target))
@@ -169,14 +174,18 @@ export function addStrain(s: GameState, n: number, why: string) {
   s.counters.strainGained = (s.counters.strainGained ?? 0) + n + extra;
   log(s, { actor: PLAYER, text: `Strain falls on your ${columnName(r.carry).toLowerCase()}: +${n + extra}${extra ? " (you drink to bear it)" : ""}, ${strainTotal(s)} in all.`, why, visible: true, kind: "change" });
 }
+// Ease strain from outside an act (switch "yourTable": the Syracusan table itself).
+export function easeStrain(s: GameState, n: number, what: string) { if (strainOn(s) && n > 0) relieve(s, n, what); }
+// Move a bond from outside this module (switches "yourTable", "beliefs", "wiseGuests").
+export function changeBond(s: GameState, key: "adamant" | "goodwill", d: number, why: string) { if (bondsOn(s) && d) { bond(s, key, d, why); if (key === "goodwill" && d > 0) ruler(s).kindThisYear = true; } }
 function relieve(s: GameState, n: number, what: string) {
   const r = ruler(s);
   if (strainTotal(s) <= 0) return;
   let left = n;
   while (left > 0 && strainTotal(s) > 0) { const c = fullest(r); r.strain[c] -= 1; left -= 1; }
   log(s, { actor: PLAYER, text: `${capital(what)} eases you: strain ${strainTotal(s)}.`, why: "a feast or a dinner lets you forget for a night", visible: true, kind: "change" });
-  // Darkest Dungeon's tavern: relief can leave a mark.
-  if (scarsOn(s) && !hasScar(s, "drinksDeep") && d6(s) <= K.reliefSlip) gainScar(s, "drinksDeep", `you drank too deep at ${what}`);
+  // Darkest Dungeon's tavern: relief can leave a mark (not once you have mastered pleasure: switch "beliefs").
+  if (scarsOn(s) && !hasScar(s, "drinksDeep") && !HOOKS.courtNoSlip?.(s) && d6(s) <= K.reliefSlip) gainScar(s, "drinksDeep", `you drank too deep at ${what}`);
 }
 const fullest = (r: RulerState): Column => COLUMNS.reduce((a, c) => (r.strain[c] > r.strain[a] ? c : a), COLUMNS[0]);
 
@@ -208,9 +217,9 @@ export function gainScar(s: GameState, id: string, why: string) {
   event(s, PLAYER, `A scar: ${d.name}. ${capital(d.gain)}; but ${d.cost}.`, why);
   if (d.familyMood) mood(s, "family", d.familyMood, d.name.toLowerCase());
 }
-function gainVirtue(s: GameState, why: string) {
+function gainVirtue(s: GameState, why: string, id?: string) {
   const r = ruler(s);
-  const choices = TYRANNY.virtues.filter((v: any) => !r.virtues.includes(v.id) && (v.id !== "turnEarly" || r.turned === undefined));
+  const choices = TYRANNY.virtues.filter((v: any) => !r.virtues.includes(v.id) && (v.id !== "turnEarly" || r.turned === undefined) && (!id || v.id === id));
   if (!choices.length) return false;
   const v = choices[Math.floor(nextRandom(s) * choices.length)];
   r.virtues.push(v.id);
@@ -275,6 +284,8 @@ function fallout(s: GameState) {
     return;
   }
   // The rare virtue, once per game per kind, about one time in four (Darkest Dungeon).
+  const forced = HOOKS.courtVirtue?.(s) as string | undefined; // switch "beliefs": "A friend worth dying for" turns the next break into the third friend
+  if (forced && gainVirtue(s, `strain of ${total} brought you to the edge, and you remembered the two Pythagoreans`, forced)) return;
   if (1 + Math.floor(nextRandom(s) * K.virtueOdds) === 1 && gainVirtue(s, `strain of ${total} brought you to the edge, and you did not break`)) return;
   const pool = TYRANNY.scars.filter((x: any) => x.column === col && !r.scars.includes(x.id) && x.id !== "angerAlive" && (!x.severe || level === "severe"));
   const pickIt = pool.find((x: any) => x.severe && level === "severe") ?? pool[0];

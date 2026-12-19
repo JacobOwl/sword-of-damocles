@@ -20,6 +20,14 @@ ${scenes.join("\n")}
 const PICTURES = {
   "coin:carthage": "made/coins/carthage-horse.svg",
 };
+// Switch "beliefs" (thread 63): each saying's icon, named in data/court.json ("icon", a library id), shown on a coin flan.
+const catalog = JSON.parse(readFileSync("assets/library/catalog.json", "utf8")).items;
+const court = JSON.parse(readFileSync("data/court.json", "utf8"));
+for (const x of court.beliefs.sayings) {
+  const item = catalog.find((i) => i.id === x.icon);
+  if (!item) throw new Error(`no library item ${x.icon} for the saying ${x.id}`);
+  PICTURES[`belief:${x.id}`] = item.file;
+}
 const url = (file) => {
   const svg = readFileSync(`assets/library/${file}`, "utf8").replace(/<\?xml[^>]*>\s*/, "").replace(/\s*\n\s*/g, " ").trim();
   return "data:image/svg+xml," + encodeURIComponent(svg).replace(/%20/g, " ").replace(/%3D/g, "=").replace(/%3A/g, ":").replace(/%2F/g, "/");

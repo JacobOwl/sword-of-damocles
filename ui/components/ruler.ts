@@ -1,15 +1,16 @@
 // Switches "twoBonds", "strain", "scars" (thread 52): yourself, at the top of the city column. What the city calls
 // you, your two bonds in words, the strain you carry and where, and the scars and virtues ruling has given you.
-import { lifeOn, bookOn, lifeReported, lifeParts, nextMeasure, measureDef, houseOn, household, stateWord, houseGuarded, tieHolds, HOUSE, capital, COLUMNS, B_MAX, adamantWord, goodwillWord, columnName, columnSays, scarDef, strainTotal, titleWords, rulerIf, bondsOn, strainOn, strainWarnAt } from "../../src/core/index.ts";
+import { COURT, court, courtOn, tableOn, beliefsOn, guestsOn, freedmenOn, tableDef, sayingDef, guestDef, slotsFree, freedWord, lifeOn, bookOn, lifeReported, lifeParts, nextMeasure, measureDef, houseOn, household, stateWord, houseGuarded, tieHolds, HOUSE, capital, COLUMNS, B_MAX, adamantWord, goodwillWord, columnName, columnSays, scarDef, strainTotal, titleWords, rulerIf, bondsOn, strainOn, strainWarnAt } from "../../src/core/index.ts";
 import type { GameState } from "../../src/core/index.ts";
 import { esc } from "../lib/text.ts";
+import { LIBRARY_PICTURES } from "./library-pictures.ts";
 
 export function rulerBlock(g: GameState): string {
   return yourselfBlock(g) + cityBlock(g);
 }
 function yourselfBlock(g: GameState): string {
   const r = rulerIf(g);
-  const kin = houseBlock(g);
+  const kin = houseBlock(g) + courtBlock(g);
   if (!r) return kin ? `<div class="yourself"><h2>Yourself</h2>${kin}</div>` : "";
   const parts: string[] = [];
   if (bondsOn(g)) {
@@ -30,6 +31,28 @@ function yourselfBlock(g: GameState): string {
   if (marks.length) parts.push(`<ul class="ladder">${marks.join("")}</ul>`);
   if (kin) parts.push(kin);
   return `<div class="yourself"><h2>Yourself</h2>${parts.join("")}</div>`;
+}
+
+// Switches "yourTable", "beliefs", "wiseGuests", "freedmen" (thread 63): your table, what you believe, your guest, the freed men.
+function courtBlock(g: GameState): string {
+  if (!courtOn(g)) return "";
+  const c = court(g);
+  const out: string[] = [];
+  if (tableOn(g)) {
+    const d = tableDef(c.table);
+    const lav = c.table === "syracusan" || c.table === "hidden";
+    const tip = `${d.source}.${lav ? "\nEach season in a row at this table it pleases you less (Xenophon, Hiero 1.25). Every four seasons it softens your rule by fear (Plutarch, Dion 7)." : ""}`;
+    out.push(`<p class="small">Your table: <span class="tipped" data-tip="table" data-tip-text="${esc(tip)}" tabindex="0"><b>${esc(d.short)}</b></span>${d.cost ? ` (${d.cost} silver a season)` : ""}.${lav && c.lavishRun > COURT.table.lavishSeasonReliefUntil ? " <span class=\"warn\">It no longer pleases you.</span>" : ""}${c.flatterers.length ? ` Flatterers: ${esc(c.flatterers.map((i) => COURT.table.flatterers[i].name).join("; "))}.` : ""}</p>`);
+  }
+  if (beliefsOn(g)) {
+    const held = c.sayings.map((h) => { const d = sayingDef(h.id); return `<li class="belief${h.settled ? "" : " settling"}"><img class="belief-coin" src="${esc(LIBRARY_PICTURES[`belief:${h.id}`] ?? "")}" alt="" width="34" height="34"><span class="tipped" data-tip="belief" data-tip-text="${esc(`"${d.quote}" (${d.source})`)}" tabindex="0"><b>${esc(d.name)}</b></span>: <span class="small">${esc(h.settled ? d.solution : `settling; ${d.problem}`)}.</span></li>`; }).join("");
+    const offered = c.offered.map((o) => `<li class="small">A saying stays with you: <b>${esc(sayingDef(o.id).name)}</b> <span class="muted">(take it to heart under Court, ${o.until - g.season} ${o.until - g.season === 1 ? "season" : "seasons"} left)</span></li>`).join("");
+    out.push(`<h3 class="label">What you believe <span class="small muted">(${slotsFree(g)} of ${COURT.beliefs.slots} free)</span></h3>${held || offered ? `<ul class="ladder">${held}${offered}</ul>` : `<p class="small muted">Nothing yet. Sayings come rarely: from a guest, or a line said at dinner.</p>`}`);
+  }
+  if (guestsOn(g) && c.guest) { const d = guestDef(c.guest.id); out.push(`<p class="small">At your court: <b>${esc(d.name)}</b>, ${esc(d.what)} (until ${esc(["autumn", "winter", "spring", "summer"][c.guest.until % 4])}).</p>`); }
+  const w = freedWord(g);
+  if (freedmenOn(g) && w) out.push(`<p class="small ${w === "betrayed" || w === "uneasy" ? "warn" : ""}">The freed men: <b>${esc(COURT.freedmen.words[w])}</b>.</p>`);
+  return out.join("");
 }
 
 // Switch "householdPays": your kin, each with one word, the tie with Hermocrates' house, and whether your door is guarded.

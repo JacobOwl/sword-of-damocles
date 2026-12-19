@@ -76,7 +76,7 @@ A wise guest, an event or a reading can offer a **saying**. You may take it into
 | "The life of the just was blessed" (Plato, *Dion* 5) | strain from each harsh act +1 | Pardons and grain ease strain; harsh acts cost more strain for good |
 | "Rather be tyrants than subjects of a tyrant" (Plutarch, *Dion* 9) | your circle cools | +1 defense; men of sense never fill a circle seat |
 | "Delivered it ... and made it the greatest of Hellenic states" (Isocrates, *Nicocles* 23) | none | Victories over Carthage add goodwill; defeats cost twice as much |
-| "Admit me as the third in your friendship" (Cicero 5.63) | you must keep a friend free of guards | The "third friend" virtue can come without a breaking point |
+| "You would admit me as the third in your friendship" (Cicero 5.63) | you must keep a friend free of guards | The "third friend" virtue can come without a breaking point |
 
 Both sides of the argument are in the list (Plato and Xenophon against the tyrant's life; Isocrates and Aristippus for it), so the game shows the debate and does not decide Jacob's opinion. **Tyranny and ambition:** most sayings trade your safety, your pleasure or your conscience against someone else's rise.
 
@@ -129,6 +129,14 @@ Jacob: real events in the game or inspiring events, "rarity could vary". Each wi
 - **Plato:** "only when he really came or at least close like a year or 2 within". His first visit is about 388 (*Letter* 7.324), so he appears only about 390 to 386: not in the 405-395 game, and not as a what-if. In 405-395 the wise guests are Philoxenus, the Aristippus-like guest and the Pythagorean.
 - **Beliefs:** "Beliefs sound amazing and should be a core pillar of our character." `beliefs` is to be treated as a core part of who the ruler is (with `strain` and `scars`), not a side switch. It stays a switch, off by default, until Jacob turns it on.
 - **The households of the banished:** "Keep it as a rare thing" (read as the answer to question 4): in, as a rare scene, labelled as Theodorus' charge, always with a way to refuse.
+
+## Built (thread 63, 2026-12-19, after Jacob's "Go")
+
+- `yourTable`, `beliefs`, `wiseGuests`, `freedmen` as above, plus `yourNature` for Jacob's later ask that traits and beliefs open their own event choices, CK3 style ("Being paranoid should give me a different option on a event ck3 style"). Preset `tablesAndSages`.
+- Beliefs were made stronger than first written, so each fundamentally changes a run (Jacob: "Belief should fundamentally change your run"): for example the prizes saying spares goodwill on harsh acts but your general rises into a rival after three; the just life adds strain to harsh acts and, once settled, makes mercy pay; purge removes strain from striking rivals but costs goodwill.
+- Your nature speeds or slows settling: a saying settles faster for a ruler whose traits, scars or virtues fit it, slower for one whose nature fights it.
+- Icons: each saying has a library picture on a bronze flan (trophy, grapes, scales, ear, city walls, sickle, handshake).
+- `wiseLines` (Idea 6) was not built; it stays proposed.
 
 ## Questions for Jacob
 

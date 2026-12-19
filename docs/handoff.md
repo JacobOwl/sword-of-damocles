@@ -2,9 +2,14 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
-## Syracusan tables, freed slaves and philosophers, a proposal (thread 63, 2026-12-19)
-**Built:** nothing (docs only). Council doc `docs/council/2026-12-19-tables-freedmen-philosophers.md`, history card `docs/research/tables-freedmen-philosophers.md`, five new saved texts.
-- **Questions for Jacob:** which switch first (council: `yourTable`, then `freedmen`, then `wiseGuests`)? Plato in 405-395 as a labelled what-if, or only in the Long Game? The table on the Yourself card or a court screen? The households of the banished in or out?
+## Syracusan tables, beliefs, wise guests and freedmen (thread 63, 2026-12-19)
+**Built.** Jacob: "Go" (after deciding the order, Plato only near 388, beliefs as a core pillar, the households of the banished rare). Council doc `docs/council/2026-12-19-tables-freedmen-philosophers.md` (section "Built"), card `docs/research/tables-freedmen-philosophers.md`.
+- **Five switches, all off by default:** `yourTable` (plain, open-handed, Syracusan or hidden table; lavish eases strain, then fades and softens your hard rule; flatterers make rosy reports come sooner), `beliefs` (seven sayings, three slots, settle with a cost, then change a rule for good), `wiseGuests` (Philoxenus, a Cyrenaic, a Pythagorean; Plato only autumn 390 to summer 386), `freedmen` (needs `newcomers`; grateful, uneasy or betrayed; the rare households of the banished, labelled as Theodorus' charge), `yourNature` (CK3-style event choices that only a ruler with a given trait, scar, virtue or settled belief sees, shown first with the name in brackets).
+- **Preset** `tablesAndSages` = test 6 + these five. Not recommended, not on the test link; test 6 itself is unchanged.
+- **Code:** `src/core/court.ts`, `data/court.json` (rules, sayings, guests, eight court events), hooks into tyranny, events, conquest, slide, state; four actions in the Court area; the Yourself card shows the table, beliefs (with bronze coin icons from the art library), guest and freedmen. API for other modules (thread 55's oracle uses it): `registerSayings`, `offerBelief`, `forceBelief`, `onBelief`, `holdsBelief`, `settledBelief`, `settleFor`.
+- **Checked:** 264 tests pass, typecheck clean, default game digest unchanged; 100 seeds default and `tablesAndSages`: no crash, no broken state.
+- **Broke / known limits:** bots never free slaves, so freedmen are covered only by unit tests. The courtSaying event rarely fires, so sayings come mostly from guests (about one guest a game). Pre-existing: the simple bot does not replay exactly with the test 6 switches (test 6 shows the same), so the court replay test uses the careful bot. Screens not yet looked at in a browser.
+- **Questions for Jacob:** where the table should live on screen (Yourself card now)? Too much text on the Yourself card with all of it on? Which sayings feel run-changing, which too weak? `yourNature` into test 6 or the next test?
 
 ## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
 **Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".

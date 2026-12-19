@@ -28,7 +28,9 @@ Five texts were fetched for this card from the Perseus Digital Library on GitHub
 
 - **Xenophon, Hiero 1.17-1.19, 1.25** (Marchant): the tyrant's "table is always laden with plenty, and admits of no extras on feast days. Here then is one pleasure in respect of which they are worse off than the private citizen, the pleasure of anticipation." "The greater the number of superfluous dishes ... the sooner a feeling of repletion comes over him." "He who has all sorts of food at all times has no stomach for any sort." Hiero 4.2: tyrants "bid their servitors taste them first ... because of their misgiving that they may sup poison". Hiero 6.3: "Drink and sleep I avoid as a snare." (A dialogue of Xenophon's, set at the court of Hiero I in the 470s; `xenophon-hiero-selections.marchant.txt`)
 - **Aristotle, Politics 5.1314b** (Rackham), advice to a tyrant who wants to last: "in regard to bodily enjoyments he must do the opposite of what some tyrants do now (for they not only begin their debaucheries at daybreak and carry them on for many days at a time, but also wish to be seen doing so by the public, in order that people may admire them as fortunate and happy), but best of all he must be moderate in such matters, or if not, he must at all events avoid displaying his indulgences to his fellows (for not the sober man but the drunkard is easy to attack and to despise, not the wakeful man but the sleeper)." Also 1314b: tyrants who "lavish it on mistresses and foreigners and craftsmen" are resented. (`aristotle-politics-5-1313a-1314b.rackham.txt`)
+- **Plato, Republic 8.567b**, the tyrant and the brave who speak out: "the tyrant must do away with all such if he is to maintain his rule, until he has left no one of any worth, friend or foe." 8.567c: "just the opposite of that which physicians practise on our bodies. For while they remove the worst and leave the best, he does the reverse." (`plato-republic-8-565-569.shorey.txt`)
 - **Plato, Republic 9.575-578**: the tyrannical man "under the tyranny of his ruling passion"; "the tyrant soul also must of necessity always be needy and suffer from unfulfilled desire". (`plato-republic-9-571-580.shorey.txt`)
+- **Plutarch, Dion 9**, the elder Dionysius on his own friends: "he was on his guard against his friends who were men of sense, because he knew that they would rather be tyrants than subjects of a tyrant." (PPW `sources/plutarch/dion.perrin.txt`; also on the dinners card)
 - **The other side: Aristippus.** Diogenes Laertius 2.75: "it is not abstinence from pleasures that is best, but mastery over them without ever being worsted." (`diogenes-laertius-lives-2-65-83.hicks.txt`)
 
 ## 3. Freed slaves, New Citizens, and the wives of the banished
@@ -65,7 +67,7 @@ What the sources say, and who says it:
 | **The two Pythagoreans** (Damon and Phintias; Cicero gives no names) | Cicero tells it of the elder, undated | Cicero 5.63: "I wish ... you would admit me as the third in your friendship." Already events `pythagoreansPledge` / `pythagoreansReturn`. Other ancient versions put it under the son (not saved). |
 | **Archytas of Tarentum**, Pythagorean general | later | Diogenes 8.79: "his letter saved Plato when he was about to be put to death by Dionysius"; "generalissimo of his city seven times". |
 | **Simonides and Hiero** | 470s, a dialogue | Xenophon's *Hiero*: the tyrant tells the poet he is the unhappiest of men; the poet answers with advice (9.3: "a great ruler should delegate to others the task of punishing ... and should reserve to himself the privilege of awarding the prizes"). |
-| **Isocrates**, for monarchy | written about the 360s | *Nicocles* 23: Dionysius "not only delivered it from the dangers which then threatened, but also made it the greatest of Hellenic states". (`isocrates-nicocles-22-25.norlin.txt`) |
+| **Isocrates**, for monarchy | written about the 360s | *Nicocles* 23: "Dionysius, the tyrant, taking charge of Sicily when the rest of it had been devastated by war and when his own country, Syracuse, was in a state of siege, not only delivered it from the dangers which then threatened, but also made it the greatest of Hellenic states". (`isocrates-nicocles-22-25.norlin.txt`) |
 | **Plato's Letter 8**, for Dionysius too | written after 354 | 8.353: Syracuse chose "Dionysius because of his youth and warlike prowess ... with Hipparinus ... as his fellow-counsellor ... for the safeguarding of Sicily", and "it is surely right that they should be repaid with gratitude by all those whom they saved". |
 
 So the sources give both sides: Plato, Xenophon and Cicero on the tyrant's misery, and Isocrates, Plato's own Letter 8 and Aristippus' shrug on the other. The game should show the argument, not settle it.
@@ -76,3 +78,26 @@ So the sources give both sides: Plato, Xenophon and Cicero on the tyrant's miser
 - Plutarch, *Moralia* sayings of Dionysius the elder (*Regum et imperatorum apophthegmata* 175-176): more table and court anecdotes. Not checked; Perseus GitHub may have it.
 - Athenaeus on Sicilian cooks and Archestratus of Gela (Deipnosophists 1 and 7): the Sicilian food culture behind "Syracusan table". Not checked.
 - Diodorus 15.6-15.7 in English (already asked for in `docs/later.md`).
+
+## 6. Built (thread 63): where each saying, guest and event comes from
+
+The game's names for its sayings (switch `beliefs`), guests (`wiseGuests`) and events (`yourTable`, `wiseGuests`, `freedmen`, `beliefs`), each with the passage above it rests on.
+
+- Saying **Keep the prizes, give away the punishing**: Xenophon, Hiero 9.3.
+- Saying **Master pleasure, don't flee it**: Aristippus, in Diogenes Laertius 2.75.
+- Saying **The just man's life is blessed**: Plato, in Plutarch, Dion 5.
+- Saying **Beware the friend with sense**: Plutarch, Dion 9.
+- Saying **The saviour of Sicily**: Isocrates, Nicocles 23.
+- Saying **Leave no one of worth**: Plato, Republic 8.567b (Plato's account of the tyrant, not advice).
+- Saying **A friend worth dying for**: Cicero, Tusculans 5.63.
+- Guest **Philoxenus of Cythera**: Diodorus 14.46.6 (named among the best poets); 15.6 (the quarries)
+- Guest **a philosopher from Cyrene**: Diogenes Laertius 2.66-2.82 (Aristippus at the court of "Dionysius"; which Dionysius is not said)
+- Guest **a Pythagorean from Tarentum**: Cicero, Tusculans 5.63 (the two Pythagoreans); Diogenes Laertius 8.79 (Archytas)
+- Guest **Plato of Athens**: Plato, Letter 7.324-326 (about forty on his first visit); Plutarch, Dion 5; Diogenes Laertius 3.18-3.19. Only within a year or two of his real visit (about 388), by Jacob's rule.
+- Event **The tasters**: Xenophon, Hiero 4.2: tyrants "bid their servitors taste them first ... because of their misgiving that they may sup poison".
+- Event **The robe of Alcisthenes**: Athenaeus 12.58 (12.541), citing pseudo-Aristotle: Dionysius the elder "afterwards became master of it, and sold it to the Carthaginians for a hundred and twenty talents".
+- Event **Spit on the floor**: Diogenes Laertius 2.75 (Simus, steward of Dionysius).
+- Event **The last place at the table**: Diogenes Laertius 2.73.
+- Event **Ears in his feet**: Diogenes Laertius 2.79.
+- Event **The households of the banished**: Theodorus' charge in the assembly, Diodorus 14.66.5: "he gave the wives of the banished in marriage to slaves and to a motley throng" (one side's speech, not the narrator); land to New Citizens, 14.7.4.
+- Event **Peace, and the freed men**: Diodorus 14.96.3: he "proclaimed freedom for the slaves, but later ... sent back the slaves to their masters".

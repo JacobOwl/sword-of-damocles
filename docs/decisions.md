@@ -740,3 +740,13 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Open:** the four questions at the end of the council doc. Handoff gets a short section only (docs only; other threads are editing it).
 - **Decided (Jacob, same day):** the council's order stands (`yourTable`, `freedmen`, `wiseGuests`). Plato appears only within a year or two of his real visit (about 388), so not in the 405-395 game and not as a what-if. Still open: the table's screen, and whether the households of the banished are in.
 - **Decided (Jacob, same day):** beliefs "should be a core pillar of our character". The households of the banished stay in as a rare, labelled scene ("Keep it as a rare thing", read as the answer to that question). Still open: where the table lives on screen.
+
+## 2026-12-19 (thread 63, tables, beliefs, guests, freedmen built)
+
+- Built behind five switches, off by default: yourTable, beliefs, wiseGuests, freedmen, yourNature; preset tablesAndSages = test 6 + those. Why: Jacob said "Go" after the council (PR #161).
+- Beliefs change the run (a rule for good once settled); traits only open extra choices or modifiers. Why: Jacob, "Beliefs are more important than traits. Traits give you extra modification or option. Belief should fundamentally change your run."
+- CK3-style choices gated by your nature got their own switch (yourNature), because they change the default game's event answers. Why: rules changes stay behind switches; the default digest stays the same.
+- Plato appears only from autumn 390 to summer 386. Why: Jacob, "Plato only when he really came or at least close like a year or 2 within".
+- Belief icons are library pictures on a bronze coin flan (no unverified city coins). Why: art library first; triskeles dropped because its note says "general knowledge, unverified".
+- Thread 55's oracle prophecy plugs in through the beliefs API (registerSayings, forceBelief for suspicious or cautious rulers, offerBelief otherwise). Why: Jacob, "Not everyone would fear a prophecy".
+

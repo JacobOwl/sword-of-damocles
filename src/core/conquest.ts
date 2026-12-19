@@ -265,6 +265,7 @@ export function freeSlaves(s: GameState) {
   const f = (s.island as any).fleets;
   if (on(s, "fleets") && f) { f.sq += 1; event(s, PLAYER, "You set the slaves free and man a squadron from their numbers.", "\"set free the slaves and manned sixty ships from their numbers\" (Diodorus 14.58.1)"); }
   else { guardSet(s, "strength", 1, "freed slaves under arms"); event(s, PLAYER, "You set the slaves free and put arms in their hands.", "\"set free the slaves\" (Diodorus 14.58.1)"); }
+  HOOKS.freedSet?.(s, "freed"); // switch "freedmen"
 }
 export function sendBackCheck(s: GameState): string | null {
   if (!newcomersOn(s)) return "the switch is off";
@@ -279,6 +280,7 @@ export function sendBack(s: GameState) {
   mood(s, "rich", 1, "their slaves were given back to them");
   mood(s, "citizens", -1, "a promise of freedom was taken back");
   event(s, PLAYER, "The war is over, and you send the freed slaves back to their masters.", "\"he ... sent back the slaves to their masters\" (Diodorus 14.96.3)");
+  HOOKS.freedSet?.(s, "sent"); // switch "freedmen"
 }
 function newcomersSeason(s: GameState) {
   const C = conquest(s);
@@ -364,6 +366,7 @@ const FATE_WORDS: Record<string, string> = {
 export function chargeList(s: GameState): string[] {
   const out = conquest(s).record.filter((r) => FATE_WORDS[r.fate]).map((r) => FATE_WORDS[r.fate].replace("{t}", nodeName(r.town)) + (r.broken ? ", after they opened their gates on your word" : ""));
   for (const g of conquest(s).groups) if (g.state === "lots") out.push(`you gave the lands of Syracusans to ${g.name}`);
+  out.push(...(HOOKS.courtCharges?.(s) ?? [])); // switch "freedmen": the households of the banished
   return out;
 }
 function speech(s: GameState) {
