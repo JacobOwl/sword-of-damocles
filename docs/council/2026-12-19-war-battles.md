@@ -35,6 +35,7 @@ Four seats, written in one pass (no separate agents):
 ## The ideas
 
 ### 0. Before building: play the war (cheap)
+- **Answered (2026-12-19):** Jacob skips test 5 and will play test 6, the combined build. Siege works (idea 2) and the two lords (idea 6) are now in `docs/scope.md`. Battles with cards (idea 1) is still open.
 - **What:** Jacob plays test 5. If he'd rather get to the fighting fast, a short **war sampler** preset: 8 seasons from the landing of summer 397, armies already in the field (the Near-war test opening did the same for 398).
 - **Why:** four of test 5's battle switches showed no effect in 6,300 bot games because bots take every scene's default. Only a person can say if the scenes are fun.
 - **Also:** teach the bots to raise armies before ships and to choose in scenes, so the counts mean something. Tooling only.

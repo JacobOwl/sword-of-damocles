@@ -722,3 +722,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Found:** test 5 is still unplayed by Jacob. Biggest gaps: land battles are rare (0.37 a game in test 5 bot runs, PR #140; 47% to 67% of wars with no battle), a battle is one roll, sieges are thin, Carthage's plan is hidden and it has one arm, generals are not people at war, one big army is safe, the island's middle is empty, peace is small.
 - **Recommended (Jacob picks; each a switch):** 0 play test 5 or an 8-season war sampler first; 1 battles in three rounds with a hand of cards (Hannibal, Polis, Six Ages, Lost Battles); 2 sieges as projects (Motya, 14.49-53); 3 Carthage shows its aim, raids by sea, sends envoys (John Company, COIN bots; 14.55.1, 14.61.4); 4 wing commanders and the victorious general (Commands & Colors, Republic of Rome); 5 winter, isolation and disaster numbers (Hannibal, Republic of Rome).
 - **Open:** a scope change for lords in the middle (Agyris, the Campanians); bringing siege engines back from `docs/later.md`.
+
+## 2026-12-19 (thread 59, scope: siege works and two lords)
+- **Decided (Jacob, "Yes" to the coordinator's question):** siege works (a siege as a project over seasons: mole, towers, rams, catapult, relief) and two lords in the middle of the island (the Campanians at Aetna, Agyris of Agyrium) are back in scope, roadmap 0.2 "Siege and Sea". The full Sikel league stays out. `docs/scope.md` and `docs/later.md` updated.
+- **Decided:** Jacob skips test 5 and will play test 6, the combined build.
+- **Open:** battles in rounds with cards (council idea 1). Nothing built yet.
