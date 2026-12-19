@@ -72,6 +72,9 @@ export { LIBYA, libyaOn, libyaState, inLibya, armyInLibya, landingOpen } from ".
 export { LIBYA_NODES, isLibya } from "./island.ts";
 export { ABROAD_NODES } from "./island.ts";
 export { pendingChoice, signsOf, crisisOn, risingOf, CRISES } from "./crises.ts";
+export { POLITICS, politicsOn, tiesOn, tiesWith, strongTie, usableTie, tieWord, housesOn, housesOf, housesForYou, patronsOn, openDebts, debtOf, debtLine, nemesisShownOn, markedMen, circleOn, circleMembers, circleWord, opposedPairs } from "./politics.ts";
+export type { Tie as PoliticsTie, House, Debt, Mark, PoliticsState } from "./politics.ts";
+
 export { COLUMNS, B_MAX, TYRANNY, adamantWord, goodwillWord, columnName, columnSays, scarDef, strainTotal, titleWords, rulerIf, bondsOn, strainOn, scarsOn, tyrannyOn, strainWarnAt } from "./tyranny.ts";
 export { HOUSE, houseOn, household, stateWord, houseGuarded, houseWarning, tieHolds } from "./house.ts";
 export { MEASURES, bookOn, lifeOn, rosyOn, reckoningOn, slideOn, nextMeasure, canSign, lifeParts, lifeNow, lifeWord, lifeReported, rosyActive, reckoningOf, measureDef } from "./slide.ts";

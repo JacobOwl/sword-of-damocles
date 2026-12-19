@@ -28,6 +28,7 @@ import { convoysArrive, convoysOn, convoysSail } from "./convoys.ts";
 import { worksSeason } from "./works.ts";
 import { quarrelsSeasonEnd } from "./quarrels.ts";
 import { boardSeason, initBoard } from "./board.ts";
+import { initPolitics, politicsSeason } from "./politics.ts";
 import { settleScenes } from "./scenes.ts";
 import { escorting } from "./fleets.ts";
 import { HOOKS } from "./hooks.ts";
@@ -255,6 +256,7 @@ function strike(s: GameState, pl: Plot) {
   // The chance the blow kills or exiles you: the same as above unless "Blows can miss" is on.
   const worst = on(s, "partialBlows") ? (switchById("partialBlows") as any).knobs.seize : 0;
   s.counters.strikeDeathChance = (s.counters.strikeDeathChance ?? 0) + [1, 2, 3, 4, 5, 6].filter((d) => d + add > def.total + worst).length / 6;
+  HOOKS.strikeLine?.(s, pl.leader); // switch "nemesisShown": a Marked man says why
   event(s, pl.leader, `The plot strikes. Rolled ${die}${mods.map((m) => ` +${m.value} ${m.label}`).join("")} = ${total}, against your defense of ${def.total} (${def.parts.map((p) => `${p.value} ${p.label}`).join(", ")}). It must beat your defense.`, "the sword check");
   const scene = (out: string) => HOOKS.strikeScene?.(s, pl, { die, total, def, chance, out }); // switch "crisisScenes"
   if (total > def.total && on(s, "partialBlows") && partialBlow(s, pl, total - def.total)) { strainStruck(s, pl, "wounded"); houseStruck(s, pl); scene("wounded"); return; }
@@ -368,6 +370,7 @@ export function beginSeason(s: GameState) {
   if (s.over) return finish(s);
   if (s.board) boardSeason(s); // switch "contestedBoard": seats change hands, holders use them, the ladder, matters
   if (s.over) return finish(s);
+  if (s.politics) politicsSeason(s); // the city politics switches: ties, debts, houses, marked men, the circle
   s.step = "player";
   if (s.council) councilBrief(s); // switch "council": who sits at your table, and what each of them says this season
   if (s.blockedSlots) {
@@ -414,6 +417,7 @@ export function startGame(seed: number, tuning?: string, opts: GameOpts = {}): G
   const opening = presetById(s.preset)?.opening;
   if (opening) log(s, { actor: "world", text: opening.text, why: opening.why, visible: true, kind: "event" });
   if (on(s, "contestedBoard")) initBoard(s); // no dice: the same seed plays the same until the board acts
+  initPolitics(s); // switches "ties", "patrons", "marriageHouses", "nemesisShown", "circle" (no dice)
   if (exileOn(s) && on(s, "exileStart")) beginFallen(s); // switch "exileStart": the game opens in exile
   beginSeason(s);
   return s;

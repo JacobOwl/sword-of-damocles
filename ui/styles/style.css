@@ -499,3 +499,32 @@ details.guide > summary #guide-done { margin-left: 8px; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--muted); display: inline-block; }
 .dots i.on { background: var(--accent); border-color: var(--accent); }
 .dots i.next { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+
+/* Switch "circle" (city politics, 2026-12-18): the people closest to you as a ring. */
+.circle-block { margin-bottom: 14px; }
+.circle-ring { position: relative; width: min(100%, 360px); aspect-ratio: 1; margin: 4px auto 6px; }
+.circle-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.circle-ring line { stroke: var(--rule); stroke-width: .5; vector-effect: non-scaling-stroke; }
+.circle-ring line.spoke { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 3; }
+.circle-ring line.spoke.strong { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: none; }
+.circle-ring line.kin { stroke: var(--accent); stroke-width: 1.5; }
+.circle-ring line.opposed { stroke: var(--blood); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.circle-ring line.friends { stroke: var(--olive); stroke-width: 1.5; }
+.circle-ring .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; text-align: center; width: 84px; line-height: 1.1; }
+.circle-ring .seat .nm { font-size: .82rem; margin-top: 2px; background: var(--page); padding: 0 3px; border-radius: 2px; }
+.circle-ring .seat .nm .who { font-size: inherit; }
+.circle-ring .seat .wd { font-size: .74rem; font-style: italic; background: var(--page); padding: 0 3px; }
+.circle-ring .seat.you .portrait { outline: 2px solid var(--gold); outline-offset: 2px; }
+.circle-ring .seat .portrait { background-color: var(--page); box-shadow: 0 0 0 3px var(--page); }
+.circle-ring .seat.empty .hole { width: 46px; height: 46px; border-radius: 50%; border: 1px dashed var(--muted); background: var(--page); }
+.circle-block .voice { font-style: italic; text-align: center; margin: 2px 0 6px; }
+.circle-key .k { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--accent); vertical-align: middle; margin: 0 4px 0 8px; }
+.circle-key .k.opposed { border-top: 2px dashed var(--blood); } .circle-key .k.friends { border-top-color: var(--olive); }
+.circle-block .marked ul { list-style: none; padding: 0; margin: 4px 0 8px; }
+.circle-block .marked li { margin: 4px 0; }
+@media (max-width: 560px) {
+  .circle-ring { width: min(100%, 320px); }
+  .circle-ring .seat { width: 70px; }
+  .circle-ring .seat .portrait.m { width: 38px; height: 38px; }
+  .circle-ring .seat.empty .hole { width: 38px; height: 38px; }
+}

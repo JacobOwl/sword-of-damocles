@@ -643,6 +643,18 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Re-pinned `PRESET_DIGEST` and `STANDARD_DIGEST`, wording only:** the slave story ("The house has guests", "Send him back to Aristomache" in place of "his master"), he/his for women in envoy, blackmail, demand, rival and quarrel lines, no capital inside "You learn that the brother of Demarchus", "You let the matter lie" keeps names' capitals, Carthage's trade line shown the first time, on a change of take, and every fourth season. Checked: the same game state, seed by seed, for both pinned runs.
 - **Not done:** CSS polish of the screens, because no browser was available to look at them.
 
+## 2026-12-18 (city politics council, thread 53)
+
+- Design only, nothing built: `docs/council/2026-12-18-city-politics.md`, card `docs/research/city-politics.md`. Ten proposals, each a switch, off by default: the circle, ties as objects, marriage that swallows a faction, the spouse and sister as people, patrons, the nemesis made visible, heirs by two wives, Philoxenus now and Plato later, passions, suspicion. Top five starred; Jacob picks.
+- Found: the nemesis exists (`feud`) but appears 0.28 times in a 40-season test-5 game (200 games, careful bot), because a man must survive you twice; it shows as one news line. "The brother of Demarchus" is the commonest killer and has no name.
+- Scope: grown heirs, Plato's own visit (about 388) and a pre-405 prologue are outside Phase 2 and parked in `docs/later.md`. The rest fits scope's "about 25 people with ... relationships and grudges".
+
+## 2026-12-18 (city politics built, thread 53)
+
+- Jacob: "Build all 5" (the council's starred five). Built as switches, off by default: `ties`, `patrons`, `marriageHouses`, `nemesisShown`, `circle` (each turns on what it needs; `ties` needs `contestedBoard`). Code `src/core/politics.ts`, data `data/politics.json`, screen `ui/components/circle.ts` (top of the city column), tests `tests/politics.test.ts`. New ready-made setup `cityPolitics` ("Test 5 with city politics") = test 5 plus the five.
+- Calls made in the build (small, Jacob can change): the circle starts with Leptines, Philistus, Heloris, Polyxenus and Theste (your first wife is shown as gone); Polyxenus leads Hermocrates' men; a granted petition is a favour owed to you; a house's men count up to +2 at a vote and +1 in a plot; a Marked man left alone for a year grows his following, three times at most; the brother of Demarchus is named Megacles and the Aetna exiles' leader Execestes (both invented, names from `data/names.json`). The circle's voice line is words only and uses no dice.
+- Measured (200 games each, careful bot, test 5 switches, 40 seasons from 405): no crashes, no broken states. Killed 24 without the five, 37 with them (30 without houses, 39 without patrons, 40 without the circle). Hipparinus ends your rule 12 times (6 before): his house votes and plots with him. Per game: ties called 5.4, favours gained 3.3, patrons repaid 1.4 of 2, soured 0.5, houses you claimed 0.8, claimed by others 0.2, Marked men 1.4, their returns 0.4, climbs 2.2, Nemeses 0.35 (0.28 before), circle joins 3.3 and leaves 3.0, 5.3 in the circle at the end. Not tuned.
+
 
 ## 2026-12-18 (thread 52, the cost of tyranny, design council)
 - **Done:** a two-seat council (games, history) on Jacob's ask that tyranny cost the ruler, his house and the city, with the philosopher-king axis, the chronicle as a verdict and fewer, heavier choices. Proposal `docs/council/2026-12-18-cost-of-tyranny.md`, games seat in its folder, history card `docs/research/cost-of-tyranny.md`. No code.
