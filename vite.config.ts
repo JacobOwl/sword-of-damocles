@@ -10,14 +10,16 @@ const BUILD = (() => { try { return execSync("git rev-parse --short HEAD", { std
 
 // Placeholder portraits (invention, made in tools/mosaic-editor.html): ui/art/portraits/<person id>.webp,
 // inlined as data URLs into window.__PORTRAITS before the game's code runs (read by ui/components/portraits.ts).
+// The town casts' faces (switch townCasts, Duet's drafts): ui/art/town-faces/<census id>.webp, in the same map.
 function portraits(): Plugin {
   return {
     name: "sword-portraits",
     transformIndexHtml() {
-      const dir = "ui/art/portraits";
       const art: Record<string, string> = {};
-      for (const f of readdirSync(dir).filter((f) => f.endsWith(".webp")).sort()) {
-        art[f.replace(/\.webp$/, "")] = `data:image/webp;base64,${readFileSync(`${dir}/${f}`).toString("base64")}`;
+      for (const dir of ["ui/art/portraits", "ui/art/town-faces"]) {
+        for (const f of readdirSync(dir).filter((f) => f.endsWith(".webp")).sort()) {
+          art[f.replace(/\.webp$/, "")] = `data:image/webp;base64,${readFileSync(`${dir}/${f}`).toString("base64")}`;
+        }
       }
       return [{ tag: "script", children: `window.__PORTRAITS=${JSON.stringify(art)};`, injectTo: "body-prepend" }];
     },

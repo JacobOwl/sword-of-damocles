@@ -9,7 +9,7 @@ import { log, event, silver } from "./ops.ts";
 import { PLAYER } from "./state.ts";
 import { NODES, city, lean, nodeName, yourArmy } from "./island.ts";
 import { censusPersonName } from "./census-game.ts";
-import { CENSUS_DATA } from "./census.ts";
+import { CENSUS_DATA, castLean, castBoard405 } from "./census.ts";
 import { d6 } from "./rng.ts";
 import type { GameState, Mod, Side } from "./types.ts";
 
@@ -43,7 +43,12 @@ export function initTownBoards(s: GameState) {
   for (const n of NODES) {
     if (n.id === "syracuse") continue;
     const c = city(s, n.id);
-    b[n.id] = housesOf(s, n.id).map((h, i) => ({ house: h.id, lean: startLean(c.side, c.lean, i), since: s.season }));
+    // Switch "townCasts": the draft's own board in 405 where all three houses are there, and each cast house's own lean.
+    const casts = on(s, "townCasts");
+    const b405 = casts ? castBoard405(n.id) : [];
+    const live = (id: string) => !!s.census!.houses[id] && !s.census!.houses[id].endedSeason;
+    const houses = b405.length === 3 && b405.every(live) ? b405 : housesOf(s, n.id).map((h) => h.id);
+    b[n.id] = houses.map((h, i) => ({ house: h, lean: (casts && castLean(n.id, h)) || startLean(c.side, c.lean, i), since: s.season }));
   }
 }
 

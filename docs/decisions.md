@@ -749,3 +749,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Open (Jacob):** add "Stalled plots break" and "Fewer, truer whispers" to Test 6 (asked on a card); a Steam page ever (no hurry).
 - **Decided (Jacob, 2026-12-19, "Add both"):** `plotsBreak` and `truerWhispers` join the `test6` preset (Test 5 had left them out by accident). Test 6, 100 seeds, simple bot: 0 crashes, 0 broken states; 6.95 plots a game, 1.78 strikes, 0.94 blows landed; ended killed 52, exiled for good 20, survived 28. Not tuned. Test link updated.
 - **Decided (Jacob, 2026-12-19):** "Steam page in far far future MAYBE. Don't worry about it." No licence work until then.
+
+## 2026-12-19 (thread 64, Duet's faces)
+
+- Duet's town faces go into the game with the town casts behind a new switch, `townCasts`, on in Test 6 (Jacob picked "Yes, as a switch in Test 6"). Why: none of the 76 faces matched a person in the game; the town casts were written for the town boards' seats.
+- Houses are seated by the years the draft gives them, in the game's start year. The draft's leans are used. Carthage's new cast, the off-map towns and the coin photos stay in drafts.

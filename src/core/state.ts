@@ -5,7 +5,7 @@ import { T, DEFAULT_TUNING, knobsFor } from "./tuning.ts";
 import type { Faction, FactionId, GameOpts, GameState, OfficeId, Person, Plot } from "./types.ts";
 import { checkSwitches } from "./switches.ts";
 import { newIsland } from "./island.ts";
-import { newCensus } from "./census-game.ts";
+import { newCensus, castTowns } from "./census-game.ts";
 import { initSecrets } from "./secrets.ts";
 import secretsKnobs from "../../data/secrets.json" with { type: "json" };
 const SECRET_INFLUENCE = secretsKnobs.knobs.influencePerSecret ?? 1;
@@ -80,6 +80,7 @@ export function newGame(seed: number, tuning: string = DEFAULT_TUNING, opts: Gam
   if (opts.scenario === "island") { s.scenario = "island"; s.island = newIsland(); s.census = newCensus(s); }
   const opening = presetById(opts.preset)?.opening;
   if (opening) applyOpening(s, opening, PLAYER);
+  castTowns(s); // switch "townCasts": the fixed town houses on stage in the start year
   if (s.island) HOOKS.abroadStart?.(s); // switch "friendsAbroad": the powers and Rhegium, set up with no dice
   if (switches.includes("secrets")) initSecrets(s); // no dice: the same seed plays the same with the switch off
   if (switches.includes("council")) initCouncil(s);

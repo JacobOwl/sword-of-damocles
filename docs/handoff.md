@@ -2,6 +2,15 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Duet's town faces in the game: switch "townCasts", on in Test 6 (thread 64, 2026-12-19)
+**Built.** Jacob asked whether Duet's new art was in, then picked "Yes, as a switch in Test 6".
+- **Found first:** none of Duet's 76 new faces (`docs/drafts/portraits-2/`) matched anyone in the game. Town leading men were random census houses, and Carthage's council has only its four men, who already had faces.
+- **Built:** switch `townCasts` (in Test 6). The eight map towns start with Duet's fixed town casts (`docs/drafts/town-casts.json`) in place of generated houses: only houses on stage in the start year (400 for Test 6, so Catana has Magius' Campanians, not Arcesilaus), with the draft's own leans, and its 405 board in a 405 start. A town with fewer than three cast houses keeps generated ones to make three. 44 faces in `ui/art/town-faces/`, shown on the map's town sheet ("Its leading houses") and on the Families page, where real people are marked. Built by `node scripts/build-town-casts.mjs` (safe to rerun) into `data/town-casts.json`; the research card is `docs/research/town-casts.md` (a copy of Duet's draft). No dice drawn, so games with the switch off are unchanged.
+- **Fixed on the way:** a son of a real man with no known father could get an empty name.
+- **Left in drafts:** Carthage's 15 new people (the game has no place for them; see later.md), the town people of Naxos, Camarina, Selinus and Himera (not on the map), houses that arrive after the start year, and the coin photos (coin art is out of this phase).
+- **Checked:** 258 tests pass, typecheck clean; 100 seeds default and `test6`, 0 crashes, 0 broken states (test6: tyrannies 2, plots 7.2 a game, 61 killed). Test link republished.
+- **Questions for Jacob:** do the named town people make the towns more memorable? Should Carthage's new cast get a place (more council men, the Libyan leader)?
+
 ## Duet's round-2 PRs merged; Test 6 is this build (thread 62, 2026-12-19)
 **Merged, no rule change.** Jacob: "Duet finished", "If possible answer its questions", "After duet is done and merged lets call it 6".
 - **Merged:** #138, #139, #151, #156, #147, #140, #142, #146, #153, #154, #155, #149, #152, #141 (Duet), and the roadmap #148 through this thread's PR. New files only, except this thread's notes, the library README (CC BY-SA coin photos) and the `menWords` commas fix.

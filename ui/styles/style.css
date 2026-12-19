@@ -528,3 +528,8 @@ details.guide > summary #guide-done { margin-left: 8px; }
   .circle-ring .seat .portrait.m { width: 38px; height: 38px; }
   .circle-ring .seat.empty .hole { width: 38px; height: 38px; }
 }
+
+/* A town's leading houses on the map sheet, each with its head's face (switch townBoards; fixed faces with townCasts). */
+ul.houses { list-style: none; padding-left: 0; }
+ul.houses li { display: flex; align-items: center; gap: 0.5em; margin: 0.25em 0; }
+ul.houses .portrait.s { width: 36px; height: 36px; flex: none; }
