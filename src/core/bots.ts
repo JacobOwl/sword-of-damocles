@@ -11,8 +11,11 @@ import { DATA } from "./data.ts";
 import type { Args, FactionId, GameState, OfficeId, Person } from "./types.ts";
 import { FACTIONS } from "./types.ts";
 import { islandChoices } from "./island-bot.ts";
+import { measureStates } from "./slide.ts";
+import { on } from "./switches.ts";
 import { atSea, convoysOn } from "./convoys.ts";
 import { worksChoices } from "./works.ts";
+import { politicsChoices } from "./politics.ts";
 import { holdsDeadly, seenHolders, silenceCost } from "./secrets.ts";
 import { canSwear, quarrelsAgainstYou, quarrelsOn, yourQuarrels } from "./quarrels.ts";
 
@@ -60,6 +63,7 @@ const KEY: OfficeId[] = ["citadel", "treasury"];
 function outside(s: GameState, out: Choice[], minMarch: number, sack = false) {
   if (s.island) out.push(...islandChoices(s, { sack })); // the island game (Phase 2): armies, embassies, peace
   out.push(...worksChoices(s)); // switch "greatWorks" (nothing when it is off)
+  out.push(...politicsChoices(s)); // the city politics switches (nothing when they are off)
   if (s.clock >= 7 && !s.walls && s.silver >= 3) out.push({ a: "build", args: { target: "wall" } });
   if (s.clock >= 7 && s.silver >= 1) out.push({ a: "envoy", min: 0.34 });
   const hunted = others(s).some((p) => p.status === "outside" && p.rival && p.faction === "rich");
@@ -239,6 +243,7 @@ const tyrant: Bot = {
       out.push({ a: "imprison", args: { target: p.id }, min: 0.5 });
     outside(s, out, 0.34, true);
     if (!s.factions.citizens.disarmed && s.factions.guard.mood >= 3) out.push({ a: "disarm", min: 0.5 });
+    if (on(s, "tyrantsBook")) for (const m of measureStates(s).filter((x) => x.open)) out.push({ a: "signMeasure", args: { target: m.def.id }, min: 0.5 }); // switch "tyrantsBook": the tyrant signs what the crisis allows
     if (s.grain <= 4) out.push({ a: "buyGrain" });
     income(s, out, true);
     if (s.factions.guard.mood <= 2 && s.land > 0) out.push({ a: "grantGuard" });

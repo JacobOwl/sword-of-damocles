@@ -2,6 +2,104 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Test 6: the five builds merged and on the test link (thread 58, 2026-12-19)
+**Built.** Jacob: "Merge all", then "I'll playtest 6 which is our current work".
+- **Merged** (squash, each after merging the latest main into it): story proposal (#132, docs), cost of tyranny (#136), city politics (#133), conquest (#134), the new look (#135). Conflicts were in the logs (both sides kept), in `data/presets.json` and `data/switches.json` (every preset and switch kept), and in the hook lines of `actions.ts`, `state.ts`, `season.ts`, `types.ts`, `index.ts` and `ui/views/city.ts` (both kept; the city column shows Yourself first, then your circle).
+- **New preset "Test 6"** (`test6`): test 5 plus all 20 new switches (8 cost of tyranny, 5 city politics, 7 conquest). It is listed first and recommended; the second island test is no longer the recommended one (its test now checks only that it is still offered). The three single-build presets stay.
+- **Checked:** 253 tests pass, typecheck clean; 100-seed runs with no crash or broken state for the default and for each new preset. Test 6, simple bot: 0.02 tyrannies a game, 5.6 plots, 1.2 strikes, 0.69 blows landed. Not tuned.
+- **Published:** the test link (https://claude.ai/artifact/8KqQzj6x3QrXRjQKzVZNK4) now opens on Test 6.
+- **Broke / known limits:** nobody has looked at the screens with all three builds on together; the city column is now long (Yourself, circle, seats).
+- **Questions for Jacob:** after playing, were the three builds too much at once?
+
+## The new look, step 2: the mosaic look on big pictures (thread 56, 2026-12-19)
+**Built.** Jacob: "Build it". Display only.
+- `ui/components/mosaic-gl.ts` lays the scene tondo (battles, plots, crises, debates) and the title panel as set stones: irregular tesserae, dark grout, slight differences between stones, a bevel that catches a slowly drifting lamp, and a slow push-in on scene tondos (a living tableau). Thin lines (the hair, meanders) survive because a stone splits where the picture changes under it.
+- One shared WebGL context for the page; each picture is copied into its own canvas over the SVG, which stays for screen readers and as the fallback (no WebGL: the old drawing). Reduced motion: one still frame, no push.
+- Also wired into the Workshop pages' entry files.
+- **Checked:** 1280 and 390 wide, title and a scene tondo, no page errors. Small tondos (matters, season cards) are left as drawings: at 76 to 120 px the stones would be mush.
+- **Questions for Jacob:** stones the right size? Want the mosaic on portraits or the season cards next?
+
+## The new look, step 1: relief map and movement (thread 56, 2026-12-18)
+**Built.** Jacob: "Build it" (to the look proposal below). Display only: no rule, data or log change; replays unchanged.
+- **Relief map:** the island map's hills, ridges and Etna now come from real elevation data (AWS Terrain Tiles, SRTM), shaded in the parchment palette by `scripts/make-relief.py` into `ui/art/relief.json` (a 1604x988 JPEG, 86 KB). Clipped to the Natural Earth coast already drawn; the hand-drawn hill strokes and Etna's cone are gone, its smoke and name stay. Rerun-safe (same bytes twice); tiles cached in `.cache/terrain/` (git-ignored).
+- **Movement:** `ui/components/motion.ts` remembers keyed values between draws (`data-m`) and animates what changed: ledger numbers count and flash (green up, red down), action coins flip, Carthage's anger track shudders, a plot that moves up a step shudders and its newest step pulses, a seat that changes hands gets an ink wash and one you lost is struck through in red, faction power and mood flash, armies slide to their new place on the map (also when you open the map after the season). All off for reduced motion; the first draw of a game only remembers.
+- **Checked:** browser at 1280 and 390 wide, no page errors; counts, flips and flashes seen firing. Army slides not seen live (no army in the field in the first seasons of the quick runs).
+- **Broke / known limits:** the relief is today's land (Motya's lagoon and Syracuse's harbours are not ancient). The army slide uses the shield's position including its stacking offset, so two armies swapping order nudge a little.
+- **Questions for Jacob:** relief strong enough, or too strong behind the labels? Any movement too much?
+
+## Making the game look better, a proposal (thread 56, 2026-12-18)
+**Proposal only, no game change.** Jacob: "what can we do to make our game look better?" (like xQc's vibe-coded games), then "can I have you or ChatGPT or another AI... work in Blender, work in Photoshop". Doc: `docs/look/2026-12-18-look-better.md`; mockups in `docs/look/2026-12-18-mockups/`.
+- **Built:** two mockups. A: the island map shaded from real elevation tiles (AWS Terrain Tiles) in the parchment palette, towns and roads on top. B: a WebGL mosaic shader that lays any picture as stones with grout and light.
+- **Found:** xQc's look comes from Unreal Engine 5 and Roblox, not from the AI; for a reading-and-choosing game the gains are light, depth and motion. Tiers cheap / medium / costly; Blender (via Blender MCP or headless scripts), Photoshop or Photopea MCPs and image models covered with limits.
+- **Broke:** nothing. Mockup A uses the modern coastline; town positions there are hand-placed and unverified.
+- **Questions for Jacob:** which starred pick first (relief map, mosaic shader, living scenes)? Modern coastline OK with ancient harbours drawn on top? Try image-model art at all? Graphics card and Blender on his PC?
+
+## Conquest built: fates of towns, newcomers, sieges, the seizure (thread 54, 2026-12-19)
+**Built, one PR (#134, spec and build), not merged.** Jacob: "All of this sounds good. Begin." Preset **Conquest test** (`conquestTest`) = test 5 plus seven switches: `townFates`, `newcomers`, `payInLand`, `scarredMap`, `theodorusMirror`, `cityBread`, `citySeized`. Code `src/core/conquest.ts`, data `data/conquest.json`, tests `tests/conquest.test.ts` (9), counts `npm run conquest-runs`.
+- **Changed:** the island map draws emptied towns faded with "(empty)" and razed towns struck through "(ruins)"; the city sheet lists what you did and Syracuse's newcomers. The muster counts up to 2 men from the newcomers.
+- **Measured (100 games each, conquest preset):** 0 crashes, 0 broken states for careful, iron hand, patron, careless. The city was seized in 13 careful and 11 iron-hand games; the rest of the new paths are rare in bot runs because bots never answer a fate (it follows the march order), so the unit tests drive each fate directly.
+- **Broke:** nothing found. Standard digest and 100-seed sim unchanged.
+- **Questions for Jacob:** is a seizure in about one game in eight (when you march far while the rich hate you) too often? Should the 398 opening start with Catana given away and the Leontines already in Syracuse? Want it on the test link?
+
+## Conquest council: resettlement, fates of towns, sieges (thread 54, 2026-12-18)
+**Spec only, no code.** Jacob, after reading Romm's *Plato and the Tyrant*: "do we have the population resettlement mechanics ... you take over a city and then you move all the people back to Syracuse?" Answer: no (spare or sack before the march only). Council: `docs/council/2026-12-18-conquest.md`; seats in `docs/council/2026-12-18-conquest/`; card `docs/research/conquest-aftermath.md`.
+- **Proposed switches:** `townFates` (a verdict card when a town falls: spare, bring to Syracuse, sell, ransom, give the land away, raze), `newcomers` (named groups in Syracuse that wait outside the walls with a walkout clock until settled), `payInLand` (mercenary colonies, unparked from later.md), `cityBread` (bread counts both sides; who goes hungry when Syracuse is besieged; the city seized while you are away, 405), `scarredMap` + `theodorusMirror` (marks that stay, the island flips, Theodorus' speech with your own list).
+- **Hooks handed to sibling threads:** the household mark when the city is seized (Plutarch, *Dion* 3), grudges carried by moved families, one chronicle line per fate.
+- **Broke:** nothing (docs only).
+- **Questions for Jacob:** choose a fate after the fall or before the march? Outrage by kind (Arcs) in or out? Can the 405 seizure happen in test games? Build, and in which order?
+
+## War and battles council (thread 59, 2026-12-19)
+**Report only, no game change.** Jacob: "How can we improve the war and geo politics and battles", then "Look for games to use as inspiration". Record: `docs/council/2026-12-19-war-battles.md`; card `docs/research/war-gaps-397-392.md`.
+- **Built:** nothing in the game. **Changed:** nothing he owns.
+- **Ranked:** 0 play test 5 (unplayed) or a war sampler; 1 battles in rounds with a hand of cards; 2 sieges as projects; 3 Carthage shows its aim and works on two arms; 4 wing commanders and the victorious general; 5 winter, isolation and disaster; then lords in the middle (scope), let hunger fight, a peace worth winning, land and sea together.
+- **Questions for Jacob:** test 5 or a sampler first; cards in rounds, appealing or too board-gamey; siege engines back in; two lord cards in scope; should a winning general become a danger?
+
+## City politics built (thread 53, 2026-12-18)
+**Built, in PR #133 with the council doc.** Jacob: "Build all 5". Switches `ties`, `patrons`, `marriageHouses`, `nemesisShown`, `circle`, all off by default; setup `cityPolitics` turns them on over test 5.
+- **Built:** your circle as a ring of seven seats at the top of the city column (one word each, lines for kin, quarrels and friends, one voice a season, who has gone); "Call on a tie"; patrons' debts with a yearly reckoning; houses that follow a man, pass to his kin, go leaderless and are claimed by marriage ("Marry into a fallen man's house"); Marked men with the deed they remember, shown under the circle, who speak when they return or strike and grow while left alone.
+- **Changed:** nothing in games without the switches (all 228 tests pass; the 100-seed run is clean).
+- **Broke / known limits:** you die more often with the five on (killed 24 to 37 in 200 games), mostly from houses: Hipparinus' house votes and plots with him. Renamed men (Megacles, Execestes) are not turned into links inside old log sentences, which match names from the data file. The circle's ring was checked in a browser at 1280 and 390 wide; the Marked list was checked only by tests.
+- **Questions for Jacob:** too deadly with houses, or right? Should a Marked man become a Nemesis faster if he was your friend (the parked `nemesisFaster`)? Next from the council: wives and sisters as people, heirs, Philoxenus at court.
+
+## City politics council (thread 53, 2026-12-18)
+**Design only, doc PR.** Jacob (reading Romm's *Plato and the Tyrant*): deeper internal politics and relationships without "20 different characters whose names you don't remember"; then "all 5 are good" to succession and rival heirs, a nemesis who remembers, and Plato at court. Doc: `docs/council/2026-12-18-city-politics.md`; card `docs/research/city-politics.md`.
+- **Built:** nothing. Ten proposals as switches, top five: nemesis made visible, marriage that swallows a faction (the Hermocrates arc), patrons and the debt that sours, the circle (seven portraits on the season screen instead of the Court page), ties as objects.
+- **Changed:** `docs/later.md` (grown heirs, Plato, a pre-405 prologue parked).
+- **Broke:** nothing. Measured on main: 200 test-5 games, careful bot, 0 crashes, 0 broken states, nemeses 0.28 a game.
+- **Questions for Jacob:** which starred proposals first, and into the next test? Seven circle seats or five? Plato as a what-if now or Phase 3? Wives' lines every season or only in scenes?
+
+## The cost of tyranny, builds 3 and 4: the city's slide and the reckoning (thread 52, 2026-12-19)
+- **Built:** `tyrantsBook` (eight measures in `data/measures.json`, each opened by a crisis and by how many stand before it; one a season; permanent; seize and disarm need theirs; every three measures +1 to every plot), `cityLife` (Thriving to Broken from visible parts; a State of the City roll each season, 3d6 + goodwill − unrest: riot, a family's flight, quiet, festival; no festivals once gatherings are banned), `rosyReports` (with hard rule or four measures the word is shown a step better "as your officials report it" until you feast, dine, give grain or hear a petition; a Silent city brings no requests from the citizens; warnings short of Named come vaguer), `reckoning` (once, Silent or Broken, at war, called a tyrant, four harsh acts on record: Theodorus speaks with your own charges, Diodorus 14.65-14.70; at the end a friend and an enemy write up your reign, then the fates of house and city and the Archytas line). Rules in `src/core/slide.ts`; "The city under you" block under Yourself; the end screen shows the reckoning. All in preset `costOfTyranny`, now named "The cost of tyranny". Bots sign open measures when in danger (simple and tyrant bots).
+- **Counted (100 seeds, not tuned):** second island test + all eight, simple bot: 3.2 measures a game, State of the City riots 1.8, flights 4.9, festivals 1.0 a game; Theodorus spoke in 78 of 100 games. Preset, careful bot: survived 84, called a tyrant 17 of 20 seasons, Theodorus in 51 games. Preset, tyrant bot: killed 71, 3.0 measures.
+- **Worth Jacob's look:** even the careful bot is called a tyrant most seasons, because imprisoning and hiring add fear and goodwill fades; Theodorus speaks in half or more of games. Both are the design doing what it says, but may be too common; not tuned.
+- **Known limits:** Part 6 is only inside the book (no cap on other big decisions yet). The two historians are built from counters and the ledger, so their lines are plain.
+
+## The cost of tyranny, build 2: the house pays (thread 52, 2026-12-19)
+- **Built:** switch `householdPays` (Part 3 of the council doc): your kin on the Yourself card with one word each; the tie with Hermocrates' house (every plot 1 weaker while Polyxenus stands with you; it breaks if you strike at him or Theste or your house is hurt, and he flees, with Theste's answer from Dion 21); a plot that strikes while your house is unguarded (guard unpaid, sullen, away, or you in the field) hurts a kinsman, and a wife so hurt may die the next season, told with both sources; a "This season" warning whenever the house is unguarded and a plot is named; guarding scars or an iron rule make kin afraid, then estranged, once a year; after the second execution each one sours the guard. Data `data/household.json`, rules `src/core/house.ts`. Added to the preset, now "The cost of tyranny: the ruler and his house".
+- **Counted (100 seeds, not tuned):** second island test + the four switches, simple bot: kin hurt 0.26 a game, the tie broke 0.21, no wife died (the wives join only in 398); killed 51 (65 without the house). Careful bot on the preset: kin hurt 0.04, survived 87.
+- **Known limits:** the wives' death path is covered by a test, not by bot games.
+
+## The cost of tyranny, part one: the ruler, built (thread 52, 2026-12-18)
+**Built, one PR (with the council doc).** Jacob: "This all sounds promising begin". The council recommended the ruler first, so this is Parts 1 and 2 of `docs/council/2026-12-18-cost-of-tyranny.md`.
+- **Built:** switch `twoBonds` (fear and goodwill; harsh acts add fear that never falls, kindly acts add goodwill that fades in a year without kindness; fear adds up to 3 to defense, hatred +1/+2 to plots at fear 5/8, goodwill −1/−2 at 6/9, contempt +1 when fear 1 or less and goodwill 4 or more; the city calls you king, tyrant or between; "Renounce the harsh road" once, in war, after which harsh acts break the vow). Switch `strain` (strain from blood on your hands, more on a friend or kin; a plot named; a blow survived or a wound; betrayal; an office lost; you choose the column, a free standing choice; a d10 check each season, minor/moderate/severe as Spire; the first season at strain 8 or more is a warning and cannot be severe; feasts and dinners ease it). Switch `scars` (seven scars and three virtues in `data/tyranny.json`, named after passages in `docs/research/cost-of-tyranny.md`; scars with roll effects read as traits; His own prisoner blocks marching, raids and dinners). A Yourself card heads the city column; a line in "This season" when strain is high. Preset `costOfTyranny` = test 5 plus the three switches.
+- **Changed (all games):** nothing; both pinned digests unchanged. `brokenState` now checks the ruler's numbers.
+- **Counted (100 seeds, not tuned):** second island test + all three, simple bot: 14.6 strain a game, breaks 2.0 minor, 2.2 moderate, 0.1 severe, 0.9 scars, 0.6 virtues; called a tyrant 18 of ~30 seasons. Test 5 + all three, careful bot: survived 86, killed 12; scars 0.9, virtues 0.6, called a king 0.4 times a game. No crashes, no broken states.
+- **Broke / known limits:** the bots never renounce the harsh road or move their strain, so those paths are covered by tests only. A column whose scars are used up only gives passing lines. The starting fear (2) ignores a citadel already built in late openings.
+- **Questions for Jacob:** after playing the preset: did your ruler feel changed by the end? Are four columns one too many? Should virtues be rarer than one break in four?
+
+## The cost of tyranny, a design council (thread 52, 2026-12-18)
+**Proposal only, no code.** Jacob, reading Romm's *Plato and the Tyrant*: "I want the cost of tyranny to be evident", "our character is boring", Darkest Dungeon, Spire and Frostpunk as models, then the philosopher king against the despot, then yes to "the chronicle as a verdict" and "fewer, heavier choices". Doc: `docs/council/2026-12-18-cost-of-tyranny.md`; games seat `docs/council/2026-12-18-cost-of-tyranny/games.md`; history card `docs/research/cost-of-tyranny.md`.
+- **Built:** nothing in the game. Eight proposed switches, all off: `twoBonds` (Adamant and Goodwill, Plutarch *Dion* 10 and Aristotle's two roads), `strain`, `scars` (Spire's fallout check, CK3 coping, Darkest Dungeon's virtue), `householdPays` (Papers, Please; the first wife in 405), `tyrantsBook` (Frostpunk's laws from Aristotle's list), `cityLife` (Republic of Rome's roll), `rosyReports` (petitions dry up, advisers flatter), `reckoning` (Theodorus' speech built from your ledger, two historians at the end).
+- **Changed:** `docs/later.md` (the proposal, Archytas, *Hiero*, four sources to save).
+- **Corrected from the book as Jacob remembered it:** the marriage to Hermocrates' daughter came right after Dionysius took power (406/405), and was his first; the sources split on her end (Diodorus "slain", Plutarch suicide).
+- **Questions for Jacob:** which build first (the council says the ruler); four strain columns or three; can the first wife's fate happen in the 405 start; Archytas only as a yardstick in the ending, or a card abroad?
+
+## Story from *Plato and the Tyrant* (thread 55, 2026-12-18)
+**Docs only, nothing built.** Proposal: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`; facts: `docs/research/rise-408-405.md`.
+- **Built:** nothing in code. **Changed:** nothing in play. **Broke:** nothing.
+- **Jacob, same day:** park "The follower" as a definite later prologue and tutorial (`docs/later.md`); find later beats instead. Done: `docs/research/later-beats-397-354.md`, six arcs from 397 to 354 with hooks.
+- **Questions for Jacob:** which of the six arcs to design first? Paste Diodorus 15.6 to 15.7 if wanted (not saved).
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.

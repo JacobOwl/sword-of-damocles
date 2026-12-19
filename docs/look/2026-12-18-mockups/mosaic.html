@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efe4c8;font-family:'IM Fell DW Pica',serif;color:#2a1d14;padding:28px 40px}
+h1{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.12em;margin:0 0 4px;font-size:26px}
+p.sub{margin:0 0 18px;font-style:italic;color:#6b5540}
+.row{display:flex;gap:36px;align-items:flex-start}
+figure{margin:0;text-align:center}
+figcaption{font-family:'IM Fell English SC',serif;letter-spacing:.08em;margin-top:8px;font-size:15px}
+canvas.sq{border-radius:4px!important;width:440px;height:301px;border-radius:4px}
+#c1,img.flat{width:340px;height:340px;border-radius:50%;}canvas,img.flat{box-shadow:0 6px 18px rgba(60,40,20,.35)}
+</style></head><body>
+<h1>Mockup B: the mosaic shader</h1>
+<p class="sub">One small WebGL program turns any picture into set stones, with grout, uneven tesserae and light raking across them.</p>
+<div class="row">
+<figure><img class="flat" id="src" src="seabattle.svg"><figcaption>Today: flat drawing</figcaption></figure>
+<figure><canvas id="c1" width="720" height="720"></canvas><figcaption>Same drawing, as a floor mosaic</figcaption></figure>
+<figure><canvas id="c2" class="sq" width="1274" height="872"></canvas><figcaption>The relief map, laid as a floor</figcaption></figure>
+</div>
+<script>
+const VS=`attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;uv.y=1.-uv.y;gl_Position=vec4(p,0,1);}`;
+const FS=`precision highp float;varying vec2 uv;uniform sampler2D t;uniform float n;uniform vec2 L;uniform float circ;
+vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
+void main(){vec2 g=uv*n;vec2 i=floor(g),f=fract(g);float d1=9.,d2=9.;vec2 c1;
+for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y);vec2 pt=o+.15+.7*h2(i+o);float d=length(pt-f);
+if(d<d1){d2=d1;d1=d;c1=i+pt;}else if(d<d2)d2=d;}
+vec2 cuv=c1/n;vec3 col=texture2D(t,cuv).rgb;
+float j=h2(c1*1.7).x;col*=.88+.2*j;col+= (h2(c1*3.1).y-.5)*.06;
+float e=d2-d1;float grout=smoothstep(.03,.08,e);
+vec2 dir=normalize(f-(c1-i)+1e-4);float bevel=(1.-smoothstep(.0,.28,e));float lit=dot(dir,normalize(L))*bevel*.35;
+col=col*(1.+lit)+vec3(.05)*lit;
+vec3 gr=vec3(.42,.38,.33)*(.85+.15*h2(floor(uv*400.)).x);
+float a=texture2D(t,uv).a;
+vec3 o=mix(gr,col,grout);
+float r=length(uv-.5);if(circ>.5&&r>.5)discard;
+gl_FragColor=vec4(o,1);}`;
+function run(id,img,n,L,circ){const c=document.getElementById(id),gl=c.getContext('webgl',{preserveDrawingBuffer:true});
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+gl.uniform1f(gl.getUniformLocation(pr,'n'),n);gl.uniform2f(gl.getUniformLocation(pr,'L'),L[0],L[1]);gl.uniform1f(gl.getUniformLocation(pr,'circ'),circ);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=1024;cv.getContext('2d').drawImage(im,0,0,1024,1024);
+run('c1',cv,125,[-1,-1],1);const m=new Image();m.onload=()=>{run('c2',m,85,[-1,-1],0);};m.src='relief.jpg'};im.src='seabattle.svg';
+</script></body></html>

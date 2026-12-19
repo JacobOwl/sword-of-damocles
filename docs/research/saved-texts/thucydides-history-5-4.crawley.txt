@@ -1,0 +1,15 @@
+# Thucydides, History of the Peloponnesian War 5.4 (Leontini in 422) and 5.5.1
+# Link: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng6.xml
+# Edition: Everyman's Library (J. M. Dent; E. P. Dutton)
+# Translator: Richard Crawley
+# Year: 1914
+# Licence: CC BY-SA 4.0 (Perseus Digital Library encoding, as stated in the file's own licence line). The translation itself was published 1914 (first 1874), so public domain.
+# Fetched: 2026-12-19, from the Perseus Digital Library's TEI file on GitHub (git clone of PerseusDL/canonical-greekLit at commit a0ba24d), notes and modern place-name tags stripped by script
+
+5.4.1	About the same time Phaeax, son of Erasistratus, set sail with two colleagues as ambassador from Athens to Italy and Sicily.
+5.4.2	The Leontines, upon the departure of the Athenians from Sicily after the pacification, had placed a number of new citizens upon the roll, and the commons had a design for redividing the land; but the upper classes, aware of their intention, called in the Syracusans and expelled the commons.
+5.4.3	These last were scattered in various directions; but the upper classes came to an agreement with the Syracusans, abandoned and laid waste their city, and went and lived at Syracuse, where they were made citizens.
+5.4.4	Afterwards some of them were dissatisfied, and leaving Syracuse occupied Phocaeae, a quarter of the town of Leontini, and Bricinniae, a strong place in the Leontine country, and being there joined by most of the exiled commons carried on war from the fortifications.
+5.4.5	The Athenians hearing this, sent Phaeax to see if they could not by some means so convince their allies there and the rest of the Sicilians of the ambitious designs of Syracuse, as to induce them to form a general coalition against her, and thus save the commons of Leontini.
+5.4.6	Arrived in Sicily, Phaeax succeeded at Camarina and Agrigentum, but meeting with a repulse at Gela did not go on to the rest, as he saw that he should not succeed with them, but returned through the country of the Sicels to Catana, and after visiting Bricinniae as he passed, and encouraging its inhabitants, sailed back to Athens.
+5.5.1	During his voyage along the coast to and from Sicily, he treated with some cities in Italy on the subject of friendship with Athens, and also fell in with some Locrian settlers exiled from Messina, who had been sent thither when the Locrians were called in by one of the factions that divided Messina after the pacification of Sicily, and Messina came for a time into the hands of the Locrians.

@@ -1,0 +1,49 @@
+{
+  "note": "The cost of tyranny, build 2 (thread 52): the house pays. Design: docs/council/2026-12-18-cost-of-tyranny.md, Part 3. Numbers are invention; the stories are in docs/research/cost-of-tyranny.md.",
+  "kind": "invention",
+  "rules": {
+    "id": "houseRules",
+    "kind": "invention",
+    "after": "Papers, Please (the family's welfare each night); This War of Mine (the men who do the killing)",
+    "blowOrder": ["doris", "aristomache", "theste", "thearides", "leptines", "heloris"],
+    "wives": ["doris", "aristomache"],
+    "guardMin": 2,
+    "blowStrain": 3,
+    "wifeDiesOn": 2,
+    "killingsBeforeWear": 2,
+    "fearYearlyFromScars": ["trench", "strippedKin", "ownPrisoner"],
+    "fearAtAdamant": 8
+  },
+  "tie": {
+    "id": "hermocratesTie",
+    "kind": "history",
+    "name": "Hermocrates' house bound to yours",
+    "holds": "the house of Hermocrates stands with you",
+    "value": -1,
+    "members": ["polyxenus", "theste"],
+    "breaks": "Polyxenus breaks with you and flees the city.",
+    "theste": "You upbraid your sister Theste for not telling you of his flight. She answers that had she known, she would have sailed with him: \"it would have been well for me to be called the wife of Polyxenus the exile, rather than the sister of Dionysius the tyrant.\"",
+    "source": "Diodorus 13.96.3; Plutarch, Dion 21",
+    "card": "docs/research/cost-of-tyranny.md"
+  },
+  "blow": {
+    "id": "unguardedHouse",
+    "kind": "history",
+    "name": "The unguarded house",
+    "text": "While your guard was not at your door, the plotters broke into your house and laid hands on {name}. They meant the outrage to bind them to one another, so that no one could turn back.",
+    "wife": "{name} may not recover.",
+    "dies": "{name} does not recover. In 405 the first wife of Dionysius died after the cavalry's outrage: Diodorus says she was slain, Plutarch that she took her own life because the tyranny was not yet secure. Your house has paid the same price.",
+    "lives": "{name} lives, but does not speak of that night.",
+    "source": "Diodorus 13.112.4, 14.44.5; Plutarch, Dion 3",
+    "card": "docs/research/cost-of-tyranny.md"
+  },
+  "words": {
+    "id": "houseWords",
+    "kind": "invention",
+    "safe": "safe",
+    "afraid": "afraid of you",
+    "estranged": "estranged",
+    "hurt": "hurt",
+    "gone": "gone"
+  }
+}

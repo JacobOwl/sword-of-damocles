@@ -1,0 +1,84 @@
+{
+  "note": "The cost of tyranny, build 1 (thread 52): the two bonds, strain and scars. Design: docs/council/2026-12-18-cost-of-tyranny.md. Numbers are invention; scars and virtues are named after passages in docs/research/cost-of-tyranny.md.",
+  "bonds": {
+    "id": "bonds",
+    "kind": "invention",
+    "after": "Plutarch, Dion 10 (Adamant and Goodwill); Aristotle, Politics 5.1312b (hatred and contempt)",
+    "start": { "adamant": 2, "goodwill": 3 },
+    "max": 10,
+    "adamantWords": ["none", "slight", "slight", "firm", "firm", "firm", "hard", "hard", "iron", "iron", "iron"],
+    "goodwillWords": ["none", "faint", "faint", "some", "some", "warm", "warm", "warm", "deep", "deep", "deep"],
+    "fearDefense": { "per": 3, "max": 3 },
+    "hatred": [{ "at": 5, "value": 1 }, { "at": 8, "value": 2 }],
+    "love": [{ "at": 6, "value": -1 }, { "at": 9, "value": -2 }],
+    "contempt": { "adamantAtMost": 1, "goodwillAtLeast": 4, "value": 1 },
+    "titleGap": 3,
+    "turnGoodwill": 2,
+    "vowStrain": 2,
+    "vowGoodwill": -2
+  },
+  "acts": [
+    { "id": "imprison", "kind": "invention", "adamant": 1, "goodwill": -1, "friendStrain": 1, "after": "Aristotle, Politics 5.1314a: keep them humble and powerless" },
+    { "id": "execute", "kind": "invention", "adamant": 2, "goodwill": -1, "strain": 1, "friendStrain": 1, "after": "Diodorus 14.65.2: property taken with the lives of the owners" },
+    { "id": "exile", "kind": "invention", "adamant": 1, "goodwill": -1, "friendStrain": 1, "after": "Diodorus 14.66.5: exiling the more wealthy" },
+    { "id": "seize", "kind": "invention", "adamant": 1, "goodwill": -1, "friendStrain": 1, "after": "Diodorus 14.65.2; Aristotle 1313b, the property tax" },
+    { "id": "disarm", "kind": "invention", "adamant": 2, "goodwill": -2, "after": "Diodorus 14.10.4" },
+    { "id": "hire", "kind": "invention", "adamant": 1, "goodwill": 0, "after": "Plutarch, Dion 10: numberless barbarian body-guards" },
+    { "id": "grantGuard", "kind": "invention", "adamant": 1, "goodwill": -1, "after": "Diodorus 14.7.4" },
+    { "id": "turnInformer", "kind": "invention", "adamant": 1, "goodwill": 0, "after": "Aristotle 1313b: the sharp-ears" },
+    { "id": "forceFavor", "kind": "invention", "adamant": 1, "goodwill": -1, "after": "Aristotle 1314a: make them distrust one another" },
+    { "id": "build", "option": "citadel", "kind": "invention", "adamant": 2, "goodwill": 0, "after": "Diodorus 14.7.2-5; Theodorus, 14.65.3" },
+    { "id": "build", "option": "granary", "kind": "invention", "adamant": 0, "goodwill": 1, "after": "Aristotle 1314b: adorn the city as a trustee" },
+    { "id": "build", "option": "wall", "kind": "invention", "adamant": 0, "goodwill": 1, "after": "Aristotle 1314b" },
+    { "id": "grainHandout", "kind": "invention", "adamant": 0, "goodwill": 1, "after": "Aristotle 1314b: be seen to spend for the public good" },
+    { "id": "giveLand", "kind": "invention", "adamant": 0, "goodwill": 1, "after": "Diodorus 14.7.4" },
+    { "id": "pardon", "kind": "invention", "adamant": 0, "goodwill": 1, "after": "Diodorus 14.45.1: no more putting them to death" },
+    { "id": "feast", "kind": "invention", "adamant": 0, "goodwill": 1, "relief": 1, "after": "Diodorus 14.70.3: general banquets" },
+    { "id": "hostDinner", "kind": "invention", "adamant": 0, "goodwill": 0, "relief": 1, "after": "Darkest Dungeon's tavern: relief with a side effect" }
+  ],
+  "strain": {
+    "id": "strain",
+    "kind": "invention",
+    "after": "Spire: The City Must Fall (resistances and the fallout check); CK3 stress",
+    "columns": [
+      { "key": "body", "name": "Body", "says": "drink, sleeplessness, a temper" },
+      { "key": "mind", "name": "Mind", "says": "suspicion of everyone near you" },
+      { "key": "house", "name": "House", "says": "your family carries it" },
+      { "key": "name", "name": "Name", "says": "your standing and pride" }
+    ],
+    "defaultColumn": "mind",
+    "named": 1,
+    "survived": 2,
+    "wounded": 2,
+    "betrayed": 2,
+    "officeLost": 2,
+    "warnAt": 8,
+    "bands": [{ "at": 9, "level": "severe" }, { "at": 5, "level": "moderate" }, { "at": 1, "level": "minor" }],
+    "clears": { "minor": 1, "moderate": 3, "severe": 5 },
+    "virtueOdds": 4,
+    "reliefSlip": 1,
+    "passing": ["You sleep badly, and wake at every sound.", "You shout at a servant for nothing, and the house goes quiet.", "You sit up half the night going over who is loyal.", "You keep to your rooms for some days, and see no one."]
+  },
+  "scars": [
+    { "id": "trench", "kind": "history", "column": "house", "name": "The trench round the bed", "gain": "+1 to your defense: no one reaches you in the night", "cost": "your family thinks worse of you", "defense": 1, "familyMood": -1, "source": "Cicero, Tusculans 5.59", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "strippedKin", "kind": "history", "column": "house", "name": "Stripped at the door", "gain": "+1 to your defense: even your kin are searched", "cost": "a kinsman you give an office takes it as an insult", "defense": 1, "kinGrudge": true, "source": "Plutarch, Dion 9", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "trustsNoMan", "kind": "history", "column": "mind", "name": "Trusts no man of sense", "gain": "+1 to watch and imprison", "cost": "−1 to petition and envoy: able men keep away", "actor": { "watch": 1, "imprison": 1, "petition": -1, "envoy": -1 }, "source": "Plutarch, Dion 9", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "ownPrisoner", "kind": "history", "column": "mind", "severe": true, "name": "His own prisoner", "gain": "+2 to your defense", "cost": "you will not leave the Island: no marching, no raids, no dinners in town", "defense": 2, "blocks": ["march", "raid", "hostDinner", "crossLibya"], "source": "Cicero, Tusculans 5.58", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "angerAlive", "kind": "history", "column": "house", "name": "Anger kept alive", "gain": "+1 to imprison and execute", "cost": "−2 to pardon, −1 to offering terms", "actor": { "imprison": 1, "execute": 1, "pardon": -2, "offerTerms": -1 }, "source": "Diodorus 13.112.4", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "cannotBearLaughter", "kind": "history", "column": "name", "name": "Cannot bear laughter", "gain": "+1 to building a following: flatterers come cheap", "cost": "−1 to petition and to planting rumors", "actor": { "buildFollowing": 1, "petition": -1, "plantRumor": -1 }, "source": "Diodorus 14.109", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "drinksDeep", "kind": "history", "column": "body", "name": "Drinks deep", "gain": "a feast or a dinner eases one more strain", "cost": "strain you carry in the body grows by one more", "relief": 1, "bodyExtra": 1, "source": "Diodorus 15.74", "card": "docs/research/cost-of-tyranny.md" }
+  ],
+  "severe": {
+    "id": "severe",
+    "kind": "invention",
+    "body": { "text": "Your body gives way. You lie ill for weeks, and the doctors whisper.", "lostActions": 2 },
+    "mind": { "text": "You no longer leave the Island. You sleep in a different room each night." },
+    "house": { "text": "Your house turns cold. Your kin come to you only when called, and are searched at the door.", "familyMood": -2 },
+    "name": { "text": "The city laughs at you behind its hands, and you hear of it.", "goodwill": -2, "moods": { "citizens": -1, "rich": -1 } }
+  },
+  "virtues": [
+    { "id": "thirdFriend", "kind": "history", "name": "The third friend", "gain": "+1 to pardon, and your goodwill grows", "actor": { "pardon": 1 }, "goodwill": 2, "source": "Cicero, Tusculans 5.63", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "sharesLabour", "kind": "history", "name": "Shares the labour", "gain": "each granary or wall you build earns one more goodwill", "goodwill": 1, "buildGoodwill": 1, "source": "Diodorus 14.18.7", "card": "docs/research/cost-of-tyranny.md" },
+    { "id": "turnEarly", "kind": "history", "name": "The turn of 398", "gain": "you may renounce the harsh road now, war or no war", "goodwill": 1, "source": "Diodorus 14.45.1", "card": "docs/research/cost-of-tyranny.md" }
+  ]
+}
