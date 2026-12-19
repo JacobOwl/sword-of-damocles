@@ -2,6 +2,14 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## The new look, step 2: the mosaic look on big pictures (thread 56, 2026-12-19)
+**Built.** Jacob: "Build it". Display only.
+- `ui/components/mosaic-gl.ts` lays the scene tondo (battles, plots, crises, debates) and the title panel as set stones: irregular tesserae, dark grout, slight differences between stones, a bevel that catches a slowly drifting lamp, and a slow push-in on scene tondos (a living tableau). Thin lines (the hair, meanders) survive because a stone splits where the picture changes under it.
+- One shared WebGL context for the page; each picture is copied into its own canvas over the SVG, which stays for screen readers and as the fallback (no WebGL: the old drawing). Reduced motion: one still frame, no push.
+- Also wired into the Workshop pages' entry files.
+- **Checked:** 1280 and 390 wide, title and a scene tondo, no page errors. Small tondos (matters, season cards) are left as drawings: at 76 to 120 px the stones would be mush.
+- **Questions for Jacob:** stones the right size? Want the mosaic on portraits or the season cards next?
+
 ## The new look, step 1: relief map and movement (thread 56, 2026-12-18)
 **Built.** Jacob: "Build it" (to the look proposal below). Display only: no rule, data or log change; replays unchanged.
 - **Relief map:** the island map's hills, ridges and Etna now come from real elevation data (AWS Terrain Tiles, SRTM), shaded in the parchment palette by `scripts/make-relief.py` into `ui/art/relief.json` (a 1604x988 JPEG, 86 KB). Clipped to the Natural Earth coast already drawn; the hand-drawn hill strokes and Etna's cone are gone, its smoke and name stay. Rerun-safe (same bytes twice); tiles cached in `.cache/terrain/` (git-ignored).

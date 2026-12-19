@@ -403,3 +403,14 @@ button.primary:active:not(:disabled) { transform: translateY(1px); box-shadow: n
   .moodtrack.m-up .on, .moodtrack.m-down .on { animation: m-pulse 1.2s ease-out 2; }
   .moodtrack.m-up, .moodtrack.m-down { animation: none; }
 }
+
+/* ---------- The mosaic look (thread 56, ui/components/mosaic-gl.ts) ----------
+   The stones are drawn on a canvas that takes the SVG's place and size; the SVG stays for screen readers. */
+svg.mosaic-src { position: absolute; width: 1px !important; height: 1px !important; overflow: hidden; clip-path: inset(50%); }
+canvas.mosaic-pic { height: auto !important; }
+canvas.mosaic-pic.tondo { border-radius: 50%; }
+.scpic { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  canvas.mosaic-pic.tondo { animation: m-push 18s ease-in-out infinite alternate; }
+  @keyframes m-push { from { transform: scale(1); } to { transform: scale(1.04); } }
+}

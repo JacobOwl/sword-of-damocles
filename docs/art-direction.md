@@ -124,3 +124,4 @@ Sound (parked), animated figures, a 3D anything, dark mode (never), real coin ph
 
 - **The map's relief** is now shaded from real elevation data (`scripts/make-relief.py`) instead of hill strokes placed by eye. Same palette; Etna keeps its drawn smoke and name.
 - **Motion** is a fifth thread alongside the materials: what changed since the last draw moves briefly (counts, a coin's flip, an ink wash, a red strike). Rules in `ui/components/motion.ts`; never on reduced motion.
+- **Mosaic on big pictures** (2026-12-19): the scene tondo and the title panel are laid as stones by `ui/components/mosaic-gl.ts`, with a slow lamp and push-in. The drawings underneath are unchanged, so every picture still has one source.
