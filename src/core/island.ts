@@ -59,7 +59,9 @@ export const city = (s: GameState, id: string) => s.island!.cities[id];
 export const yourArmy = (s: GameState) => s.island?.armies.find((a) => a.side === "syracuse");
 export const carthageArmy = (s: GameState) => s.island?.armies.find((a) => a.side === "carthage");
 export const armyAt = (s: GameState, node: string) => s.island!.armies.filter((a) => a.at === node);
-export const menWords = (pts: number) => `about ${(Math.max(0, pts) * R.menPerPoint).toLocaleString("en-US")} men`;
+// Commas by hand, not toLocaleString: a runtime without language data (QuickJS inside Godot) prints "10000" (Godot trial, PR #141).
+const withCommas = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+export const menWords = (pts: number) => `about ${withCommas(Math.max(0, pts) * R.menPerPoint)} men`;
 export function armyName(s: GameState, a: Army): string {
   if (a.side === "syracuse") return "your army";
   if (s.island?.carthage.people[a.commander]?.status === "dead") return "Carthage's army"; // its general fell and no one took his place
