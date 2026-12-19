@@ -747,3 +747,5 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done (small fix, Godot trial):** `menWords` puts commas in by hand instead of `toLocaleString`, so a runtime without language data prints "10,000" too. Same text in Node.
 - **Decided (Jacob, 2026-12-19):** "After duet is done and merged lets call it 6": Test 6 is main after these merges. Republished to the test link.
 - **Open (Jacob):** add "Stalled plots break" and "Fewer, truer whispers" to Test 6 (asked on a card); a Steam page ever (no hurry).
+- **Decided (Jacob, 2026-12-19, "Add both"):** `plotsBreak` and `truerWhispers` join the `test6` preset (Test 5 had left them out by accident). Test 6, 100 seeds, simple bot: 0 crashes, 0 broken states; 6.95 plots a game, 1.78 strikes, 0.94 blows landed; ended killed 52, exiled for good 20, survived 28. Not tuned. Test link updated.
+- **Decided (Jacob, 2026-12-19):** "Steam page in far far future MAYBE. Don't worry about it." No licence work until then.
