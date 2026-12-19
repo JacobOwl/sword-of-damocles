@@ -280,6 +280,9 @@ button.primary:active:not(:disabled) { transform: translateY(1px); box-shadow: n
 .island-map .hill-base { fill: #cdb78a; stroke: #6f5c3c; stroke-width: 1; }
 .island-map .palisade { stroke-width: 2.4; stroke-linecap: round; }
 .island-map .cap-ring { fill: none; stroke-width: 1.2; stroke-dasharray: 1 2.2; }
+.island-map .scarred { opacity: .38; filter: grayscale(1); }
+.island-map .ruin-cross { fill: none; stroke: var(--ink, #3a2f25); stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
+.island-map .scar-empty .place, .island-map .scar-ruin .place { font-style: italic; opacity: .75; }
 .island-map .siege-line { fill: none; stroke: var(--blood); stroke-width: 1.2; }
 .island-map .siege-ticks { stroke: var(--blood); stroke-width: 1.3; stroke-linecap: round; }
 .island-map .place { font-family: var(--display); font-size: 13.5px; letter-spacing: .04em; fill: var(--ink); paint-order: stroke; stroke: #efe4c8; stroke-width: 3.6px; stroke-linejoin: round; }

@@ -22,6 +22,11 @@ import { crossCheck, crossToLibya, homeCheck, libyaLanding, landingOpen, marchCh
 import { crisisChoice, debateMove, plotChoice, pendingChoice } from "./crises.ts";
 import { FLEETS, buildCheck, buildSquadron, carryArmy, carryCheck, carryTargets, fleetState, setOrder, setRowers, strikeCheck, strikeFleet, youOrder, admiralName, beachedAt } from "./fleets.ts";
 import { prefers } from "./carthage.ts";
+import { HOOKS } from "./hooks.ts";
+import {
+  CONQUEST, emptyTowns, freeCheck, freeSlaves, hungerPick, landCheck, offerTerms, rebelVerdict, seizeChoice, sendBack, sendBackCheck,
+  settleCheck, settleGroup, settleMercs, settleTargets, settleWays, speechAnswer, termsCheck, termsMods, townFate,
+} from "./conquest.ts";
 import { campaignCheck, commanderOptions, commissionOn, keeperOptions, musterNotes, startCampaign } from "./commission.ts";
 
 const R = ISLAND.rules;
@@ -140,6 +145,7 @@ export const ISLAND_IMPL: Record<string, Impl> = {
       if (ca && (ca.at === c.id || (path(ca.at, c.id)?.days.at(-1) ?? 99) <= 6)) m.push({ label: "Carthage's army is near", value: -2 });
       if (c.side === "tributary" && !s.island!.war) m.push({ label: "they fear Carthage's anger", value: -1 });
       if (townHold(s, c.id)) m.push({ label: "you hold a secret over its first man", value: SECRETS.knobs.embassyHold });
+      m.push(...(HOOKS.outrageMods?.(s, c.id) ?? [])); // switch "scarredMap": outrage by kind
       return m;
     },
     need: R.embassyNeed,
@@ -206,6 +212,54 @@ export const ISLAND_IMPL: Record<string, Impl> = {
     odds: (s, a) => courtHouseMods(s, a.target!),
     need: TOWNS.knobs.courtNeed,
     run: (s, a, ok) => courtHouse(s, a.target!, ok),
+  },
+  // The conquest switches (thread 54, src/core/conquest.ts). Choices inside a scene use no action.
+  townFate: {
+    target: (s) => CONQUEST.fates.map((f: any) => ({ value: f.id, label: f.label })),
+    check: (s) => (!on(s, "townFates") ? "the switch is off" : null),
+    run: (s, a) => townFate(s, a.target!, a.second),
+  },
+  speechAnswer: {
+    target: () => CONQUEST.speech.choices.map((o: any) => ({ value: o.id, label: o.label })),
+    check: (s) => (!on(s, "theodorusMirror") ? "the switch is off" : null),
+    run: (s, a) => speechAnswer(s, a.target!, a.second),
+  },
+  hungerChoice: {
+    target: () => CONQUEST.hungry.map((o: any) => ({ value: o.id, label: o.label })),
+    check: (s) => (!on(s, "cityBread") ? "the switch is off" : null),
+    run: (s, a) => hungerPick(s, a.target!, a.second),
+  },
+  seizeChoice: {
+    target: () => CONQUEST.seizure.choices.map((o: any) => ({ value: o.id, label: o.label })),
+    check: (s) => (!on(s, "citySeized") ? "the switch is off" : null),
+    run: (s, a) => seizeChoice(s, a.target!, a.second),
+  },
+  rebelVerdict: {
+    target: () => CONQUEST.seizure.verdict.map((o: any) => ({ value: o.id, label: o.label })),
+    check: (s) => (!on(s, "citySeized") ? "the switch is off" : null),
+    run: (s, a) => rebelVerdict(s, a.target!, a.second),
+  },
+  settleNewcomers: {
+    target: (s) => settleTargets(s),
+    targetLabel: "Who",
+    second: () => settleWays(),
+    secondLabel: "How",
+    check: (s) => settleCheck(s),
+    run: (s, a) => settleGroup(s, a.target!, a.second ?? "citizens"),
+  },
+  freeSlaves: { check: (s) => freeCheck(s), run: (s) => freeSlaves(s) },
+  sendBackSlaves: { check: (s) => sendBackCheck(s), run: (s) => sendBack(s) },
+  settleMercs: {
+    target: (s) => (s.island ? emptyTowns(s).map((n) => ({ value: n.id, label: n.name })) : []),
+    targetLabel: "Which town",
+    check: (s) => landCheck(s),
+    run: (s, a) => settleMercs(s, a.target!),
+  },
+  offerSiegeTerms: {
+    check: (s) => general(s) ?? termsCheck(s),
+    odds: (s) => termsMods(s),
+    need: 5,
+    run: (s, _a, ok) => offerTerms(s, ok),
   },
   // Switch "battleScenes": the choices inside a battle scene (ui/components/scene.ts). Free: they use no action.
   sceneFight: {

@@ -650,3 +650,75 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built (Jacob: "Build it"):** step 1 of the look proposal, display only: the relief map from elevation data (`scripts/make-relief.py`, `ui/art/relief.json`) replaces the hand-drawn hills, and `ui/components/motion.ts` animates what changed between draws. Treated as polish on the existing map and screens, so no scope change. Next: the mosaic look on the big scenes.
 - **Jacob (2026-12-18):** has "a decent graphics card" and will install any free art tool, "don't limit yourself to just" Blender.
 - **Built, 2026-12-19 (step 2):** the mosaic look on the big pictures (scene tondos, title panel), `ui/components/mosaic-gl.ts`, display only; small tondos stay drawings.
+
+
+## 2026-12-18 (thread 54, conquest council)
+
+- Answered Jacob: the game has no population resettlement. Taking a town offers only spare or sack, chosen before the march; nothing moves people to Syracuse.
+- Council (three seats: strategy video-game designer, board and tabletop-RPG designer, historian card) on conquest and its aftermath: `docs/council/2026-12-18-conquest.md`, seats in `docs/council/2026-12-18-conquest/`, card `docs/research/conquest-aftermath.md`. Proposed five switches, all off, none built: `townFates`, `newcomers`, `payInLand`, `cityBread`, `scarredMap` (with `theodorusMirror`). Why: Jacob's ask for resettlement and a visible cost of tyranny, with every rule from a game or a passage.
+- Calls made by the council (Jacob can overturn): a town's fate is chosen after it falls unless terms were promised; newcomers are named groups with a walkout clock, not a population number; no morality meter.
+- Open for Jacob: the three questions at the end of the council doc; whether to build, and in which order.
+
+## 2026-12-19 (thread 54, conquest build)
+
+- Built the conquest council's proposals after Jacob's "All of this sounds good. Begin": seven switches, off by default, all on in the new preset `conquestTest` (test 5's rules plus these). The council's calls stand: a town's fate is chosen after it falls (unanswered, it follows the march order: a sack means a sale); outrage by kind is in `scarredMap`; the seizure is its own switch `citySeized` so it can be turned off alone.
+- Old games unchanged: the standard digest and the 100-seed summary match main exactly (one clash, an action id `offerTerms` already used by the citadel game, was caught by the digest and renamed `offerSiegeTerms`).
+
+## 2026-12-18 (city politics council, thread 53)
+
+- Design only, nothing built: `docs/council/2026-12-18-city-politics.md`, card `docs/research/city-politics.md`. Ten proposals, each a switch, off by default: the circle, ties as objects, marriage that swallows a faction, the spouse and sister as people, patrons, the nemesis made visible, heirs by two wives, Philoxenus now and Plato later, passions, suspicion. Top five starred; Jacob picks.
+- Found: the nemesis exists (`feud`) but appears 0.28 times in a 40-season test-5 game (200 games, careful bot), because a man must survive you twice; it shows as one news line. "The brother of Demarchus" is the commonest killer and has no name.
+- Scope: grown heirs, Plato's own visit (about 388) and a pre-405 prologue are outside Phase 2 and parked in `docs/later.md`. The rest fits scope's "about 25 people with ... relationships and grudges".
+
+## 2026-12-18 (city politics built, thread 53)
+
+- Jacob: "Build all 5" (the council's starred five). Built as switches, off by default: `ties`, `patrons`, `marriageHouses`, `nemesisShown`, `circle` (each turns on what it needs; `ties` needs `contestedBoard`). Code `src/core/politics.ts`, data `data/politics.json`, screen `ui/components/circle.ts` (top of the city column), tests `tests/politics.test.ts`. New ready-made setup `cityPolitics` ("Test 5 with city politics") = test 5 plus the five.
+- Calls made in the build (small, Jacob can change): the circle starts with Leptines, Philistus, Heloris, Polyxenus and Theste (your first wife is shown as gone); Polyxenus leads Hermocrates' men; a granted petition is a favour owed to you; a house's men count up to +2 at a vote and +1 in a plot; a Marked man left alone for a year grows his following, three times at most; the brother of Demarchus is named Megacles and the Aetna exiles' leader Execestes (both invented, names from `data/names.json`). The circle's voice line is words only and uses no dice.
+- Measured (200 games each, careful bot, test 5 switches, 40 seasons from 405): no crashes, no broken states. Killed 24 without the five, 37 with them (30 without houses, 39 without patrons, 40 without the circle). Hipparinus ends your rule 12 times (6 before): his house votes and plots with him. Per game: ties called 5.4, favours gained 3.3, patrons repaid 1.4 of 2, soured 0.5, houses you claimed 0.8, claimed by others 0.2, Marked men 1.4, their returns 0.4, climbs 2.2, Nemeses 0.35 (0.28 before), circle joins 3.3 and leaves 3.0, 5.3 in the circle at the end. Not tuned.
+
+
+## 2026-12-18 (thread 52, the cost of tyranny, design council)
+- **Done:** a two-seat council (games, history) on Jacob's ask that tyranny cost the ruler, his house and the city, with the philosopher-king axis, the chronicle as a verdict and fewer, heavier choices. Proposal `docs/council/2026-12-18-cost-of-tyranny.md`, games seat in its folder, history card `docs/research/cost-of-tyranny.md`. No code.
+- **Decided (small, here):** proposals are eight optional switches, off by default; the wife's end is shown with both sources (Diodorus 14.44.5, Plutarch *Dion* 3) and never decided; Archytas is a yardstick, not a player, in Phase 2, because his years in charge fall after 395.
+- **Open:** Jacob's pick of build order and the four questions in the doc. Nothing moves into `scope.md` until he says go.
+
+## 2026-12-18 (thread 52, the cost of tyranny, part one built)
+- **Decided by Jacob:** "This all sounds promising begin". Build order taken from the council's advice: the ruler first. `scope.md` gains the line for part one.
+- **Built:** switches `twoBonds`, `strain`, `scars` (data in `data/tyranny.json`, rules in `src/core/tyranny.ts`, the Yourself card in `ui/components/ruler.ts`), actions "Choose where you carry the strain" (free) and "Renounce the harsh road" (once, in war), preset `costOfTyranny`. Tests in `tests/tyranny.test.ts`. Default game and pinned digests unchanged.
+- **Decided (small, here):** the starting bonds are fear 2, goodwill 3; a harsh act after the vow adds no fear but costs goodwill 2 and strain 2; a virtue clears all strain; scars without the strain switch do nothing (scars requires strain).
+- **Open:** Jacob's play of the preset; parts 3 to 6 next.
+
+## 2026-12-19 (thread 52, the cost of tyranny, build 2: the house)
+- **Built:** switch `householdPays`, added to preset `costOfTyranny`. Coordinator relayed Jacob's go for the whole design ("This all sounds promising begin"); order as the council proposed.
+- **Decided (small, here):** the household is the ruler's family record (the wives of 398 join together when Doris enters); the house is unguarded when the guard does not defend, has strength under 2, or you lead the army; the blow falls first on a wife, then Theste, Thearides, Leptines, Heloris; a hurt wife dies on 1 or 2 of a die the next season.
+
+## 2026-12-19 (thread 52, the cost of tyranny, builds 3 and 4: the city's slide and the reckoning)
+- **Built:** switches `tyrantsBook`, `cityLife`, `rosyReports` (needs `cityLife`, `twoBonds`), `reckoning`; action "Sign a measure"; all added to preset `costOfTyranny`. Data `data/measures.json`, card `docs/research/cost-of-tyranny.md` (measure names and their passages).
+- **Decided (small, here):** measures open by crisis and by count signed (0, 0, 1, 1, 2, 3, 4, 5), not strictly in a line, so a game without a citadel is not stuck; the State of the City uses unrest = 3 − the city's word; Theodorus needs the tyrant's title when the two bonds are on; the ledger stores charges in the third person, so his speech and the enemy historian read the same lines.
+- **Open:** whether tyrant-most-of-the-game and Theodorus-in-most-games are too common after Jacob plays.
+
+## 2026-12-18 (thread 55, story from *Plato and the Tyrant*)
+- **Done:** a story proposal, nothing built: `docs/council/2026-12-18-story-plato-and-the-tyrant.md`, with a new card `docs/research/rise-408-405.md` (quotes opened in Diodorus 13 to 16, Plutarch *Dion*, Plato *Letter* 7, Aristotle *Politics* 5). Jacob: "this book honestly has a better story."
+- **Found:** every beat Jacob named (Hermocrates, playing dead, the marriage, the revolt and the wife) happens before the game's start in autumn 405.
+- **Proposed:** a new opening "The follower" (408 to 405, three acts, about 12 seasons, behind a switch, joins the 405 game); eleven story hooks that can happen to anyone; a life in chapters with passions (Wildermyth, Pendragon). Romm's book was not opened; only reviews, so the game cites the ancient passages.
+- **Open:** Jacob's three questions at the end of the proposal.
+- **Decided (Jacob, same day):** "The follower" is parked as a definite later item, a guided prologue and tutorial: "I don't want that right now. Save that as a for sure later thing" (`docs/later.md`).
+- **Done:** later story beats, `docs/research/later-beats-397-354.md`: six arcs (Leptines; the snow night at Tauromenium, 14.88; Olympia, the oracle and the death, 14.109 and 15.74; the two families and the succession; the heir and Plato; Dion and Callippus), each with a hook. What is already in the game is listed so it is not redone.
+
+## 2026-12-19 (thread 57, Duet round 3)
+- **Planned:** 14 Duet jobs for Jacob's spare Duet credit, with a paste order, in `docs/duet-prompts.md` (copy in the project's `duet/` folder). New: 15 bug hunt over every switch, 16 story metrics on Test 5 switch by switch, 17 a library of game mechanics for councils, 18 fill the source gaps, 19 Syracuse the city, 20 coins with usable photos. Updated to Test 5: 6, 8 to 14.
+- **Retired:** job 7 (court and dynasty), now covered by the city politics (PR #133) and cost of tyranny (PR #136) councils.
+- **Rule for Duet jobs from now on:** new files only, and no edits to `docs/handoff.md`, `decisions.md`, `later.md` or `scope.md`, because the live threads edit them; each job's report carries its own notes, and the merging thread copies what matters. Handoff not rewritten by this thread for the same reason (docs only, no game change).
+
+## 2026-12-19 (thread 60, Godot study)
+- **Done:** a study, nothing built: `docs/godot-study.md` (what Godot would do better and worse, distribution, AI work, how to bring the rules across, timing). It builds on the Duet Godot trial (PR #141, `docs/godot-trial.md`) rather than redoing it.
+- **Checked here:** Godot 4.8 (released 10 to 11 December 2026) runs headless in the cloud; a GDScript copy of `rng.ts` matches Node for 8,000 draws; GDScript is about 80 times slower than Node at raw arithmetic (still a few milliseconds a season); Godot 4.8's web engine file is 32 MB (9.6 MB compressed); C# still has no web export.
+- **Recommended (Jacob's call):** prepare now, move after the Phase 2 gate. Four cheap preparations listed in the study.
+- **Open:** the five questions at the end of the study. Handoff not rewritten (docs only, and thread 58 is merging PRs that edit it).
+- **Added (same day, Jacob: "I would want krita at some point. Maybe during or after godot move"):** an art pipeline section in `docs/godot-study.md` (Krita with the local AI Diffusion plugin, layers into the art library, then animated in Godot) and a timeline that folds code and art together. Jacob's option: a one-evening Krita trial before the move.
+
+## 2026-12-19 (thread 59, war and battles council)
+- **Done:** council on making war, geopolitics and battles more fun, report only: `docs/council/2026-12-19-war-battles.md`; new history card `docs/research/war-gaps-397-392.md` (Diodorus 14, quotes opened in the saved Loeb text).
+- **Found:** test 5 is still unplayed by Jacob. Biggest gaps: land battles are rare (0.37 a game in test 5 bot runs, PR #140; 47% to 67% of wars with no battle), a battle is one roll, sieges are thin, Carthage's plan is hidden and it has one arm, generals are not people at war, one big army is safe, the island's middle is empty, peace is small.
+- **Recommended (Jacob picks; each a switch):** 0 play test 5 or an 8-season war sampler first; 1 battles in three rounds with a hand of cards (Hannibal, Polis, Six Ages, Lost Battles); 2 sieges as projects (Motya, 14.49-53); 3 Carthage shows its aim, raids by sea, sends envoys (John Company, COIN bots; 14.55.1, 14.61.4); 4 wing commanders and the victorious general (Commands & Colors, Republic of Rome); 5 winter, isolation and disaster numbers (Hannibal, Republic of Rome).
+- **Open:** a scope change for lords in the middle (Agyris, the Campanians); bringing siege engines back from `docs/later.md`.
