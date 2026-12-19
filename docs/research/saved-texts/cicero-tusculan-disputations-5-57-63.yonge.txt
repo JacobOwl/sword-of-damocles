@@ -1,0 +1,112 @@
+# Cicero, Tusculan Disputations 5.57 to 5.63 (Yonge's chapters XX to XXII, with the first lines of XXIII): Dionysius I, the sword of Damocles, the two Pythagoreans
+# Link: https://github.com/GITenberg/Cicero-s-Tusculan-DisputationsAlso-Treatises-On-The-Nature-Of-The-Gods-And-On-The-Commonwealt__14988/blob/96ae2346527f4fd7307ab2391cc0ee57f9d471c8/14988.txt (GITenberg's copy of Project Gutenberg eBook 14988, https://www.gutenberg.org/ebooks/14988)
+# Edition: Cicero's Tusculan Disputations; also Treatises on the Nature of the Gods and on the Commonwealth, Harper's New Classical Library (Harper & Brothers, New York)
+# Translator: C. D. Yonge ("literally translated, chiefly by C. D. Yonge")
+# Year: 1877
+# Licence: Public domain (1877). Project Gutenberg's own licence covers only their eBook packaging.
+# Fetched: 2026-12-19, git clone of the GITenberg repository at commit 96ae234 (gutenberg.org itself is not reachable from this cloud)
+# Note: Yonge's Roman chapter numbers are the old chapters; the standard section numbers are 5.57 to 5.63 (Latin saved in sources/cicero/tusculan-5-57-63.latin.txt). Line breaks are Gutenberg's. Footnote 61 is copied at the end.
+
+XX. Dionysius exercised his tyranny over the Syracusans thirty-eight
+years, being but twenty-five years old when he seized on the
+government. How beautiful and how wealthy a city did he oppress with
+slavery! And yet we have it from good authority that he was remarkably
+temperate in his manner of living, that he was very active and
+energetic in carrying on business, but naturally mischievous and
+unjust; from which description every one who diligently inquires into
+truth must inevitably see that he was very miserable. Neither did he
+attain what he so greatly desired, even when he was persuaded that he
+had unlimited power; for, notwithstanding he was of a good family and
+reputable parents (though that is contested by some authors), and had a
+very large acquaintance of intimate friends and relations, and also
+some youths attached to him by ties of love after the fashion of the
+Greeks, he could not trust any one of them, but committed the guard of
+his person to slaves, whom he had selected from rich men's families and
+made free, and to strangers and barbarians. And thus, through an unjust
+desire of governing, he in a manner shut himself up in a prison.
+Besides, he would not trust his throat to a barber, but had his
+daughters taught to shave; so that these royal virgins were forced to
+descend to the base and slavish employment of shaving the head and
+beard of their father. Nor would he trust even them, when they were
+grown up, with a razor; but contrived how they might burn off the hair
+of his head and beard with red-hot nutshells. And as to his two wives,
+Aristomache, his countrywoman, and Doris of Locris, he never visited
+them at night before everything had been well searched and examined.
+And as he had surrounded the place where his bed was with a broad
+ditch, and made a way over it with a wooden bridge, he drew that bridge
+over after shutting his bedchamber door. And as he did not dare to
+stand on the ordinary pulpits from which they usually harangued the
+people, he generally addressed them from a high tower. And it is said
+that when he was disposed to play at ball--for he delighted much in
+it--and had pulled off his clothes, he used to give his sword into the
+keeping of a young man whom he was very fond of. On this, one of his
+intimates said pleasantly, "You certainly trust your life with him;"
+and as the young man happened to smile at this, he ordered them both to
+be slain, the one for showing how he might be taken off, the other for
+approving of what had been said by smiling. But he was so concerned at
+what he had done that nothing affected him more during his whole life;
+for he had slain one to whom he was extremely partial. Thus do weak
+men's desires pull them different ways, and while they indulge one,
+they act counter to another.
+
+XXI. This tyrant, however, showed himself how happy he really was; for
+once, when Damocles, one of his flatterers, was dilating in
+conversation on his forces, his wealth, the greatness of his power, the
+plenty he enjoyed, the grandeur of his royal palaces, and maintaining
+that no one was ever happier, "Have you an inclination," said he,
+"Damocles, as this kind of life pleases you, to have a taste of it
+yourself, and to make a trial of the good fortune that attends me?" And
+when he said that he should like it extremely, Dionysius ordered him to
+be laid on a bed of gold with the most beautiful covering, embroidered
+and wrought with the most exquisite work, and he dressed out a great
+many sideboards with silver and embossed gold. He then ordered some
+youths, distinguished for their handsome persons, to wait at his table,
+and to observe his nod, in order to serve him with what he wanted.
+There were ointments and garlands; perfumes were burned; tables
+provided with the most exquisite meats. Damocles thought himself very
+happy. In the midst of this apparatus, Dionysius ordered a bright sword
+to be let down from the ceiling, suspended by a single horse-hair, so
+as to hang over the head of that happy man. After which he neither cast
+his eye on those handsome waiters, nor on the well-wrought plate; nor
+touched any of the provisions: presently the garlands fell to pieces.
+At last he entreated the tyrant to give him leave to go, for that now
+he had no desire to be happy[61]. Does not Dionysius, then, seem to
+have declared there can be no happiness for one who is under constant
+apprehensions? But it was not now in his power to return to justice,
+and restore his citizens their rights and privileges; for, by the
+indiscretion of youth, he had engaged in so many wrong steps and
+committed such extravagances, that, had he attempted to have returned
+to a right way of thinking, he must have endangered his life.
+
+XXII. Yet, how desirous he was of friendship, though at the same time
+he dreaded the treachery of friends, appears from the story of those
+two Pythagoreans: one of these had been security for his friend, who
+was condemned to die; the other, to release his security, presented
+himself at the time appointed for his dying: "I wish," said Dionysius,"
+you would admit me as the third in your friendship." What misery was it
+for him to be deprived of acquaintance, of company at his table, and of
+the freedom of conversation! especially for one who was a man of
+learning, and from his childhood acquainted with liberal arts, very
+fond of music, and himself a tragic poet--how good a one is not to the
+purpose, for I know not how it is, but in this way, more than any
+other, every one thinks his own performances excellent. I never as yet
+knew any poet (and I was very intimate with Aquinius), who did not
+appear to himself to be very admirable. The case is this: you are
+pleased with your own works; I like mine. But to return to Dionysius.
+He debarred himself from all civil and polite conversation, and spent
+his life among fugitives, bondmen, and barbarians; for he was persuaded
+that no one could be his friend who was worthy of liberty, or had the
+least desire of being free.
+
+XXIII. Shall I not, then, prefer the life of Plato and Archytas,
+manifestly wise and learned men, to his, than which nothing can
+possibly be more horrid, or miserable, or detestable?
+
+[Footnote 61, from the same file:]
+[61] This story is alluded to by Horace:
+
+    Districtus ensis cui super impia
+    Cervice pendet non Siculae dapes
+      Dulcem elaborabunt saporem,
+        Non avium citharaeve cantus
+    Somnum reducent.--iii. 1. 17.

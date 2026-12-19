@@ -5,6 +5,7 @@ import {
   armyParts, partHeart, heartWord, partBonded, fleetsOn, fleetState, soundYours, soundTheirs, fleetName, carthageFleetName, admiralName, orderDef, youOrder, fleetObeys, FLEETS,
   groundOn, GROUND, LIBYA, libyaOn, libyaState, armyInLibya, isLibya, ABROAD, abroadOn, abroadState, abroadMood, abroadMoodWord, ABROAD_NODES,
   moodWord, nodeName, prefers, sideName, goOverMods, keeperValue, PLAYER, yourArmy, path, reachable, preview, act, battleForecast, friendly, hostileTo, warCard, plateOn, planDef, habitLine, BATTLE, battleMods, supplyOn, foodState, ravaged, SUPPLY, townBoardsOn, townSeats, houseName, townDivided, sendsSupport,
+  townMarks, newcomerGroups, CONQUEST,
 } from "../../src/core/index.ts";
 import type { Handlers } from "../app/clicks.ts";
 import * as sound from "../lib/sound.ts";
@@ -40,6 +41,7 @@ function mapSvg(g: GameState): string {
     return `<g class="citymark${ui.city === n.id ? " on" : ""}" data-city="${n.id}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" role="button" tabindex="0" aria-label="${esc(n.name)}: open its sheet">` + A.cityMark(x, y, {
       name: n.name, side: c.side, walled: cityWalls(g, n.id) > 0, fort: n.type === "fort", capital: n.id === "syracuse",
       besieged: isl.armies.some((a) => a.siege === n.id), approx: !!n.approx, label: LABEL[n.id],
+      scar: (isl as any).conquest?.towns?.[n.id]?.ruin ? "ruin" : (isl as any).conquest?.towns?.[n.id]?.emptied ? "empty" : undefined, // the conquest switches
     }) + "</g>";
   }).join("");
   // Your army's reach (second test: "I don't understand ... what counts as near"): a dotted ring on each town within
@@ -50,11 +52,11 @@ function mapSvg(g: GameState): string {
   const burnt = NODES.filter((n) => ravaged(g, n.id)).map((n) => { const [x, y] = P(n.id); return `<circle cx="${x.toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="17" class="ravaged-ring"><title>${esc(n.name)}: its fields were burnt</title></circle>`; }).join("");
   const armies = isl.armies.map((a, i) => {
     // Switch "libyaCrossing": an army in Libya is drawn off the map, on the lane to Carthage.
-    if (isLibya(a.at)) return A.armyMark(40, A.Y(37.2) + 100, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: `${armyName(g, a)}, in Libya at ${nodeName(a.at)}`, dir: 1 });
+    if (isLibya(a.at)) return A.armyMark(40, A.Y(37.2) + 100, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: `${armyName(g, a)}, in Libya at ${nodeName(a.at)}`, dir: 1, key: `army-${a.id}` });
     const [x, y] = P(a.at);
     const dir = a.side === "syracuse" && !ABROAD_NODES.some((n) => n.id === a.at) ? 1 : -1; // at Rhegium, on the map's edge, the shield stands to the left
     const edge = ABROAD_NODES.some((n) => n.id === a.at);
-    const mark = A.armyMark(x + dir * 22, edge ? y + 26 : y - 20 - i * 4, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: armyName(g, a), dir });
+    const mark = A.armyMark(x + dir * 22, edge ? y + 26 : y - 20 - i * 4, { side: a.side, men: `${Math.round(a.men * ISLAND.rules.menPerPoint / 1000)}k`, label: armyName(g, a), dir, key: `army-${a.id}` });
     return a.side === "syracuse" && supplyOn(g) && !g.over ? `<g class="drag-army" data-drag-army><title>Drag to a town to see the route and the towns that might go over</title>${mark}</g>` : mark;
   }).join("");
   // War focus: Carthage's hired men waiting at home, drawn on the sea lane, so a landing is never a surprise.
@@ -141,7 +143,7 @@ function cityRows(g: GameState) {
     const w = cityWalls(g, n.id);
     const sieged = isl.armies.find((a) => a.siege === n.id);
     const leanWord = n.id === "syracuse" ? "" : c.lean >= 2 ? "warm to you" : c.lean === 1 ? "leans your way" : c.lean === 0 ? "undecided" : c.lean === -1 ? "cool to you" : "hostile to you";
-    const notes = [sieged ? `<span class="warn">besieged by ${esc(armyName(g, sieged))}</span>` : "", c.sacked ? "sacked, still in ruins" : "", c.fear ? "afraid of you" : "", ...overNotes(g, n.id)].filter(Boolean).join("; ");
+    const notes = [sieged ? `<span class="warn">besieged by ${esc(armyName(g, sieged))}</span>` : "", ...(townMarks(g, n.id).length ? townMarks(g, n.id) : [c.sacked ? "sacked, still in ruins" : ""]), c.fear ? "afraid of you" : "", ...overNotes(g, n.id)].filter(Boolean).join("; ");
     return `<tr class="${ui.city === n.id ? "on" : ""}"><th scope="row"><button type="button" class="linkish" data-city="${n.id}">${esc(n.name)}</button></th><td><span class="side" style="--c:${SIDE_COLOR[c.side]}">${esc(capital(sideName(c.side)))}</span></td>
       <td>${w ? `walls ${w}` : "no walls"}</td><td>${cityGrain(g, n.id)} months</td><td>${menWords(cityMen(g, n.id))}</td><td>${esc(leanWord)}</td><td class="small notes">${notes || `<span class="muted">${esc(g.island!.cities[n.id].side === n.side ? n.detail : `In 405: ${n.detail} Now ${sideName(g.island!.cities[n.id].side)}.`)}</span>`}</td></tr>`;
   }).join("");
@@ -168,7 +170,10 @@ function citySheet(g: GameState, id: string) {
   if (id !== "syracuse") rows.push(["Fear of you", c.fear ? `${c.fear} of 3. Each sack you make adds 1 to every free town; it fades 1 each summer. Fear helps an embassy, helps a town go over to your army, and may make it surrender when your army arrives (one die plus fear, +1 if your army is twice its men, less its walls, −2 if Carthage's army is near; needs ${R.surrenderNeed}).` : "none. Sacking a town makes the others afraid."]);
   if (c.side === "ally" || c.side === "syracuse") rows.push(["Pays you", `${R.allySilver} silver each summer while it has grain, and sends men when you muster`]);
   if (c.side === "tributary") rows.push(["Pays Carthage", "tribute each summer, under the peace of 405"]);
-  if (c.sacked) rows.push(["Ruins", "sacked, and still rebuilding"]);
+  const marks = townMarks(g, id);
+  if (marks.length) rows.push(["What you did", capital(marks.join("; "))]); // the conquest switches (thread 54)
+  else if (c.sacked) rows.push(["Ruins", "sacked, and still rebuilding"]);
+  if (id === "syracuse" && newcomerGroups(g).length) rows.push(["Newcomers", newcomerGroups(g).map((x) => x.state === "uprooted" ? `${x.name}, camped outside the walls (patience ${CONQUEST.knobs.walkoutClock - x.clock} of ${CONQUEST.knobs.walkoutClock})` : `${x.name}, ${x.state === "citizens" ? "citizens now" : x.state === "lots" ? "New Citizens on the rich families' land" : "freed, and at the oars"}`).join("; ")]);
   if (g.board && id !== "syracuse" && (c.side === "ally" || c.side === "syracuse")) rows.push(["Command", g.board.commands[id] ? `${who(g.board.commands[id])} holds it for you. A man who is no friend of yours may open its gates when Carthage's army comes.` : "no one: give it to a man with Give a city's command"]);
   const notes = overNotes(g, id);
   const how = id === "syracuse" ? "" : c.side === "syracuse" ? "It is yours." : c.side === "ally" ? "It is your ally: keep it warm, and keep Carthage's army away from it." : c.side === "carthage" || c.side === "exiles" ? "To take it: Muster, then Send the army to besiege it; Storm the walls or starve it out. It will not go over or surrender from fear." : "To win it: Embassy to a city (lean and fear help), or march your army near it and it may go over; or besiege and take it.";
@@ -359,7 +364,7 @@ export function islandView(g: GameState): string {
       <h2>Sicily</h2>
       <figure class="mapfig">${mapSvg(g)}
         ${mapKey()}
-        <figcaption class="small muted">The helmet is your army, the palm Carthage's. Aetna's site is uncertain. Coast and rivers: Natural Earth (today's); the hills are drawn by eye.</figcaption></figure>
+        <figcaption class="small muted">The helmet is your army, the palm Carthage's. Aetna's site is uncertain. Coast and rivers: Natural Earth; hills from SRTM elevation data (both today's land, not the ancient one).</figcaption></figure>
       ${ui.city && isl.cities[ui.city] ? citySheet(g, ui.city) : ""}
       <h3>Armies</h3>${armies}${battlePlate(g)}${fleetCard(g)}${libyaPanel(g)}
       ${abroad.length ? `<h3>This season abroad</h3><ul class="small">${abroad.map((e) => `<li>${linkNames(e.text)}${e.why ? ` <span class="muted">(${esc(e.why)})</span>` : ""}</li>`).join("")}</ul>` : ""}

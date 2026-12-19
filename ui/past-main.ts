@@ -5,7 +5,9 @@ import { installTips } from "./views/help.ts";
 import { addView } from "./app/extras.ts";
 import { pastView, pastHandlers, pastOnEnding } from "./views/past.ts";
 import { splash } from "./app/shell.ts";
+import { watchMosaics } from "./components/mosaic-gl.ts";
 
 addView({ id: "past", label: "Change the past", render: pastView, handlers: pastHandlers, onEnding: pastOnEnding });
 installTips();
 splash();
+watchMosaics(); // thread 56: big pictures laid as mosaic stones

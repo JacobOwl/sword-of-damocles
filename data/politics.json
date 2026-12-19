@@ -1,0 +1,61 @@
+{
+  "note": "City politics switches (council of 2026-12-18, docs/council/2026-12-18-city-politics.md; Jacob: \"Build all 5\"). Ties, patrons, houses, the visible nemesis and the circle. Every rule and number here is invention; records marked history lean on the passages on their card, and say which part is invented.",
+  "kind": "invention",
+  "knobs": {
+    "strongRest": 4,
+    "calledSeasons": 4,
+    "calledVote": 1,
+    "patronFirstCheck": 4,
+    "patronEvery": 4,
+    "houseClaimWait": 4,
+    "houseClaimCost": 1,
+    "houseVoteCap": 2,
+    "markedQuiet": 4,
+    "markedClimbCap": 3,
+    "circleSize": 7,
+    "circleLoyalForDefense": 4,
+    "circleEmptyForWeakness": 3
+  },
+  "ties": [
+    { "id": "tieLeptines", "kind": "history", "name": "Leptines your brother", "a": "leptines", "tie": "blood", "strength": "strong", "why": "your brother", "source": "Diodorus 14.102.3 (\"his brother\"); Plutarch, Dion 9", "card": "docs/research/city-politics.md" },
+    { "id": "tieThearides", "kind": "history", "name": "Thearides your brother", "a": "thearides", "tie": "blood", "strength": "strong", "why": "your brother", "source": "Diodorus 14.102.3 (\"his other brother\")", "card": "docs/research/cast-405-395.md" },
+    { "id": "tieTheste", "kind": "history", "name": "Theste your sister", "a": "theste", "tie": "blood", "strength": "strong", "why": "your sister", "source": "Plutarch, Dion 21", "card": "docs/research/city-politics.md" },
+    { "id": "tiePolyxenus", "kind": "history", "name": "Polyxenus your sister's husband", "a": "polyxenus", "tie": "marriage", "strength": "strong", "via": "theste", "why": "you gave him your sister Theste", "source": "Diodorus 13.96.3", "card": "docs/research/city-politics.md" },
+    { "id": "tiePolyxenusWife", "kind": "history", "name": "Polyxenus your dead wife's uncle", "a": "polyxenus", "tie": "marriage", "strength": "weak", "via": "hermocratesDaughter", "why": "the brother of Hermocrates' wife; the marriage that bound you died with your wife", "source": "Diodorus 13.96.3; her death, Plutarch, Dion 3", "card": "docs/research/city-politics.md" },
+    { "id": "tieHeloris", "kind": "history", "name": "Heloris your friend", "a": "heloris", "tie": "friendship", "strength": "strong", "why": "your friend, or as some say your adopted father", "source": "Diodorus 14.8.5", "card": "docs/research/city-politics.md" }
+  ],
+  "houses": [
+    { "id": "houseHermocrates", "kind": "history", "name": "Hermocrates' men", "founder": "Hermocrates", "head": "polyxenus", "strength": 2, "faction": "rich", "why": "the men who followed Hermocrates to the gate of Achradina, and survived him", "source": "Diodorus 13.75.6 to 13.75.9, 13.96.3", "card": "docs/research/city-politics.md", "invented": "that his men stayed a group, how strong they are, and that Polyxenus leads them" },
+    { "id": "houseHipparinus", "kind": "history", "name": "Hipparinus' house", "founder": "Hipparinus", "head": "hipparinus", "strength": 2, "faction": "rich", "why": "a leading house of Syracuse", "source": "Plutarch, Dion 3 (\"a leading man in Syracuse\")", "card": "docs/research/city-politics.md", "invented": "its strength" },
+    { "id": "houseDemarchus", "kind": "history", "name": "Demarchus' friends", "founder": "Demarchus", "head": "demarchusBrother", "strength": 1, "faction": "rich", "why": "the friends of a man you had put to death", "source": "Diodorus 13.96.3", "card": "docs/research/city-politics.md", "invented": "his friends as a group, and his brother as their head" },
+    { "id": "houseDaphnaeus", "kind": "history", "name": "Daphnaeus' friends", "founder": "Daphnaeus", "head": null, "strength": 1, "faction": "rich", "why": "the friends of a man you had put to death; no kin of his leads them", "source": "Diodorus 13.96.3", "card": "docs/research/city-politics.md", "invented": "his friends as a group, leaderless" }
+  ],
+  "patrons": [
+    { "id": "patronPhilistus", "kind": "history", "name": "Philistus paid your fine", "patron": "philistus", "why": "he paid your fine in the assembly, and said he would pay it all day", "source": "Diodorus 13.91.4", "card": "docs/research/city-politics.md", "invented": "that he expects a seat in return, and the yearly reckoning" },
+    { "id": "patronHipparinus", "kind": "history", "name": "Hipparinus put you forward", "patron": "hipparinus", "why": "he put you forward, and stood beside you as general", "source": "Aristotle, Politics 1306a; Plutarch, Dion 3", "card": "docs/research/city-politics.md", "invented": "that he expects a seat or a marriage in return, and the yearly reckoning" }
+  ],
+  "names": [
+    { "id": "demarchusBrother", "kind": "invention", "name": "Megacles, brother of Demarchus", "short": "Megacles", "why": "no text names any kin of Demarchus; the name is from data/names.json" },
+    { "id": "cavalryLeader", "kind": "invention", "name": "Execestes of Aetna", "short": "Execestes", "why": "the exiles at Aetna are history (Diodorus 14.7.6 to 14.7.7); no text names their leader" }
+  ],
+  "lines": {
+    "return": [
+      "\"{deed}, {when}. I have not forgotten,\" says {name}.",
+      "{name} comes back with the same face, and one more scar. \"{deed}. You should have finished it.\"",
+      "\"You remember {when}?\" asks {name}. \"I do. {deed}.\""
+    ],
+    "strike": [
+      "\"For {when},\" {name} says, and the blades come out.",
+      "{name} leads them himself. He has waited since {when}."
+    ],
+    "marked": "{name} is Marked: {deed}. He will remember it.",
+    "climb": [
+      "{name} gathers men while you look elsewhere.",
+      "{name}'s name is heard more often in the market. Nobody has troubled him for a year."
+    ]
+  },
+  "circle": {
+    "start": [ "leptines", "philistus", "heloris", "polyxenus", "theste" ],
+    "gone": [ { "id": "hermocratesDaughter", "kind": "history", "why": "your first wife, dead after the rising of 405", "source": "Diodorus 13.112.4; Plutarch, Dion 3", "card": "docs/research/city-politics.md" } ]
+  }
+}
