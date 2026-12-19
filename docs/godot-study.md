@@ -10,6 +10,7 @@ This note is the wide view (what we gain and lose, distribution, working with AI
 - **The bigger wins are not graphics.** A proper desktop game for Steam, sound and music handled by the engine, one editor Jacob can open himself, and a place to grow the battle and scene work.
 - **The biggest loss is text.** This game is mostly words: ledgers, petitions, plots, the chronicle. A web page is the best tool ever made for laying out text. Godot can do it, but every screen of text costs more to build and is harder to make look good at every window size.
 - **The port is mostly screen work.** The trial's estimate: about 14 to 20 working sessions if the current TypeScript rules run inside Godot, 28 to 40 if the rules are rewritten.
+- **Krita AI painting fits the plan** (Jacob wants it during or after the move). The pictures are plain files that work in either tool, and Godot is where layered paintings turn into moving, lit scenes. A one-evening Krita trial before the move is Jacob's option (see "The art pipeline").
 - **Recommendation (Jacob's call): not now.** Move when Phase 2 has passed its gate (ten seasons that make a story worth retelling) and the screens have stopped changing every week. Until then, do four cheap things that make the move easier whenever it comes (listed at the end). Moving now would mean rebuilding every screen while the design is still being found, and Godot does not fix what the tests found wrong (too easy, too much text, nothing memorable).
 
 ## Where Godot stands today
@@ -117,6 +118,24 @@ The trial (PR #141) covers this in depth. In short:
 
 The trial's key finding, which I agree with: the screens ask the engine hundreds of small questions ("Himilcon's army", "about 35,000 men", how dug in a seat holder is). Keeping the engine callable from Godot keeps those answers in one place. That argues for running the TypeScript engine inside Godot, not rewriting it. **GodotJS is the one risk**: its own page says it is "essentially usable but still under testing", and it may need a custom Godot build. The trial's suggested first step tests exactly that.
 
+## The art pipeline: Krita and AI painting
+
+Jacob (2026-12-19): "I would want krita at some point. Maybe during or after godot move."
+
+**What it is.** [Krita](https://krita.org) is a free painting program. The [Krita AI Diffusion plugin](https://github.com/Acly/krita-ai-diffusion) adds image models inside it. You can fill a selection, paint live while the model follows your brush, guide a picture with a sketch, line art, depth or a pose, copy the style of a reference image, and upscale. It can "run everything local on your hardware" through ComfyUI. The plugin recommends an NVIDIA card with at least 6 GB of video memory; AMD and Intel cards work too (its README, read 2026-12-19). Jacob has "a decent graphics card" (thread 56), so it should run on his machine. The models are free and open, so there is no fee per picture.
+
+**Why it fits the Godot plan.** The pictures are plain image files (PNG or WebP). They work the same in the browser and in Godot, so nothing made in Krita is lost by moving. Godot is where layered paintings pay off most: a battle painted as separate layers (sky, hills, the two lines, smoke) becomes a moving scene with the animation editor, and a lamp can light it (see "Graphics" above). Krita's own layers are the natural source for those.
+
+**How it would work.**
+
+1. Jacob sketches or blocks out a scene in Krita, and the plugin paints it in the museum style (red-figure tondo, mosaic, coin) from a few reference pictures we choose together. Jacob makes the taste calls; that suits "designs stay his".
+2. Each layer is saved as its own picture into a folder in the repo. Claude takes them into the art library with `scripts/build-library-art.mjs` (CLAUDE.md: "Art library first"), and from there into the game, browser or Godot.
+3. Claude can't use Jacob's graphics card from the cloud. If Jacob wants Claude to run batches (for example forty event pictures from one style), a Remote Control session on his computer could send jobs to ComfyUI's local API. That's optional: Jacob painting by hand in Krita is the main road.
+
+**Rules that still apply.** Every AI picture is an `invention` and is labelled that way. Pictures of real coins and real places stay out until checked against a saved source (CLAUDE.md), and real coin photos are still preferred over drawn faces. To keep one look across hundreds of pictures, fix a short style sheet first: palette, reference images, prompt and model. A trained style model (a LoRA) on our mosaic look would be stronger but costs more; it can wait.
+
+**When.** Jacob said "during or after" the move, and either works. One small step earlier would help: a **Krita trial** of one evening, for example one event scene and one portrait, before the move. It costs nothing in the code, shows whether the look holds up, and gives the move real art to animate instead of placeholders. The timeline below includes it as Jacob's option.
+
 ## Timing and risks
 
 **Cost:** about 14 to 20 sessions with the TypeScript engine kept (trial), plus whatever redesign of the screens Jacob wants while moving. In this project's pace that is one or two focused weeks of threads, during which the browser game would freeze or be built twice.
@@ -142,6 +161,15 @@ Move when two things are true: the island game has passed its gate (ten seasons 
 3. Keep new art engine-neutral: SVG, WebP, glTF for any 3D, and shaders in plain GLSL. All of these load in Godot unchanged.
 4. Grow the engine's answers for screens (what the trial wrote into its "view" files) as one engine call, so a Godot screen asks the same questions the browser does.
 
+**Timeline, with the art pipeline folded in:**
+
+| When | Code | Art |
+|---|---|---|
+| Now, to the end of Phase 2 | The four cheap preparations above, in free threads. The browser game stays the game. | Optional Krita trial (Jacob, one evening): install Krita and the AI plugin, paint one event scene and one portrait, and agree the style sheet. Good pictures go into the art library and can appear in the browser game at once. |
+| Phase 2 gate passed | First Godot session (below). | Paint the first big scenes in layers (a battle, a siege, the sword), ready to animate. |
+| The move (about 14 to 20 sessions) | Screens rebuilt in Godot, map at the centre, text cut. | Krita scenes animated and lit in Godot. Event pictures and portraits replaced as Jacob paints them. |
+| After the move | Phase 3 in Godot. | Steady art passes: more scenes, the city, seasons. Maybe a trained style model if the look drifts. |
+
 **When the time comes, the first session:** put the bundled engine inside Godot with GodotJS (QuickJS), replay the conformance file inside Godot, make the trial's map play one season, and test whether the build can be published to an Artifact link. If all pass, the rest is screen work, and the move is the natural time to make the map the main screen and cut text.
 
 ## Questions for the next design session
@@ -151,6 +179,7 @@ Move when two things are true: the island game has passed its gate (ten seasons 
 - Is a Steam release ever a goal? It changes how much the desktop build matters.
 - When moving, copy the browser screens or redesign around the map and objects?
 - Does Jacob want to open the Godot editor himself, or leave it all to Claude?
+- Krita: a one-evening trial before the move, or wait for the move itself? And should Claude ever run AI picture batches on Jacob's computer, or should all painting stay in Jacob's hands?
 
 ## Appendix: the random stream in GDScript
 
