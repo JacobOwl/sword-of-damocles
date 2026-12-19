@@ -72,3 +72,5 @@ export { LIBYA, libyaOn, libyaState, inLibya, armyInLibya, landingOpen } from ".
 export { LIBYA_NODES, isLibya } from "./island.ts";
 export { ABROAD_NODES } from "./island.ts";
 export { pendingChoice, signsOf, crisisOn, risingOf, CRISES } from "./crises.ts";
+export { POLITICS, politicsOn, tiesOn, tiesWith, strongTie, usableTie, tieWord, housesOn, housesOf, housesForYou, patronsOn, openDebts, debtOf, debtLine, nemesisShownOn, markedMen, circleOn, circleMembers, circleWord, opposedPairs } from "./politics.ts";
+export type { Tie as PoliticsTie, House, Debt, Mark, PoliticsState } from "./politics.ts";

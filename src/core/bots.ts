@@ -13,6 +13,7 @@ import { FACTIONS } from "./types.ts";
 import { islandChoices } from "./island-bot.ts";
 import { atSea, convoysOn } from "./convoys.ts";
 import { worksChoices } from "./works.ts";
+import { politicsChoices } from "./politics.ts";
 import { holdsDeadly, seenHolders, silenceCost } from "./secrets.ts";
 import { canSwear, quarrelsAgainstYou, quarrelsOn, yourQuarrels } from "./quarrels.ts";
 
@@ -60,6 +61,7 @@ const KEY: OfficeId[] = ["citadel", "treasury"];
 function outside(s: GameState, out: Choice[], minMarch: number, sack = false) {
   if (s.island) out.push(...islandChoices(s, { sack })); // the island game (Phase 2): armies, embassies, peace
   out.push(...worksChoices(s)); // switch "greatWorks" (nothing when it is off)
+  out.push(...politicsChoices(s)); // the city politics switches (nothing when they are off)
   if (s.clock >= 7 && !s.walls && s.silver >= 3) out.push({ a: "build", args: { target: "wall" } });
   if (s.clock >= 7 && s.silver >= 1) out.push({ a: "envoy", min: 0.34 });
   const hunted = others(s).some((p) => p.status === "outside" && p.rival && p.faction === "rich");

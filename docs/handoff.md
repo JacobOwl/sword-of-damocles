@@ -2,6 +2,13 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## City politics built (thread 53, 2026-12-18)
+**Built, in PR #133 with the council doc.** Jacob: "Build all 5". Switches `ties`, `patrons`, `marriageHouses`, `nemesisShown`, `circle`, all off by default; setup `cityPolitics` turns them on over test 5.
+- **Built:** your circle as a ring of seven seats at the top of the city column (one word each, lines for kin, quarrels and friends, one voice a season, who has gone); "Call on a tie"; patrons' debts with a yearly reckoning; houses that follow a man, pass to his kin, go leaderless and are claimed by marriage ("Marry into a fallen man's house"); Marked men with the deed they remember, shown under the circle, who speak when they return or strike and grow while left alone.
+- **Changed:** nothing in games without the switches (all 228 tests pass; the 100-seed run is clean).
+- **Broke / known limits:** you die more often with the five on (killed 24 to 37 in 200 games), mostly from houses: Hipparinus' house votes and plots with him. Renamed men (Megacles, Execestes) are not turned into links inside old log sentences, which match names from the data file. The circle's ring was checked in a browser at 1280 and 390 wide; the Marked list was checked only by tests.
+- **Questions for Jacob:** too deadly with houses, or right? Should a Marked man become a Nemesis faster if he was your friend (the parked `nemesisFaster`)? Next from the council: wives and sisters as people, heirs, Philoxenus at court.
+
 ## City politics council (thread 53, 2026-12-18)
 **Design only, doc PR.** Jacob (reading Romm's *Plato and the Tyrant*): deeper internal politics and relationships without "20 different characters whose names you don't remember"; then "all 5 are good" to succession and rival heirs, a nemesis who remembers, and Plato at court. Doc: `docs/council/2026-12-18-city-politics.md`; card `docs/research/city-politics.md`.
 - **Built:** nothing. Ten proposals as switches, top five: nemesis made visible, marriage that swallows a faction (the Hermocrates arc), patrons and the debt that sours, the circle (seven portraits on the season screen instead of the Court page), ties as objects.

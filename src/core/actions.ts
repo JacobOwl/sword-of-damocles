@@ -27,6 +27,8 @@ import { leaderOfCity, councilOf, censusPersonName } from "./census-game.ts";
 import { NODES } from "./island.ts";
 import { DINNER_IMPL } from "./dinner.ts";
 import { BOARD_IMPL } from "./board.ts";
+import { POLITICS_IMPL } from "./politics.ts";
+import { HOOKS } from "./hooks.ts";
 import { bloc } from "./island.ts";
 import { WORKS_IMPL } from "./works.ts";
 import { EXILE_IMPL, inExile } from "./exile.ts";
@@ -95,7 +97,7 @@ export function meetGoal(s: GameState, f: FactionId, metBy: string) {
 
 function resolveRequests(s: GameState, f: (r: GameState["requests"][number]) => boolean) {
   const done = s.requests.filter(f);
-  for (const r of done) { event(s, r.from, `You grant ${nameOf(s, r.from)}'s petition.`, "granted"); if (r.blackmail) blackmailGranted(s, r.from, r.blackmail); }
+  for (const r of done) { event(s, r.from, `You grant ${nameOf(s, r.from)}'s petition.`, "granted"); if (r.blackmail) blackmailGranted(s, r.from, r.blackmail); HOOKS.granted?.(s, r); }
   s.requests = s.requests.filter((r) => !f(r));
   return done.length;
 }
@@ -280,6 +282,7 @@ export const IMPL: Record<string, Impl> = {
         if (h.rival) rankChange(s, h.id, -1, "bound to you by marriage");
       }
       if (!kin.player) opinion(s, kin.id, 2, `married into ${p.name}'s house`);
+      HOOKS.married?.(s, kin.id, bride.id, p.id); // switch "ties": the marriage is a tie, strong while the spouse lives
       silver(s, d6(s) <= 3 ? 1 : 2, "the dowry");
       resolveRequests(s, (r) => r.kind === "marriage" && house.some((h) => h.id === r.from));
       const f = factionOf(s, p.id);
@@ -911,7 +914,7 @@ const SECRET_IMPL: Record<string, Impl> = {
   },
 };
 
-Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any);
+Object.assign(IMPL, ISLAND_IMPL, COUNCIL_IMPL, SECRET_IMPL, DINNER_IMPL, WORKS_IMPL, CONVOY_IMPL, EXILE_IMPL, QUARREL_IMPL, BOARD_IMPL as any, POLITICS_IMPL as any);
 // An action belongs to every scenario unless it names one.
 // Switch "exile": in exile only the exile actions are offered, and they are offered nowhere else.
 export const inScenario = (s: GameState, a: { scenario?: string; switch?: string; exile?: boolean }) => (!a.scenario || a.scenario === (s.scenario ?? "citadel")) && (!a.switch || on(s, a.switch)) && !!a.exile === inExile(s);

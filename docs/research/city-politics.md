@@ -65,3 +65,9 @@ Plato's birth year (about 428 to 427) is general knowledge, not checked in a sav
 - Diodorus and Plutarch disagree on whether Philistus came home in the elder Dionysius' life (15.7.4 against *Dion* 11; via the draft).
 - Hermocrates' daughter has no name in the saved texts.
 - No saved text names the brother of Demarchus or the leader of the exiles at Aetna; any names for them are invention.
+
+## Houses (switch "marriageHouses", built 2026-12-18)
+
+The game's houses are groups of followers named after a man: Hermocrates' men, Hipparinus' house, Demarchus' friends and Daphnaeus' friends. Hermocrates' partisans and the marriage are history (13.75.6 to 13.75.9, 13.96.3); Demarchus and Daphnaeus were "his most influential opponents", put to death in 405 (13.96.3). That their followers stayed together as groups, their strength, and who leads them are invention.
+
+The action "Marry into a fallen man's house" claims a leaderless house for you, as Dionysius drew Hermocrates' house to him by marriage (13.96.3). The price, the wait and the effect at the vote are invention.

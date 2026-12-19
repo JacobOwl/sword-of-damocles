@@ -1,6 +1,6 @@
 # Deeper city politics: a small circle, ties that matter, heirs, a nemesis you remember, Plato (council, 2026-12-18)
 
-Thread 53. **Design only: nothing here is built.** Every rule is a switch, off by default. All numbers are invention. Rules choices stay Jacob's.
+Thread 53. **Built 2026-12-18: the five starred proposals** (Jacob: "Build all 5"), as switches `ties`, `patrons`, `marriageHouses`, `nemesisShown` and `circle`; see `docs/decisions.md`. The rest is still design only. Every rule is a switch, off by default. All numbers are invention. Rules choices stay Jacob's.
 
 **Jacob's words** (reading James Romm, *Plato and the Tyrant*): "this book honestly has a better story ... Dionysus, he got his education by supporting the previous would-be tyrant ... after that guy, you know, tried to sneak in, failed, got killed, Dionysus has barely escaped punishment by pretending to be dead. But then later on, when he was able to take charge, he married that guy's daughter to consolidate support of that faction. That kind of thing's pretty cool." And: "I want the politics, the internal city politics, to be a lot deeper. Interpersonal relationships. We just have to balance that with, you know, not being overwhelmed by, like, 20 different characters whose names you don't remember." Then, of five ideas put to him, "all 5 are good", including succession and rival heirs, a nemesis who remembers ("I thought the Nemesis thing was already supposed to be a thing in the game"), and Plato visiting your court.
 
