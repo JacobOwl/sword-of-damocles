@@ -45,7 +45,7 @@ function mapSvg(g: GameState) {
   const armies = isl.armies.map((a, i) => {
     const [x, y] = P(a.at);
     const dir = a.side === "syracuse" ? 1 : -1;
-    return A.armyMark(x + dir * 22, y - 20 - i * 4, { side: a.side, men: `${a.food}s food`, label: `${armyName(g, a)}: food for ${a.food} ${a.food === 1 ? "season" : "seasons"}`, dir });
+    return A.armyMark(x + dir * 22, y - 20 - i * 4, { side: a.side, men: `${a.food}s food`, label: `${armyName(g, a)}: food for ${a.food} ${a.food === 1 ? "season" : "seasons"}`, dir, key: `grain-army-${a.id}` });
   }).join("");
   const last = pastConvoys(g).filter((v) => v.due === g.season);
   const flows = [...last.map((v, i) => lane(v, v.status, i)), ...atSea(g).map((v, i) => lane(v, "sea", i + last.length))].join("");

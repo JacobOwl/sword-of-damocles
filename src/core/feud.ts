@@ -9,6 +9,7 @@ import { capital, seasonName } from "./state.ts";
 import { event, rankChange } from "./ops.ts";
 import type { Chapter, Feud, GameState, Person } from "./types.ts";
 import { on } from "./switches.ts";
+import { HOOKS } from "./hooks.ts";
 import { pronoun } from "./pronouns.ts";
 
 
@@ -59,6 +60,7 @@ export function feudSurvive(s: GameState, pid: string, what: string, title: stri
   f.survived += 1;
   f.title = title;
   chapter(s, p, "survived", what);
+  HOOKS.survived?.(s, pid, what); // switch "nemesisShown": the first survival marks him
   if (!p.rival) return;
   // A man becomes your Nemesis once. After that his survivals still raise him, to Faction leader at most.
   if (f.survived >= 2 && p.rival.rank < 4 && !f.wasNemesis) { f.wasNemesis = true; rankChange(s, pid, 4 - p.rival.rank, `he has survived you twice (${what})`); }

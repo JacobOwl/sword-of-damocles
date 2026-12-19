@@ -1,0 +1,216 @@
+{
+  "kind": "invention",
+  "note": "Words and numbers for the conquest switches (thread 54, docs/council/2026-12-18-conquest.md; passages in docs/research/conquest-aftermath.md). Each fate is tagged history with its passage; every number is invention and Jacob's to change.",
+  "knobs": {
+    "sellSilver": 3,
+    "sellSilverPunic": 4,
+    "ransomSilver": 1,
+    "ransomLater": 2,
+    "bringGrainCost": 2,
+    "walkoutClock": 6,
+    "room": 3,
+    "maxNewcomerMen": 2,
+    "taxFreeSeasons": 20,
+    "refoundNeed": 6,
+    "wastedSeasons": 8,
+    "wastedHarvest": 2,
+    "emptyToFlip": 3,
+    "speechAfter": 3,
+    "seizeTimes": 2,
+    "rideNeed": 4,
+    "waitNeed": 3,
+    "bargainSilver": 3
+  },
+  "kinds": {
+    "motya": "punic",
+    "panormus": "punic"
+  },
+  "fates": [
+    {
+      "id": "spare",
+      "kind": "history",
+      "source": "Diodorus 14.15.4 (the offer to Leontini)",
+      "label": "Spare it",
+      "note": "The town is yours and keeps its people. Its families remember you were mild.",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "bring",
+      "kind": "history",
+      "source": "Diodorus 13.111.3, 14.15.4, 14.106.3",
+      "label": "Bring its people to Syracuse",
+      "note": "The town stands empty. Its people come to Syracuse: men for your levy, mouths to feed, and a group that waits outside the walls until you settle it.",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "bringRaze",
+      "kind": "history",
+      "source": "Diodorus 14.106.3, 14.107.2 (Caulonia, Hipponium)",
+      "label": "Bring them to Syracuse, and level the town",
+      "note": "As at Caulonia: the people moved, the town levelled. Free towns fear you more; the ruin stays on the map.",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "sell",
+      "kind": "history",
+      "source": "Diodorus 14.15.2 to 14.15.3 (Naxos, Catana)",
+      "label": "Sell them as slaves",
+      "note": "The most silver, and the soldiers share the plunder. Every free town fears and hates you more. The sold may come back one day to take their land again (14.78.4).",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "sellRaze",
+      "kind": "history",
+      "source": "Diodorus 14.15.2 (Naxos)",
+      "label": "Sell them, and raze the walls and houses",
+      "note": "As at Naxos. The town is a ruin for good. The most fear of all.",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "ransom",
+      "kind": "history",
+      "source": "Diodorus 14.111.4 (Rhegium, a mina of silver)",
+      "label": "Ransom them",
+      "note": "Families buy their freedom: a little silver now and more next season. They go home with a grudge.",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "give",
+      "kind": "history",
+      "source": "Diodorus 14.15.3 (Naxos' land to the Siceli)",
+      "label": "Give the land to the Sicels",
+      "note": "The people are driven out and the neighbours take the land: an ally that owes you the gift, not a town of yours.",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "mercs",
+      "kind": "history",
+      "source": "Diodorus 14.78.2 to 14.78.3 (Leontini)",
+      "label": "Settle your mercenaries there",
+      "note": "The people are driven out. The guard takes the town in place of the pay it is owed, and leaves your service. You will have to hire more.",
+      "card": "docs/research/conquest-aftermath.md"
+    }
+  ],
+  "groupNames": {
+    "default": "the people of {town}"
+  },
+  "settle": [
+    {
+      "id": "citizens",
+      "kind": "history",
+      "source": "Diodorus 14.106.3 (Caulonia)",
+      "label": "Make them citizens, free of tax for five years",
+      "note": "They join the people. The old citizens grumble at sharing the assembly, and you lose a silver a year for five years.",
+      "card": "docs/research/conquest-aftermath.md"
+    },
+    {
+      "id": "lots",
+      "kind": "history",
+      "source": "Diodorus 14.7.4 (the New Citizens)",
+      "label": "Give them lots taken from the rich",
+      "note": "Free, but the rich families lose land and will not forget it.",
+      "card": "docs/research/conquest-aftermath.md"
+    }
+  ],
+  "hungry": [
+    {
+      "id": "share",
+      "label": "Share alike",
+      "note": "Everyone goes short. The city's grain runs out as fast as it runs out.",
+      "kind": "invention"
+    },
+    {
+      "id": "uprooted",
+      "label": "The newcomers outside the walls go without",
+      "note": "One month of grain saved; their patience runs out twice as fast.",
+      "kind": "invention"
+    },
+    {
+      "id": "levy",
+      "label": "Cut the citizens' ration",
+      "note": "One month of grain saved; the citizens' mood falls.",
+      "kind": "invention"
+    },
+    {
+      "id": "rich",
+      "label": "Open the rich families' storehouses",
+      "note": "One month of grain saved; the rich families' mood falls.",
+      "kind": "invention"
+    }
+  ],
+  "speech": {
+    "kind": "history",
+    "source": "Diodorus 14.65 to 14.69 (Theodorus in the assembly, 396; one side's speech)",
+    "quote": "\"we have been enclosed in one city and all the other Greek cities throughout Sicily have been destroyed\" (Diodorus 14.66.4)",
+    "choices": [
+      {
+        "id": "answer",
+        "label": "Answer him: the war demanded it",
+        "note": "The citizens listen, and some believe you. Their mood falls a little.",
+        "kind": "invention"
+      },
+      {
+        "id": "seize",
+        "label": "Have him taken from the assembly",
+        "note": "He is silenced. The citizens and the rich families both take it badly.",
+        "kind": "invention"
+      },
+      {
+        "id": "let",
+        "label": "Let his words stand",
+        "note": "No answer. The rich families gain strength from it.",
+        "kind": "invention"
+      }
+    ],
+    "card": "docs/research/conquest-aftermath.md"
+  },
+  "seizure": {
+    "kind": "history",
+    "source": "Diodorus 13.112.3 to 13.113.3 (405)",
+    "warn": "Word comes from Syracuse: the horsemen of the rich families talk of riding home without you.",
+    "warnWhy": "you are far away with the army, and the rich families hate you",
+    "seized": "The horsemen ride into Syracuse ahead of you, plunder your house and shut the gates.",
+    "household": "Your household is in their hands, and they are not gentle with it.",
+    "choices": [
+      {
+        "id": "ride",
+        "label": "Ride back through the night and burn a gate",
+        "note": "A die plus the guard at your side; 4 or more and you are in before dawn. If you fail, the city is lost.",
+        "kind": "invention"
+      },
+      {
+        "id": "bargain",
+        "label": "Bargain with them",
+        "note": "Silver and a share of power for the rich families. You are let back in; the guilty go free.",
+        "kind": "invention"
+      },
+      {
+        "id": "wait",
+        "label": "Wait outside for them to quarrel",
+        "note": "One season. On 3 or more they fall out and open a gate; if not, the city is lost.",
+        "kind": "invention"
+      }
+    ],
+    "verdict": [
+      {
+        "id": "kill",
+        "label": "Kill the leaders",
+        "note": "The rich families are weaker and hate you more.",
+        "kind": "invention"
+      },
+      {
+        "id": "banish",
+        "label": "Banish them",
+        "note": "They go to the exiles at Aetna. The rich families are weaker.",
+        "kind": "invention"
+      },
+      {
+        "id": "pardon",
+        "label": "Pardon them",
+        "note": "The rich families are grateful, for now.",
+        "kind": "invention"
+      }
+    ],
+    "card": "docs/research/conquest-aftermath.md"
+  }
+}

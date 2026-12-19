@@ -145,6 +145,7 @@ function standScore(s: GameState, pid: string, seat: string, holder: boolean): S
     if (f && f !== "guard" && Math.floor(power(s, f) / 2)) parts.push({ label: `${s.factions[f].short} behind him`, value: Math.floor(power(s, f) / 2) });
     if (b.backed[seat] === pid) parts.push({ label: "you back him", value: K.backedBonus });
   }
+  parts.push(...(HOOKS.voteParts?.(s, pid, seat) ?? [])); // switches "ties" and "marriageHouses"
   if (holder && b.seats[seat]?.dug) parts.push({ label: dugWord(b.seats[seat].dug).toLowerCase(), value: b.seats[seat].dug });
   return { id: pid, score: parts.reduce((a, m) => a + m.value, 0), parts };
 }

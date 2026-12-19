@@ -82,7 +82,7 @@ function plots(g: GameState) {
     const st = plotStrength(g, pl);
     const known = ui.designer ? pl.members : pl.known;
     const showStr = !!pl.informer || ui.designer;
-    const track = ["Whispers", "Rumors", "Named", "Strike"].map((n, i) => `<span class="${i < pl.stage ? "done" : ""} ${i === pl.stage ? "next" : ""}">${n}</span>`).join("");
+    const track = ["Whispers", "Rumors", "Named", "Strike"].map((n, i) => `<span class="${i < pl.stage ? "done" : ""} ${i === pl.stage ? "next" : ""}${i === pl.stage - 1 ? " latest" : ""}">${n}</span>`).join("");
     let when: string;
     if (pl.stage < 3) when = `Earliest blow: ${3 - pl.stage + 1} seasons from now, if it keeps growing.${breakOn ? ` ${stallLine(g, pl)}` : ""}`;
     else if (pl.desperate !== undefined) when = pl.desperate < g.season ? `<b class="warn">Its leader means to strike at the end of this season</b>, whatever its strength.` : `Its leader means to strike at the end of next season, whatever its strength.`;
@@ -92,7 +92,7 @@ function plots(g: GameState) {
     const meter = showStr ? `<div class="vs"><span>Strength <b class="num">${st.total}</b></span><span class="vsbar"><i class="str" style="width:${Math.min(100, (st.total / 16) * 100)}%"></i><i class="def" style="left:${Math.min(100, (def / 16) * 100)}%"></i></span><span>your defense <b class="num">${def}</b></span></div>
       <div class="small muted">${esc(st.parts.map((p) => `${p.label} ${sign(p.value)}`).join(", "))}</div>` : `<div class="small muted">Its strength is unknown. Turn an informer inside it to learn it.</div>`;
     const knownBtns = known.length ? `<div class="small">Names you have: ${known.map((k) => who(k)).join(", ")}.</div>` : "";
-    return `<div class="plot plot-s${pl.stage}">
+    return `<div class="plot plot-s${pl.stage}" data-m="plot-${esc(pl.id)}" data-mv="${pl.stage}">
       <div class="fhead"><b>${esc(plotTitle(g, pl, nth))}</b><span class="stage stage-${pl.stage} tipped" ${tipAttr("stage")}>${stageName(pl.stage)}</span></div>
       <div class="plottrack" aria-label="Warnings passed: ${pl.stage} of 3">${track}</div>
       <div class="small">${what} First warned ${esc(seasonName(pl.started))}.${crisisOn(g) && signsOf(pl) ? ` <span class="signs" aria-label="${signsOf(pl)} signs seen">${"◆".repeat(Math.min(8, signsOf(pl)))}</span> ${signsOf(pl)} ${signsOf(pl) === 1 ? "sign" : "signs"} seen; a plot strikes only after it is named.` : ""}</div>
