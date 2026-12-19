@@ -2,6 +2,12 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## War and battles council (thread 59, 2026-12-19)
+**Report only, no game change.** Jacob: "How can we improve the war and geo politics and battles", then "Look for games to use as inspiration". Record: `docs/council/2026-12-19-war-battles.md`; card `docs/research/war-gaps-397-392.md`.
+- **Built:** nothing in the game. **Changed:** nothing he owns.
+- **Ranked:** 0 play test 5 (unplayed) or a war sampler; 1 battles in rounds with a hand of cards; 2 sieges as projects; 3 Carthage shows its aim and works on two arms; 4 wing commanders and the victorious general; 5 winter, isolation and disaster; then lords in the middle (scope), let hunger fight, a peace worth winning, land and sea together.
+- **Questions for Jacob:** test 5 or a sampler first; cards in rounds, appealing or too board-gamey; siege engines back in; two lord cards in scope; should a winning general become a danger?
+
 ## Polish pass: plots that break, truer whispers (2026-12-06)
 **Built, one draft PR, not merged (Jacob merges).** Jacob: "I was hoping for more polish or aoe2 or my game", then "1 and 2 if viable useful", "Ok do it". Report: `docs/playtests/2026-12-06-polish/report.md`.
 - **Built:** switch `plotsBreak` (a plot stalled three seasons breaks: a waverer betrays it, a bold leader strikes in desperation, or it fades) and switch `truerWhispers` (below Named, a whisper only when the plot did something new). Both on in `secondIslandTest`. Five new tests in `tests/switches.test.ts`.
