@@ -67,7 +67,7 @@
   {
    "id": "palacesale",
    "kind": "history",
-   "art": "scales",
+   "art": "coins",
    "title": "Everything must go",
    "source": "Pseudo-Aristotle, Economics 2.2.20",
    "once": true,
@@ -462,7 +462,7 @@
   {
    "id": "hiddengold",
    "kind": "history",
-   "art": "scales",
+   "art": "coins",
    "title": "The man who found gold",
    "source": "Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 13",
    "once": true,
@@ -752,7 +752,7 @@
   {
    "id": "footpads",
    "kind": "history",
-   "art": "torchlight",
+   "art": "fire",
    "title": "The cloak thieves",
    "source": "Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 7",
    "once": true,
@@ -1038,7 +1038,7 @@
   {
    "id": "plotseer",
    "kind": "history",
-   "art": "whisper",
+   "art": "mask",
    "title": "The man who can smell a plot",
    "source": "Polyaenus 5.2.3; Plutarch, Sayings of Kings, Dionysius the Elder 8",
    "once": true,
@@ -1121,7 +1121,7 @@
   {
    "id": "fakedeath",
    "kind": "history",
-   "art": "mourning",
+   "art": "hearth",
    "title": "News of your death",
    "source": "Polyaenus 5.2.15",
    "once": true,
@@ -1507,7 +1507,7 @@
   {
    "id": "whitetablet",
    "kind": "invention",
-   "art": "nightletter",
+   "art": "letter",
    "title": "Nothing on the wax",
    "source": "Borrowed from Sparta: Demaratus' tablet, Herodotus 7.239",
    "once": true,
@@ -1956,7 +1956,7 @@
   {
    "id": "nogifts",
    "kind": "history",
-   "art": "treaty",
+   "art": "feast",
    "title": "They won't take your gifts",
    "source": "Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 12",
    "A": {
@@ -2101,7 +2101,7 @@
   {
    "id": "theatretears",
    "kind": "invention",
-   "art": "theatre",
+   "art": "lyre",
    "title": "You're crying",
    "source": "Borrowed from Pherae: Alexander at the theatre, Plutarch, Pelopidas 29",
    "A": {
@@ -2265,7 +2265,7 @@
   {
    "id": "olivevote",
    "kind": "invention",
-   "art": "petalism",
+   "art": "assembly",
    "title": "The man who couldn't write",
    "source": "Borrowed from Athens: Aristides and the voter, Plutarch, Aristides 7; the olive leaves are Syracuse's, Diodorus 11.87",
    "A": {
@@ -2399,7 +2399,7 @@
   {
    "id": "bravest",
    "kind": "invention",
-   "art": "captives",
+   "art": "warship",
    "title": "Who was bravest?",
    "source": "Borrowed from Sparta: the two thousand helots, Thucydides 4.80; Dionysius freed slaves for his ships, Diodorus 14.58.1",
    "A": {
@@ -2490,7 +2490,7 @@
   {
    "id": "oxfalls",
    "kind": "history",
-   "art": "sacrifice",
+   "art": "dagger",
    "title": "How quickly it died",
    "source": "Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 2",
    "A": {
@@ -2570,7 +2570,7 @@
   {
    "id": "diocles",
    "kind": "invention",
-   "art": "trial",
+   "art": "assembly",
    "title": "No swords in the market",
    "source": "The law of Diocles of Syracuse: Diodorus 13.33.2 to 13.33.3",
    "once": true,
@@ -2706,7 +2706,7 @@
   {
    "id": "betters",
    "kind": "history",
-   "art": "oracle",
+   "art": "omen",
    "title": "When you've beaten your betters",
    "source": "Diodorus 15.74.1 to 15.74.4",
    "A": {
@@ -2778,7 +2778,7 @@
   {
    "id": "greatoath",
    "kind": "invention",
-   "art": "oath",
+   "art": "temple",
    "title": "He'd like to swear",
    "source": "Borrowed from Callippus, who swore it and then killed Dion: Plutarch, Dion 56",
    "A": {
@@ -3294,7 +3294,7 @@
   {
    "id": "fourwent",
    "kind": "invention",
-   "art": "arrest",
+   "art": "arms",
    "title": "Four of them went",
    "source": "Borrowed from Athens under the Thirty: Plato, Apology 32c",
    "A": {
@@ -3488,7 +3488,7 @@
   {
    "id": "tavern",
    "kind": "invention",
-   "art": "trial",
+   "art": "assembly",
    "title": "Your own law",
    "A": {
     "any": true
@@ -3754,7 +3754,7 @@
   {
    "id": "writesyou",
    "kind": "invention",
-   "art": "nightletter",
+   "art": "letter",
    "title": "The author would like a word",
    "source": "Philistus did write a history of Dionysius; this talk is invented",
    "A": {
@@ -3831,7 +3831,7 @@
   {
    "id": "wantsnothing",
    "kind": "invention",
-   "art": "audience",
+   "art": "hearth",
    "title": "He's never asked for anything",
    "A": {
     "trait": "modest"
@@ -3896,7 +3896,7 @@
   {
    "id": "boytaken",
    "kind": "invention",
-   "art": "whisper",
+   "art": "mask",
    "title": "It started with a boy",
    "source": "An old quarrel at Syracuse, before the tyrants: Aristotle, Politics 1303b",
    "A": {
@@ -4231,7 +4231,7 @@
   {
    "id": "hangmansdaughter",
    "kind": "history",
-   "art": "treaty",
+   "art": "wedding",
    "title": "The hangman's daughter",
    "source": "Diodorus 14.44.4 to 14.44.5 and 14.107.3",
    "once": true,
@@ -4329,7 +4329,7 @@
   {
    "id": "friendforbail",
    "kind": "history",
-   "art": "trial",
+   "art": "assembly",
    "title": "A friend for bail",
    "source": "Polyaenus 5.2.22; Cicero, Tusculan Disputations 5.63",
    "once": true,
@@ -4555,7 +4555,7 @@
   {
    "id": "tworobes",
    "kind": "history",
-   "art": "treaty",
+   "art": "letter",
    "title": "Two dresses",
    "source": "Plutarch, Lysander 2",
    "A": {
@@ -4716,7 +4716,7 @@
   {
    "id": "childspeaks",
    "kind": "invention",
-   "art": "audience",
+   "art": "hearth",
    "title": "The child in the corner",
    "source": "Borrowed from Sparta: Gorgo and Cleomenes, Herodotus 5.51",
    "once": true,
