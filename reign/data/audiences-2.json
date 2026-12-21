@@ -67,7 +67,7 @@
   {
    "id": "palacesale",
    "kind": "history",
-   "art": "coins",
+   "art": "grainship",
    "title": "Everything must go",
    "source": "Pseudo-Aristotle, Economics 2.2.20",
    "once": true,
@@ -897,7 +897,7 @@
   {
    "id": "drinkers",
    "kind": "history",
-   "art": "feast",
+   "art": "poison",
    "title": "Two men talking",
    "source": "Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 10",
    "once": true,
@@ -1351,7 +1351,7 @@
   {
    "id": "troublemakers",
    "kind": "history",
-   "art": "horse",
+   "art": "riot",
    "title": "The troublemakers",
    "source": "Diodorus 14.72.2 to 14.72.3",
    "once": true,
@@ -1567,7 +1567,7 @@
   {
    "id": "ironmarket",
    "kind": "invention",
-   "art": "arms",
+   "art": "herald",
    "title": "Count your enemies",
    "source": "Borrowed from Sparta: Cinadon's plot, about 399 BC, Xenophon, Hellenica 3.3.4 to 3.3.11",
    "once": true,
@@ -2193,7 +2193,7 @@
   {
    "id": "stonehill",
    "kind": "invention",
-   "art": "harvest",
+   "art": "hilltown",
    "title": "Aches and pains",
    "source": "Borrowed from Athens: Pisistratus and the farmer, Aristotle, Athenian Constitution 16",
    "A": {
@@ -3294,7 +3294,7 @@
   {
    "id": "fourwent",
    "kind": "invention",
-   "art": "arms",
+   "art": "battle",
    "title": "Four of them went",
    "source": "Borrowed from Athens under the Thirty: Plato, Apology 32c",
    "A": {
@@ -3488,7 +3488,7 @@
   {
    "id": "tavern",
    "kind": "invention",
-   "art": "assembly",
+   "art": "trial",
    "title": "Your own law",
    "A": {
     "any": true
@@ -3989,7 +3989,7 @@
   {
    "id": "onefarm",
    "kind": "invention",
-   "art": "fire",
+   "art": "isle",
    "title": "The one farm they didn't burn",
    "source": "Borrowed from Pericles, who feared it, Thucydides 2.13; Dionysius did it to Messana, Polyaenus 5.2.18",
    "A": {
@@ -4085,7 +4085,7 @@
   {
    "id": "hislasttoast",
    "kind": "invention",
-   "art": "feast",
+   "art": "poison",
    "title": "A toast",
    "source": "Borrowed from Athens: Theramenes and Critias, Xenophon, Hellenica 2.3.56",
    "recentKill": true,
@@ -4329,7 +4329,7 @@
   {
    "id": "friendforbail",
    "kind": "history",
-   "art": "assembly",
+   "art": "trial",
    "title": "A friend for bail",
    "source": "Polyaenus 5.2.22; Cicero, Tusculan Disputations 5.63",
    "once": true,
@@ -4408,7 +4408,8 @@
    "title": "The honest guest",
    "source": "Plutarch, Dion 5; the visit was about 388 BC",
    "once": true,
-   "min": 10,
+   "min": 36,
+   "max": 47,
    "prio": 6.6,
    "text": "Plato of Athens has explained to your whole table that tyrants are the least brave of men. \"Then what did you come to Sicily for?\" \"To look for a good man.\"",
    "options": [
@@ -4477,7 +4478,7 @@
   {
    "id": "olympia",
    "kind": "history",
-   "art": "lyre",
+   "art": "horse",
    "title": "Your poems at Olympia",
    "source": "Diodorus 14.109; the games were probably those of 388 BC",
    "A": {
@@ -4783,7 +4784,7 @@
   {
    "id": "secondship",
    "kind": "invention",
-   "art": "warship",
+   "art": "storm",
    "title": "The second ship",
    "source": "Borrowed from Athens: Mytilene, Thucydides 3.36 to 3.49",
    "once": true,

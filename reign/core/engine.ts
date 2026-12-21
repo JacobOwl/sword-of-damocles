@@ -123,7 +123,11 @@ const postYield = (s: State, id: string, post: string) => {
   return 1 + (k >= 4 ? 1 : 0) + d + (has(s, id, "builder") && post !== "army" ? 1 : 0);
 };
 export const canMarch = (s: State, town: string) => (TOWNS[town].near ?? []).some((n) => s.towns[n].holder === "you" || s.towns[n].holder === "ally");
-export const townNeed = (s: State, town: string) => (TOWNS[town].need ?? 0) + Math.floor(s.t / 3);
+/** Every town you take makes the next one readier: the walls are manned before you arrive. */
+export const wary = (s: State) => Math.max(0, Object.values(s.towns).filter((t) => t.holder === "you" && t.id !== "syracuse").length);
+export const townNeed = (s: State, town: string) => (TOWNS[town].need ?? 0) + Math.floor(s.t / 3) + wary(s);
+/** An army that marched last season marches badly. */
+export const tired = (s: State) => (s.flags.marched !== undefined && s.flags.marched === s.t - 1 ? 3 : 0);
 export const talkNeed = (s: State, town: string) => (TOWNS[town].talk ?? 0) + (s.dread >= 6 ? 2 : 0);
 export const campNeed = (s: State) => s.storm + 5;
 
@@ -152,9 +156,9 @@ export function preview(s: State, id: string, spot: string): Preview {
     const need = kind === "camp" ? campNeed(s) : townNeed(s, arg);
     if (kind === "war" && !canMarch(s, arg)) return { ok: false, why: "You need to hold a town next to it first.", result: "fail", gives: [] };
     if (kind === "war" && s.landed) return { ok: false, why: "Himilcon is between you and it.", result: "fail", gives: [] };
-    const k = skillIn(s, id, "war") + (id === YOU && mine(s, "relentless") ? 1 : 0), total = s.army + k + back;
+    const k = skillIn(s, id, "war") + (id === YOU && mine(s, "relentless") ? 1 : 0), weary = kind === "war" ? tired(s) : 0, total = s.army + k + back - weary;
     const result = total >= need ? "sure" : total >= need - 3 ? "close" : "fail";
-    return { ok: true, total, need, result, parts: `Army ${s.army} + War ${k}${back ? ` + ${back} silver` : ""}`, gives: result === "fail" ? ["Army −3"] : kind === "camp" ? ["Breaks the siege. You win."] : [`${TOWNS[arg].name} is yours`, "Army −1"], note: result === "close" ? "Too close to call. The battle will turn on a choice." : undefined };
+    return { ok: true, total, need, result, parts: `Army ${s.army} + War ${k}${back ? ` + ${back} silver` : ""}${weary ? ` − ${weary} tired` : ""}`, gives: result === "fail" ? ["Army −3"] : kind === "camp" ? ["Breaks the siege. You win."] : [`${TOWNS[arg].name} is yours`, "Army −1", ...(TOWNS[arg].holder === "tribute" && s.towns[arg].holder !== "carthage" ? ["Breaks the treaty: Himilcon +1"] : [])], note: result === "close" ? "Too close to call. The battle will turn on a choice." : undefined };
   }
   if (kind === "talk") {
     if (!canMarch(s, arg)) return { ok: false, why: "You need a town next to it first.", result: "fail", gives: [] };
@@ -355,7 +359,9 @@ function stepPlot(s: State, add: (x: Step) => void) {
   const t = table(s);
   if (!s.plot) {
     if ((s.flags.quiet ?? -1) >= s.t) return;
-    const sour = t.filter((id) => !shy(id) && !has(s, id, "coward") && (hold(s, id) <= -1 || (s.men[id].want === "power" && s.men[id].might >= 5 && hold(s, id) <= 2)));
+    // no table stays quiet for ever: after four calm seasons somebody's money finds the man you hold most loosely
+    const calm = s.t - Math.max(s.flags.quiet ?? 0, 0) >= 4 && !s.landed ? [...t].filter((id) => !s.men[id].oath && !s.men[id].hostage && hold(s, id) <= 4).sort((a, b) => hold(s, a) - hold(s, b))[0] : undefined;
+    const sour = t.filter((id) => id === calm || !shy(id) && !has(s, id, "coward") && (hold(s, id) <= -1 || (s.men[id].want === "power" && s.men[id].might >= 5 && hold(s, id) <= 2)));
     if (sour.length && s.t >= 1 && (s.flags.quiet ?? -1) < s.t) {
       const lead = sour.reduce((a, b) => (s.men[b].might - s.men[b].love > s.men[a].might - s.men[a].love ? b : a));
       s.plot = { members: [lead], silver: 1 + Math.min(4, year(s)) + (s.flags.seed ?? 0), born: s.t, clues: [], reported: 0, known: [] }; s.flags.seed = 0;
@@ -534,10 +540,10 @@ export function judge(s: State): { yes: number; no: number; votes: Vote[]; convi
   s.trial = null; s.men[a].tried = true;
   if (!convicted) {
     grow(s, a, 2); feel(s, a, -4, "you put him on trial and lost"); s.guard = Math.max(1, s.guard - 1);
-    s.scenes.push({ kind: "sentence", who: a, art: "assembly", title: "Not guilty", text: `${yes} for you, ${no} against. ${n} walks down the steps slowly, so that everyone can see him do it.`, options: [{ label: "Say nothing. Remember the names", fx: [], after: "", hint: `${n}: might +2, heart −4. Guard −1.` }] });
+    s.scenes.push({ kind: "sentence", who: a, art: "trial", title: "Not guilty", text: `${yes} for you, ${no} against. ${n} walks down the steps slowly, so that everyone can see him do it.`, options: [{ label: "Say nothing. Remember the names", fx: [], after: "", hint: `${n}: might +2, heart −4. Guard −1.` }] });
     story(s, `You put ${name(a)} on trial, and lost.`, true);
   } else {
-    s.scenes.push({ kind: "sentence", who: a, art: "assembly", title: "Guilty", text: `${yes} against ${no}. It's all been done properly. The clerk looks up from the tablet, waiting for a word to write down.`, options: [
+    s.scenes.push({ kind: "sentence", who: a, art: "trial", title: "Guilty", text: `${yes} against ${no}. It's all been done properly. The clerk looks up from the tablet, waiting for a word to write down.`, options: [
       { label: "\"Death.\"", fx: [["execute", a]], after: "Hemlock, at home, with his affairs in order. Your seal is on the paper. Nobody can say it wasn't legal.", hint: "Dread +1. No blood feud: the law did it." },
       { label: "\"Exile.\"", fx: [["banish", a]], after: "He's given until sunset, as the law requires.", hint: `He joins Himilcon (+${Math.ceil(s.men[a].might / 2)}). No dread.` },
       { label: "\"A fine.\"", fx: [["silver", 6], ["might", a, -3], ["love", a, -2]], after: "You take the house, the farm and the fishpond. You leave him the bill.", hint: `Silver +6. ${n}: might −3, heart −2.` },
@@ -594,7 +600,7 @@ function makeMan(s: State, id: string): Man {
 export function newGame(seed: number, mode: Mode = "tyrant", rise = true): State {
   const s: State = {
     seed, rng: (seed * 2654435761) | 0, t: 0, mode, phase: "scene", traits: [], cycle: 0, barks: {}, silver: 5, people: 5, dread: 2, walls: 2, ships: 2, army: 4, guard: mode === "learn" ? 6 : 5,
-    storm: mode === "learn" ? 23 : mode === "tyrant" ? 31 : 35, landing: 12, plagued: false, landed: false, breaches: 0, kin: 0, men: {}, order: [], pool: [],
+    storm: mode === "learn" ? 22 : mode === "tyrant" ? 28 : 34, landing: 12, plagued: false, landed: false, breaches: 0, kin: 0, men: {}, order: [], pool: [],
     towns: Object.fromEntries(Object.values(TOWNS).map((t) => [t.id, { id: t.id, holder: t.holder as any }])), matters: [], intents: [], attacks: [], plot: null, plan: {}, backing: {}, watch: null, decree: null, decreeUsed: false,
     posts: Object.fromEntries(POSTS.map((p) => [p.id, null])), rivals: [], friends: [["leptines", "philistus"]], used: [], flags: { brides: 2 }, goals: [], hurt: 0, trial: null, scenes: [], steps: [], over: null, story: [], inputs: [],
   };
@@ -653,7 +659,7 @@ function land(s: State) {
   lost.forEach((t) => { s.towns[t.id] = { id: t.id, holder: "carthage" }; });
   const ex = Object.values(s.men).filter((m) => m.status === "exile").map((m) => name(m.id));
   story(s, `Himilcon landed, ${s.storm} strong.`, true);
-  s.scenes.push({ kind: "landing", art: "warship", title: "Himilcon", text: `The sea is full of sails. ${held.length ? `${held.map((t) => TOWNS[t.id].name).join(" and ")} held him up, and he's weaker for it. ` : "No town stood in his way. "}${ex.length ? `${ex.join(" and ")} ${ex.length > 1 ? "are" : "is"} on the flagship, pointing out your gates. ` : ""}He is ${s.storm} strong, and he's in your harbour.\n\nHold for four seasons. Three breaches and the city falls.`, options: [{ label: "To the walls", fx: [] }] });
+  s.scenes.push({ kind: "landing", art: "siege", title: "Himilcon", text: `The sea is full of sails. ${held.length ? `${held.map((t) => TOWNS[t.id].name).join(" and ")} held him up, and he's weaker for it. ` : "No town stood in his way. "}${ex.length ? `${ex.join(" and ")} ${ex.length > 1 ? "are" : "is"} on the flagship, pointing out your gates. ` : ""}He is ${s.storm} strong, and he's in your harbour.\n\nHold for four seasons. Three breaches and the city falls.`, options: [{ label: "To the walls", fx: [] }] });
 }
 function plague(s: State) {
   s.plagued = true; const before = s.storm; s.storm = Math.max(8, Math.round(s.storm * 0.8)); s.army = Math.max(0, s.army - 1);
@@ -821,6 +827,7 @@ export function endSeason(s: State) {
     const [k, town] = s.plan[id].split(":");
     if (k === "talk") { const pv = preview(s, id, s.plan[id]); if (pv.result === "sure") { s.towns[town].holder = "ally"; delete s.towns[town].fate; add({ kind: "town", who: id, title: `${TOWNS[town].name} opens its gates`, text: "No blood, a great deal of wine.", delta: ["An ally", "Silver +1 a season"], good: true }); story(s, `${name(id)} talked ${TOWNS[town].name} into an alliance.`, true); if (id !== YOU) feel(s, id, 1, `he won ${TOWNS[town].name}`); } else { s.silver = Math.max(0, s.silver - 1); add({ kind: "town", who: id, title: `${TOWNS[town].name} says no`, text: "They were very polite.", delta: ["Silver −1"], good: false }); } }
     if (k === "war" || k === "camp") {
+      if (k === "war") s.flags.marching = true;
       const pv = preview(s, id, s.plan[id]);
       if (pv.result === "sure") won(s, id, town, 1, add);
       else if (pv.result === "fail") { s.army = Math.max(0, s.army - 3); if (id !== YOU) { grow(s, id, -1); feel(s, id, -1, "you sent him to lose"); } else s.guard = Math.max(1, s.guard - 1); add({ kind: "war", who: id, title: k === "camp" ? "The attack on the camp fails" : `Beaten at ${TOWNS[town].name}`, text: "It was never close.", delta: ["Army −3"], good: false, art: "arms" }); story(s, `${id === YOU ? "You were" : `${name(id)} was`} beaten ${k === "camp" ? "at Himilcon's camp" : `at ${TOWNS[town].name}`}.`, true); }
@@ -856,13 +863,17 @@ function won(s: State, id: string, town: string | undefined, loss: number, add: 
   else { grow(s, id, 2); if (s.men[id].titles.length < 3) s.men[id].titles.push(`Taker of ${TOWNS[town].name}`); s.flags.tookTown = id; feel(s, id, s.men[id].want === "glory" ? 2 : 1, `he took ${TOWNS[town].name}`); }
   table(s).filter((x) => x !== id && s.men[x].want === "glory").forEach((x) => { feel(s, x, -1, `${id === YOU ? "you" : short(id)} took ${TOWNS[town].name}, not him`); });
   if (was === "carthage") { s.storm = Math.max(4, s.storm - (TOWNS[town].blocks ?? 0)); s.landing = Math.max(s.t + 2, s.landing - 1); }
+  if (was === "tribute") s.storm += 1; // the peace of 405 left them to Carthage: Diodorus 13.114
+  // the others see who the soldiers are cheering
+  const envious = id !== YOU && s.men[id].might >= 7 ? table(s).filter((x) => x !== id && !isFriend(s, x, id) && (s.men[x].want === "power" || has(s, x, "proud"))) : [];
+  envious.forEach((x) => feel(s, x, -1, `the army cheers ${short(id)} now`));
   if (Object.values(s.towns).every((x) => x.holder === "you")) s.flags.master = true;
-  add({ kind: "war", who: id, title: `${TOWNS[town].name} is yours`, text: id === YOU ? "They carried you through the gate." : `They carried ${short(id)} through the gate.`, delta: [`Army −${loss}`, id === YOU ? "Guard +1" : `${short(id)}: might +2`, ...(was === "carthage" ? [`Himilcon −${TOWNS[town].blocks}`, "He's coming a season sooner"] : [])], good: true, art: "gate" });
+  add({ kind: "war", who: id, title: `${TOWNS[town].name} is yours`, text: id === YOU ? "They carried you through the gate." : `They carried ${short(id)} through the gate.`, delta: [`Army −${loss}`, id === YOU ? "Guard +1" : `${short(id)}: might +2`, ...(was === "carthage" ? [`Himilcon −${TOWNS[town].blocks}`, "He's coming a season sooner"] : was === "tribute" ? ["The treaty is broken: Himilcon +1"] : []), ...(envious.length ? [`${envious.map(short).join(" and ")}: envy, heart −1`] : [])], good: true, art: "gate" });
   story(s, `${id === YOU ? "You" : name(id)} took ${TOWNS[town].name}.`, true);
   s.scenes.push({ kind: "fate", town, art: "gate", title: `${TOWNS[town].name} waits`, text: "The gates are open. The elders are on their knees, the soldiers are looking at the doors, and everyone is looking at you.", options: [
     { label: "Spare it", fx: [["people", 1]], after: "They don't trust it. By harvest, they do.", hint: `Pays ${(TOWNS[town].silver ?? 0) + 1} silver a season` },
     { label: "Sack it", fx: [["silver", 6], ["dread", 1]], after: "It burns for three days. It'll never pay you a coin again.", hint: "Pays nothing after" },
-    { label: "Give it to your soldiers", fx: [["army", 3], ["people", -1]], after: "New names on old doors.", hint: `Pays ${TOWNS[town].silver ?? 0} silver a season` },
+    { label: "Give it to your soldiers", fx: [["army", 2], ["people", -1]], after: "New names on old doors.", hint: `Pays ${TOWNS[town].silver ?? 0} silver a season` },
   ] });
 }
 function battleScene(s: State, id: string, town: string, short_: number): Scene {
@@ -872,7 +883,7 @@ function battleScene(s: State, id: string, town: string, short_: number): Scene 
     `Noon, dust, no water. Their gate is open a hand's width and nobody has the strength to push.`,
     `The ladders are short by the height of one man. Everyone can see it. Everyone is looking at the general.`,
   ]);
-  return { kind: "battle", who: id, town, art: town === "camp" ? "camp" : pick(s, ["siege", "arms", "hilltown"]), title: `${where}, in the balance`, text: `${text}\n\n${me ? "You are" : `${short(id)} is`} ${short_} short of winning. One thing left to try.`, options: [
+  return { kind: "battle", who: id, town, art: town === "camp" ? "camp" : pick(s, ["siege", "battle", "hilltown"]), title: `${where}, in the balance`, text: `${text}\n\n${me ? "You are" : `${short(id)} is`} ${short_} short of winning. One thing left to try.`, options: [
     { label: "Throw in every reserve", fx: [], blocked: s.army < 4 ? "Needs an army of 4" : undefined, hint: "You win. Army −4", after: "It works, the way it always works: by weight. It takes a day to count them." },
     { label: me ? "Go in yourself, in front" : `Let ${n} lead the charge`, fx: [], hint: me ? "You win. Guard +1 more, but you're wounded and can't act next season" : brave ? `You win. ${n}: might +3 in all, and a scar` : `You win, and ${n} dies doing it`, after: me ? "You don't remember much of it. The surgeon does." : brave ? "He goes up first, bleeding, roaring, and they follow him because nobody could not." : "He was never a soldier. He ran at the gate like one." },
     { label: "Sound the retreat", fx: [], hint: `You lose. Army −1${me ? "" : `, ${n}: heart −1`}`, after: "The dust closes behind you. There'll be another year. Probably." },
@@ -961,6 +972,7 @@ function hearts(s: State, add: (x: Step) => void) {
   if (!heard.has("guard")) { s.army = Math.max(0, s.army - 1); add({ kind: "note", title: "Nobody speaks for the mercenaries", text: "They take orders from their own.", delta: ["Army −1"], good: false }); }
 }
 function turn(s: State) {
+  if (s.flags.marching) { s.flags.marched = s.t; s.flags.marching = false; }
   s.t += 1;
   if (s.landed && s.t >= endAt(s)) { s.over = { won: true, how: "held", title: "The sails go home", text: `Four seasons. ${s.breaches ? `${s.breaches === 1 ? "One breach" : "Two breaches"} in the wall, and` : "Not one breach, and"} the city is still yours. ${s.cycle ? `${foe(s)} goes home to explain himself.` : "Himilcon starves himself to death in his own house, in Carthage, for shame."}`, epithet: epithet(s, true) }; story(s, "Himilcon gave up the siege.", true); s.flags.advance = true; return finish(s); }
   openSeason(s);

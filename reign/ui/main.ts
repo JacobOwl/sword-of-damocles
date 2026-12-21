@@ -12,7 +12,7 @@ import { mapSvg, paint, W, H } from "./map.ts";
 import { esc, tip } from "./tips.ts";
 import { sfx, toggleSound, soundOn } from "./sound.ts";
 
-const ART = (window as any).__ART as { faces: Record<string, string>; scenes: Record<string, string>; old: string[] };
+const ART = (window as any).__ART as { faces: Record<string, string>; scenes: Record<string, string>; paint: Record<string, string>; old: string[] };
 const $ = (q: string, el: ParentNode = document) => el.querySelector<HTMLElement>(q)!;
 const app = $("#app"), over = $("#scenes"), tipEl = $("#tip");
 
@@ -29,8 +29,14 @@ const stored = (): { s: State; ui: Ui } | null => { try { const j = JSON.parse(l
 const say = (x: string) => esc(s ? x.replace(/Himilcon/g, G.foe(s)) : x);
 const paras = (x: string) => say(x).split("\n\n").map((q) => `<p>${q}</p>`).join("");
 const face = (id: string, cls = "") => `<span class="face ${cls}${ART.old.includes(id) ? " mosaic" : ""}"><img src="${ART.faces[id] ?? ""}" alt="" draggable="false"></span>`;
-const pic = (id?: string) => ART.scenes[id ?? ""] ?? ART.scenes.mask;
-const chip = (x: string) => `<span class="fx ${/might \+/i.test(x) ? "mixed" : /−|dies|dead|breach|enemies|lost|sooner|joins Himilcon|more loyal/i.test(x) ? (/^(Dread|Himilcon|The plot) −|: might −/.test(x) ? "good" : "bad") : /^(Dread|Himilcon|The plot) \+/.test(x) ? "bad" : "good"}">${say(x)}</span>`;
+const painted = (id?: string) => !!ART.paint[id ?? ""];
+const pic = (id?: string) => (painted(id) ? `<img class="paint" src="${ART.paint[id!]}" alt="">` : ART.scenes[id ?? ""] ?? `<img class="paint" src="${ART.paint.dagger}" alt="">`);
+const picBox = (id: string | undefined, inner = "") => `<div class="pic${painted(id) ? " painted" : ""}">${pic(id)}${inner}</div>`;
+const MOMENT_ART: Record<string, string> = { raise: "assembly", bind: "wedding", oath: "temple", hostage: "isle", honour: "herald", strip: "gate", odds: "poison", kill: "dagger", exile: "warship", call: "letter" };
+/** The couch under the sword, with whoever is lying on it. */
+const couch = (id: string | null, end = false) => `<div class="couch"><div class="stage"><img class="paint" src="${ART.paint[end ? "swordend" : "swordfeast"]}" alt="">${id ? face(id, "guest") : ""}</div></div>`;
+const BAD = /kin will help|may refuse, or lie|walks out bigger|haunted|treaty|envy|insulted|snaps|sleep lightly/i;
+const chip = (x: string) => `<span class="fx ${BAD.test(x) ? "bad" : /^The table votes|^Convict/.test(x) ? "mixed" : /might \+/i.test(x) ? "mixed" : /−|dies|dead|breach|enemies|lost|sooner|joins Himilcon|more loyal/i.test(x) ? (/^(Dread|Himilcon|The plot) −|: might −/.test(x) ? "good" : "bad") : /^(Dread|Himilcon|The plot) \+/.test(x) ? "bad" : "good"}">${say(x)}</span>`;
 const chips = (xs?: string[]) => (xs?.length ? `<span class="fxs">${xs.map(chip).join("")}</span>` : "");
 const pips = (n: number, max = 5) => `<span class="pips" aria-label="${n} of ${max}">${Array.from({ length: Math.max(max, n) }, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
 const T = (key: string) => `data-tip="${esc(key)}"`;
@@ -105,7 +111,7 @@ function jobAt(uid: string, at: [number, number]): [number, number] {
   const placed: [number, number][] = Object.values(TOWNS).map((t) => [t.x, t.y]); if (s!.landed) placed.push([690, 420]);
   let out: [number, number] = at; // and off the panel of seats, bottom left
   for (const m of s!.matters) {
-    let [x, y] = matterDef(m.id).at; x = Math.min(745, Math.max(40, x)); y = Math.min(450, Math.max(30, y)); if (x < 450 && y > 350) y = 345;
+    let [x, y] = matterDef(m.id).at; x = Math.min(745, Math.max(40, x)); y = Math.min(450, Math.max(30, y)); if (x < 450 && y > 330) y = 325;
     for (let n = 0; n < 40; n++) { const hit = placed.find(([a, b]) => Math.abs(a - x) < 78 && Math.abs(b - y) < 48); if (!hit) break; const dx = x - hit[0] - 12, dy = y - hit[1] + 9, d = Math.hypot(dx, dy) || 1; x = Math.min(745, Math.max(40, x + (dx / d) * 9)); y = Math.min(450, Math.max(30, y + (dy / d) * 9)); }
     placed.push([x, y]); if (m.uid === uid) out = [x, y];
   }
@@ -245,13 +251,14 @@ function title() {
 function scene(sc: Scene & { tag?: string }) {
   const st = s!, done = sc.result !== undefined, who = [sc.who, sc.A, sc.B].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && (x === YOU || x === "damocles" || !!MEN[x]));
   const opts = sc.kind === "feast" ? `<div class="faces big">${sc.options.map((o, i) => `<button data-do="choose|${i}">${face(o.tag!)}<span>${esc(o.label)}</span></button>`).join("")}</div>` : sc.options.map((o, i) => { const b = G.optionBlocked(st, o), fx = o.hint && sc.kind !== "rise" ? [] : G.fxText(st, o.fx, sc as any), riseTrait = sc.kind === "rise" && o.tag && YOURS[o.tag]; return `<button class="opt" ${b ? "disabled" : ""} data-do="choose|${i}"><b>${o.tag && !riseTrait && sc.kind !== "rise" ? `<em>${esc(o.tag)}</em> ` : ""}${say(o.label)}${o.cost ? `<small>${o.cost} silver</small>` : ""}</b>${b ? `<span>${esc(b)}</span>` : o.hint ? `<span>${say(o.hint)}</span>` : ""}${b ? "" : chips(fx.filter((x) => x !== "Guard 0"))}</button>`; }).join("");
-  return `<div class="screen scene k-${sc.kind}"><div class="card"><div class="pic">${pic(sc.art)}${who.length ? `<div class="cast">${who.map((id) => `<figure>${face(id)}<figcaption>${id === "damocles" ? "Damocles" : esc(nm(id))}</figcaption></figure>`).join("")}</div>` : ""}</div><div class="words">${sc.kind === "rise" ? `<p class="kick">The rise. ${esc((sc as any).tag ?? "")}</p>` : `<p class="kick">${dateOf(st.t)}</p>`}<h2>${say(sc.title)}</h2>
+  const cast = who.length ? `<div class="cast n${who.length}">${who.map((id) => `<figure>${face(id)}<figcaption>${id === "damocles" ? "Damocles" : esc(nm(id))}</figcaption></figure>`).join("")}</div>` : "";
+  return `<div class="screen scene k-${sc.kind}"><div class="card">${sc.kind === "feast" ? couch(done ? sc.who ?? null : null) : picBox(sc.art, cast)}<div class="words">${sc.kind === "rise" ? `<p class="kick">The rise. ${esc((sc as any).tag ?? "")}</p>` : `<p class="kick">${dateOf(st.t)}</p>`}<h2>${say(sc.title)}</h2>
 ${done ? `<div class="after">${paras(sc.result || "It's done.")}${chips(sc.resultFx?.filter((x) => !/^You are $/.test(x)))}</div><button class="go next" data-do="next">Go on</button>` : `${paras(sc.text)}<div class="opts">${opts}</div>`}
 ${sc.source ? `<p class="src" ${T(`source|${sc.history ? "history" : "invention"}|${sc.source}`)}>${sc.history ? "Real" : "Inspired by"}: ${esc(sc.source)}</p>` : ""}</div></div></div>`;
 }
 /** A season plays back as a few lines. The seats go into one line; everything else gets its own. */
 function stepView(steps: Step[], kind: "steps" | "moment") {
-  if (kind === "moment") { const x = steps[0]; return `<div class="screen moment"><div class="card one ${x.good ? "good" : "ill"}"><div class="pic">${x.kind === "example" ? pic("fire") : x.who ? face(x.who, "huge") : pic("letter")}</div><div class="words"><h2>${say(x.title)}</h2>${paras(x.text)}${chips(x.delta)}<button class="go next" data-do="moment">Go on</button></div></div></div>`; }
+  if (kind === "moment") { const x = steps[0]; return `<div class="screen moment"><div class="card one ${x.good ? "good" : "ill"}">${picBox(x.kind === "example" ? "fire" : x.kind === "snap" ? "storm" : x.kind === "call" ? "letter" : x.art ?? MOMENT_ART[x.kind] ?? "assembly", x.who ? `<div class="cast n1"><figure>${face(x.who)}<figcaption>${esc(nm(x.who))}</figcaption></figure></div>` : "")}<div class="words"><h2>${say(x.title)}</h2>${paras(x.text)}${chips(x.delta)}<button class="go next" data-do="moment">Go on</button></div></div></div>`; }
   const work = steps.filter((x) => x.kind === "seat"), rest = steps.filter((x) => x.kind !== "seat"), big = (x: Step) => ["war", "plot", "snap", "siege", "town"].includes(x.kind);
   const lines = [...(work.length ? [`<li class="work"><div class="ws">${work.map((x) => `<span class="w1${x.good ? "" : " ill"}" ${T(`text|${esc(x.title)}: ${esc(x.text)}`)}>${x.who ? face(x.who) : ""}<b>${esc(x.title.replace(/^The |^Your /, "").replace(/^./, (c) => c.toUpperCase()))}</b>${chips(x.delta) || `<span class="fx bad">No silver</span>`}</span>`).join("")}</div></li>`] : []), ...rest.map((x) => `<li class="${big(x) ? "big " : ""}${x.good ? "good" : "ill"} k-${x.kind}">${x.who ? face(x.who) : `<i class="ic">${icon({ plot: "plot", war: "war", siege: "walls", town: "land", goal: "assembly", spies: "spies", snap: "rival" }[x.kind] ?? "city")}</i>`}<div><b>${say(x.title)}</b><p>${say(x.text)}</p>${chips(x.delta)}</div></li>`)];
   return `<div class="screen steps"><div class="scroll"><h2>What the season did</h2><ol>${lines.map((l, i) => l.replace("<li", `<li style="--d:${Math.min(i, 10) * 0.28}s"`)).join("")}</ol><button class="go next" data-do="seen">${s!.over ? "And then" : s!.scenes.length ? "Go on" : "The next season"}</button></div></div>`;
@@ -278,7 +285,7 @@ function ending() {
   const row = (id: string) => { const m = st.men[id], killer = o.killers?.includes(id), end = m.love;
     const fate = killer ? "He held one of the knives." : m.trueDeath === "innocent" ? "You killed him. He was innocent." : m.trueDeath === "guilty" ? "You killed him. He was guilty." : m.status === "dead" ? "He died for you." : m.status === "exile" ? "He sailed to Carthage." : end <= -3 ? "He hated you, and smiled." : end < 0 ? "You'd lost him. He never said." : end < 2 ? "He hadn't decided." : end < 4 ? "He was yours." : "He'd have died for you.";
     return `<li class="${killer ? "killer" : ""}">${face(id)}<b>${esc(nm(id))}</b><div class="cells">${Array.from({ length: last + 1 }, (_, t) => { const v = m.hist[t]; return `<i style="background:${v === undefined || v === null ? "transparent" : HEART[v + 5]}" ${v === undefined || v === null ? "" : T(`text|${dateOf(t)}: ${G.band(v).toLowerCase()}`)}></i>`; }).join("")}</div><span>${fate}</span></li>`; };
-  return `<div class="screen endv ${o.won ? "won" : "lost"}"><div class="scroll wide"><div class="endhead">${pic(o.how === "sword" ? "dagger" : o.how === "breach" ? "fire" : o.how === "broke" ? "camp" : "warship")}<div><p class="kick">${dateOf(st.t)}</p><h1>${say(o.title)}</h1>${paras(o.text)}<p class="epithet">They'll call you <b>Dionysius ${esc(o.epithet)}</b>.</p></div></div>
+  return `<div class="screen endv ${o.won ? "won" : "lost"}"><div class="scroll wide">${o.how === "sword" ? couch([...(o.killers ?? [])].sort((a, b) => st.men[b].might - st.men[a].might)[0] ?? null, true) : `<div class="endpic">${pic(o.how === "breach" ? "sack" : o.how === "broke" ? "battle" : o.how === "master" ? "herald" : "isle")}</div>`}<div class="endhead"><div><p class="kick">${dateOf(st.t)}</p><h1>${say(o.title)}</h1>${paras(o.text)}<p class="epithet">They'll call you <b>Dionysius ${esc(o.epithet)}</b>.</p></div></div>
 ${o.won ? "" : `<section class="why"><h3>Why you fell</h3><ul>${why(st).map((x) => `<li>${x}</li>`).join("")}</ul></section>`}
 <div class="tabs"><button aria-selected="${ui.endTab === "hearts"}" data-do="etab|hearts">What they really felt</button><button aria-selected="${ui.endTab === "story"}" data-do="etab|story">The story</button></div>
 ${ui.endTab === "hearts" ? `<ul class="hearts">${ids.map(row).join("")}</ul><p class="key">Each square is a season. <i style="background:${HEART[0]}"></i> hated you <i style="background:${HEART[5]}"></i> unsure <i style="background:${HEART[10]}"></i> devoted</p>` : `<ul class="story">${st.story.filter((x) => x.big || x.text.length < 90).map((x) => `<li class="${x.big ? "big" : ""}"><small>${dateOf(x.t)}</small> ${say(x.text)}</li>`).join("")}</ul>`}

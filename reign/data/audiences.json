@@ -40,7 +40,7 @@
   {
    "id": "triumph",
    "kind": "invention",
-   "art": "arms",
+   "art": "herald",
    "title": "They are cheering him",
    "A": {
     "flag": "tookTown"
@@ -417,7 +417,7 @@
   {
    "id": "spear",
    "kind": "history",
-   "art": "arms",
+   "art": "battle",
    "title": "The borrowed spear",
    "source": "Plutarch, Dion 9",
    "once": true,
@@ -773,7 +773,7 @@
   {
    "id": "hungry",
    "kind": "invention",
-   "art": "amphora",
+   "art": "riot",
    "title": "Bread, bread",
    "maxPeople": 3,
    "prio": 9,
@@ -869,7 +869,7 @@
   {
    "id": "theodorusspeech",
    "kind": "history",
-   "art": "assembly",
+   "art": "riot",
    "title": "\"Lay down your office\"",
    "source": "Diodorus 14.65 to 14.70",
    "once": true,
@@ -983,7 +983,7 @@
   {
    "id": "himilconoffer",
    "kind": "history",
-   "art": "coins",
+   "art": "herald",
    "title": "Three hundred talents",
    "source": "Diodorus 14.75.1",
    "once": true,
@@ -1269,7 +1269,7 @@
   {
    "id": "crowdhero",
    "kind": "invention",
-   "art": "assembly",
+   "art": "riot",
    "title": "The people have a favourite",
    "A": {
     "faction": "citizens",
@@ -1476,7 +1476,7 @@
   {
    "id": "funeral",
    "kind": "invention",
-   "art": "hearth",
+   "art": "sack",
    "title": "A very large funeral",
    "recentKill": true,
    "prio": 9,
@@ -1868,7 +1868,7 @@
   {
    "id": "motyan",
    "kind": "history",
-   "art": "palm",
+   "art": "hilltown",
    "title": "War, or not yet",
    "source": "Diodorus 14.45.2 to 14.47",
    "once": true,
