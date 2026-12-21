@@ -1,10 +1,12 @@
 // Scripted players, to check that no fixed routine wins and that attention does.
 import { MEN, POSTS, TOWNS, YOU, matterDef } from "./data.ts";
 import * as G from "./engine.ts";
+import { fightBot } from "./battle.ts";
 import type { State } from "./types.ts";
 
 type R = () => number;
 export interface Bot { id: string; name: string; scene: (s: State, r: R) => number; plan: (s: State, r: R) => void }
+const fighting = (s: State) => s.scenes[0].kind === "fight";
 const free = (s: State) => [YOU, ...G.table(s)].filter((id) => !(id === YOU ? s.hurt > s.t : s.men[id].hurt > s.t));
 const okOpts = (s: State) => s.scenes[0].options.map((o, i) => (G.optionBlocked(s, o) ? -1 : i)).filter((i) => i >= 0);
 
@@ -95,7 +97,7 @@ export const BOTS = [idle, random, autopilot, attentive];
 export function play(seed: number, bot: Bot, mode: any = "tyrant"): State {
   const s = G.newGame(seed, mode, false); const st = { rng: seed * 7919 + 13 }; const r = () => G.rnd(st);
   for (let n = 0; n < 900 && !s.over; n++) {
-    if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, bot.scene(s, r)); }
+    if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, fighting(s) ? fightBot(s, r, bot.id === "attentive") : bot.scene(s, r)); }
     else { bot.plan(s, r); if ((s.phase as string) === "plan" && !s.over) { if (s.decreeUsed || !s.flags.tried) G.endSeason(s); } }
   }
   return s;
