@@ -25,15 +25,14 @@ export function art(): Plugin {
         s = s.replace(/<style>[\s\S]*?<\/style>/, `<style>${st.replace(/(^|})\s*([^{}]+)\{/g, (_m, a, sel) => `${a}${sel.split(",").map((x: string) => `.t-${id} ${x.trim()}`).join(",")}{`)}</style>`).replace('class="tondo"', `class="tondo t-${id}"`);
         scenes[id] = s;
       }
-      const relief = JSON.parse(readFileSync("ui/art/relief.json", "utf8")).href;
-      return [{ tag: "script", children: `window.__ART=${JSON.stringify({ faces, scenes, relief, old }).replace(/<\//g, "<\\/")};`, injectTo: "body-prepend" as const }];
+      return [{ tag: "script", children: `window.__ART=${JSON.stringify({ faces, scenes, old }).replace(/<\//g, "<\\/")};`, injectTo: "body-prepend" as const }];
     },
   };
 }
 await build({
   root: "reign/ui", base: "./", publicDir: false, configFile: false, logLevel: "warn",
   plugins: [art(), viteSingleFile({ removeViteModuleLoader: true })],
-  build: { outDir: "../dist", emptyOutDir: true, reportCompressedSize: false },
+  build: { outDir: "../dist", emptyOutDir: true, assetsInlineLimit: 1e8, reportCompressedSize: false },
   server: { fs: { allow: ["../.."] } },
 });
 console.log(`Built reign/dist/index.html (${Math.round(readFileSync("reign/dist/index.html").length / 1024)} KB).`);

@@ -1,5 +1,6 @@
 // A still picture of the main board in the new look, for judging it as a whole. Not part of the game.
 import "./theme.css"; import "./mock.css";
+// @ts-nocheck: a mock, not part of the game
 import map from "./art/map.webp"; import sword from "./art/sword.webp"; import { LINK_ART, drawChain, linksReady, pen, type Bond } from "./look.ts";
 const F = import.meta.glob("./art/men/*.webp", { eager: true, import: "default" }) as Record<string, string>; const face = (i: string) => F[`./art/men/${i}.webp`];
 const COL: Record<string, string> = { you: "#b8432c", free: "#c9b283", tribute: "#8a5a96", carthage: "#4f2a72", exiles: "#6f7f58" };

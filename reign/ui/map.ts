@@ -22,21 +22,7 @@ function cell(id: string): string {
 }
 const cells = Object.fromEntries(Object.keys(TOWNS).map((id) => [id, cell(id)]));
 
-export const mapSvg = (relief: string) => {
-  let waves = ""; // engraved sea: short strokes, thinning away from the coast
-  for (let y = -230; y < H + 230; y += 13) for (let x = -500 + (((y * 7) % 34) + 34) % 34; x < W + 500; x += 46) waves += `M${x} ${y}q5 -4 10 0t10 0`;
-  return `<svg class="land" viewBox="0 0 ${W} ${H}" aria-hidden="true">
-<defs><clipPath id="coast"><path d="${path}"/></clipPath>
-<radialGradient id="sea" cx=".62" cy=".5" r=".8"><stop offset="0" stop-color="#2f6470"/><stop offset=".55" stop-color="#1f4854"/><stop offset="1" stop-color="#122c36"/></radialGradient></defs>
-<rect x="-600" y="-300" width="2000" height="1100" fill="url(#sea)"/><path d="${waves}" fill="none" stroke="#8fb8b4" stroke-opacity=".16" stroke-width=".8"/>
-<path d="${path}" fill="none" stroke="#a9cfc6" stroke-opacity=".12" stroke-width="16" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#a9cfc6" stroke-opacity=".2" stroke-width="7" stroke-linejoin="round"/>
-<path d="${path}" transform="translate(1.6 2.6)" fill="#08161b" opacity=".55"/>
-<g clip-path="url(#coast)"><rect width="${W}" height="${H}" fill="#e6d5a8"/>
-${Object.entries(cells).map(([id, d]) => `<path class="cell" id="cell-${id}" d="${d}"/>`).join("")}
-<image href="${relief}" width="${W}" height="${H}" style="mix-blend-mode:multiply"/>
-${Object.entries(cells).map(([, d]) => `<path d="${d}" fill="none" stroke="#3a2513" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="3 2.4"/>`).join("")}</g>
-<path d="${path}" fill="none" stroke="#2b1a0e" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
-};
+export const mapSvg = (art: string) => `<img class="terrain" src="${art}" alt="" draggable="false"><svg class="land" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="coast"><path d="${path}"/></clipPath></defs><g clip-path="url(#coast)">${Object.entries(cells).map(([id, d]) => `<path class="cell" id="cell-${id}" d="${d}"/>`).join("")}${Object.values(cells).map((d) => `<path d="${d}" fill="none" stroke="#1a0f06" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 2.4"/>`).join("")}</g></svg>`;
 export function paint(root: ParentNode, s: State) {
-  for (const id of Object.keys(TOWNS)) { const c = root.querySelector<SVGPathElement>(`#cell-${id}`); if (c) { c.style.fill = COLOURS[s.towns[id].holder]; c.style.opacity = s.towns[id].holder === "free" ? "0.15" : "0.62"; } }
+  for (const id of Object.keys(TOWNS)) { const c = root.querySelector<SVGPathElement>(`#cell-${id}`); if (c) { c.style.fill = COLOURS[s.towns[id].holder]; c.style.opacity = s.towns[id].holder === "free" ? "0" : "0.5"; } }
 }
