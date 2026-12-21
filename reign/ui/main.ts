@@ -1,7 +1,7 @@
 // Bonds of Adamant: the page. It draws the state and turns clicks into engine calls; every rule lives in ../core.
 import "./style.css";
 import * as G from "../core/engine.ts";
-import { MEN, POSTS, TOWNS, TRAITS, WANTS, YOURS, YOU, YOUR_SKILLS, matterDef, dateOf } from "../core/data.ts";
+import { MEN, POSTS, TOWNS, TRAITS, WANTS, YOURS, YOU, matterDef, dateOf } from "../core/data.ts";
 import type { Call, Decree, Mode, Scene, Skill, State, Step } from "../core/types.ts";
 import { icon } from "../../ui/components/icons.ts";
 import { mapSvg, paint, W, H } from "./map.ts";
@@ -13,10 +13,10 @@ const $ = (q: string, el: ParentNode = document) => el.querySelector<HTMLElement
 const app = $("#app"), over = $("#scenes"), tipEl = $("#tip");
 
 // ---------- what the page remembers ----------
-interface Ui { sel: { k: "man" | "spot" | "chair"; id: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; other: boolean; log: boolean; sure: string; endTab: "hearts" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
+interface Ui { sel: { k: "man" | "spot" | "chair"; id: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; other: boolean; log: boolean; sure: string; feast: boolean; endTab: "hearts" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
 let s: State | null = null;
 let ui: Ui = fresh();
-function fresh(): Ui { return { sel: null, tab: "bind", way: "war", seen: 0, moment: null, other: false, log: false, sure: "", endTab: "hearts", verdict: null }; }
+function fresh(): Ui { return { sel: null, tab: "bind", way: "war", seen: 0, moment: null, other: false, log: false, sure: "", feast: false, endTab: "hearts", verdict: null }; }
 const KEY = "adamant-reign-1";
 const save = () => { try { s ? localStorage.setItem(KEY, JSON.stringify({ s, ui })) : 0; } catch { /* private window */ } };
 const stored = (): { s: State; ui: Ui } | null => { try { const j = JSON.parse(localStorage.getItem(KEY) ?? "null"); return j?.s?.men ? j : null; } catch { return null; } };
@@ -44,14 +44,14 @@ function chainHtml(id: string) {
 
 // ---------- the board ----------
 function top() {
-  const st = s!, g = G.guardNow(st), inc = G.income(st).reduce((a, x) => a + x.n, 0);
+  const st = s!, inc = G.income(st).reduce((a, x) => a + x.n, 0);
   const stat = (k: string, label: string, v: number | string, extra = "") => `<div class="stat ${k}" tabindex="0" ${T(k)}><b data-n="${k}">${v}</b><span>${label}</span>${extra}</div>`;
   const beads: string[] = [], from = Math.max(0, st.landing - 12), to = Math.max(G.endAt(st), st.t);
   for (let t = from; t <= to; t++) beads.push(`<i class="${t < st.t ? "past" : t === st.t ? "now" : ""}${t === st.landing ? " land" : t > st.landing ? " siege" : ""}${t % 4 === 0 ? " year" : ""}" ${T(`season|${t}`)}></i>`);
   return `<div class="when"><strong>${dateOf(st.t)}</strong><div class="beads">${beads.join("")}</div></div>
 <div class="stats">${stat("silver", "Silver", st.silver - G.committed(st), `<em class="${inc < 0 ? "bad" : ""}">${G.sgn(inc)}</em>`)}${stat("people", "People", st.people)}${stat("dread", "Dread", st.dread)}${stat("walls", "Walls", st.walls)}${stat("ships", "Ships", st.ships)}${stat("army", "Army", st.army)}</div>
 <div class="right"><div class="foe${st.landed ? " here" : ""}" tabindex="0" ${T("storm")}>${face(["himilcon", "magon", "hanno"][Math.min(2, st.cycle)])}<div><b data-n="storm">${st.storm}</b><span>${st.landed ? `Breaches ${st.breaches} of 3` : `lands in ${st.landing - st.t}`}</span></div></div>
-<button class="round" data-do="log" ${T("text|Your reign so far")} aria-label="Your reign so far">${icon("court")}</button><button class="round" data-do="sound" ${T(`text|Sound is ${soundOn() ? "on" : "off"}`)} aria-label="Sound">${icon(soundOn() ? "lyre" : "mute")}</button></div>${void g || ""}`;
+<button class="round" data-do="log" ${T("text|Your reign so far")} aria-label="Your reign so far">${icon("court")}</button><button class="round" data-do="sound" ${T(`text|Sound is ${soundOn() ? "on" : "off"}`)} aria-label="Sound">${icon(soundOn() ? "lyre" : "mute")}</button></div>`;
 }
 /** How a man would do at a spot, for the badge on the map while he's picked. */
 function badge(sp: string): string {
@@ -119,11 +119,12 @@ function season() {
   const raid = st.attacks.map((a) => { const d = G.defence(st, a.on), ok = d.total >= a.force; return `<li><button data-do="spot|post:${a.on}"><i class="ic ${ok ? "" : "bad"}">${icon(POSTS.find((p) => p.id === a.on)!.icon)}</i><span><b>${{ walls: "The walls", ships: "The harbour", army: "The field" }[a.on]}: ${a.force} are coming</b><br>You have ${d.total}${d.who ? ` with ${nm(d.who)}` : ", and nobody in command"}. ${ok ? "It holds." : `<em>A breach, unless you find ${a.force - d.total} more.</em>`}</span></button></li>`; }).join("");
   return `<header><h2>${dateOf(st.t)}</h2>${st.t === 0 ? `<p class="lede">Seven seats, five men and you. Pick a man, then where he goes. Or pick a job, and see who fits.</p>` : ""}</header>
 ${raid ? `<section><h3>${G.foe(st)} attacks</h3><ul class="list">${raid}</ul></section>` : ""}
+${ui.feast ? `<section class="feast"><h3>The feast of the sword</h3><p>Once in a reign. Seat a man in your place, under a blade on a horsehair. Nobody lies there.</p><button class="go" data-do="feast">Hang the sword</button></section>` : ""}
 ${st.plot ? plotBox() : ""}
 ${want ? `<section><h3>At your table</h3><ul class="list">${want}</ul></section>` : ""}
 <section><h3>On the map</h3><ul class="list">${jobs}</ul></section>
 ${goal && goal.done === undefined && !st.landed ? `<section class="goal"><h3>This year: ${esc(goal.name)}</h3><p>${esc(goal.text)} <b>${esc(goal.reward)}.</b></p></section>` : ""}
-${t.length ? `<section class="heard"><h3>Overheard</h3>${heard(st, t)}</section>` : ""}`;
+<section class="heard"><h3>Damocles, at your elbow</h3><div class="said">${face("damocles")}<q>${esc(G.flattery(st).replace(/^"|"$/g, ""))}</q></div>${t.length ? `<h3>Overheard</h3>${heard(st, t)}` : ""}</section>`;
 }
 function heard(st: State, t: string[]) { const ids = t.filter((id) => st.barks[id]).sort((a, b) => ((st.seed + st.t * 7 + a.length * 5 + a.charCodeAt(1)) % 13) - ((st.seed + st.t * 7 + b.length * 5 + b.charCodeAt(1)) % 13)).slice(0, 2); return ids.map((id) => `<button class="said" data-do="man|${id}">${face(id)}<q>${esc(st.barks[id].replace(/^"|"$/g, ""))}</q></button>`).join(""); }
 function plotBox() {
@@ -161,7 +162,7 @@ function youPanel() {
   const st = s!, j = G.jobOf(st, YOU);
   return `${close}<header class="mh">${face(YOU, "big")}<div><h2>Dionysius</h2><p>${st.cycle ? "Tyrant of Syracuse" : "General with full powers. It was voted."}</p><p class="line">A clerk, once.</p></div></header><p class="traits">${st.traits.map((t) => `<span ${T(`yours|${t}`)}>${YOURS[t].name}</span>`).join("")}</p>${skillsRow(YOU)}
 <section><h3>Your guard tonight: ${G.guardNow(st)}</h3><ul class="sum">${G.guardParts(st).map((p) => `<li><span>${esc(p.label)}</span><b>${G.sgn(p.n)}</b></li>`).join("")}</ul></section>
-<p class="note">${j ? `This season: <b>${say(spotName(j))}</b>.` : "You're staying in the citadel."} You can take a seat, or go yourself. Leave the city and your guard drops by 3.${j ? ` <button class="mini" data-do="free|you">Stay home</button>` : ""}</p>${void YOUR_SKILLS || ""}<p class="hint">Pick a seat, a town or a job on the map to go there.</p>`;
+<p class="note">${j ? `This season: <b>${say(spotName(j))}</b>.` : "You're staying in the citadel."} You can take a seat, or go yourself. Leave the city and your guard drops by 3.${j ? ` <button class="mini" data-do="free|you">Stay home</button>` : ""}</p><p class="hint">Pick a seat, a town or a job on the map to go there.</p>`;
 }
 function chairPanel() {
   const st = s!;
@@ -212,14 +213,14 @@ function overlay(): string {
 }
 function title() {
   const old = stored();
-  return `<div class="screen title"><div class="titleart"><i class="hairline"></i><svg class="bigsword" viewBox="0 0 20 62" aria-hidden="true"><circle cx="10" cy="3" r="3"/><rect x="8.4" y="5" width="3.2" height="11"/><path d="M1 16h18l-1.4 3H2.4z"/><path d="M6.6 19C5 32 5.6 48 10 62c4.4-14 5-30 3.4-43z"/></svg>${face(YOU)}</div><div class="titletext"><h1>Bonds of Adamant</h1><p class="epi">The tyrant of Syracuse used to say he had fastened his rule with adamantine bonds: fear, and force, and ships, and guards.<small>Plutarch, Dion 7 and 10</small></p>
+  return `<div class="screen title"><div class="titleart"><i class="hairline"></i><svg class="bigsword" viewBox="0 0 20 62" aria-hidden="true"><circle cx="10" cy="3" r="3"/><rect x="8.4" y="5" width="3.2" height="11"/><path d="M1 16h18l-1.4 3H2.4z"/><path d="M6.6 19C5 32 5.6 48 10 62c4.4-14 5-30 3.4-43z"/></svg>${face(YOU)}</div><div class="titletext"><h1>The Sword of Damocles</h1><p class="epi">The tyrant of Syracuse used to say he had fastened his rule with adamantine bonds: fear, and force, and ships, and guards.<small>Plutarch, Dion 7 and 10</small></p>
 <p>You are Dionysius. You were a clerk. Hold seven men by what they owe you, what they swore, and what they're afraid of. Carthage lands in three years.</p>
 <div class="starts">${old && !old.s.over ? `<button class="go" data-do="resume"><b>Go back to your reign</b><span>${dateOf(old.s.t)}</span></button>` : ""}<button class="${old && !old.s.over ? "" : "go"}" data-do="start|learn"><b>A first reign</b><span>A little more guard, a little less Carthage. You'll probably still die.</span></button><button data-do="start|tyrant"><b>Tyrant</b><span>As it was meant.</span></button><button data-do="start|damocles"><b>Under the sword</b><span>For people who've won.</span></button></div><p class="small">About an hour. Hover over anything, or hold it on a phone, to see what it means.</p></div></div>`;
 }
 function scene(sc: Scene & { tag?: string }) {
-  const st = s!, done = sc.result !== undefined, who = [sc.who, sc.A, sc.B].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && (x === YOU || !!MEN[x]));
-  const opts = sc.options.map((o, i) => { const b = G.optionBlocked(st, o), fx = o.hint && sc.kind !== "rise" ? [] : G.fxText(st, o.fx, sc as any), riseTrait = sc.kind === "rise" && o.tag && YOURS[o.tag]; return `<button class="opt" ${b ? "disabled" : ""} data-do="choose|${i}"><b>${o.tag && !riseTrait && sc.kind !== "rise" ? `<em>${esc(o.tag)}</em> ` : ""}${say(o.label)}${o.cost ? `<small>${o.cost} silver</small>` : ""}</b>${b ? `<span>${esc(b)}</span>` : o.hint ? `<span>${say(o.hint)}</span>` : ""}${b ? "" : chips(fx.filter((x) => x !== "Guard 0"))}</button>`; }).join("");
-  return `<div class="screen scene k-${sc.kind}"><div class="card"><div class="pic">${pic(sc.art)}${who.length ? `<div class="cast">${who.map((id) => `<figure>${face(id)}<figcaption>${esc(nm(id))}</figcaption></figure>`).join("")}</div>` : ""}</div><div class="words">${sc.kind === "rise" ? `<p class="kick">The rise. ${esc((sc as any).tag ?? "")}</p>` : `<p class="kick">${dateOf(st.t)}</p>`}<h2>${say(sc.title)}</h2>
+  const st = s!, done = sc.result !== undefined, who = [sc.who, sc.A, sc.B].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && (x === YOU || x === "damocles" || !!MEN[x]));
+  const opts = sc.kind === "feast" ? `<div class="faces big">${sc.options.map((o, i) => `<button data-do="choose|${i}">${face(o.tag!)}<span>${esc(o.label)}</span></button>`).join("")}</div>` : sc.options.map((o, i) => { const b = G.optionBlocked(st, o), fx = o.hint && sc.kind !== "rise" ? [] : G.fxText(st, o.fx, sc as any), riseTrait = sc.kind === "rise" && o.tag && YOURS[o.tag]; return `<button class="opt" ${b ? "disabled" : ""} data-do="choose|${i}"><b>${o.tag && !riseTrait && sc.kind !== "rise" ? `<em>${esc(o.tag)}</em> ` : ""}${say(o.label)}${o.cost ? `<small>${o.cost} silver</small>` : ""}</b>${b ? `<span>${esc(b)}</span>` : o.hint ? `<span>${say(o.hint)}</span>` : ""}${b ? "" : chips(fx.filter((x) => x !== "Guard 0"))}</button>`; }).join("");
+  return `<div class="screen scene k-${sc.kind}"><div class="card"><div class="pic">${pic(sc.art)}${who.length ? `<div class="cast">${who.map((id) => `<figure>${face(id)}<figcaption>${id === "damocles" ? "Damocles" : esc(nm(id))}</figcaption></figure>`).join("")}</div>` : ""}</div><div class="words">${sc.kind === "rise" ? `<p class="kick">The rise. ${esc((sc as any).tag ?? "")}</p>` : `<p class="kick">${dateOf(st.t)}</p>`}<h2>${say(sc.title)}</h2>
 ${done ? `<div class="after">${paras(sc.result || "It's done.")}${chips(sc.resultFx?.filter((x) => !/^You are $/.test(x)))}</div><button class="go next" data-do="next">Go on</button>` : `${paras(sc.text)}<div class="opts">${opts}</div>`}
 ${sc.source ? `<p class="src" ${T(`source|${sc.history ? "history" : "invention"}|${sc.source}`)}>${sc.history ? "Real" : "Inspired by"}: ${esc(sc.source)}</p>` : ""}</div></div></div>`;
 }
@@ -298,10 +299,12 @@ function act(verb: string, a: string, b: string, c: string) {
   const st = s;
   if (verb !== "sure" && verb !== "order") ui.sure = "";
   if (verb !== "other") ui.other = false;
+  if (verb !== "plot") ui.feast = false;
   switch (verb) {
     case "man": if (ui.sel?.id === a) ui.sel = null; else ui.sel = { k: "man", id: a }; sfx("tap"); break;
     case "chair": ui.sel = ui.sel?.k === "chair" ? null : { k: "chair", id: "" }; break;
-    case "plot": ui.sel = null; break;
+    case "plot": ui.sel = null; if (G.feastReady(st)) ui.feast = !ui.feast; break;
+    case "feast": ui.feast = false; G.holdFeast(st); sfx("blade"); break;
     case "back": ui.sel = null; break;
     case "spot": {
       if (ui.sel?.k === "man" && st.phase === "plan") { const el = document.querySelector<HTMLElement>(`[data-do="spot|${a}"]`), sp = el?.dataset.spot || a; if (G.preview(st, ui.sel.id, sp).ok) { send(ui.sel.id, sp); break; } }

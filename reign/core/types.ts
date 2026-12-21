@@ -6,7 +6,7 @@ export type Fx = [string, ...(string | number)[]];
 
 export interface ManDef {
   id: string; kind: "history" | "invention"; name: string; who: string; faction: Faction; face?: string;
-  skills: Record<Skill, number>; might: number; love: number; start?: boolean; source?: string; line: string;
+  skills: Record<Skill, number>; might: number; love: number; start?: boolean; source?: string; line: string; fit?: string[]; lean?: Want; turns?: string;
 }
 export interface Man {
   id: string; might: number; love: number; want: Want; wantKnown: boolean; seen: number; // last season his heart was read
@@ -25,7 +25,7 @@ export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }
 export interface Step { kind: string; who?: string; other?: string; title: string; text: string; good?: boolean; delta?: string[]; art?: string }
 export interface Scene {
-  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence";
+  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast";
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
   options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; tag?: string }[];
   title: string; text: string; art?: string; source?: string; history?: boolean; result?: string; resultFx?: string[];

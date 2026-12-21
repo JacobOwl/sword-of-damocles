@@ -1,11 +1,14 @@
 import menJ from "../data/men.json" with { type: "json" };
+import men2J from "../data/men-2.json" with { type: "json" };
+import barks2J from "../data/barks-2.json" with { type: "json" };
+import courtJ from "../data/damocles.json" with { type: "json" };
 import boardJ from "../data/board.json" with { type: "json" };
 import mattersJ from "../data/matters.json" with { type: "json" };
 import audJ from "../data/audiences.json" with { type: "json" };
 import traitJ from "../data/traits.json" with { type: "json" };
 import type { ManDef, Fx, Skill, Want } from "./types.ts";
 
-export const MEN = Object.fromEntries((menJ.men as any[]).map((m) => [m.id, m])) as Record<string, ManDef>;
+export const MEN = Object.fromEntries(([...menJ.men, ...men2J.men] as any[]).map((m) => [m.id, m])) as Record<string, ManDef>;
 export const WANTS = menJ.wants as Record<Want, { name: string; good: string; bad: string }>;
 export const SCARS = menJ.scars as string[];
 export interface PostDef { id: string; name: string; seat: string; skill: Skill | "might"; icon: string; does: string }
@@ -18,6 +21,8 @@ export const SIEGE = mattersJ.siege as unknown as MatterDef[];
 export const matterDef = (id: string) => (MATTERS.find((m) => m.id === id) ?? SIEGE.find((m) => m.id === id))!;
 export interface AudDef { id: string; kind: string; art: string; title: string; text: string; source?: string; options: { label: string; fx: Fx[]; cost?: number; after: string }[]; [k: string]: any }
 export const AUDIENCES = audJ.audiences as unknown as AudDef[];
+/** The flatterer: what he says to you, by how things stand, and how a man behaves under the sword. */
+export const DAMOCLES = courtJ as { flattery: { if: any; say: string[] }[]; seat: Record<string, string> };
 export const YOU = "you";
 export const YOUR_SKILLS: Record<Skill, number> = { war: 3, silver: 2, tongue: 4, secrets: 2 };
 export const SEASONS = ["Spring", "Summer", "Autumn", "Winter"];
@@ -30,6 +35,6 @@ export const dateOf = (t: number) => {
 export interface TraitDef { name: string; does: string; fit?: string[] }
 export const TRAITS = traitJ.traits as Record<string, TraitDef>;
 export const YOURS = traitJ.yours as Record<string, TraitDef>;
-export const BARKS = traitJ.barks as { if: any; p?: number; say: string[] }[];
+export const BARKS = [...barks2J.barks, ...traitJ.barks] as { if: any; p?: number; say: string[] }[];
 export interface PrologueDef { id: string; history?: boolean; art: string; year: string; title: string; source: string; text: string; options: { label: string; trait?: string; who?: string; fx: Fx[]; after: string }[] }
 export const PROLOGUE = traitJ.prologue as unknown as PrologueDef[];

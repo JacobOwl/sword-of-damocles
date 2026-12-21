@@ -9,31 +9,22 @@
    "source": "Cicero, Tusculan Disputations 5.61",
    "once": true,
    "force": 3,
-   "text": "Damocles, who flatters for his supper, sighs over your table. \"No man was ever happier than you.\" You could show him what it's like.",
+   "text": "Damocles has been at your wine. \"The gold, the ships, seven great men who jump when you cough. Was anyone ever happier? I'd give my life for one evening of it.\"\n\nThe table goes a little quiet.",
    "options": [
     {
-     "label": "Seat him in your place, under a sword on a horsehair",
-     "fx": [
-      [
-       "dread",
-       1
-      ],
-      [
-       "guard",
-       1
-      ]
-     ],
-     "after": "He sees the blade and stops eating. The room laughs, then thinks about it. So do you."
+     "label": "\"Then somebody shall have one\"",
+     "fx": [],
+     "after": "You call for the golden couch, and a sword, and a hair from a horse's tail."
     },
     {
-     "label": "Laugh, and pass him the wine",
+     "label": "Laugh. Keep the idea for later",
      "fx": [
       [
        "people",
        1
       ]
      ],
-     "after": "He tells everyone how merry you are. You look at the ceiling all night."
+     "after": "You look at the ceiling for a while. There's a good strong beam. (Click the sword over your head when you want the feast.)"
     },
     {
      "label": "\"Then who here envies me most?\"",

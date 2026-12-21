@@ -11,8 +11,8 @@ export function art(): Plugin {
     name: "reign-art",
     transformIndexHtml() {
       const faces: Record<string, string> = {}, scenes: Record<string, string> = {};
-      for (const id of [...Object.keys(MEN), "dionysius", "himilcon", "magon", "hanno"]) {
-        const f = [`ui/art/portraits/${id}.webp`, `ui/art/town-faces/${MEN[id]?.face}.webp`].find((x) => existsSync(x));
+      for (const id of [...Object.keys(MEN), "dionysius", "himilcon", "magon", "hanno", "damocles"]) {
+        const f = [...(id === "damocles" ? ["ui/art/portraits/doricus.webp"] : []), `ui/art/portraits/${id}.webp`, `ui/art/town-faces/${MEN[id]?.face}.webp`].find((x) => existsSync(x));
         if (f) faces[id === "dionysius" ? "you" : id] = b64(f);
       }
       const dir = "assets/library/made/events/game";

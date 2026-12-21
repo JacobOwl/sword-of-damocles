@@ -53,6 +53,7 @@ export const attentive: Bot = {
     const sc = s.scenes[0], ok = okOpts(s);
     if (sc.kind === "goal") return ok[Math.floor(r() * ok.length)];
     if (sc.kind === "fate") return 0;
+    if (sc.kind === "feast") { const q = suspects(s)[0]; return Math.max(0, sc.options.findIndex((o) => o.tag === q)); }
     if (sc.kind === "sentence") return sc.options.length < 4 ? 0 : s.men[sc.who!].love >= -2 ? 3 : s.dread < 4 ? 0 : 2;
     if (sc.kind === "battle") return s.army >= 7 && !G.optionBlocked(s, sc.options[0]) ? 0 : sc.who !== YOU && G.skillIn(s, sc.who!, "war") >= 4 && s.men[sc.who!].might <= 4 ? 1 : ok.includes(0) && s.landed ? 0 : 2;
     let best = ok[0], bv = -99;
@@ -61,6 +62,7 @@ export const attentive: Bot = {
   },
   plan: (s) => {
     const t = G.table(s), sus = suspects(s);
+    if (G.feastReady(s) && s.plot && s.plot.clues.length >= 2) { G.holdFeast(s); return; }
     const seen = (id: string) => G.reading(s, id);
     const sour = t.filter((id) => ["Hates you", "Bitter"].includes(seen(id).label));
     const danger = !!s.plot && s.plot.reported + 2 > G.guardNow(s);
