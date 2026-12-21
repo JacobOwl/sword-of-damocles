@@ -3,12 +3,13 @@ from concurrent.futures import ProcessPoolExecutor
 from cut_heads import *
 from PIL import Image
 # eye-line tweak per head: zoom, dy (fraction)
-T={'philistus':(1.22,.0,-.03),'heloris':(1.16,0,0),'leptines':(1.12,.0,.02),'theodorus':(1.18,.06,0),'aristotle':(1.1,0,0),'biton':(1.06,0,0),
+T={'argeius':(1.22,-.02,.02),'marsyas':(1.22,-.03,0),'menes':(1.08,0,0),'bodostor':(1.1,0,0),'philoxenus':(1.05,0,0),'damocles':(1.07,0,0),'philistus':(1.22,.0,-.03),'heloris':(1.16,0,0),'leptines':(1.12,.0,.02),'theodorus':(1.18,.06,0),'aristotle':(1.1,0,0),'biton':(1.06,0,0),
 'archylus':(1.1,0,0),'damon':(1.08,0,0),'crinippus':(1.06,0,0),'telines':(1.22,.02,.0),'dexippus':(1.05,0,0),'himilcon':(1.2,0,.03),'magon':(1.1,0,0),'hanno':(1.05,0,0),'thearides':(1.0,0,0)}
-FADE={'philistus':.80,'heloris':.80,'theodorus':.86,'aristotle':.80,'biton':.86,'archylus':.80,'damon':.80,'crinippus':.80,'telines':.77,'dexippus':.76,'magon':.84,'himilcon':.88,'hanno':.86}
+FADE={'argeius':.86,'marsyas':.80,'menes':.80,'bodostor':.80,'philoxenus':.80,'damocles':.84,'philistus':.80,'heloris':.80,'theodorus':.86,'aristotle':.80,'biton':.86,'archylus':.80,'damon':.80,'crinippus':.80,'telines':.77,'dexippus':.76,'magon':.84,'himilcon':.88,'hanno':.86}
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../ui/look/art/men')
 def lum(x): return x@np.array([.114,.587,.299],np.float32)
 def light(i,mood='base'):
-    mid,*r=C[i]; c,af,a,fy=cut(load(mid),*r,hard=i in('thearides','himilcon','hanno'))
+    mid,*r=C[i]; c,af,a,fy=cut(load(mid),*r,hard=i in('thearides','himilcon','hanno','bodostor','argeius','menes','marsyas','telesides','aristomache','pharacidas','damocles'))
     if i=='telines': 
         af[int(N*.79):]=0; a[int(N*.79):]=0
     if i in T:
@@ -55,13 +56,13 @@ def light(i,mood='base'):
     rgba=np.dstack([out[...,::-1],al]); 
     return (np.clip(rgba,0,1)*255+.5).astype(np.uint8)
 def job(i):
-    o=light(i); Image.fromarray(o,'RGBA').resize((512,512),Image.LANCZOS).save(f'out/{i}.webp',quality=84,method=5); return i
+    o=light(i); Image.fromarray(o,'RGBA').resize((512,512),Image.LANCZOS).save(f'{OUT}/{i}.webp',quality=84,method=5); return i
 if __name__=='__main__':
     ids=sys.argv[1:] or list(C)
     with ProcessPoolExecutor(4) as e: list(e.map(job,ids))
-    S=Image.new('RGB',(7*280,3*280),(22,18,16))
-    yy,xx=np.mgrid[0:280,0:280]; g=np.exp(-(((xx-110)/120)**2+((yy-110)/120)**2))[...,None]*np.array([46,30,18])+np.array([12,10,11])
-    B=Image.fromarray(g.astype(np.uint8))
-    for k,i in enumerate(C):
-        im=Image.open(f'out/{i}.webp').resize((280,280)); S.paste(B,(k%7*280,k//7*280)); S.paste(im,(k%7*280,k//7*280),im)
-    S.save('lit.jpg',quality=90)
+    if os.environ.get('SHEET'):
+        k7=-(-len(ids)//7); S=Image.new('RGB',(7*280,k7*280),(22,18,16)); yy,xx=np.mgrid[0:280,0:280]
+        B=Image.fromarray((np.exp(-(((xx-110)/120)**2+((yy-110)/120)**2))[...,None]*np.array([46,30,18])+np.array([12,10,11])).astype(np.uint8))
+        for k,i in enumerate(ids):
+            im=Image.open(f'{OUT}/{i}.webp').resize((280,280)); S.paste(B,(k%7*280,k//7*280)); S.paste(im,(k%7*280,k//7*280),im)
+        S.save(os.environ['SHEET'],quality=90)

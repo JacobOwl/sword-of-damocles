@@ -8,10 +8,18 @@ C={
 'aristotle':('255420',108,37,212,212),'biton':('251520',91,43,206,214),'archylus':('248476',103,34,206,206),
 'damon':('257882',96,52,208,205),'crinippus':('255693',97,54,206,204),'telines':('248106',107,26,216,218),
 'timocrates':('249050',94,44,171,208),'zoippus':('253592',95,34,164,206),'dexippus':('249051',97,42,195,190),
-'himilcon':('242401',89,27,224,222),'magon':('242393',110,25,210,210),'hanno':('242388',94,44,201,215),
+'himilcon':('242401',89,27,224,222),'magon':('242393',110,25,210,210),'arcesilaus':('252470',91,33,141,216),'argeius':('250709',105,25,195,212),'exaenetus':('248144',94,43,180,206),'antisthenes':('248117',93,31,111,190),
+'menes':('252536',89,37,207,206),'pharacidas':('252932',90,24,171,220),'marsyas':('250678',115,15,198,205),'philoxenus':('256530',94,51,186,188),
+'magius':('251040',94,36,161,216),'eucles':('248800',94,46,191,218),'bodostor':('242387',107,34,224,226),'telesides':('251037',105,23,131,190),'doris':('257433',88,46,186,228),'aristomache':('254498',111,19,147,205),'damocles':('252953',111,28,176,188),
+'hanno':('242388',94,44,201,215),
 }
 N=640
-def load(mid,k=0): return cv2.imread(f'img/{mid}_{k}.jpg')
+SRC=os.environ.get('LOOK_SRC','.cache/met')
+def load(mid,k=0):
+    f=f'{SRC}/{mid}_{k}.jpg'
+    if not os.path.exists(f):
+        os.makedirs(SRC,exist_ok=True); import urllib.request; open(f,'wb').write(urllib.request.urlopen(f'https://storage.googleapis.com/gcs-public-data--met/{mid}/{k}.jpg',timeout=90).read())
+    return cv2.imread(f)
 def cut(im,cx,top,chin,fade,hard=False):
     """returns bgr float crop NxN, soft mask"""
     H,W=im.shape[:2]
