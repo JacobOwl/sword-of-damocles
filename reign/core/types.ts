@@ -12,9 +12,9 @@ export interface Man {
   id: string; might: number; love: number; want: Want; wantKnown: boolean; seen: number; // last season his heart was read
   liar: boolean; // the best liar at the table: shows Loyal whatever he feels
   status: "table" | "dead" | "exile"; bound: boolean; traits: string[]; tenure: number;
-  titles: string[]; scars: string[]; saved?: boolean; promise: number | null; since: number; hurt: number;
+  titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
   log: { t: number; love: number; why: string }[]; hist: number[]; // true feeling, season by season (shown only at the end)
-  trueDeath?: "guilty" | "innocent";
+  trueDeath?: "guilty" | "innocent"; tried?: boolean;
 }
 export interface Matter { uid: string; id: string; need: number; siege?: boolean }
 export interface Intent { who: string; kind: "seat" | "feast" | "quarrel"; post?: string; other?: string }
@@ -25,7 +25,7 @@ export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }
 export interface Step { kind: string; who?: string; other?: string; title: string; text: string; good?: boolean; delta?: string[]; art?: string }
 export interface Scene {
-  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise";
+  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence";
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
   options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; tag?: string }[];
   title: string; text: string; art?: string; source?: string; history?: boolean; result?: string; resultFx?: string[];
@@ -41,7 +41,13 @@ export interface State {
   plot: Plot | null; plan: Record<string, string>; backing: Record<string, number>; watch: string | null; decree: Decree | null; decreeUsed: boolean;
   posts: Record<string, string | null>; rivals: [string, string][]; friends: [string, string][];
   used: string[]; flags: Record<string, any>; goals: Goal[]; hurt: number; // season until which you can't act
-  scenes: Scene[]; steps: Step[]; over: Ending | null; story: { t: number; text: string; big?: boolean }[]; inputs: any[];
+  trial: Trial | null; scenes: Scene[]; steps: Step[]; over: Ending | null; story: { t: number; text: string; big?: boolean }[]; inputs: any[];
 }
 export type Mode = "learn" | "tyrant" | "damocles";
-export interface Decree { kind: "honour" | "bind" | "strip" | "seize" | "exile" | "kill" | "odds" | "raise"; who: string; other?: string }
+export interface Decree { kind: "honour" | "bind" | "oath" | "hostage" | "strip" | "try" | "example" | "kill" | "odds" | "raise"; who: string; other?: string }
+/** A man on trial before the table: whose debts you've called in and whose votes you've bought. */
+export interface Trial { who: string; called: string[]; bought: string[] }
+export interface Vote { id: string; guilty: boolean; shown: "guilty" | "leaning" | "unknown" | "against"; why: string[]; fixed?: "called" | "bought" }
+export type Call = "truth" | "walk" | "small";
+/** One link of the chain that holds a man to you. */
+export interface Link { kind: "debt" | "marriage" | "oath" | "hostage" | "seat" | "fear"; n: number; name: string; why: string }

@@ -10,7 +10,7 @@ const okOpts = (s: State) => s.scenes[0].options.map((o, i) => (G.optionBlocked(
 
 export const random: Bot = {
   id: "random", name: "Clicks at random", scene: (s, r) => { const o = okOpts(s); return o[Math.floor(r() * o.length)]; },
-  plan: (s, r) => { for (const id of free(s)) { if (r() < 0.45) continue; const spots = allSpots(s).filter((x) => G.preview(s, id, x).ok); if (spots.length) G.place(s, id, spots[Math.floor(r() * spots.length)]); } if (r() < 0.5) { const t = G.table(s); const w = t[Math.floor(r() * t.length)]; const k = (["honour", "strip", "seize", "exile", "kill", "raise"] as const)[Math.floor(r() * 6)]; G.decree(s, { kind: k, who: k === "raise" ? G.candidates(s)[0] : w }); } },
+  plan: (s, r) => { for (const id of free(s)) { if (r() < 0.45) continue; const spots = allSpots(s).filter((x) => G.preview(s, id, x).ok); if (spots.length) G.place(s, id, spots[Math.floor(r() * spots.length)]); } if (r() < 0.5) { const t = G.table(s); const w = t[Math.floor(r() * t.length)]; const k = (["honour", "strip", "try", "example", "kill", "raise"] as const)[Math.floor(r() * 6)]; G.decree(s, { kind: k, who: k === "raise" ? G.candidates(s)[0] : w }); if (s.trial) G.judge(s); } },
 };
 export const idle: Bot = { id: "idle", name: "Does nothing", scene: (s) => okOpts(s)[0], plan: () => {} };
 export function allSpots(s: State): string[] {
@@ -53,6 +53,7 @@ export const attentive: Bot = {
     const sc = s.scenes[0], ok = okOpts(s);
     if (sc.kind === "goal") return ok[Math.floor(r() * ok.length)];
     if (sc.kind === "fate") return 0;
+    if (sc.kind === "sentence") return sc.options.length < 4 ? 0 : s.men[sc.who!].love >= -2 ? 3 : s.dread < 4 ? 0 : 2;
     if (sc.kind === "battle") return s.army >= 7 && !G.optionBlocked(s, sc.options[0]) ? 0 : sc.who !== YOU && G.skillIn(s, sc.who!, "war") >= 4 && s.men[sc.who!].might <= 4 ? 1 : ok.includes(0) && s.landed ? 0 : 2;
     let best = ok[0], bv = -99;
     for (const i of ok) { let v = r() * 0.5; for (const f of sc.options[i].fx) { const [k, a, b] = f as any; v += k === "love" ? b * (s.men[(sc as any)[a] ?? a]?.love < 1 ? 1.2 : 0.7) : k === "kill" ? -6 : k === "exile" ? -5 : k === "dread" ? -a * 0.7 : k === "guard" ? a * 1.6 : k === "might" ? -b * 0.6 : k === "storm" ? -a * 0.5 : ["silver", "people", "walls", "ships", "army"].includes(k) ? a * 0.8 : k === "clue" || k === "reveal" ? 1 : k === "promise" ? 0.5 : k === "bind" ? 3 : k === "recruit" ? 3 : 0; } if (v > bv) { bv = v; best = i; } }
@@ -66,8 +67,19 @@ export const attentive: Bot = {
     routine(s, true, [...sus.slice(0, 1), ...sour]);
     if (s.posts.spies && !s.plot) { const w = t.filter((x) => x !== s.posts.spies && s.t - s.men[x].seen > 3).sort((a, b) => s.men[b].might - s.men[a].might)[0]; if (w) G.setWatch(s, w); } else if (s.plot && s.plot.clues.length >= 3 && sus[0] && !s.plot.known.includes(sus[0])) G.setWatch(s, sus[0]);
     const known = s.plot?.known.filter((x) => t.includes(x)) ?? [];
+    if (sus[0] && s.plot && s.plot.clues.length >= 3 && s.men[sus[0]].owes) G.callIn(s, sus[0], "walk");
+    if (!s.plot) for (const x of t) if (s.men[x].owes > 1 && s.men[x].might >= 6) G.callIn(s, x, "small");
+    const target = known.filter((x) => s.men[x].status === "table").sort((a, b) => s.men[b].might - s.men[a].might)[0];
+    if (target && s.plot && G.decreeInfo(s, { kind: "try", who: target }).ok) {
+      G.decree(s, { kind: "try", who: target });
+      const count = () => G.votes(s).filter((v) => v.shown === "guilty" || v.shown === "leaning").length + (G.crowdVote(s) ? 1 : 0), all = G.votes(s).length + 1;
+      for (const v of G.votes(s)) if (count() * 2 <= all && v.shown !== "guilty") { if (s.men[v.id].owes) G.callVote(s, v.id); else if (s.silver >= 4) G.buyVote(s, v.id); }
+      if (count() * 2 > all) { G.judge(s); return; }
+      if (danger && !s.flags.example) { s.trial = null; s.decreeUsed = false; G.decree(s, { kind: "example", who: target }); return; }
+      G.dropTrial(s); if (s.trial) { G.judge(s); return; }
+    }
     if (known.length) { const k = known.sort((a, b) => s.men[b].might - s.men[a].might)[0]; if (danger) G.decree(s, { kind: "kill", who: k }); else G.decree(s, { kind: "bind", who: k }) ?? G.decree(s, { kind: "honour", who: k }); }
-    else if (danger && s.plot!.clues.length >= 3 && sus.length) G.decree(s, { kind: s.men[sus[0]].might >= 5 ? "strip" : "honour", who: sus[0] });
+    else if (danger && s.plot && s.plot.clues.length >= 3 && sus.length) G.decree(s, { kind: s.men[sus[0]].might >= 5 ? "strip" : "honour", who: sus[0] });
     else if (t.length < 6) G.decree(s, { kind: "raise", who: G.candidates(s)[0] });
     else { const w = [...sour, ...t.filter((x) => seen(x).label === "Unsure")][0]; if (w) G.decree(s, { kind: "honour", who: w }); }
   },
@@ -82,7 +94,7 @@ export function play(seed: number, bot: Bot, mode: any = "tyrant"): State {
   const s = G.newGame(seed, mode, false); const st = { rng: seed * 7919 + 13 }; const r = () => G.rnd(st);
   for (let n = 0; n < 900 && !s.over; n++) {
     if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, bot.scene(s, r)); }
-    else { bot.plan(s, r); G.endSeason(s); }
+    else { bot.plan(s, r); if ((s.phase as string) === "plan" && !s.over) { if (s.decreeUsed || !s.flags.tried) G.endSeason(s); } }
   }
   return s;
 }
