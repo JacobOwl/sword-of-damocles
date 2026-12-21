@@ -2,7 +2,7 @@
 import "./theme.css"; import "./mock.css";
 // @ts-nocheck: a mock, not part of the game
 import map from "./art/map.webp"; import sword from "./art/sword.webp"; import { LINK_ART, drawChain, linksReady, pen, type Bond } from "./look.ts";
-const F = import.meta.glob("./art/men/*.webp", { eager: true, import: "default" }) as Record<string, string>; const face = (i: string) => F[`./art/men/${i}.webp`];
+const F = (import.meta as any).glob("./art/men/*.webp", { eager: true, import: "default" }) as Record<string, string>; const face = (i: string) => F[`./art/men/${i}.webp`];
 const COL: Record<string, string> = { you: "#b8432c", free: "#c9b283", tribute: "#8a5a96", carthage: "#4f2a72", exiles: "#6f7f58" };
 const T: [string, number, number, string][] = [["Syracuse", 734, 365, "you"], ["Leontini", 672, 311, "you"], ["Catana", 693, 252, "free"], ["Aetna", 652, 232, "exiles"], ["Messana", 792, 70, "free"], ["Gela", 518, 366, "tribute"], ["Acragas", 377, 306, "tribute"], ["Panormus", 328, 90, "carthage"], ["Motya", 142, 154, "carthage"]];
 const sx = 1290 / 802, at = (x: number, y: number) => `left:${-40 + x * sx}px;top:${22 + y * sx}px`;

@@ -255,6 +255,8 @@ export function apply(s: State, fx: Fx[], r: Roles = {}, why = "what you decided
     else if (k === "exile") exile(s, id);
     else if (k === "execute") execute(s, id);
     else if (k === "banish") { const d = s.dread; exile(s, id); s.dread = d; }
+    else if (k === "mark") s.flags[`s_${a}`] = s.t;
+    else if (k === "learnWant") { if (s.men[id]) s.men[id].wantKnown = true; }
     else if (k === "bind") bind(s, id);
     else if (k === "owe") { if (s.men[id]) s.men[id].owes = clamp(s.men[id].owes + (b as number), 0, 3); }
     else if (k === "friends") { if (!isFriend(s, r.A!, r.B!)) s.friends.push([r.A!, r.B!]); }
@@ -713,6 +715,8 @@ function audience(s: State): Scene | null {
     const last = s.flags[`a_${a.id}`];
     if (last !== undefined && (a.once || y - last < 7)) continue;
     if ((a.min ?? 0) > y || (a.max ?? 99) < y || (a.maxPeople ?? 99) < s.people || (a.maxSilver ?? 99) < s.silver || (a.dreadMin ?? 0) > s.dread) continue;
+    // stories in chapters: "mark" in an answer opens the next chapter, "wait" seasons later
+    if (a.marked && ![a.marked].flat().every((k: string) => s.flags[`s_${k}`] !== undefined && y - s.flags[`s_${k}`] >= (a.wait ?? 2))) continue; if (a.unmarked && [a.unmarked].flat().some((k: string) => s.flags[`s_${k}`] !== undefined)) continue;
     if (a.siege && !s.landed) continue; if (a.plagued && !s.plagued) continue; if (a.plot && !s.plot) continue; if (a.town && s.towns[a.town].holder !== "you") continue;
     if (a.exiles && (!exiles.length || t.length >= 7 || s.landed)) continue; if (a.recentKill && s.flags.killedAt !== y - 1) continue;
     if (a.table === "room" && (t.length >= 6 || !s.pool.length)) continue;
@@ -721,7 +725,7 @@ function audience(s: State): Scene | null {
     if (a.A) { const f = t.filter((id) => manFit(a.A, id)); if (!f.length) continue; r.A = pick(s, f); }
     if (a.friends && s.rivals.some(([p, q]) => p === r.A || q === r.A)) continue;
     if (a.B) { const f = t.filter((id) => id !== r.A && manFit(a.B, id)); if (!f.length) continue; r.B = pick(s, f); }
-    cands.push({ a, r, w: (a.force === y ? 99 : a.force ? -99 : 0) + (a.prio ?? 3) + rnd(s) * 7 - (last !== undefined ? 3 : 0) });
+    cands.push({ a, r, w: (a.force === y ? 99 : a.force ? -99 : 0) + (a.prio ?? 3) * 0.4 + rnd(s) * 8 - (last !== undefined ? 3 : 0) + (a.marked ? 5 : 0) });
   }
   const best = cands.filter((c) => c.w > 0).sort((p, q) => q.w - p.w)[0];
   s.flags.tookTown = undefined;

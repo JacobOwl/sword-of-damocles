@@ -6,6 +6,7 @@ import boardJ from "../data/board.json" with { type: "json" };
 import mattersJ from "../data/matters.json" with { type: "json" };
 import matters2J from "../data/matters-2.json" with { type: "json" };
 import audJ from "../data/audiences.json" with { type: "json" };
+import aud2J from "../data/audiences-2.json" with { type: "json" };
 import traitJ from "../data/traits.json" with { type: "json" };
 import type { ManDef, Fx, Skill, Want } from "./types.ts";
 
@@ -21,7 +22,7 @@ export const MATTERS = [...mattersJ.matters, ...matters2J.matters] as unknown as
 export const SIEGE = [...mattersJ.siege, ...matters2J.siege] as unknown as MatterDef[];
 export const matterDef = (id: string) => (MATTERS.find((m) => m.id === id) ?? SIEGE.find((m) => m.id === id))!;
 export interface AudDef { id: string; kind: string; art: string; title: string; text: string; source?: string; options: { label: string; fx: Fx[]; cost?: number; after: string }[]; [k: string]: any }
-export const AUDIENCES = audJ.audiences as unknown as AudDef[];
+export const AUDIENCES = [...audJ.audiences, ...aud2J.audiences] as unknown as AudDef[];
 /** The flatterer: what he says to you, by how things stand, and how a man behaves under the sword. */
 export const DAMOCLES = courtJ as { flattery: { if: any; say: string[] }[]; seat: Record<string, string> };
 export const YOU = "you";
