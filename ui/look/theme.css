@@ -1,0 +1,27 @@
+/* The Sword of Damocles: black stone, bronze and lamplight. Reading surfaces are lit parchment. */
+:root{
+  --night:#0d0a08; --stone:#1a1512; --stone-2:#261e18; --bronze:#b98a4a; --bronze-hi:#f0cf8e; --bronze-lo:#5d4122;
+  --bone:#eadfc8; --bone-dim:#b5a68c; --ink:#2a1b10; --ink-dim:#6b533b; --vellum:#ead9b6;
+  --blood:#b3261e; --blood-hi:#ff5a3c; --wax:#8f1d17; --good:#8fae5a; --tyrian:#6b2f6e; --sea:#1c4657;
+  --display:"Marcellus",serif; --text:"Alegreya",Georgia,serif; --plain:"Alegreya Sans",system-ui,sans-serif;
+  --lamp:radial-gradient(75% 70% at 36% 34%,#5a3a1e 0,#2b1b10 48%,#120d0a 100%);
+}
+.lk-stone{background:linear-gradient(#0000,#0006),url(./art/stone.webp) #17120f;color:var(--bone)}
+.lk-vellum{background:radial-gradient(120% 90% at 30% 0,#fff3d255,#0000 60%),linear-gradient(#0000 70%,#6b3d1a30),url(./art/parchment.webp) #e8d8b4;color:var(--ink);box-shadow:inset 0 0 44px #7a4a1c55,0 10px 30px #000a}
+.lk-wood{background:linear-gradient(#ffd9a014,#0000 22%,#000a),url(./art/wood.webp) #2a180d;background-size:auto,1024px 256px}
+/* a bronze edge that catches the lamp */
+.lk-edge{position:relative}
+.lk-edge::after{content:"";position:absolute;inset:0;pointer-events:none;border:1.5px solid;border-image:linear-gradient(125deg,#f3d596,#8a6431 22%,#4a3219 48%,#a97a3c 70%,#5a3d1e 84%,#e08a5a) 1;box-shadow:inset 0 0 0 1px #0008}
+/* a head in a niche */
+.lk-head{position:relative;display:block;overflow:hidden;background:var(--lamp)}
+.lk-head img{position:relative;display:block;width:100%;height:100%;object-fit:cover;filter:drop-shadow(-10px 14px 14px #000b);transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
+.lk-head::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 62%,#0d0a08e6 96%);pointer-events:none}
+.lk-head:hover img{transform:scale(1.045)}
+.lk-head.cold{background:radial-gradient(75% 70% at 36% 34%,#2c3a44 0,#151b20 50%,#0b0d0f 100%)} .lk-head.cold img{filter:saturate(.45) brightness(.92) hue-rotate(-8deg) drop-shadow(-10px 14px 14px #000b)}
+.lk-head.caught{background:radial-gradient(75% 70% at 60% 40%,#7a1c12 0,#35100b 50%,#120807 100%)}
+.lk-head.dead img{filter:grayscale(1) brightness(.5) contrast(1.1);transform:rotate(-14deg) translateY(12%)}
+/* a button is a bronze plate; a grave one is wax */
+.lk-btn{font:500 17px/1.2 var(--text);color:#24160a;border:0;padding:12px 18px;cursor:pointer;background:linear-gradient(170deg,#f2d799,#c99a55 38%,#9c6f35 72%,#c18f4c);box-shadow:inset 0 1px 0 #fff3cf,inset 0 -2px 3px #5a3a18,0 3px 10px #000a;text-shadow:0 1px 0 #f7e2b4aa;transition:transform .12s,filter .2s}
+.lk-btn:hover{filter:brightness(1.12);transform:translateY(-1px)} .lk-btn:active{transform:translateY(1px)}
+.lk-btn.grave{color:#ffe9d8;background:radial-gradient(120% 160% at 30% 0,#c4392c,#8f1d17 45%,#5a0f0c);box-shadow:inset 0 1px 0 #ff9c82,inset 0 -3px 5px #3a0806,0 3px 10px #000a;text-shadow:0 1px 2px #3a0806}
+.lk-carved{font-family:var(--display);letter-spacing:.09em;text-transform:uppercase;color:#d9b777;text-shadow:0 -1px 0 #000,0 1px 0 #ffffff14}
