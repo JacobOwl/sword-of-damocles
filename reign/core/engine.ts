@@ -127,6 +127,8 @@ export const townNeed = (s: State, town: string) => (TOWNS[town].need ?? 0) + Ma
 export const talkNeed = (s: State, town: string) => (TOWNS[town].talk ?? 0) + (s.dread >= 6 ? 2 : 0);
 export const campNeed = (s: State) => s.storm + 5;
 
+/** Some jobs sit differently with some men. The first line that fits him counts, and only if he succeeds. */
+export const sentFor = (s: State, id: string, def: { sent?: any[] }) => def.sent?.find(({ if: c }) => c.you ? id === YOU : id !== YOU && (!c.faction || MEN[id].faction === c.faction) && (!c.trait || has(s, id, c.trait)) && (!c.id || c.id === id) && (!c.minMight || s.men[id].might >= c.minMight));
 export function preview(s: State, id: string, spot: string): Preview {
   const back = s.backing[spot] ?? 0;
   if (id === YOU && s.hurt > s.t) return { ok: false, why: "You are wounded this season.", result: "fail", gives: [] };
@@ -144,7 +146,7 @@ export function preview(s: State, id: string, spot: string): Preview {
     const m = s.matters.find((x) => x.uid === arg)!; const def = matterDef(m.id);
     const k = skillIn(s, id, def.skill), total = k + back;
     const result = total >= m.need ? "sure" : total === m.need - 1 ? "price" : "fail";
-    return { ok: true, total, need: m.need, result, parts: `${SKILL_NAME[def.skill]} ${k}${back ? ` + ${back} silver` : ""}`, gives: fxText(s, result === "fail" ? def.lose : def.win), note: result === "price" ? "He'll manage it, but it will cost 2 more silver." : undefined };
+    return { ok: true, total, need: m.need, result, parts: `${SKILL_NAME[def.skill]} ${k}${back ? ` + ${back} silver` : ""}`, gives: result === "fail" ? fxText(s, def.lose) : [...fxText(s, def.win), ...fxText(s, sentFor(s, id, def)?.fx ?? [], { M: id })], note: result === "price" ? "He'll manage it, but it will cost 2 more silver." : undefined };
   }
   if (kind === "war" || kind === "camp") {
     const need = kind === "camp" ? campNeed(s) : townNeed(s, arg);
@@ -629,7 +631,7 @@ function openSeason(s: State) {
   // matters on the map
   s.matters = [];
   const y = year(s), up = s.t >= 8 ? 1 : 0, yq = Math.min(y, 3);
-  const okM = (m: any) => { const w = m.when ?? {}; return !(m.once && s.used.includes(m.id)) && !(s.flags[`m_${m.id}`] > s.t - 5) && (w.minYear ?? 0) <= y && (w.maxYear ?? 9) >= yq && (w.minSeason ?? 0) <= s.t && (w.maxSilver ?? 99) >= s.silver && (w.minShips ?? 0) <= s.ships && (!w.town || s.towns[w.town].holder === w.holder) && (!w.plot || !!s.plot); };
+  const okM = (m: any) => { const w = m.when ?? {}; return !(m.once && s.used.includes(m.id)) && !(s.flags[`m_${m.id}`] > s.t - 5) && (w.minYear ?? 0) <= y && (w.maxYear ?? 9) >= yq && (w.minSeason ?? 0) <= s.t && (w.maxSilver ?? 99) >= s.silver && (w.minShips ?? 0) <= s.ships && (!w.town || s.towns[w.town].holder === w.holder) && (!w.plot || !!s.plot) && (!w.siegeSeason || (s.landed && s.t - s.landing >= w.siegeSeason)); };
   const draw = (from: typeof MATTERS, n: number, siege = false) => { const bag = from.filter(okM); for (let i = 0; i < n && bag.length; i++) { const m = bag.splice(Math.floor(rnd(s) * bag.length), 1)[0]; s.used.push(m.id); s.flags[`m_${m.id}`] = s.t; s.matters.push({ uid: `${m.id}-${s.t}`, id: m.id, need: Math.min(6, m.need + (siege ? 0 : up)), siege }); } };
   if (s.t >= s.landing && !s.landed) land(s);
   s.barks = barks(s);
@@ -802,11 +804,12 @@ export function endSeason(s: State) {
     const pv = preview(s, id, spot);
     if (pv.result === "fail") { apply(s, def.lose); if (id !== YOU) { grow(s, id, -1); feel(s, id, -1, `he failed at "${def.title}"`); } else s.guard = Math.max(1, s.guard - 1); add({ kind: "matter", who: id, title: def.title, text: `${id === YOU ? "You" : short(id)} came back with nothing.`, delta: fxText(s, def.lose), good: false }); continue; }
     if (pv.result === "price") { if (s.silver >= 2) s.silver -= 2; else { s.silver = 0; s.people = clamp(s.people - 1, 0, 10); } }
-    apply(s, def.win, {}, def.title);
-    const d = fxText(s, def.win); if (pv.result === "price") d.push("Silver −2");
+    const sent = sentFor(s, id, def);
+    const d = [...fxText(s, def.win), ...(sent ? fxText(s, sent.fx, { M: id }) : [])];
+    apply(s, def.win, {}, def.title); if (sent) apply(s, sent.fx, { M: id }, def.title); if (pv.result === "price") d.push("Silver −2");
     if (def.star) { if (id === YOU) { s.guard = clamp(s.guard + 1, 1, 15); d.push("Guard +1"); } else { grow(s, id, 1); d.push(`${short(id)}: might +1`); } }
     if (id !== YOU) { const w = s.men[id].want; feel(s, id, (def.star ? 1 : 0) + (w === "glory" && def.skill === "war" ? 1 : 0), "you gave him work worth doing"); if (w === "glory" && def.skill === "war") s.men[id].wantKnown = true; }
-    add({ kind: "matter", who: id, title: def.title, text: id === YOU ? "You saw to it yourself." : `${short(id)} saw to it.`, delta: d, good: true });
+    add({ kind: "matter", who: id, title: def.title, text: sent ? sent.say : id === YOU ? "You saw to it yourself." : `${short(id)} saw to it.`, delta: d, good: true });
     if (def.star) story(s, `${id === YOU ? "You" : name(id)} settled it: ${def.title.toLowerCase()}.`);
   }
   // words and war

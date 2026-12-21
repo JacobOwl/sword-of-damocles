@@ -4,6 +4,7 @@ import barks2J from "../data/barks-2.json" with { type: "json" };
 import courtJ from "../data/damocles.json" with { type: "json" };
 import boardJ from "../data/board.json" with { type: "json" };
 import mattersJ from "../data/matters.json" with { type: "json" };
+import matters2J from "../data/matters-2.json" with { type: "json" };
 import audJ from "../data/audiences.json" with { type: "json" };
 import traitJ from "../data/traits.json" with { type: "json" };
 import type { ManDef, Fx, Skill, Want } from "./types.ts";
@@ -15,9 +16,9 @@ export interface PostDef { id: string; name: string; seat: string; skill: Skill 
 export const POSTS = boardJ.posts as PostDef[];
 export interface TownDef { id: string; name: string; x: number; y: number; holder: string; near?: string[]; need?: number; talk?: number; silver?: number; blocks?: number; note?: string }
 export const TOWNS = Object.fromEntries((boardJ.towns as any[]).map((t) => [t.id, t])) as Record<string, TownDef>;
-export interface MatterDef { id: string; kind: string; title: string; at: [number, number]; skill: Skill; need: number; text: string; win: Fx[]; lose: Fx[]; star?: boolean; once?: boolean; source?: string; when?: any }
-export const MATTERS = mattersJ.matters as unknown as MatterDef[];
-export const SIEGE = mattersJ.siege as unknown as MatterDef[];
+export interface MatterDef { id: string; kind: string; title: string; at: [number, number]; skill: Skill; need: number; text: string; win: Fx[]; lose: Fx[]; star?: boolean; once?: boolean; source?: string; when?: any; sent?: { if: { faction?: string; trait?: string; id?: string; you?: boolean; minMight?: number }; fx: Fx[]; say: string }[] }
+export const MATTERS = [...mattersJ.matters, ...matters2J.matters] as unknown as MatterDef[];
+export const SIEGE = [...mattersJ.siege, ...matters2J.siege] as unknown as MatterDef[];
 export const matterDef = (id: string) => (MATTERS.find((m) => m.id === id) ?? SIEGE.find((m) => m.id === id))!;
 export interface AudDef { id: string; kind: string; art: string; title: string; text: string; source?: string; options: { label: string; fx: Fx[]; cost?: number; after: string }[]; [k: string]: any }
 export const AUDIENCES = audJ.audiences as unknown as AudDef[];
