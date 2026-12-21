@@ -1,0 +1,15 @@
+{
+ "file": "wide.webp",
+ "w": 1491,
+ "h": 924,
+ "scale": 2,
+ "box": {
+  "w": 9.2,
+  "e": 23.1,
+  "s": 35.9,
+  "n": 42.5
+ },
+ "left": 0,
+ "k": 140,
+ "credit": "Relief from AWS Terrain Tiles (SRTM, ETOPO1 and other public elevation data, via Mapzen). Today's coastline."
+}
