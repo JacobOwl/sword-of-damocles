@@ -1,0 +1,173 @@
+{
+ "note": "Real ancient heads standing in for the men. None is a portrait of the man it plays: no likeness of any of them is known to survive. Photos: The Metropolitan Museum of Art, New York, Open Access (CC0), relit for the game by scripts/look/.",
+ "men": {
+  "you": {
+   "file": "men/you.webp",
+   "object": "Bronze portrait of a man",
+   "culture": "Roman",
+   "date": "1st half of 1st century CE",
+   "accession": "14.130.2",
+   "url": "https://www.metmuseum.org/art/collection/search/248892"
+  },
+  "leptines": {
+   "file": "men/leptines.webp",
+   "object": "Marble head of a Greek general",
+   "culture": "Roman",
+   "date": "1st-2nd century CE",
+   "accession": "24.97.32",
+   "url": "https://www.metmuseum.org/art/collection/search/251493"
+  },
+  "philistus": {
+   "file": "men/philistus.webp",
+   "object": "Marble head of Epikouros",
+   "culture": "Roman",
+   "date": "2nd century CE",
+   "accession": "11.90",
+   "url": "https://www.metmuseum.org/art/collection/search/248475"
+  },
+  "heloris": {
+   "file": "men/heloris.webp",
+   "object": "Marble head of a philosopher",
+   "culture": "Roman",
+   "date": "1st or 2nd century CE",
+   "accession": "26.269",
+   "url": "https://www.metmuseum.org/art/collection/search/252887"
+  },
+  "hipparinus": {
+   "file": "men/hipparinus.webp",
+   "object": "Marble bust of a man",
+   "culture": "Roman",
+   "date": "mid-1st century CE",
+   "accession": "12.233",
+   "url": "https://www.metmuseum.org/art/collection/search/248722"
+  },
+  "thearides": {
+   "file": "men/thearides.webp",
+   "object": "Terracotta head of a young man",
+   "culture": "Greek, Tarentine",
+   "date": "4th century BCE",
+   "accession": "1972.118.124",
+   "url": "https://www.metmuseum.org/art/collection/search/255435"
+  },
+  "polyxenus": {
+   "file": "men/polyxenus.webp",
+   "object": "Marble portrait of the emperor Antoninus Pius",
+   "culture": "Roman",
+   "date": "ca. 138-161 CE",
+   "accession": "33.11.3",
+   "url": "https://www.metmuseum.org/art/collection/search/253386"
+  },
+  "theodorus": {
+   "file": "men/theodorus.webp",
+   "object": "Marble portrait of the co-emperor Lucius Verus",
+   "culture": "Roman",
+   "date": "161-169 CE",
+   "accession": "13.227.1",
+   "url": "https://www.metmuseum.org/art/collection/search/248783"
+  },
+  "andron": {
+   "file": "men/andron.webp",
+   "object": "Marble portrait bust of a man",
+   "culture": "Roman",
+   "date": "mid-3rd century CE",
+   "accession": "08.258.46",
+   "url": "https://www.metmuseum.org/art/collection/search/248118"
+  },
+  "aristotle": {
+   "file": "men/aristotle.webp",
+   "object": "Marble head of a bearded man from a herm",
+   "culture": "Greek, Attic",
+   "date": "ca. 450-425 BCE",
+   "accession": "1972.118.108",
+   "url": "https://www.metmuseum.org/art/collection/search/255420"
+  },
+  "biton": {
+   "file": "men/biton.webp",
+   "object": "Marble portrait of a man",
+   "culture": "Roman",
+   "date": "ca. 100 CE",
+   "accession": "24.97.93",
+   "url": "https://www.metmuseum.org/art/collection/search/251520"
+  },
+  "archylus": {
+   "file": "men/archylus.webp",
+   "object": "Marble head of a youth from a relief",
+   "culture": "Greek",
+   "date": "late 4th century BCE",
+   "accession": "11.91.1",
+   "url": "https://www.metmuseum.org/art/collection/search/248476"
+  },
+  "damon": {
+   "file": "men/damon.webp",
+   "object": "Marble head of Demosthenes",
+   "culture": "Roman",
+   "date": "2nd century CE",
+   "accession": "2012.479.9",
+   "url": "https://www.metmuseum.org/art/collection/search/257882"
+  },
+  "crinippus": {
+   "file": "men/crinippus.webp",
+   "object": "Marble portrait of a man",
+   "culture": "Roman",
+   "date": "mid-3rd century CE",
+   "accession": "1980.303.1",
+   "url": "https://www.metmuseum.org/art/collection/search/255693"
+  },
+  "telines": {
+   "file": "men/telines.webp",
+   "object": "Terracotta head of Dionysos",
+   "culture": "Greek or Roman",
+   "date": "1st century BCE",
+   "accession": "08.258.34",
+   "url": "https://www.metmuseum.org/art/collection/search/248106"
+  },
+  "timocrates": {
+   "file": "men/timocrates.webp",
+   "object": "Marble portrait bust of a man",
+   "culture": "Roman",
+   "date": "ca. 69-79 CE",
+   "accession": "15.144",
+   "url": "https://www.metmuseum.org/art/collection/search/249050"
+  },
+  "zoippus": {
+   "file": "men/zoippus.webp",
+   "object": "Marble portrait of the emperor Caracalla",
+   "culture": "Roman",
+   "date": "212-217 CE",
+   "accession": "40.11.1a",
+   "url": "https://www.metmuseum.org/art/collection/search/253592"
+  },
+  "dexippus": {
+   "file": "men/dexippus.webp",
+   "object": "Marble portrait of a man",
+   "culture": "Roman",
+   "date": "ca. 117-161 CE",
+   "accession": "15.145",
+   "url": "https://www.metmuseum.org/art/collection/search/249051"
+  },
+  "himilcon": {
+   "file": "men/himilcon.webp",
+   "object": "Over-lifesize bearded head wearing a conical helmet",
+   "culture": "Cypriot",
+   "date": "late 7th or early 6th century BCE",
+   "accession": "74.51.2850",
+   "url": "https://www.metmuseum.org/art/collection/search/242401"
+  },
+  "magon": {
+   "file": "men/magon.webp",
+   "object": "Limestone head of a bearded male with a wreath of flowers",
+   "culture": "Cypriot",
+   "date": "6th century BCE",
+   "accession": "74.51.2842",
+   "url": "https://www.metmuseum.org/art/collection/search/242393"
+  },
+  "hanno": {
+   "file": "men/hanno.webp",
+   "object": "Limestone head of a bearded man wearing a wreath",
+   "culture": "Cypriot",
+   "date": "early 5th century BCE",
+   "accession": "74.51.2837",
+   "url": "https://www.metmuseum.org/art/collection/search/242388"
+  }
+ }
+}
