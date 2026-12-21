@@ -1,0 +1,31 @@
+{
+  "note": "The men of the table. kind history = a real person (sources in docs/research/cast-405-395.md); skills, wants and starting feelings are always invention. Invented men are marked.",
+  "men": [
+    {"id":"leptines","kind":"history","name":"Leptines","who":"Your brother","faction":"family","skills":{"war":4,"silver":1,"tongue":3,"secrets":1},"might":3,"love":2,"start":true,"source":"Diodorus 14.48.4, 14.102.3","line":"Brave, generous, and loved by sailors."},
+    {"id":"philistus","kind":"history","name":"Philistus","who":"He paid your first fine","faction":"rich","skills":{"war":1,"silver":3,"tongue":3,"secrets":4},"might":3,"love":2,"start":true,"source":"Diodorus 13.91.4; Plutarch, Dion 11","line":"Writes everything down. Everything."},
+    {"id":"heloris","kind":"history","name":"Heloris","who":"Friend, or foster father","faction":"family","skills":{"war":3,"silver":1,"tongue":2,"secrets":3},"might":3,"love":2,"source":"Diodorus 14.8.5, 14.103.5","line":"\"Tyranny is a fair winding-sheet.\""},
+    {"id":"hipparinus","kind":"history","name":"Hipparinus","who":"Once a general beside you","faction":"rich","skills":{"war":2,"silver":5,"tongue":3,"secrets":1},"might":4,"love":1,"source":"Aristotle, Politics 1306a; Plutarch, Dion 3","line":"He made you. He mentions it often."},
+    {"id":"thearides","kind":"history","name":"Thearides","who":"Your younger brother","faction":"family","skills":{"war":2,"silver":3,"tongue":2,"secrets":1},"might":2,"love":2,"source":"Diodorus 14.102.3","line":"Does as he is told, and shows it off."},
+    {"id":"polyxenus","kind":"history","name":"Polyxenus","who":"Your sister's husband","faction":"family","skills":{"war":1,"silver":2,"tongue":5,"secrets":2},"might":2,"love":1,"source":"Diodorus 13.96.3, 14.62.1; Plutarch, Dion 21","line":"Knows every king, and every fast horse."},
+    {"id":"theodorus","kind":"history","name":"Theodorus","who":"The horsemen's darling","faction":"rich","skills":{"war":4,"silver":2,"tongue":4,"secrets":1},"might":4,"love":-1,"source":"Diodorus 14.64.5","line":"Says \"liberty\" the way others say grace."},
+    {"id":"andron","kind":"history","name":"Andron","who":"Keeper of the fortress","faction":"family","skills":{"war":2,"silver":3,"tongue":1,"secrets":3},"might":2,"love":2,"source":"Polyaenus 5.2.4","line":"Hears things. Tells you some of them."},
+    {"id":"aristotle","kind":"history","name":"Aristotle the Spartan","who":"Leads your mercenaries","faction":"guard","skills":{"war":5,"silver":1,"tongue":1,"secrets":2},"might":4,"love":0,"source":"Diodorus 14.78.1","line":"His men follow him. He follows the pay."},
+    {"id":"biton","kind":"history","name":"Biton","who":"A garrison man of Syracuse","faction":"guard","skills":{"war":3,"silver":2,"tongue":1,"secrets":3},"might":2,"love":2,"source":"Diodorus 14.53.5","line":"Has never once asked for anything."},
+    {"id":"archylus","kind":"history","name":"Archylus of Thurii","who":"First up every ladder","faction":"guard","skills":{"war":5,"silver":0,"tongue":2,"secrets":1},"might":2,"love":1,"source":"Diodorus 14.53.4","line":"Wants to be sung about."},
+    {"id":"damon","kind":"invention","name":"Damon the smith","who":"The poor men's voice","faction":"citizens","skills":{"war":2,"silver":3,"tongue":4,"secrets":1},"might":2,"love":0,"start":true,"line":"Thousands work because he says so."},
+    {"id":"crinippus","kind":"invention","face":"messana-crinippus","name":"Crinippus the shipwright","who":"Master of the yards","faction":"citizens","skills":{"war":2,"silver":4,"tongue":2,"secrets":2},"might":2,"love":1,"line":"Trusts wood. Distrusts speeches."},
+    {"id":"telines","kind":"invention","face":"gela-telines","name":"Telines","who":"Priest of the two goddesses","faction":"citizens","skills":{"war":0,"silver":2,"tongue":4,"secrets":4},"might":3,"love":0,"line":"Every confession in the city passes him."},
+    {"id":"timocrates","kind":"invention","face":"catana-timocrates","name":"Timocrates","who":"A grain merchant","faction":"citizens","skills":{"war":1,"silver":5,"tongue":2,"secrets":2},"might":2,"love":0,"line":"Knows what bread costs, to the crumb."},
+    {"id":"zoippus","kind":"invention","face":"acragas-zoippus","name":"Zoippus","who":"An exile of Acragas","faction":"rich","skills":{"war":3,"silver":2,"tongue":3,"secrets":3},"might":2,"love":1,"line":"Lost one city already. Won't lose two."},
+    {"id":"dexippus","kind":"invention","face":"gela-dexippus","name":"Pancles","who":"A captain of slingers","faction":"guard","skills":{"war":4,"silver":2,"tongue":2,"secrets":2},"might":2,"love":0,"line":"Counts exits when he enters a room."}
+  ],
+  "wants": {
+    "glory": {"name":"Glory","good":"Give him battles.","bad":"Another man taking a town."},
+    "silver": {"name":"Silver","good":"Put him near money.","bad":"An empty treasury, a seized estate."},
+    "respect": {"name":"Respect","good":"Honours count double.","bad":"Being moved out of his seat."},
+    "safety": {"name":"Safety","good":"A calm city.","bad":"Dread, exile and executions."},
+    "people": {"name":"The people's good","good":"A happy city.","bad":"Taxes and hunger."},
+    "power": {"name":"Your chair","good":"Keep him small.","bad":"The bigger he grows, the more he wants it."}
+  },
+  "scars": ["One-Eyed","the Lame","Scar-Faced","Three-Fingered","the Burned"]
+}

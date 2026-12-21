@@ -1,0 +1,756 @@
+{
+ "note": "Jobs that turn up on the map. need grows with the year. kind history = the situation is in the source named; how it plays is invention.",
+ "matters": [
+  {
+   "id": "grainfleet",
+   "kind": "invention",
+   "title": "Grain ships off Pachynus",
+   "at": [
+    742,
+    455
+   ],
+   "skill": "war",
+   "need": 3,
+   "text": "Pirates are circling this winter's grain. The whole city is watching the horizon.",
+   "win": [
+    [
+     "people",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ],
+   "when": {}
+  },
+  {
+   "id": "quarry",
+   "kind": "history",
+   "title": "The Quarries are full",
+   "at": [
+    700,
+    392
+   ],
+   "skill": "secrets",
+   "need": 3,
+   "text": "Seven thousand prisoners once died down there. This lot is whispering together.",
+   "win": [
+    [
+     "dread",
+     -1
+    ],
+    [
+     "silver",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "plot",
+     1
+    ]
+   ],
+   "source": "Thucydides 7.87",
+   "when": {}
+  },
+  {
+   "id": "catapult",
+   "kind": "history",
+   "star": true,
+   "title": "An engine nobody has seen",
+   "at": [
+    760,
+    345
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "A craftsman swears he can build a machine that throws bolts over a wall. He needs money, wood and someone who listens.",
+   "win": [
+    [
+     "army",
+     2
+    ],
+    [
+     "walls",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.42.1",
+   "when": {
+    "maxYear": 2
+   },
+   "once": true
+  },
+  {
+   "id": "bruttian",
+   "kind": "history",
+   "title": "Timber from Italy",
+   "at": [
+    806,
+    150
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "text": "The Italian Greeks have fir for ships. They also have opinions about you.",
+   "win": [
+    [
+     "ships",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.42.4",
+   "when": {
+    "maxYear": 3
+   }
+  },
+  {
+   "id": "locri",
+   "kind": "history",
+   "star": true,
+   "title": "A friend in Locri",
+   "at": [
+    806,
+    110
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "text": "Rhegium refused you a bride. Locri might not, if the right man asks.",
+   "win": [
+    [
+     "ships",
+     1
+    ],
+    [
+     "guard",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.44.6",
+   "when": {
+    "minSeason": 3,
+    "maxYear": 3
+   },
+   "once": true
+  },
+  {
+   "id": "sikels",
+   "kind": "invention",
+   "title": "The hill towns",
+   "at": [
+    560,
+    240
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "text": "The Sikels will sell their spears to someone this year.",
+   "win": [
+    [
+     "army",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     1
+    ]
+   ],
+   "when": {}
+  },
+  {
+   "id": "mercs",
+   "kind": "invention",
+   "star": true,
+   "title": "The unpaid companies",
+   "at": [
+    705,
+    340
+   ],
+   "skill": "war",
+   "need": 4,
+   "text": "The mercenaries have stopped drilling and started counting. Someone they respect must talk to them.",
+   "win": [
+    [
+     "army",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -2
+    ],
+    [
+     "guard",
+     -1
+    ]
+   ],
+   "when": {
+    "maxSilver": 5
+   }
+  },
+  {
+   "id": "strike",
+   "kind": "invention",
+   "title": "The gangs down tools",
+   "at": [
+    748,
+    340
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "text": "Sixty thousand hands on the walls, and they've all stopped at once.",
+   "win": [
+    [
+     "walls",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "walls",
+     -1
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "Sixty thousand workers: Diodorus 14.18.4",
+   "when": {}
+  },
+  {
+   "id": "tin",
+   "kind": "history",
+   "title": "Coins of tin",
+   "at": [
+    770,
+    372
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "Pay the city's debts in tin and call it silver. It needs a very straight face.",
+   "win": [
+    [
+     "silver",
+     5
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ],
+   "source": "Pseudo-Aristotle, Oeconomica 2",
+   "when": {
+    "maxSilver": 6
+   }
+  },
+  {
+   "id": "asclepius",
+   "kind": "history",
+   "title": "The god's golden beard",
+   "at": [
+    640,
+    392
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "text": "Asclepius wears a beard of gold; his father Apollo has none. Surely that's not proper?",
+   "win": [
+    [
+     "silver",
+     4
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "dread",
+     1
+    ]
+   ],
+   "source": "Cicero, On the Nature of the Gods 3.83",
+   "when": {},
+   "once": true
+  },
+  {
+   "id": "plaguetown",
+   "kind": "invention",
+   "title": "Fever by the marsh",
+   "at": [
+    712,
+    385
+   ],
+   "skill": "silver",
+   "need": 3,
+   "text": "The low ground by the river is sick again. Clean water costs money and patience.",
+   "win": [
+    [
+     "people",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "army",
+     -1
+    ]
+   ],
+   "source": "The marsh by Syracuse: Diodorus 14.70.4",
+   "when": {}
+  },
+  {
+   "id": "aetnaraid",
+   "kind": "invention",
+   "star": true,
+   "title": "Raiders from Aetna",
+   "at": [
+    668,
+    268
+   ],
+   "skill": "war",
+   "need": 4,
+   "text": "The exiled horsemen are burning farms, and leaving your name on the doors.",
+   "win": [
+    [
+     "people",
+     1
+    ],
+    [
+     "silver",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "when": {
+    "town": "aetna",
+    "holder": "exiles"
+   }
+  },
+  {
+   "id": "letters",
+   "kind": "invention",
+   "title": "Letters to Carthage",
+   "at": [
+    250,
+    440
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "Someone at home is writing to Himilcon. The next boat leaves tonight.",
+   "win": [
+    [
+     "clue"
+    ],
+    [
+     "storm",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     2
+    ]
+   ],
+   "when": {}
+  },
+  {
+   "id": "agents",
+   "kind": "history",
+   "star": true,
+   "title": "Trouble in Libya",
+   "at": [
+    60,
+    440
+   ],
+   "skill": "secrets",
+   "need": 5,
+   "text": "Carthage's subjects hate her. A few talents in the right hands would keep her busy at home.",
+   "win": [
+    [
+     "storm",
+     -3
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     1
+    ],
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "source": "The Libyan revolt: Diodorus 14.77",
+   "when": {
+    "minYear": 2
+   }
+  },
+  {
+   "id": "corinth",
+   "kind": "history",
+   "title": "The mother city",
+   "at": [
+    800,
+    300
+   ],
+   "skill": "tongue",
+   "need": 5,
+   "text": "Corinth founded Syracuse. Remind her, politely, before the war comes.",
+   "win": [
+    [
+     "ships",
+     2
+    ],
+    [
+     "army",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.62.1",
+   "when": {
+    "minYear": 3
+   }
+  },
+  {
+   "id": "naval",
+   "kind": "invention",
+   "star": true,
+   "title": "Sails with no names",
+   "at": [
+    430,
+    440
+   ],
+   "skill": "war",
+   "need": 5,
+   "text": "Carthage's scouts are counting your harbour. Sink them before they finish.",
+   "win": [
+    [
+     "storm",
+     -1
+    ],
+    [
+     "ships",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -2
+    ]
+   ],
+   "when": {
+    "minYear": 2
+   }
+  },
+  {
+   "id": "silvermine",
+   "kind": "invention",
+   "title": "The merchants of the harbour",
+   "at": [
+    776,
+    395
+   ],
+   "skill": "silver",
+   "need": 3,
+   "text": "Carthaginian traders live rich in your port. They could be taxed. Or helped to leave.",
+   "win": [
+    [
+     "silver",
+     4
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     1
+    ]
+   ],
+   "source": "Their goods were seized in 398 or 397: Diodorus 14.46.1",
+   "when": {
+    "maxYear": 2
+   }
+  },
+  {
+   "id": "festival",
+   "kind": "invention",
+   "title": "Demeter's festival",
+   "at": [
+    755,
+    400
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "text": "Ten days of torches and rude jokes. If someone pays, the city forgets a great deal.",
+   "win": [
+    [
+     "people",
+     2
+    ],
+    [
+     "dread",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "The rites: Diodorus 5.4.7",
+   "when": {}
+  },
+  {
+   "id": "wreck",
+   "kind": "invention",
+   "title": "Storm on the slipways",
+   "at": [
+    765,
+    425
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "Half-built hulls are floating out of the harbour.",
+   "win": [
+    [
+     "ships",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -2
+    ]
+   ],
+   "when": {
+    "minShips": 4
+   }
+  },
+  {
+   "id": "murder",
+   "kind": "invention",
+   "title": "A body in the agora",
+   "at": [
+    715,
+    358
+   ],
+   "skill": "secrets",
+   "need": 3,
+   "text": "One of your informers, with his tongue cut out. The crowd is very quiet.",
+   "win": [
+    [
+     "clue"
+    ],
+    [
+     "people",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "plot",
+     1
+    ]
+   ],
+   "when": {
+    "plot": true
+   }
+  }
+ ],
+ "siege": [
+  {
+   "id": "s_water",
+   "kind": "invention",
+   "title": "Grain through the blockade",
+   "at": [
+    770,
+    385
+   ],
+   "skill": "war",
+   "need": 5,
+   "star": true,
+   "text": "One grain ship, forty enemy triremes, a dark night.",
+   "win": [
+    [
+     "people",
+     3
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ]
+  },
+  {
+   "id": "s_spartan",
+   "kind": "history",
+   "title": "The Spartan in the harbour",
+   "at": [
+    785,
+    350
+   ],
+   "skill": "tongue",
+   "need": 5,
+   "text": "Pharacidas has thirty ships and a low opinion of tyrants. Keep him at your side.",
+   "win": [
+    [
+     "ships",
+     3
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "plot",
+     2
+    ]
+   ],
+   "source": "Diodorus 14.63.4, 14.70.1"
+  },
+  {
+   "id": "s_temple",
+   "kind": "history",
+   "title": "He has robbed Demeter",
+   "at": [
+    700,
+    345
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "text": "Himilcon has plundered the goddess's temple. Make sure every soldier in both camps knows it.",
+   "win": [
+    [
+     "storm",
+     -2
+    ],
+    [
+     "people",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.63.1"
+  },
+  {
+   "id": "s_sortie",
+   "kind": "history",
+   "title": "The forts by the harbour",
+   "at": [
+    706,
+    392
+   ],
+   "skill": "war",
+   "need": 6,
+   "star": true,
+   "text": "Three small forts hold his supply line. They could be rushed before dawn.",
+   "win": [
+    [
+     "storm",
+     -3
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -2
+    ]
+   ],
+   "source": "Diodorus 14.72"
+  },
+  {
+   "id": "s_deserters",
+   "kind": "invention",
+   "title": "Ropes over the wall",
+   "at": [
+    725,
+    335
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "Men are leaving at night. Find out who is holding the rope.",
+   "win": [
+    [
+     "clue"
+    ],
+    [
+     "army",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -2
+    ]
+   ]
+  }
+ ]
+}
