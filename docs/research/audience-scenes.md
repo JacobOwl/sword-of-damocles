@@ -58,7 +58,7 @@ For `reign/data/audiences-2.json` (thread 68, 2026-12-21). One row per scene.
 | Your own law (`tavern`) | invention | none | No source, wholly invented |
 | He's left you everything (`willmade`) | invention | none | No source, wholly invented |
 | A father's problem (`dowry`) | invention | none | No source, wholly invented |
-| The author would like a word (`writesyou`) | invention | Philistus did write a history of Dionysius; this talk is invented | Not checked: general knowledge |
+| The author would like a word (`writesyou`) | invention | Philistus did write a history of Dionysius; this talk is invented | Saved: `plutarch/dion.perrin.txt` (chapter 11: he wrote most of his history in exile, so writing it at court is ours) |
 | He's never asked for anything (`wantsnothing`) | invention | none | No source, wholly invented |
 | It started with a boy (`boytaken`) | invention | An old quarrel at Syracuse, before the tyrants: Aristotle, Politics 1303b | Saved: `sicily-tyrants/aristotle-politics-5.rackham.txt` |
 | The one farm they didn't burn (`onefarm`) | invention | Borrowed from Pericles, who feared it, Thucydides 2.13; Dionysius did it to Messana, Polyaenus 5.2.18 | Saved: `sicily-tyrants/polyaenus-book5.shepherd.txt`; Summary only: https://web.viu.ca/johnstoi/thucydides/thucydides_2.htm (numbered 6.6 there; 2.13 is from general knowledge) |
