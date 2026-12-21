@@ -10,10 +10,12 @@ export function art(): Plugin {
   return {
     name: "reign-art",
     transformIndexHtml() {
-      const faces: Record<string, string> = {}, scenes: Record<string, string> = {};
+      const faces: Record<string, string> = {}, scenes: Record<string, string> = {}, old: string[] = [];
       for (const id of [...Object.keys(MEN), "dionysius", "himilcon", "magon", "hanno", "damocles"]) {
-        const f = [...(id === "damocles" ? ["ui/art/portraits/doricus.webp"] : []), `ui/art/portraits/${id}.webp`, `ui/art/town-faces/${MEN[id]?.face}.webp`].find((x) => existsSync(x));
-        if (f) faces[id === "dionysius" ? "you" : id] = b64(f);
+        const f = [`ui/look/art/men/${id === "dionysius" ? "you" : id}.webp`, ...(id === "damocles" ? ["ui/art/portraits/doricus.webp"] : []), `ui/art/portraits/${id}.webp`, `ui/art/town-faces/${MEN[id]?.face}.webp`].find((x) => existsSync(x));
+        const key = id === "dionysius" ? "you" : id;
+        if (f) faces[key] = b64(f);
+        if (!f?.startsWith("ui/look")) old.push(key); // still a mosaic: drawn as a round
       }
       const dir = "assets/library/made/events/game";
       for (const f of readdirSync(dir).filter((x) => x.endsWith(".svg"))) {
@@ -24,7 +26,7 @@ export function art(): Plugin {
         scenes[id] = s;
       }
       const relief = JSON.parse(readFileSync("ui/art/relief.json", "utf8")).href;
-      return [{ tag: "script", children: `window.__ART=${JSON.stringify({ faces, scenes, relief }).replace(/<\//g, "<\\/")};`, injectTo: "body-prepend" as const }];
+      return [{ tag: "script", children: `window.__ART=${JSON.stringify({ faces, scenes, relief, old }).replace(/<\//g, "<\\/")};`, injectTo: "body-prepend" as const }];
     },
   };
 }

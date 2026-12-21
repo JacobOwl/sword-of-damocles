@@ -8,7 +8,7 @@ import { mapSvg, paint, W, H } from "./map.ts";
 import { esc, tip } from "./tips.ts";
 import { sfx, toggleSound, soundOn } from "./sound.ts";
 
-const ART = (window as any).__ART as { faces: Record<string, string>; scenes: Record<string, string>; relief: string };
+const ART = (window as any).__ART as { faces: Record<string, string>; scenes: Record<string, string>; relief: string; old: string[] };
 const $ = (q: string, el: ParentNode = document) => el.querySelector<HTMLElement>(q)!;
 const app = $("#app"), over = $("#scenes"), tipEl = $("#tip");
 
@@ -24,7 +24,7 @@ const stored = (): { s: State; ui: Ui } | null => { try { const j = JSON.parse(l
 // ---------- small pieces ----------
 const say = (x: string) => esc(s ? x.replace(/Himilcon/g, G.foe(s)) : x);
 const paras = (x: string) => say(x).split("\n\n").map((q) => `<p>${q}</p>`).join("");
-const face = (id: string, cls = "") => `<img class="face ${cls}" src="${ART.faces[id] ?? ""}" alt="" draggable="false">`;
+const face = (id: string, cls = "") => `<span class="face ${cls}${ART.old.includes(id) ? " mosaic" : ""}"><img src="${ART.faces[id] ?? ""}" alt="" draggable="false"></span>`;
 const pic = (id?: string) => ART.scenes[id ?? ""] ?? ART.scenes.mask;
 const chip = (x: string) => `<span class="fx ${/−|dies|dead|breach|enemies|lost|sooner|joins Himilcon|more loyal/i.test(x) ? (/^(Dread|Himilcon|The plot) −|: might −/.test(x) ? "good" : "bad") : /^(Dread|Himilcon|The plot) \+/.test(x) ? "bad" : "good"}">${say(x)}</span>`;
 const chips = (xs?: string[]) => (xs?.length ? `<span class="fxs">${xs.map(chip).join("")}</span>` : "");
