@@ -832,3 +832,19 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built:** one great work a reign (`reign/core/works.ts`, from Diodorus 14.7 and 14.41 to 14.42); soldiers for hire; a warning in the last year before the landing; what was written of him, at the end.
 - **Fixed after playtests 2 and 3:** a broken plot buys two quiet seasons. A man you've made great (might 8 or more, with no oath and no hostage) may start to want your chair, because being generous to everybody still won. "Enrich your friends" now makes men grow faster.
 - **Checks (200 games each):** generous to everybody wins 40% on the first level and 18% on Tyrant, about the same as the attentive bot (41% and 16%). A fixed routine wins 1 to 3%.
+- **Built:** the man who loves you. If the table has been quiet for four seasons, a loyal man with no oath and no hostage may decide that the city shouldn't have a tyrant (once a reign). His first clue says that he doesn't hate you. Modelled on Harmodius and Aristogeiton and on Dion; the scene is invented. **Measured** (150 games a player type): every reign now has a plot, usually from the third or fourth season, about two a reign. In 55 to 86% of reigns the plotters come within 2 points of the guard or beat it.
+
+## 2026-12-21 (battles for the new game, thread 72)
+
+- **Done:** battles are one full-screen scene with at most three choices, replacing the single "in the balance" choice. See `docs/reign-battles.md`.
+- **Decided:** a battle can be lost even with the numbers slightly on your side, and the commander's skill and his real hold to you move the line. Why: the first count had the careful player winning 99% of town battles, and it didn't matter whom he sent.
+- **Decided:** a man killed by the enemy brings no dread and no feud, so arriving late is a real temptation (Diodorus 14.72.3).
+- **Done the same night:** three more openings each for the landing and the camp, so a second reign rarely repeats them.
+
+## 2026-12-21 (night, thread 66: what men remember, and the general)
+
+- **Built:** a man now remembers the deed, not the scene's title. `reign/data/deeds.json` has one plain phrase for each of the 186 choices that hurt somebody, used on his card, in his own mouth when he breaks, at the trial and at the end. A test fails if a hurtful choice has no phrase.
+- **Built:** the loyal man says why ("The city used to vote"), with four answers. Clues no longer give away what you haven't learned.
+- **Built, from Jacob's "Reigns as a inspo option maybe":** too much of a good thing. A big army adds up to 4 to a plot that its general has joined, and nothing if you command it yourself. We already had the others: the loved are taken for granted, a big guard goes slack, great men want the chair.
+- **Merged:** thread 72's battles. Win rates over 200 games: attentive 46% on the first level and 23% on Tyrant, generous 47% and 25%, fixed routines 1 to 4%.
+- **Open:** these are bots. Jacob hasn't played it yet.

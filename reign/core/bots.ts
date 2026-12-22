@@ -2,6 +2,7 @@
 import * as W from "./works.ts";
 import { MEN, POSTS, TOWNS, YOU, matterDef } from "./data.ts";
 import * as G from "./engine.ts";
+import { fightBot } from "./battle.ts";
 import type { State } from "./types.ts";
 
 type R = () => number;
@@ -32,7 +33,7 @@ function routine(s: State, careful: boolean, avoid: string[] = []) {
   if (!s.landed) for (const t of Object.values(TOWNS).filter((t) => t.need && s.towns[t.id].holder !== "you" && s.towns[t.id].holder !== "ally" && G.canMarch(s, t.id)).sort((a, b) => a.need! - b.need!)) {
     const pool = careful ? [YOU, ...men.filter((x) => x !== YOU && s.men[x].might <= 4)].filter((x) => men.includes(x)) : men;
     if (careful && t.talk) { const id = best((x) => G.skillIn(s, x, "tongue"), men.filter((x) => !hold(x))); if (id && G.preview(s, id, `talk:${t.id}`).result === "sure") { send(id, `talk:${t.id}`); break; } }
-    const id = best((x) => G.skillIn(s, x, "war") + (x === YOU && careful ? 1.5 : 0), pool); if (id && G.preview(s, id, `war:${t.id}`).result === "sure") { send(id, `war:${t.id}`); break; }
+    const id = best((x) => G.skillIn(s, x, "war") + (x === YOU && careful ? 1.5 : 0), pool); const pv = id ? G.preview(s, id, `war:${t.id}`) : null; if (id && pv!.ok && pv!.total! >= pv!.need!) { send(id, `war:${t.id}`); break; }
   } else { const id = best((x) => G.skillIn(s, x, "war")); if (id && ["sure"].includes(G.preview(s, id, "camp").result)) send(id, "camp"); }
   // the seats that will be attacked
   for (const a of s.attacks) { const id = s.landed ? best((x) => G.skillIn(s, x, "war")) : undefined; if (id && !used.has(id)) send(id, `post:${a.on}`); }
@@ -121,7 +122,7 @@ export const BOTS = [idle, random, autopilot, warpath, generous, attentive];
 export function play(seed: number, bot: Bot, mode: any = "tyrant"): State {
   const s = G.newGame(seed, mode, false); const st = { rng: seed * 7919 + 13 }; const r = () => G.rnd(st);
   for (let n = 0; n < 900 && !s.over; n++) {
-    if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, bot.scene(s, r)); }
+    if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, s.scenes[0].kind === "fight" ? fightBot(s, r, !["random", "autopilot", "idle"].includes(bot.id)) : bot.scene(s, r)); }
     else { bot.plan(s, r); if ((s.phase as string) === "plan" && !s.over) { if (s.decreeUsed || !s.flags.tried) G.endSeason(s); } }
   }
   return s;

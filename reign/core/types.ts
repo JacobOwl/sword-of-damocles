@@ -20,16 +20,17 @@ export interface Man {
 export interface Matter { uid: string; id: string; need: number; siege?: boolean }
 export interface Intent { who: string; kind: "seat" | "feast" | "quarrel"; post?: string; other?: string }
 export interface Clue { t: number; text: string; test: string; lie?: boolean }
-export interface Plot { drew?: Record<string, { by: string; kind: string }>; members: string[]; silver: number; born: number; clues: Clue[]; reported: number; known: string[] }
+export interface Plot { free?: string; drew?: Record<string, { by: string; kind: string }>; members: string[]; silver: number; born: number; clues: Clue[]; reported: number; known: string[] }
 export interface Town { id: string; holder: "you" | "ally" | "free" | "tribute" | "carthage" | "exiles"; fate?: "spared" | "sacked" | "settled" }
 export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }
 export interface Step { kind: string; who?: string; other?: string; title: string; text: string; good?: boolean; delta?: string[]; art?: string }
 export interface Scene {
-  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying";
+  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying" | "fight";
+  fight?: any; // a battle in progress, see battle.ts
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
   tag?: string;
-  options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string }[];
+  options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string; n?: number; arc?: number }[];
   title: string; text: string; art?: string; source?: string; history?: boolean; result?: string; resultFx?: string[];
 }
 export interface Ending { won: boolean; how: "sword" | "breach" | "held" | "broke" | "master"; title: string; text: string; epithet: string; killers?: string[] }
