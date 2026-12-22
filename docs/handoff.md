@@ -1,5 +1,17 @@
 # Handoff
 
+## 2026-12-21: battles (thread 72)
+
+**Built.** Battles as a full-screen scene in `reign/`: two armies, a moving line, up to three choices, sound. Read `docs/reign-battles.md`.
+
+**Changed.** The old one-choice battle is gone. Marches that used to be sure wins by 0 or 1 are now fought and can be lost. The siege panel says when an assault may be fought out.
+
+**Broke.** Nothing known.
+
+**Questions for the next design session.**
+1. Did you lose a battle, and did you know why?
+2. Did you ever let a man die on purpose?
+
 ## 2026-12-21: the new game (thread 66)
 
 **Built.** A new core game in `reign/`: read `docs/reign-design.md` first (one page). Hold a table of up to seven men by debts, marriages, oaths, hostages and fear; send them to too few jobs; read the clues; survive the plot and then Carthage. Art, sound and the stage view are in `ui/look` and `reign/sound`. Build with `node scripts/build-reign.ts` (writes `reign/dist/index.html`), and update the page at https://claude.ai/artifact/D5BYSuDQ5ukxU3DVfD5DnB.
@@ -8,9 +20,9 @@
 
 **Broke.** Nothing known.
 
-**Still weak.** Battles are one choice in one scene (a fuller design waits on branch `claude/project-thread-qn1ya0`). The siege is less rich than the table. Some answers are obvious picks. Written and tested by bots and Claude's own play only; Jacob hasn't played it.
+**Still weak.** The siege is less rich than the table. Some answers are obvious picks. Written and tested by bots and Claude's own play only; Jacob hasn't played it.
 
-**Parked, on branches:** battles (`claude/project-thread-qn1ya0`), an empire after the siege (`claude/project-thread-np3686`), a deeper web of secrets and purses (`claude/project-thread-i80alb`, `docs/web-design.md`).
+**Parked, on branches:** an empire after the siege (`claude/project-thread-np3686`), a deeper web of secrets and purses (`claude/project-thread-i80alb`, `docs/web-design.md`).
 
 **Questions for the next design session.**
 1. Which moment did you tell someone about, if any?
