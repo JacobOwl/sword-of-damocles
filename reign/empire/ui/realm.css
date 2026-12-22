@@ -15,3 +15,4 @@
 @media(min-width:981px){.realmtitle .starts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.realmtitle .starts button{margin:0}.realmtitle .starts .wide{grid-column:1/-1}}
 .ph+.bigcoin+header .lede{margin-right:-8px;max-width:250px}
 .letters summary{font:500 14px/1.6 var(--ui);cursor:pointer}
+.cand2.by .fx{background:#0005!important}.onetab{margin-top:14px}

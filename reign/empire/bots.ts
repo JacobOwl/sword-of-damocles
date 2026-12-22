@@ -5,6 +5,7 @@ import { attentive as actOne, idle as nothing, play, random as clicks, type Bot 
 import { fightBot } from "../core/battle.ts";
 import type { State } from "../core/types.ts";
 import * as C from "../core/clear.ts";
+import { ACTS } from "../core/acts.ts";
 import * as M from "./realm.ts";
 
 type R = () => number;
@@ -25,6 +26,7 @@ function plan(s: State, b: EBot, r: R) {
   }
   // empty towns, the one in danger first
   for (const t of M.bare(s).sort((a, c) => +(R_.courted === c) - +(R_.courted === a) || (TOWNS[c].need ?? 0) - (TOWNS[a].need ?? 0))) { if (out() >= b.most || R_.last || G.table(s).length <= 3) break; const w = b.sends(s, r); if (w && okay(s, w, `hold:${t}`)) G.place(s, w, `hold:${t}`); }
+  if (b.home !== nothing && b.home !== clicks && s.silver >= 9) { const t = M.held(s).filter((x) => !M.wallBlocked(s, x)).sort((x, y) => +!!M.govOf(s, y) - +!!M.govOf(s, x) || M.total(s, x) - M.total(s, y))[0]; if (t) M.wall(s, t); }
   // Magon
   if (b.helps && R_.fronts.length) { const f = R_.fronts.map((x) => ({ x, gap: x.force - M.total(s, x.town) })).filter((x) => x.gap > 0 && M.held(s).includes(x.x.town)).sort((p, q) => p.gap - q.gap)[0]; if (f) { const w = top([...ready(s), ...(s.hurt > s.t ? [] : [YOU])].filter((x) => okay(s, x, `war-relief:${f.x.town}`)), (x) => G.skillIn(s, x, "war") - (x === YOU ? 1 : 0)); if (w && G.preview(s, w, `war-relief:${f.x.town}`).result === "sure") G.place(s, w, `war-relief:${f.x.town}`); } }
   if (R_.last) { const w = top(ready(s), (x) => G.skillIn(s, x, "war")); if (w) G.place(s, w, "post:walls"); }
@@ -61,7 +63,7 @@ export const BOTS: EBot[] = [
 /** A first act that was won, by the scripted player who pays attention. */
 export function wonReign(seed: number): State | null { const s = play(seed, actOne, "tyrant"); return s.over?.won && s.over.how !== "master" ? s : null; }
 export function run(s: State, b: EBot, seed = s.seed, until = 999): State {
-  M.load(); const st = { rng: seed * 7919 + 17 }, r = () => G.rnd(st); if (!M.on(s)) M.begin(s);
+  if (!ACTS.it) M.load(); const st = { rng: seed * 7919 + 17 }, r = () => G.rnd(st); if (!M.on(s)) M.begin(s);
   for (let n = 0; n < 1500 && !s.over && s.t < until; n++) {
     if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, answer(s, b, r)); continue; }
     if (s.flags.planned !== s.t) { s.flags.planned = s.t; b.home.plan(s, r); if (s.trial) G.judge(s); } if ((s.phase as string) !== "plan" || s.over) continue;

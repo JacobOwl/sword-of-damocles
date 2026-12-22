@@ -4,7 +4,7 @@
   "ruins": {
    "kind": "history", "art": "sack", "title": "What he left of Messana",
    "source": "Diodorus 14.58.3 to 14.58.4 and 14.78.4 to 14.78.6. The three choices are ours; he really did settle Locrians and Messenians there",
-   "text": "Himilcon had Messana taken down stone by stone before he left, and the timbers burned, so that nobody would know that people had lived there. It looks across at Italy. Whoever holds it holds the strait.\n\nThe other Greek towns are free again, and their people are walking home. You can fill Messana with whoever you like.",
+   "text": "The Carthaginians took Messana down stone by stone before they left, and burned the timbers, so that nobody would know that people had lived there. It looks across at Italy. Whoever holds it holds the strait.\n\nThe other Greek towns are free again, and their people are walking home. You can fill Messana with whoever you like.",
    "options": [
     {"go": "locri", "label": "People from Locri, across the water", "fx": [["silver", -2]], "hint": "Locri is your friend, and offers you a bride to give away", "after": "They came over in fishing boats with their doors and their roof beams, since they'd heard that there weren't any."},
     {"go": "messenians", "label": "Messenians, whom Sparta drove out of Greece", "fx": [["people", 1]], "hint": "They'll fight for it: its walls count 2 more. Sparta will write to you about it", "after": "They've been moving from place to place for sixty years. The first thing they did was mark out where the temple goes."},
@@ -24,7 +24,7 @@
  "abroad": [
   {"id": "magon1", "at": 2, "guest": "magon", "kind": "history", "art": "letter", "title": "A letter from Carthage",
    "source": "Diodorus 14.90.2 to 14.90.3: Magon was gentle with the towns he held, and took in the people whom Dionysius had ruined",
-   "text": "\"Magon to Dionysius. I've been given Himilcon's army, or what there is of it. I shall need two years to make it into one, and then I'll be coming to see you.\n\n\"I've written to your men in the towns as well. They were civil about it. One of them asked me a question.\"",
+   "text": "\"Magon to Dionysius. I've been given the army that went home from Syracuse, or what there is of it. I shall need two years to make it into one, and then I'll be coming to see you.\n\n\"I've written to your men in the towns as well. They were civil about it. One of them asked me a question.\"",
    "options": [
     {"go": "which", "label": "Write back and ask which of them", "fx": [], "hint": "He'll give you a name. It may be the right one, and he may want you to lose a good man", "after": ""},
     {"go": "aloud", "label": "Send a copy of it to every man you have out there", "fx": [], "hint": "They'll know that you know. Anyone who's wavering thinks again", "after": "You sent it without a word of your own. Four days later the answers began to come in, and they were all rather long."},
@@ -63,7 +63,7 @@
  "war": [
   {"id": "agyris", "at": 0, "kind": "history", "art": "hilltown", "title": "The other tyrant",
    "source": "Diodorus 14.95.4 to 14.96.1: he went into Agyrium with a few men and won over Agyris, whose people then cut off Magon's supplies",
-   "text": "{F} has landed with every man that Africa could lend him. He isn't going to sit down in a marsh outside Syracuse, as Himilcon did. He's going from town to town, and he's polite.\n\nBetween you and him is Agyris, who is tyrant of Agyrium. He has twenty thousand people and all the grain in the hills. He killed his richest citizens for it. He'd get on well with either of you.",
+   "text": "{F} has landed with every man that Africa could lend him. He isn't going to sit down in a marsh outside Syracuse, as the last one did. He's going from town to town, and he's polite.\n\nBetween you and him is Agyris, who is tyrant of Agyrium. He has twenty thousand people and all the grain in the hills. He killed his richest citizens for it. He'd get on well with either of you.",
    "options": [
     {"go": "visit", "label": "Go up there yourself, with six men, and ask him", "fx": [["guard", -2], ["storm", -6]], "hint": "He respects a man who does that. Your own guard thinks you're mad", "after": "He met you at the gate in his slippers. You talked for most of the night, mainly about how hard it is to find a cook. In the morning he sent his men down to burn the Carthaginians' hay."},
     {"go": "gifts", "label": "Send him silver and some land that isn't yours", "fx": [["silver", -5], ["storm", -5]], "cost": 5, "after": "He sent back a receipt. His men were in the passes by the end of the week, taking mules."},
@@ -127,9 +127,9 @@
  "last": {
   "kind": "invention", "art": "siege", "title": "He's coming here",
   "source": "Our scene. The real Magon ran out of food in the hills and made peace: Diodorus 14.96",
-  "text": "{F} has one season of food left, and he's spending it on you. He's on the road from Leontini with {N}. You can see the dust. You have {H} on the walls of Syracuse, with whoever is in command there.\n\nYour men in the towns can see it as well. If you lit the fires on Epipolae tonight, every one of them would know that you wanted him.",
+  "text": "{F} has one season of food left, and he's spending it on you. He's on the road with {N}. You can see the dust. You have {H} on the walls of Syracuse, with whoever is in command there.\n\nYour men in the towns can see it as well. If you lit the fires on Epipolae tonight, every one of them would know that you wanted him.",
   "options": [
-   {"go": "fires", "label": "Light the fires. Call them all home", "hint": "Each man who comes adds his War and half his might to the walls. Each town he leaves may go over. You'll see who comes"},
+   {"go": "fires", "label": "Light the fires. Call them all home", "hint": "Each man who comes adds his War and half his might to the walls. One in three of the towns they leave goes over. You'll see who comes"},
    {"go": "alone", "label": "Leave them where they are, and hold it with what's here", "hint": "Your towns keep their men"}
   ]
  },
