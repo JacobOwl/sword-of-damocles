@@ -53,7 +53,6 @@ const stored = (): { s: State; ui: Ui } | null => { try { const j = JSON.parse(l
 // ---------- small pieces ----------
 const say = (x: string) => esc(s ? E.fillE(s, x.replace(/Himilcon/g, G.foe(s))) : x);
 const paras = (x: string) => say(x).split("\n\n").map((q) => `<p>${q}</p>`).join("");
-ART.faces.aristus ??= ART.faces.timocrates; // until he has a face of his own
 const face = (id: string, cls = "") => `<span class="face ${cls}${ART.old.includes(id) ? " mosaic" : ""}"${faceStyle(id)}><img src="${ART.faces[id] ?? ""}" alt="" draggable="false"></span>`;
 const painted = (id?: string) => !!ART.paint[id ?? ""];
 const pic = (id?: string) => (painted(id) ? `<img class="paint" src="${ART.paint[(s?.t ?? 0) % 2 ? `${id}-2` : id!] ?? ART.paint[id!]}" alt="">` : ART.scenes[id ?? ""] ?? `<img class="paint" src="${ART.paint.dagger}" alt="">`);
