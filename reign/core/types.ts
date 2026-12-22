@@ -26,7 +26,8 @@ export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }
 export interface Step { kind: string; who?: string; other?: string; title: string; text: string; good?: boolean; delta?: string[]; art?: string }
 export interface Scene {
-  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying";
+  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying" | "fight";
+  fight?: any; // a battle in progress, see battle.ts
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
   tag?: string;
   options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string }[];
