@@ -60,7 +60,8 @@ export const oddsText = (o: Odds) => (o.lo === o.hi ? `${o.lo} in 6` : `${o.lo} 
 
 // ---------- turning a data entry into choices ----------
 const chipsOf = (s: State, b: Battle, x: any) => {
-  const r = roles(b), out = G.fxText(s, (x.fx ?? []) as Fx[], r).filter((c) => !/^You: /.test(c));
+  const r = roles(b), out = G.fxText(s, (x.fx ?? []) as Fx[], r).filter((c) => !/^You: | owes you/.test(c));
+  for (const [k, w, n] of (x.fx ?? []) as Fx[]) if (k === "owe") out.push(fill(s, b, (n as number) > 0 ? `{${w}} owes you a debt` : `Spends a debt {${w}} owed you`));
   if (x.dies) out.push(fill(s, b, "{W} dies")); if (x.hurt) out.push(x.hurt === "you" ? "You're wounded" : fill(s, b, "{W} is wounded"));
   return out;
 };
@@ -119,7 +120,7 @@ function crisis(s: State, b: Battle): any {
   for (const raw of D.crisis as any[]) {
     if (!raw.in.includes(b.kind)) continue;
     const n0 = raw.p - (used[raw.id] ?? 0) * 6 + G.rnd(s) * 4, other = (w: string) => (w === b.lead ? b.second : b.lead) ?? YOU;
-    if (raw.you) { if (led && !(raw.plot && !s.plot) && !(raw.id === "alone" && b.second)) out.push({ raw, w: YOU, o: b.second ?? YOU, n: n0 }); continue; }
+    if (raw.you) { if (led && !(raw.plot && (!s.plot || used[raw.id])) && !(raw.id === "alone" && b.second)) out.push({ raw, w: YOU, o: b.second ?? YOU, n: n0 }); continue; }
     if (raw.pair) { if (here.length === 2 && G.isRival(s, here[0], here[1])) out.push({ raw, w: here[0], o: here[1], n: n0 }); continue; }
     for (const w of here) {
       const m = s.men[w], c = raw.w ?? {}, plots = !!s.plot?.members.includes(w);

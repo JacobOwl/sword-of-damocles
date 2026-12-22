@@ -832,3 +832,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built:** one great work a reign (`reign/core/works.ts`, from Diodorus 14.7 and 14.41 to 14.42); soldiers for hire; a warning in the last year before the landing; what was written of him, at the end.
 - **Fixed after playtests 2 and 3:** a broken plot buys two quiet seasons. A man you've made great (might 8 or more, with no oath and no hostage) may start to want your chair, because being generous to everybody still won. "Enrich your friends" now makes men grow faster.
 - **Checks (200 games each):** generous to everybody wins 40% on the first level and 18% on Tyrant, about the same as the attentive bot (41% and 16%). A fixed routine wins 1 to 3%.
+
+## 2026-12-21 (battles for the new game, thread 72)
+
+- **Done:** battles are one full-screen scene with at most three choices, replacing the single "in the balance" choice. See `docs/reign-battles.md`.
+- **Decided:** a battle can be lost even with the numbers slightly on your side, and the commander's skill and his real hold to you move the line. Why: the first count had the careful player winning 99% of town battles, and it didn't matter whom he sent.
+- **Decided:** a man killed by the enemy brings no dread and no feud, so arriving late is a real temptation (Diodorus 14.72.3).
+- **Open:** second versions of the landing and camp openings for a second reign.
