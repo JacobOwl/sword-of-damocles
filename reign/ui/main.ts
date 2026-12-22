@@ -39,7 +39,7 @@ const $ = (q: string, el: ParentNode = document) => el.querySelector<HTMLElement
 const app = $("#app"), over = $("#scenes"), tipEl = $("#tip");
 
 // ---------- what the page remembers ----------
-interface Ui { sel: { k: "man" | "spot" | "chair" | "enemy"; id: string; by?: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; queue?: Step[]; other: boolean; log: boolean; sure: string; feast: boolean; endTab: "hearts" | "plans" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
+interface Ui { peek?: boolean; sel: { k: "man" | "spot" | "chair" | "enemy"; id: string; by?: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; queue?: Step[]; other: boolean; log: boolean; sure: string; feast: boolean; endTab: "hearts" | "plans" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
 let s: State | null = null;
 let ui: Ui = fresh();
 function fresh(): Ui { return { sel: null, tab: "bind", way: "war", seen: 0, moment: null, other: false, log: false, sure: "", feast: false, endTab: "hearts", verdict: null }; }
@@ -101,6 +101,10 @@ function hang() {
 addEventListener("resize", () => { hang(); requestAnimationFrame(chains); });
 
 // ---------- the board ----------
+/** Something is waiting for an answer, and you may put it down and look round first. Not on the way up: there's no table yet. */
+const canPeek = () => !!s && !s.over && !ui.log && s.scenes[0]?.kind !== "rise" && !!covering();
+const covering = () => (!s ? "" : ui.moment ? ui.moment.title : ui.verdict ? "The verdict" : s.steps.length > ui.seen ? "What the season did" : s.trial ? "The trial" : s.scenes[0]?.fight ? "The battle" : s.scenes[0]?.title ?? "");
+const asideBtn = () => (canPeek() ? `<button class="peek${ui.peek ? " on" : ""}" data-do="peek" ${T(`text|${ui.peek ? "Go back to what was waiting for you." : "Put this down, look at the map and your men, and come back to it. Nothing happens meanwhile."}`)}>${ui.peek ? "Go back" : "Look at the city"}</button>` : "");
 function top() {
   const st = s!, inc = G.income(st).reduce((a, x) => a + x.n, 0);
   const stat = (k: string, label: string, v: number | string, extra = "") => `<div class="stat ${k}" tabindex="0" ${T(k)}>${k === "dread" ? `<img class="emblem" src="${LINK_ART.fear}" alt="">` : emblem(k === "people" ? "bread" : k)}<b data-n="${k}">${v}</b><span>${label}</span>${extra}</div>`;
@@ -108,7 +112,7 @@ function top() {
   for (let t = from; t <= to; t++) beads.push(`<i style="background-image:url(${LINK_ART.plain})" class="${t < st.t ? "past" : t === st.t ? "now" : ""}${t === st.landing ? " landfall" : t > st.landing ? " siege" : ""}${t % 4 === 0 ? " year" : ""}" ${T(`season|${t}`)}></i>`);
   return `<div class="when"><strong>${dateOf(st.t)}</strong><div class="beads">${beads.join("")}</div></div>
 <div class="stats">${stat("silver", "Silver", st.silver - G.committed(st), `<em class="${inc < 0 ? "bad" : ""}">${G.sgn(inc)}</em>`)}${stat("people", `People: ${G.PEOPLE(st.people).toLowerCase()}`, st.people)}${stat("dread", `Dread: ${G.DREAD(st.dread).toLowerCase()}`, st.dread)}${stat("walls", "Walls", st.walls)}${stat("ships", "Ships", st.ships)}${stat("army", "Army", st.army)}</div>
-<div class="right"><div class="foe${st.landed ? " here" : ""}" tabindex="0" ${T("storm")}>${face(["himilcon", "magon", "hanno"][Math.min(2, st.cycle)])}<div><b data-n="storm">${st.storm}</b><span>${st.landed ? `<i class="wide">${G.foe(st)}. </i>Breaches ${st.breaches} of 3` : `<i class="wide">${G.foe(st)} </i>lands in ${st.landing - st.t}`}</span></div></div>
+<div class="right">${asideBtn()}<div class="foe${st.landed ? " here" : ""}" tabindex="0" ${T("storm")}>${face(["himilcon", "magon", "hanno"][Math.min(2, st.cycle)])}<div><b data-n="storm">${st.storm}</b><span>${st.landed ? `<i class="wide">${G.foe(st)}. </i>Breaches ${st.breaches} of 3` : `<i class="wide">${G.foe(st)} </i>lands in ${st.landing - st.t}`}</span></div></div>
 <button class="round" data-do="log" ${T("text|Your reign so far")} aria-label="Your reign so far">${icon("court")}</button><button class="round" data-do="sound" ${T(`text|Sound is ${soundOn() ? "on" : "off"}`)} aria-label="Sound">${icon(soundOn() ? "lyre" : "mute")}</button></div>`;
 }
 /** How a man would do at a spot, for the badge on the map while he's picked. */
@@ -305,7 +309,7 @@ const sentNote = (id: string, sp: string) => { if (!sp.startsWith("matter:")) re
 const rank = (id: string, post: string) => { const d = POSTS.find((p) => p.id === post)!, siege = s!.attacks.some((a) => a.on === post); return post === "door" ? (isYou(id) ? 3 : G.doorMight(s!, id)) : G.skillIn(s!, id, siege ? "war" : (d.skill as Skill)); };
 
 function endBar() {
-  const st = s!; if (st.phase !== "plan") return "";
+  const st = s!; if (ui.peek) return `<p>You're only looking. Nothing changes until you've answered.</p><button class="end" data-do="peek">Back to: ${esc(st.scenes[0] || ui.moment ? covering().replace(/[.:]$/, "") : covering())}</button>`; if (st.phase !== "plan") return "";
   const idle = G.table(st).filter((id) => !G.jobOf(st, id) && st.men[id].hurt <= st.t), open = st.matters.filter((m) => !G.occupant(st, `matter:${m.uid}`)).length, g = G.guardNow(st), risk = st.plot && G.plotGuess(st).hi >= g, sureRisk = st.plot && G.plotGuess(st).lo >= g;
   const warn = [sureRisk ? "Your guard is too thin." : risk ? "Your guard may be too thin." : "", idle.length ? `${idle.map(nm).join(" and ")} ${idle.length > 1 ? "have" : "has"} nothing to do.` : "", open ? `${open === 1 ? "One job" : `${open} jobs`} left undone.` : "", st.decreeUsed ? "" : "You haven't given your order."].filter(Boolean).slice(0, 2).join(" ");
   return `<p>${warn || "Everyone has his orders."}</p><button class="end${risk ? " risk" : ""}" data-do="end">End the season</button>`;
@@ -315,6 +319,7 @@ function endBar() {
 function overlay(): string {
   if (!s) return title();
   if (ui.log) return logView();
+  if (ui.peek) return "";
   if (ui.moment) return stepView([ui.moment], "moment");
   if (ui.verdict) return verdictView();
   if (s.steps.length > ui.seen) return stepView(s.steps.slice(ui.seen), "steps");
@@ -397,6 +402,7 @@ function put(id: string, html: string) { if (last[id] === html) return false; la
 const nums: Record<string, number> = {};
 function draw() {
   if (s && !$("#board")) { app.innerHTML = `<header id="top"></header><main><div id="map"><div id="board">${mapSvg(terrain)}<div id="pins"></div></div><div id="seats"></div><button id="sword" data-do="plot" data-tip="plot" aria-label="The plot against you"><i></i><img src="${swordArt}" alt="" draggable="false"></button></div><footer id="table"><canvas id="chains"></canvas><div class="plank lk-wood"></div><div id="men"></div><canvas id="embers"></canvas></footer><aside id="side"><div id="panel"></div><div id="endbar"></div></aside></main>`; for (const k in last) delete last[k]; embers($("#embers") as HTMLCanvasElement, () => Number(document.body.dataset.peril ?? 0) / 3); }
+  if (ui.peek && !canPeek() && !ui.log) ui.peek = false;
   if (s) {
     if (ui.sel?.k === "man" && ui.sel.id !== YOU && s.men[ui.sel.id]?.status !== "table") ui.sel = null;
     put("top", top()); put("pins", pins()); put("seats", seats()); if (put("men", tableRow())) requestAnimationFrame(chains); hang(); put("endbar", endBar());
@@ -406,23 +412,30 @@ function draw() {
     app.querySelectorAll<HTMLElement>("[data-n]").forEach((el) => { const k = el.dataset.n!, n = Number(el.textContent); if (nums[k] !== undefined && nums[k] !== n) el.classList.add(n > nums[k] ? "rose" : "fell"); nums[k] = n; });
   } else { app.innerHTML = ""; for (const k in last) delete last[k]; }
   const o = overlay(); if (last.over !== o) { last.over = o; over.innerHTML = o; over.querySelector(".screen")?.scrollTo(0, 0); if (s?.scenes[0]?.kind === "fight") mountBattle(over, s, s.scenes[0]); }
-  document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); (app as any).inert = !!o;
+  document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); { const m = app.querySelector<HTMLElement>("main"); if (m) m.inert = !!o; } bar();
   ambience(!s ? "sea" : s.over ? "" : s.landed ? "siege" : "hall");
   if (s?.over) remember(s);
   gloss(document, RULES); hideTip(); save();
 }
 
+/** The numbers stay on screen above whatever is happening, except on the title page, on the way up and at the end. */
+function bar() { const t = $("#top"), on = !!s && !s.over && s.scenes[0]?.kind !== "rise" && !!t; document.body.classList.toggle("barred", on); over.style.top = on ? `${t.offsetHeight}px` : "0"; }
+addEventListener("resize", bar);
+
 // ---------- doing ----------
+const LOOKING = ["peek", "man", "enemy", "chair", "spot", "back", "tab", "way", "log", "sound"];
 function act(verb: string, a: string, b: string, c: string) {
   if (verb === "start") { s = G.newGame(Math.floor(Math.random() * 1e9), a as Mode, true); s.flags.stale = seenBefore(); ui = fresh(); sfx("coin"); return draw(); }
   if (verb === "resume") { const o = stored(); if (o) { s = o.s; ui = { ...fresh(), ...o.ui }; } return draw(); }
   if (verb === "sound") { toggleSound(); return draw(); }
   if (!s) return;
   const st = s;
+  if (ui.peek && !LOOKING.includes(verb)) return;
   if (verb !== "sure" && verb !== "order") ui.sure = "";
   if (verb !== "other") ui.other = false;
   if (verb !== "plot") ui.feast = false;
   switch (verb) {
+    case "peek": ui.peek = !ui.peek; ui.sel = null; sfx("tap"); break;
     case "man": if (ui.sel?.id === a) ui.sel = null; else ui.sel = { k: "man", id: a }; sfx("tap"); break;
     case "enemy": ui.sel = ui.sel?.k === "enemy" ? null : { k: "enemy", id: "" }; sfx("tap"); break;
     case "chair": ui.sel = ui.sel?.k === "chair" ? null : { k: "chair", id: "" }; break;
@@ -433,7 +446,7 @@ function act(verb: string, a: string, b: string, c: string) {
     case "feast": ui.feast = false; G.holdFeast(st); sfx("blade"); break;
     case "back": ui.sel = null; break;
     case "spot": {
-      if (ui.sel?.k === "man" && st.phase === "plan") { const el = document.querySelector<HTMLElement>(`[data-do="spot|${a}"]`), sp = el?.dataset.spot || a; if (G.preview(st, ui.sel.id, sp).ok) { if (sp.startsWith("post:") || G.occupant(st, sp) === ui.sel.id) { send(ui.sel.id, sp); break; } const by = ui.sel.id; if (sp.startsWith("talk:")) ui.way = "talk"; else if (sp.startsWith("war:")) ui.way = "war"; ui.sel = { k: "spot", id: a, by }; sfx("tap"); break; } }
+      if (ui.sel?.k === "man" && st.phase === "plan" && !ui.peek) { const el = document.querySelector<HTMLElement>(`[data-do="spot|${a}"]`), sp = el?.dataset.spot || a; if (G.preview(st, ui.sel.id, sp).ok) { if (sp.startsWith("post:") || G.occupant(st, sp) === ui.sel.id) { send(ui.sel.id, sp); break; } const by = ui.sel.id; if (sp.startsWith("talk:")) ui.way = "talk"; else if (sp.startsWith("war:")) ui.way = "war"; ui.sel = { k: "spot", id: a, by }; sfx("tap"); break; } }
       const [k, t] = a.split(":"); if (k === "war" && G.occupant(st, `talk:${t}`)) ui.way = "talk"; ui.sel = ui.sel?.id === a ? null : { k: "spot", id: a }; sfx("tap"); break; }
     case "send": if (G.occupant(st, b) === a) { G.place(st, a, null); sfx("tap"); } else send(a, b, true); break;
     case "free": G.place(st, a, null); break;
@@ -470,14 +483,14 @@ function send(id: string, sp: string, stay = false) { const e = G.place(s!, id, 
 const run = (el: HTMLElement) => { const [v, a = "", b = "", c = ""] = el.dataset.do!.split("|"); act(v, a, b, c); };
 document.addEventListener("click", (e) => { if (dragged) { dragged = false; return; } const el = (e.target as HTMLElement).closest<HTMLElement>("[data-do]"); if (el && !(el as HTMLButtonElement).disabled) run(el); else if ((e.target as HTMLElement).closest("#board") && ui.sel) { ui.sel = null; draw(); } });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { if (ui.log) act("log", "", "", ""); else if (ui.sel) act("back", "", "", ""); }
+  if (e.key === "Escape") { if (ui.log) act("log", "", "", ""); else if (ui.sel) act("back", "", "", ""); else if (canPeek()) act("peek", "", "", ""); }
   if ((e.key === "Enter" || e.key === " ") && (document.activeElement === document.body || !document.activeElement)) { const n = over.querySelector<HTMLElement>(".next, [data-do=verdict]"); if (n) { e.preventDefault(); run(n); } }
   if (/^[1-5]$/.test(e.key) && over.querySelector(".opts")) over.querySelectorAll<HTMLButtonElement>(".opt")[+e.key - 1]?.click();
 });
 
 // ---------- dragging a man onto the map ----------
 let drag: { id: string; x: number; y: number; ghost: HTMLElement | null } | null = null, dragged = false;
-document.addEventListener("pointerdown", (e) => { dragged = false; const m = (e.target as HTMLElement).closest<HTMLElement>("[data-man]"); if (m && s?.phase === "plan" && e.pointerType === "mouse" && e.button === 0) drag = { id: m.dataset.man!, x: e.clientX, y: e.clientY, ghost: null }; });
+document.addEventListener("pointerdown", (e) => { dragged = false; const m = (e.target as HTMLElement).closest<HTMLElement>("[data-man]"); if (m && s?.phase === "plan" && !ui.peek && e.pointerType === "mouse" && e.button === 0) drag = { id: m.dataset.man!, x: e.clientX, y: e.clientY, ghost: null }; });
 document.addEventListener("pointermove", (e) => {
   if (!drag) return;
   if (!drag.ghost) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return; const id = drag.id; ui.sel = { k: "man", id }; draw(); drag = { id, x: e.clientX, y: e.clientY, ghost: document.body.appendChild(Object.assign(document.createElement("div"), { className: "ghost", innerHTML: face(id) })) }; document.body.classList.add("dragging"); }

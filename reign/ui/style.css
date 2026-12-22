@@ -21,7 +21,7 @@ h3{font:700 16px/1.2 var(--ui);color:var(--ink2);margin-bottom:6px}
 
 /* the frame */
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);transition:filter .3s}
-.covered #app{filter:brightness(.42) saturate(.8)}
+.covered main{filter:brightness(.42) saturate(.8)}.covered:not(.barred) #top{visibility:hidden}
 #top{display:flex;align-items:center;gap:22px;padding:7px 18px;background:linear-gradient(#0000,#0006),url(../../ui/look/art/stone.webp) #17120f;border-bottom:1px solid #000;box-shadow:0 1px 0 #6b4d2a inset,0 3px 14px #000a;z-index:3}
 .when strong{font:400 21px/1.1 var(--cut);white-space:nowrap}
 .beads{display:flex;align-items:center;margin-top:2px;height:20px}.beads i{width:24px;height:24px;margin-right:-7px;background-size:contain;flex:none}.beads .past{filter:sepia(1) saturate(2.6) brightness(.95)}.beads .now{filter:drop-shadow(0 0 6px #ffb347) brightness(1.7);transform:scale(1.25);z-index:1}.beads i:not(.past):not(.now){filter:brightness(.62)}.beads .siege:not(.past):not(.now),.beads .landfall:not(.now){filter:sepia(1) saturate(6) hue-rotate(-38deg) brightness(.85)}
@@ -236,3 +236,8 @@ u.term:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 .weigh .pl{background:linear-gradient(90deg,var(--red) var(--lo,100%),#a8483a80 var(--lo,100%))}
 .versus{white-space:nowrap}.stat span{white-space:nowrap}
 .foe .wide{font-style:normal}@media(max-width:980px){.foe .wide{display:none}}
+
+.peek{font:500 15px var(--ui);color:#f3e3c0;background:#5a2018;border:1px solid #b08a4a;border-radius:4px;padding:7px 12px;cursor:pointer;white-space:nowrap}.peek:hover{background:#7a2c20}.peek.on{background:#3a2c17}
+.barred #top{z-index:21}
+@media(max-width:980px){.peek{padding:6px 9px;font-size:14px}.covered .beads{display:none}.covered .foe{display:none}}
+@media(max-width:980px){.peek.on{display:none}}
