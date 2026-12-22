@@ -42,7 +42,7 @@ const say = (x: string) => esc(s ? E.fillE(s, x.replace(/Himilcon/g, G.foe(s))) 
 const paras = (x: string) => say(x).split("\n\n").map((q) => `<p>${q}</p>`).join("");
 const face = (id: string, cls = "") => `<span class="face ${cls}${ART.old.includes(id) ? " mosaic" : ""}"><img src="${ART.faces[id] ?? ""}" alt="" draggable="false"></span>`;
 const painted = (id?: string) => !!ART.paint[id ?? ""];
-const pic = (id?: string) => (painted(id) ? `<img class="paint" src="${ART.paint[id!]}" alt="">` : ART.scenes[id ?? ""] ?? `<img class="paint" src="${ART.paint.dagger}" alt="">`);
+const pic = (id?: string) => (painted(id) ? `<img class="paint" src="${ART.paint[(s?.t ?? 0) % 2 ? `${id}-2` : id!] ?? ART.paint[id!]}" alt="">` : ART.scenes[id ?? ""] ?? `<img class="paint" src="${ART.paint.dagger}" alt="">`);
 const picBox = (id: string | undefined, inner = "") => `<div class="pic${painted(id) ? " painted" : ""}">${pic(id)}${inner}</div>`;
 const MOMENT_ART: Record<string, string> = { tie: "coins", plot: "dagger", raise: "assembly", bind: "wedding", oath: "temple", hostage: "isle", honour: "herald", strip: "gate", odds: "poison", kill: "dagger", exile: "warship", call: "letter" };
 /** The couch under the sword, with whoever is lying on it. */
