@@ -269,11 +269,13 @@ function overlay(): string {
   const E = e(); if (ui.log) return logView(); if (ui.peek) return ""; if (ui.moment) return moment(ui.moment); if (ui.verdict) return verdict();
   if (E.over && ui.seen >= E.steps.length) return ending();
   if (s.trial) return trial();
-  if (s.scenes[0]?.kind === "fight") return battleView(s, s.scenes[0], { face, chips, paras: (x) => old(x).split("\n\n").map((q) => `<p>${q}</p>`).join(""), say: old, backs: ART.battle }).replace(`<p class="kick">${seasonOf(s.t)}.`, `<p class="kick">${M.bc(E)} BC.`);
+  if (s.scenes[0]?.kind === "fight") return battleView(s, s.scenes[0], { face, chips, paras: (x) => old(x).split("\n\n").map((q) => `<p>${q}</p>`).join(""), say: old, about: inField, backs: ART.battle }).replace(`<p class="kick">${seasonOf(s.t)}.`, `<p class="kick">${M.bc(E)} BC.`);
   if (s.scenes[0]) return coreScene(s.scenes[0]);
   if (E.pending !== "rest" && ui.seen < E.steps.length) return report(E.steps);
   return E.scenes[0] ? scene(E.scenes[0]) : "";
 }
+/** Who the man in front of you is, in one line, during a battle. */
+const inField = (id: string) => (MEN[id] ? `<p class="whois"><b>${esc(nm(id))}:</b> ${esc(MEN[id].who)}.</p>` : "");
 const optBtn = (i: number, label: string, cost: number | undefined, no: string, hint: string, fx: string[], tag = "") => `<button class="opt" ${no ? "disabled" : ""} data-do="choose|${i}"><b>${tag ? `<em>${esc(tag)}</em> ` : ""}${esc(label)}${cost ? `<small>${cost} silver</small>` : ""}</b>${no ? `<span>${esc(no)}</span>` : hint ? `<span>${esc(hint)}</span>` : ""}${no ? "" : chips(fx)}</button>`;
 function scene(sc: EScene) {
   const E = e(), done = sc.result !== undefined, who = [...new Set([...(sc.who ?? []), ...Object.values(sc.roles ?? {})])].filter((x) => MEN[x] && `${sc.title} ${sc.text} ${sc.result ?? ""}`.includes(nm(x))).slice(0, 3);
