@@ -923,3 +923,14 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Our proposal, not yet Jacob's decision:** one list says what will happen if you end the season now, and afterwards the same list says what did. Surprises go in their own box. One new thing a season. Red, amber and green mean only "will hurt you", "could be better" and "fine".
 - **Mock-up:** `mock/clear`, a demonstration only. `node mock/clear/check.ts` plays 600 games and compares every promise with the result.
 - **Lesson:** a forecast has to be tested against the engine. Ours was wrong several times before it was right.
+
+**2026-12-22, afternoon: other tyrants (thread 84)**
+
+- **Our proposal, not yet Jacob's decision:** each tyrant is one reign with its own shape, not three stages. See the last line of `docs/later.md`. Nothing is being built, and `docs/scope.md` hasn't changed.
+- **From Jacob today:** Jacob doesn't want Spore ("mini games with little connection"). The empire "sounds awesome because I love geopolitics and scale but also yeah I don't want to get swamped and lose focus of core pillar".
+
+## 2026-12-22 (what makes games fun, thread 83)
+
+- **Study written, nothing built.** https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. Its proposals wait for Jacob.
+- **Main finding (ours, not yet Jacob's):** rules should be certain and men uncertain. With scripted players on the first level, a plot able to kill exists in about one season in eight before Carthage lands, only about 6% of a careful ruler's killers had a personal grudge, and two games in three were already decided before the landing.
+- **Stages (proposal):** acts of one game, with the same men, table and actions; nothing taken away at the join; one new pressure an act; each act has its own ending. The empire act would need to move onto the main screen.

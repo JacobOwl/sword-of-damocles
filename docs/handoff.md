@@ -1,5 +1,17 @@
 # Handoff
 
+## 2026-12-22: what makes games fun, and what ours is missing (thread 83)
+
+**Built.** A study, no code: https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. It has the reading, a played reign, measurements from scripted players, a verdict on stages, and eight ranked changes.
+
+**Changed.** Nothing in the game.
+
+**Broke.** Nothing. Found: in `reign/ui/agenda.ts`, "The plot is weaker than your guard" counts as done, so a live plot sorts to the bottom of the season list.
+
+**Questions for the next design session.**
+1. Which of the five starred changes should go first? The study says: put the plot first, and make betrayal remember.
+2. Is it fine if early clues leave two or three suspects?
+
 ## 2026-12-22: a clearer screen, study and mock-up (thread 81)
 
 **Built.** One playable year with a clearer main screen, in `mock/clear` (README there). It uses the real rules but isn't part of the game. Study: https://claude.ai/artifact/7mUi9BQm2PccgMjzJHB3T7.
