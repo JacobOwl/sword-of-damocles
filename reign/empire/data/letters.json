@@ -8,20 +8,20 @@
   "Two of my captains are thieves. I've hanged one. The other is your cousin, so I'm asking first.",
   "Nothing to report but rain. If you want poetry, send a poet.",
   "I need forty more men and you'll say no. I'm writing it down so that later I can say I asked.",
-  "My knee is bad, the wine is worse, and your silver is counted and sealed. In that order."
+  "My knee is bad and so is the wine. Your silver is counted and sealed."
  ],
  "stiff": [
   "The silver is enclosed. The walls are sound. I have nothing further to report.",
   "I have received your letter and done what it says.",
   "The accounts for {P} are attached. You will find them correct.",
   "As ordered. The rest is in the figures.",
-  "Everything here is as you left it. So am I."
+  "Everything here is as you left it."
  ],
  "sweet": [
   "What a joy your letter was! I read it aloud to my officers, who wept. {P} blesses your name every morning, and so do I.",
   "There is not a happier town in the world than {P} under your wisdom. Please don't trouble to send anyone to see.",
-  "I tell everyone that I'm only your servant here. I tell them every day. They've started to ask why I say it.",
-  "Greatest of men! I have put up a statue of you in {P}. There's one of me beside it, but smaller. A little smaller.",
+  "I tell everyone here that I'm only your servant. I tell them so every day, and lately they've begun to ask me why.",
+  "I have put up a statue of you in {P}. There's one of me next to it, which is smaller.",
   "I dream of kneeling at your feet again. Sadly the roads, the season and my health won't allow it.",
   "Send me nothing, I need nothing, I have learned to manage entirely by myself. That is how well you taught me.",
   "Your enemies in {P} have all become my friends. I thought you'd be pleased."
@@ -52,14 +52,67 @@
   "First night in {P}. I've counted the doors in this house. Eleven. You taught me that."
  ],
  "byman": {
-  "leptines": {"honest": ["Brother. I've made friends with the sailors here and an enemy of everyone who owns a chair. Your silver's enclosed. I'd rather have a war.", "I let some prisoners go. You'll hear it from someone else, so hear it from me."], "sweet": ["My lord and brother. I have never called you lord before, have I? It seemed time."]},
-  "philistus": {"honest": ["I've begun a history. You come out of it well, up to now. Accounts enclosed, in triplicate.", "{P} is an ideal place to write and a poor place for anything else. I assume that's why you chose it."], "sweet": ["Such leisure! I've reached the chapter on how great men treat their oldest friends. I'll need more paper."]},
-  "polyxenus": {"honest": ["I've dined with everyone who matters in {P} and lost money to most of them on purpose. Bill enclosed."]},
-  "heloris": {"honest": ["I'm too old for this climate. I said tyranny made a fine winding-sheet. I didn't say to post me to the laundry."], "sweet": ["I held you on my knee, you know. I tell them that here. They're very interested in the story."]},
-  "damon": {"honest": ["The smiths of {P} are paid worse than ours. I raised it. You can take it out of my share, and I know I don't have one."]},
-  "aristotle": {"honest": ["Men fed. Wall sound. Silver sent. Spartans don't write letters."], "sweet": ["The men are happy. They like me. They say they've never been so well paid by anybody."]},
-  "theodorus": {"honest": ["I still think you should give the city back. Meanwhile, here's your money."]},
-  "archylus": {"honest": ["No ladders, no walls to climb, no enemy. I'm getting fat. Your silver's fine. Send a war."]},
-  "hipparinus": {"honest": ["I remember when we were both generals and neither of us had to count olives. The olives are counted."], "sweet": ["Do you remember when we were equals? I was only thinking about it. Your humble servant."]}
+  "leptines": {
+   "honest": [
+    "Brother. I've made friends with the sailors here and an enemy of everyone who owns a chair. Your silver's enclosed. I'd rather have a war.",
+    "I let some prisoners go. You'll hear it from someone else, so hear it from me."
+   ],
+   "sweet": [
+    "My lord and brother. I have never called you lord before, have I? It seemed time."
+   ]
+  },
+  "philistus": {
+   "honest": [
+    "I've begun a history. You come out of it well, up to now. Accounts enclosed, in triplicate.",
+    "{P} is an ideal place to write and a poor place for anything else. I assume that's why you chose it."
+   ],
+   "sweet": [
+    "Such leisure! I've reached the chapter on how great men treat their oldest friends. I'll need more paper."
+   ]
+  },
+  "polyxenus": {
+   "honest": [
+    "I've dined with everyone who matters in {P} and lost money to most of them on purpose. Bill enclosed."
+   ]
+  },
+  "heloris": {
+   "honest": [
+    "I'm too old for this climate. There's a widow here who thinks I'm sixty. Your silver is on the ship."
+   ],
+   "sweet": [
+    "I held you on my knee, you know. I tell them that here. They're very interested in the story."
+   ]
+  },
+  "damon": {
+   "honest": [
+    "The smiths in {P} were paid less than ours, so I raised it. Your silver is short by nothing. I sold the governor's carriage."
+   ]
+  },
+  "aristotle": {
+   "honest": [
+    "Men fed. Wall sound. Silver sent. Spartans don't write letters."
+   ],
+   "sweet": [
+    "The men are happy. They like me. They say they've never been so well paid by anybody."
+   ]
+  },
+  "theodorus": {
+   "honest": [
+    "I still think you should give the city back. Meanwhile, here's your money."
+   ]
+  },
+  "archylus": {
+   "honest": [
+    "No ladders, no walls to climb, no enemy. I'm getting fat. Your silver's fine. Send a war."
+   ]
+  },
+  "hipparinus": {
+   "honest": [
+    "I remember when we were both generals and neither of us had to count olives. The olives are counted."
+   ],
+   "sweet": [
+    "Do you remember when we were equals? I was only thinking about it. Your humble servant."
+   ]
+  }
  }
 }

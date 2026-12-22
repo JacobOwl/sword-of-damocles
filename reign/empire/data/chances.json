@@ -14,7 +14,7 @@
    "from": 4,
    "to": 8,
    "once": true,
-   "text": "Big men in torcs, very polite. They burned Rome last year and would like to know who else needs it.",
+   "text": "They're big men with gold round their necks, and they burned Rome last year. They'd like to fight for somebody who pays by the month.",
    "win": [
     [
      "army",
@@ -47,7 +47,7 @@
    "to": 6,
    "once": true,
    "star": true,
-   "text": "Sparta needs a navy for one summer to finish a war it can't win alone. Send twenty ships and a man who can sail.",
+   "text": "Sparta can't finish its war without a navy, and it hasn't got one. Twenty ships would do it, for one summer, under a man who can sail.",
    "win": [
     [
      "name",
@@ -84,7 +84,7 @@
    "to": 10,
    "once": true,
    "star": true,
-   "text": "Pyrgi, the port of Agylla. A rich goddess, a small guard, and a good excuse: there are pirates on that coast. There are always pirates.",
+   "text": "Pyrgi is the port of Agylla. The goddess there is rich and has a small guard. You could say that you were looking for pirates.",
    "win": [
     [
      "silver",
@@ -120,7 +120,7 @@
    "from": 4,
    "to": 9,
    "once": true,
-   "text": "Alcetas of the Molossians lost his throne and has been eating at your table since. Two thousand men would put him back.",
+   "text": "Alcetas was king of the Molossians until his cousin threw him out. He's been living in your guest rooms since. Two thousand men would put him back.",
    "win": [
     [
      "name",
@@ -156,7 +156,7 @@
    "from": 1,
    "to": 9,
    "once": true,
-   "text": "The Lucanians hate the Greek towns on the coast. A treaty with them, and the league has to watch its back. The rest of Greece won't admire it.",
+   "text": "The Lucanians live in the hills above the Greek towns, and raid them every summer. With a treaty they'd raid them harder, and the league would have to stay at home. Greece won't like you for it.",
    "win": [
     [
      "split",
@@ -187,7 +187,7 @@
    "need": 4,
    "from": 4,
    "to": 13,
-   "text": "Someone very high in Carthage hates his own general enough to write to you. He'll want an answer, carefully carried.",
+   "text": "Somebody high up in Carthage hates his own general enough to write to you about him. The answer has to be carried by a man who won't be noticed.",
    "win": [
     [
      "carth",
@@ -215,7 +215,7 @@
    "from": 3,
    "to": 13,
    "star": true,
-   "text": "Somebody has to go and be charming in the city you've spent your life burning. If he's good, they'll wait another two years.",
+   "text": "Somebody could go to Carthage and talk to the council. If he's good, they'll put the war off.",
    "win": [
     [
      "next",
@@ -244,7 +244,7 @@
    "to": 9,
    "once": true,
    "place": "lissus",
-   "text": "Settlers from Paros landed on an island off Illyria, and ten thousand Illyrians have come to discuss it. They're asking for you by name.",
+   "text": "Settlers from Paros have landed on an island off Illyria, and ten thousand Illyrians have come to throw them off it. The settlers have written to you for help.",
    "win": [
     [
      "name",
@@ -275,7 +275,7 @@
    "need": 3,
    "from": 1,
    "to": 13,
-   "text": "Grain at Piraeus is three times what it was. A few ships from Sicily, at a fair price, would be remembered.",
+   "text": "Grain costs three times what it did at Piraeus. You could send ships, and sell it at a fair price.",
    "win": [
     [
      "name",
@@ -305,7 +305,7 @@
    "need": 3,
    "from": 5,
    "to": 13,
-   "text": "The best physicians in the world come from Croton, and don't like you. One of them might like your money.",
+   "text": "The best physicians come from Croton. There's sickness in the houses round the harbour, and one of them might be willing to come.",
    "win": [
     [
      "love",
@@ -337,7 +337,7 @@
    "need": 3,
    "from": 0,
    "to": 13,
-   "text": "Tyrrhenians again. The merchants would like something done, and would like it to be cheap.",
+   "text": "Tyrrhenian ships have been taking the grain boats off the cape. The merchants have come to you in a body.",
    "win": [
     [
      "silver",
@@ -364,7 +364,7 @@
    "need": 3,
    "from": 0,
    "to": 13,
-   "text": "The wars in Greece have stopped for the winter. Four thousand men with their own shields are looking for somewhere warm.",
+   "text": "There's peace in Greece this winter, and four thousand men with their own shields are sitting at Taenarum with nobody to pay them.",
    "win": [
     [
      "army",
@@ -396,7 +396,7 @@
    "from": 1,
    "to": 13,
    "kin": true,
-   "text": "Some houses in Syracuse still keep a place laid for a man you killed. It might be ended, with silver, the right words, and someone they trust to say them.",
+   "text": "Some houses in the city still lay a place at dinner for a man you killed. It could be ended, with silver, if they trusted the man who brought it.",
    "win": [
     [
      "kin",
@@ -426,7 +426,7 @@
    "need": 4,
    "from": 2,
    "to": 12,
-   "text": "Your exiles meet in a cookshop in Croton and argue about who'll kill you. One of them owes money. One always does.",
+   "text": "The men you've exiled meet at a cookshop in Croton. One of them owes the cook money.",
    "win": [
     [
      "trueclue"
@@ -457,7 +457,7 @@
    "from": 4,
    "to": 12,
    "once": true,
-   "text": "The best racing stock in the world grazes at the top of the Adriatic. The owners don't sell to just anyone. They sell to money.",
+   "text": "The Veneti breed the best racing horses anywhere, at the top of the Adriatic. They don't sell to many people.",
    "win": [
     [
      "name",
@@ -488,7 +488,7 @@
    "need": 3,
    "from": 1,
    "to": 13,
-   "text": "It came in on a grain ship. People are nailing up doors. Somebody has to walk down there and be seen.",
+   "text": "It came in on a grain ship. People in the lower city are nailing up their doors, and nobody from your table has been down there.",
    "win": [
     [
      "people",
@@ -515,7 +515,7 @@
    "from": 0,
    "to": 3,
    "once": true,
-   "text": "Two hundred thousand of Carthage's own subjects have risen and taken Tunis. They have no generals, no ships and no food. They could use a friend.",
+   "text": "Two hundred thousand of Carthage's own subjects have risen against her and taken Tunis. They've no ships and no food. They've asked who hates Carthage most.",
    "win": [
     [
      "next",
