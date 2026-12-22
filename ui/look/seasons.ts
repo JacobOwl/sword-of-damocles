@@ -37,7 +37,7 @@ export const seasonArt = (t: number): string => `<div class="sp"><img src="${src
 // what stands at the head of a panel: picture, and how far down it to look (percent)
 const HEADS: Record<string, [string, number]> = {
   leontini: ["battle-town", 46], catana: ["battle-sea", 62], aetna: ["battle-hill", 52], messana: ["walls", 40], gela: ["harvest", 40], acragas: ["temple", 45], panormus: ["warship", 48], motya: ["battle-motya", 62], syracuse: ["battle-walls", 60],
-  door: ["gate", 70], spies: ["mask", 40], treasury: ["coins-2", 42], bread: ["harvest", 55], army: ["arms", 38], ships: ["warship", 36], walls: ["walls-2", 40], camp: ["battle-camp", 70],
+  door: ["gate", 70], spies: ["mask", 40], treasury: ["coins-2", 42], bread: ["harvest", 55], army: ["arms", 38], ships: ["warship", 36], walls: ["walls-2", 40], camp: ["battle-camp", 70], chair: ["hall", 58],
   war: ["arms", 38], tongue: ["assembly-2", 48], silver: ["coins", 45], secrets: ["letter", 40],
   grainfleet: ["grainship", 45], sardiniagrain: ["grainship", 45], s_water: ["grainship", 45], naval: ["warship", 46], phoeniciaships: ["warship", 36], s2_withoutyou: ["warship", 46], s2_ferries: ["grainship", 45], wreck: ["storm", 50], quarry: ["hilltown", 45], sikels: ["hilltown", 45], agyrium: ["hilltown", 45], ennatyrant: ["hilltown", 45],
   aetnapines: ["battle-hill", 45], aetnaraid: ["fire", 50], taurosnow: ["battle-hill", 45], barleyharvest: ["harvest", 55], strike: ["walls-2", 40], selinusstone: ["temple", 45], zeusroof: ["temple", 45], herarobe: ["temple", 45], s_temple: ["temple", 45], festival: ["temple", 45], asclepius: ["temple", 45], pyrgi: ["battle-camp", 60],

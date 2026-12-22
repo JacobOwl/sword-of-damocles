@@ -854,3 +854,4 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 
 - **Done:** the map has four seasons (`scripts/look/make_map.py`, same terrain source) and snow in winter; the season's report is a full page with a picture; towns, seats and jobs have a picture at the head of their panels; bigger heads on the men's panels; the reign so far is a line of years. Code in `ui/look/seasons.ts` and `ui/look/panels.css`.
 - **Decided:** autumn stays dull brown and gold, not orange, so your red land still reads as yours.
+- **Done, second pass:** the empty chair shows each man as a head on his own dark plaque with his skills as marks; the great works choice shows a wall going up instead of helmets; the season page shows each job by its medal.
