@@ -68,7 +68,8 @@
     }
    ],
    "done": "{A} signed on three thousand of them. They run into battle singing, and your own soldiers don't like it.",
-   "missed": "Sparta got there first. {A} spent the money on the journey."
+   "missed": "Sparta got there first. {A} spent the money on the journey.",
+   "left": "You made them no offer. They've gone to the Spartans, and they're singing about it."
   },
   {
    "id": "rhegiummarch",
@@ -125,7 +126,8 @@
     }
    ],
    "done": "{A} stood up in their camp and asked the soldiers who had voted for this war. They went home.",
-   "missed": "They wouldn't let {A} speak."
+   "missed": "They wouldn't let {A} speak.",
+   "left": "Nobody met them. They burned what they could reach, and went home when they were tired."
   },
   {
    "id": "barleyharvest",
@@ -184,7 +186,8 @@
     }
    ],
    "done": "{A} went from house to house with carts. When they came back from the fields it was done.",
-   "missed": "A boy ran and told them. {A} was in the street with the first cart when they came."
+   "missed": "A boy ran and told them. {A} was in the street with the first cart when they came.",
+   "left": "You left the houses alone. A clerk had talked about the plan, and every man took his spear with him to the fields."
   },
   {
    "id": "horsemengraves",
@@ -240,7 +243,8 @@
     }
    ],
    "done": "{A} buried them well, and some of the families have come back.",
-   "missed": "\"Tell him that we'd do the same for him,\" they said to {A}, \"and soon.\""
+   "missed": "\"Tell him that we'd do the same for him,\" they said to {A}, \"and soon.\"",
+   "left": "The dead were left where they fell. Their brothers came for them at night."
   },
   {
    "id": "aetnapines",
@@ -303,7 +307,8 @@
     }
    ],
    "done": "{A} stood guard while they cut. The logs are coming down the river.",
-   "missed": "They set fire to the slope with the woodcutters on it."
+   "missed": "They set fire to the slope with the woodcutters on it.",
+   "left": "You sent no soldiers. They set fire to the slope with the woodcutters on it."
   },
   {
    "id": "liberator",
@@ -358,7 +363,8 @@
     }
    ],
    "done": "{A} wrote down what they told the Spartan. The man they trusted most is dead, and they don't understand how.",
-   "missed": "He's changed his mind about which of you to help."
+   "missed": "He's changed his mind about which of you to help.",
+   "left": "Nobody went near him. He's had three weeks with the citizens, and he's changed his mind about which of you to help."
   },
   {
    "id": "libyaplague",
@@ -412,7 +418,8 @@
     }
    ],
    "done": "{A} sold them grain at five times the price.",
-   "missed": "Our people saw the grain being loaded for Carthage, and they've asked {A} about it."
+   "missed": "Our people saw the grain being loaded for Carthage, and they've asked {A} about it.",
+   "left": "The grain sat on the quay for a month where everybody could see it."
   },
   {
    "id": "heraldletter",
@@ -472,7 +479,8 @@
     }
    ],
    "done": "{A} read it aloud to them. They were ill, and afraid of it, and they've sent to Europe for soldiers.",
-   "missed": "They let {A} read half of it."
+   "missed": "They let {A} read half of it.",
+   "left": "You didn't send it. They heard in Carthage that you'd written it."
   },
   {
    "id": "agyrium",
@@ -521,7 +529,8 @@
     }
    ],
    "done": "He's sworn an alliance with {A}, and he's sending spearmen.",
-   "missed": "He thought that {A} had looked too long at the strongroom."
+   "missed": "He thought that {A} had looked too long at the strongroom.",
+   "left": "You sent no answer. He's a man who notices."
   },
   {
    "id": "entella",
@@ -569,7 +578,8 @@
     }
    ],
    "done": "{A} hired them. They've brought their wives.",
-   "missed": "Himilcon hired them."
+   "missed": "Himilcon hired them.",
+   "left": "Himilcon hired them."
   },
   {
    "id": "ennatyrant",
@@ -626,7 +636,8 @@
     }
    ],
    "done": "It went as it did before. {A} held the man's cloak while he was arrested.",
-   "missed": "He'd heard the story. He told it to {A} in front of his guards."
+   "missed": "He'd heard the story. He told it to {A} in front of his guards.",
+   "left": "You sent no one. He took the town by himself, and he doesn't owe you anything for it."
   },
   {
    "id": "palici",
@@ -687,7 +698,8 @@
     }
    ],
    "done": "{A} made the masters swear, and led the slaves home. None of the masters has gone blind yet.",
-   "missed": "The masters wouldn't swear, and they sent {A} the bill."
+   "missed": "The masters wouldn't swear, and they sent {A} the bill.",
+   "left": "You left it to the masters. They sent you the bill for what they'd lost."
   },
   {
    "id": "goldbowl",
@@ -757,7 +769,8 @@
     }
    ],
    "done": "{A} got there before the chief had made up his mind. It's a very large bowl.",
-   "missed": "The chief gave the Romans back their bowl, and gave them an escort. They're all speaking well of him."
+   "missed": "The chief gave the Romans back their bowl, and gave them an escort. They're all speaking well of him.",
+   "left": "The chief gave the Romans back their bowl, and gave them an escort. They're all speaking well of him."
   },
   {
    "id": "solusgate",
@@ -811,7 +824,8 @@
     }
    ],
    "done": "The gate was open when {A} came to it.",
-   "missed": "The gate was open, and there were soldiers behind it."
+   "missed": "The gate was open, and there were soldiers behind it.",
+   "left": "Nobody came to the gate. The man inside was found out, and he hangs over it."
   },
   {
    "id": "selinusstone",
@@ -858,7 +872,8 @@
     }
    ],
    "done": "{A} brought it by sea. There are blocks in your wall with pieces of gods on them.",
-   "missed": "They sat down on the stones, and {A} came home without any."
+   "missed": "They sat down on the stones, and {A} came home without any.",
+   "left": "The stones are lying where they were. The masons have gone home for want of any."
   },
   {
    "id": "herarobe",
@@ -912,7 +927,8 @@
     }
    ],
    "done": "{A} got it and sold it. Hera's in Carthage now.",
-   "missed": "The priestess burned her own hand on the altar and cursed {A} by name, and he came back."
+   "missed": "The priestess burned her own hand on the altar and cursed {A} by name, and he came back.",
+   "left": "Nobody went. The priestess had heard that you were asking about it, and she's told all the Greeks in Italy."
   },
   {
    "id": "olympia",
@@ -983,7 +999,8 @@
     }
    ],
    "done": "The Greeks came to see the tents, and stayed for some of the poems.",
-   "missed": "They laughed, and then they tore the tents down. The chariots ran into each other."
+   "missed": "They laughed, and then they tore the tents down. The chariots ran into each other.",
+   "left": "The horses arrived without anyone in charge of them. They ran into each other at the first turn."
   },
   {
    "id": "brandedmen",
@@ -1037,7 +1054,8 @@
     }
    ],
    "done": "{A} put them on a ship. Athens has voted you thanks, and sent some hulls.",
-   "missed": "Their owners had hidden them. {A} found four."
+   "missed": "Their owners had hidden them. {A} found four.",
+   "left": "You did nothing. Two of them hanged themselves, and an Athenian has put it in a play."
   },
   {
    "id": "zeusroof",
@@ -1101,7 +1119,8 @@
     }
    ],
    "done": "There's a roof on it, on the east end anyway. {A} saw old men standing under it, looking up.",
-   "missed": "The first beam came down. {A} says that nobody was under it."
+   "missed": "The first beam came down. {A} says that nobody was under it.",
+   "left": "You left it without a roof. The people of Acragas had already sacrificed to you for it."
   },
   {
    "id": "phoeniciaships",
@@ -1151,7 +1170,8 @@
     }
    ],
    "done": "They were meant for Sparta. {A} told the Spartans, and they've been grateful.",
-   "missed": "{A} told everybody that they were coming here. The market was empty for a week."
+   "missed": "{A} told everybody that they were coming here. The market was empty for a week.",
+   "left": "Nobody asked. The sailor told it in every tavern, and the market was empty for a week."
   },
   {
    "id": "paychests",
@@ -1204,7 +1224,8 @@
     }
    ],
    "done": "{A} met them at a bridge. They walked home.",
-   "missed": "They had more soldiers with them than {A} had been told."
+   "missed": "They had more soldiers with them than {A} had been told.",
+   "left": "The chests got through, and there are twenty thousand Iberians marching to the sea."
   },
   {
    "id": "sardiniagrain",
@@ -1260,7 +1281,8 @@
     }
    ],
    "done": "{A} took fifty ships full of wheat.",
-   "missed": "There were warships behind the grain. {A} got away with half his own."
+   "missed": "There were warships behind the grain. {A} got away with half his own.",
+   "left": "The convoy went past you in the night. Two of your ships followed it to see where it went, and they haven't come back."
   },
   {
    "id": "pyrgi",
@@ -1332,8 +1354,9 @@
      "say": "There were no pirates."
     }
    ],
-   "done": "{A} landed there at night. He didn't find any pirates.",
-   "missed": "The Etruscans came down to the beach, and {A} left ships behind there."
+   "done": "{A} landed there at night. There weren't any pirates.",
+   "missed": "The Etruscans came down to the beach, and {A} left ships behind there.",
+   "left": "Your ships lay off the coast waiting for orders until the Etruscans came down to look at them."
   },
   {
    "id": "taurosnow",
@@ -1400,7 +1423,8 @@
     }
    ],
    "done": "{A} came over the top in the dark, with ice in his beard.",
-   "missed": "They were waiting at the top with stones. Six hundred fell."
+   "missed": "They were waiting at the top with stones. Six hundred fell.",
+   "left": "Nobody climbed it. They've finished their wall up there, and they light a fire every night to show you."
   },
   {
    "id": "italianleague",
@@ -1449,7 +1473,8 @@
     }
    ],
    "done": "{A} paid the Lucanians, and the league has asked for your help against them.",
-   "missed": "The Lucanians told the league who'd paid them."
+   "missed": "The Lucanians told the league who'd paid them.",
+   "left": "You paid nobody. The league has met again, and it's asked Rhegium for ships."
   }
  ],
  "siege": [
@@ -1500,7 +1525,8 @@
     }
    ],
    "done": "{A} brought back Gelon's bones on a shield. The whole city came down to the gate.",
-   "missed": "They were too many. {A} saw the stones go into the wall."
+   "missed": "They were too many. {A} saw the stones go into the wall.",
+   "left": "Nobody went out. From the wall you could see the stones go into the camp, one after another."
   },
   {
    "id": "s2_withoutyou",
@@ -1564,7 +1590,8 @@
     }
    ],
    "done": "They took the ship, and then they beat forty Carthaginians. {A} was with them.",
-   "missed": "They went without orders and most of them were drowned. People say that you let them go."
+   "missed": "They went without orders and most of them were drowned. People say that you let them go.",
+   "left": "They went without orders, and most of them were drowned. People say that you let them go."
   },
   {
    "id": "s2_cyane",
@@ -1625,7 +1652,8 @@
     }
    ],
    "done": "They were left there, and they died. {A} took the fort beyond while it was happening.",
-   "missed": "Some of them got back, and they've told the rest of the guard."
+   "missed": "Some of them got back, and they've told the rest of the guard.",
+   "left": "You did nothing about them. They heard what had been proposed, and they've told the rest of the guard."
   },
   {
    "id": "s2_ferries",
@@ -1691,7 +1719,8 @@
     }
    ],
    "done": "{A} went out with the ferries. They towed in a whole trireme with the oars still in it.",
-   "missed": "Two ferries were upset. {A} says that one of them was full of boys."
+   "missed": "Two ferries were upset. {A} says that one of them was full of boys.",
+   "left": "Nobody took charge of it. Two ferries were upset, and one of them was full of boys."
   },
   {
    "id": "s2_wind",
@@ -1763,7 +1792,8 @@
     }
    ],
    "done": "{A} kept fires burning along the wall and had the water carried from the far springs.",
-   "missed": "The sickness is on this side of the wall now."
+   "missed": "The sickness is on this side of the wall now.",
+   "left": "No water was brought and no fires were lit. The sickness is on this side of the wall now."
   },
   {
    "id": "s2_noises",
@@ -1814,8 +1844,9 @@
      "say": "Nobody asks him what he did in there."
     }
    ],
-   "done": "{A} went in among them in the dark. They killed more of each other than he did.",
-   "missed": "They'd been told to expect it, and {A} was lucky to get out."
+   "done": "{A} went in among them in the dark. Most of the dead in the morning had been killed by their friends.",
+   "missed": "They'd been told to expect it, and {A} was lucky to get out.",
+   "left": "You left them to it. They've stopped being afraid, and they sleep now."
   }
  ]
 }

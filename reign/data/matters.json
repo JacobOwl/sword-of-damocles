@@ -26,7 +26,8 @@
    ],
    "when": {},
    "done": "{A} brought the grain ships in with two pirate hulls towed behind them.",
-   "missed": "The pirates took eleven grain ships within sight of the cape."
+   "missed": "The pirates took eleven grain ships within sight of the cape.",
+   "left": "Nobody sailed to meet the grain. The pirates took eleven ships within sight of the cape."
   },
   {
    "id": "quarry",
@@ -62,7 +63,8 @@
    "source": "Thucydides 7.87",
    "when": {},
    "done": "{A} went down and found out who was talking, and set the rest to cutting stone.",
-   "missed": "There was a fight at the bottom of the quarry. Some got out, and people in the city are hiding them."
+   "missed": "There was a fight at the bottom of the quarry. Some got out, and people in the city are hiding them.",
+   "left": "There was a fight at the bottom of the quarry. Some got out, and people in the city are hiding them."
   },
   {
    "id": "catapult",
@@ -98,7 +100,8 @@
    },
    "once": true,
    "done": "The machine threw a bolt over the wall and through a house on the other side. The craftsmen have been given a dinner.",
-   "missed": "The machine broke its own arm at the first throw, and the craftsman has gone."
+   "missed": "The machine broke its own arm at the first throw, and the craftsman has gone.",
+   "left": "The craftsman waited a month for an answer. He's gone to Carthage."
   },
   {
    "id": "bruttian",
@@ -128,7 +131,8 @@
     "maxYear": 3
    },
    "done": "{A} came back with the timber, floated down the coast in rafts.",
-   "missed": "They sold the fir to Carthage's agent while {A} was still at breakfast."
+   "missed": "They sold the fir to Carthage's agent while {A} was still at breakfast.",
+   "left": "You sent nobody. The Italians sold their fir to Carthage's agent, and he paid in advance."
   },
   {
    "id": "locri",
@@ -165,7 +169,8 @@
    },
    "once": true,
    "done": "Locri said yes to {A}, and sent warships with the answer.",
-   "missed": "Locri said that it would think about it. All the Greeks in Italy have heard."
+   "missed": "Locri said that it would think about it. All the Greeks in Italy have heard.",
+   "left": "You sent nobody to Locri. They've heard in every city in Italy that you were thinking of asking."
   },
   {
    "id": "sikels",
@@ -192,7 +197,8 @@
    ],
    "when": {},
    "done": "{A} ate their mutton for nine days, and they've come down with their spears.",
-   "missed": "They listened to {A}, and then they sent to Himilcon to ask what he'd pay."
+   "missed": "They listened to {A}, and then they sent to Himilcon to ask what he'd pay.",
+   "left": "You sent nobody to the hills. Himilcon sent a man with a mule and two bags."
   },
   {
    "id": "mercs",
@@ -226,7 +232,8 @@
     "maxSilver": 5
    },
    "done": "{A} talked to them until dark. They've gone back to drill.",
-   "missed": "They threw stones at {A}. Two companies marched away in the night."
+   "missed": "They threw stones at {A}. Two companies marched away in the night.",
+   "left": "Nobody went to talk to them. Two companies marched away in the night."
   },
   {
    "id": "strike",
@@ -258,7 +265,8 @@
    "source": "Sixty thousand workers: Diodorus 14.18.4",
    "when": {},
    "done": "{A} got them up again. The stretch by the north gate was finished in twenty days.",
-   "missed": "They wouldn't get up for {A}. Someone has pulled down in the night what was built last week."
+   "missed": "They wouldn't get up for {A}. Someone has pulled down in the night what was built last week.",
+   "left": "Nobody went up to them. In the night someone pulled down what was built last week."
   },
   {
    "id": "tin",
@@ -288,7 +296,8 @@
     "maxSilver": 6
    },
    "done": "{A} stood in the market and said that it was silver, and they took it.",
-   "missed": "A fishwife bit one in front of {A}. Nobody will take them."
+   "missed": "A fishwife bit one in front of {A}. Nobody will take them.",
+   "left": "The debts weren't paid in tin or in anything else, and there's a crowd at the treasury door."
   },
   {
    "id": "asclepius",
@@ -321,7 +330,8 @@
    "when": {},
    "once": true,
    "done": "{A} shaved the god, and explained why. Even the priests laughed.",
-   "missed": "The priests stood in the doorway, and {A} had to use soldiers."
+   "missed": "The priests stood in the doorway, and {A} had to use soldiers.",
+   "left": "The priests heard what you'd said about the beard. They've been telling everyone."
   },
   {
    "id": "plaguetown",
@@ -353,7 +363,8 @@
    "source": "The marsh by Syracuse: Diodorus 14.70.4",
    "when": {},
    "done": "{A} had the springs piped down. The fever went in a month.",
-   "missed": "The fever has gone up the hill into the barracks."
+   "missed": "The fever has gone up the hill into the barracks.",
+   "left": "Nothing was done about the water. The fever has gone up the hill into the barracks."
   },
   {
    "id": "aetnaraid",
@@ -392,7 +403,8 @@
     "holder": "exiles"
    },
    "done": "{A} waited for them at a ford, and brought back their horses.",
-   "missed": "{A} was a day behind them everywhere, and there are thirty farms gone."
+   "missed": "{A} was a day behind them everywhere, and there are thirty farms gone.",
+   "left": "Nobody rode out. There are thirty farms gone."
   },
   {
    "id": "letters",
@@ -422,7 +434,8 @@
    ],
    "when": {},
    "done": "{A} was in the boat when the messenger got into it.",
-   "missed": "The boat had gone. Himilcon knows now how much grain you have."
+   "missed": "The boat had gone. Himilcon knows now how much grain you have.",
+   "left": "The boat went. Himilcon knows now how much grain you have."
   },
   {
    "id": "agents",
@@ -457,7 +470,8 @@
     "minYear": 2
    },
    "done": "{A}'s money has crossed the sea. There are two hundred thousand Libyans outside the walls of Carthage.",
-   "missed": "The Libyans kept the money, and told Carthage who'd sent it."
+   "missed": "The Libyans kept the money, and told Carthage who'd sent it.",
+   "left": "The Libyans waited for your silver, and then they told Carthage that they'd been offered it."
   },
   {
    "id": "corinth",
@@ -491,7 +505,8 @@
     "minYear": 3
    },
    "done": "Corinth is sending ships and men. {A} wept in their assembly.",
-   "missed": "Corinth asked {A} when Syracuse would be free again. He'd brought no answer."
+   "missed": "Corinth asked {A} when Syracuse would be free again. There was no answer to that.",
+   "left": "You sent nobody to Corinth. An exile spoke there instead, for two hours, about you."
   },
   {
    "id": "naval",
@@ -525,7 +540,8 @@
     "minYear": 2
    },
    "done": "{A} came on them at dawn and sank them. They weren't able to report.",
-   "missed": "They saw {A} coming, and they had better rowers."
+   "missed": "They saw {A} coming, and they had better rowers.",
+   "left": "Nobody went out to them. They counted everything twice and went home."
   },
   {
    "id": "silvermine",
@@ -555,7 +571,8 @@
     "maxYear": 2
    },
    "done": "{A} took an inventory of their warehouses. They paid.",
-   "missed": "They'd put it all on ships before {A} got there, and they've gone home to complain."
+   "missed": "They'd put it all on ships before {A} got there, and they've gone home to complain.",
+   "left": "They'd heard that you were thinking of it. They put it all on ships, and they've gone home to complain."
   },
   {
    "id": "festival",
@@ -586,8 +603,9 @@
    ],
    "source": "The rites: Diodorus 5.4.7",
    "when": {},
-   "done": "It was a good festival. There was a joke about you, and you heard that {A} had laughed at it.",
-   "missed": "There wasn't enough wine, and people went home early."
+   "done": "It was a good festival. There was a joke about the tyrant, and the tyrant laughed at it.",
+   "missed": "There wasn't enough wine, and people went home early.",
+   "left": "Nobody paid for the festival. There wasn't enough wine, and people went home early."
   },
   {
    "id": "wreck",
@@ -616,7 +634,8 @@
     "minShips": 4
    },
    "done": "{A} was in the water with ropes all night. They saved most of them.",
-   "missed": "By morning they were on the rocks at Plemmyrion."
+   "missed": "By morning they were on the rocks at Plemmyrion.",
+   "left": "By morning the hulls were on the rocks at Plemmyrion."
   },
   {
    "id": "murder",
@@ -652,7 +671,8 @@
     "plot": true
    },
    "done": "{A} found the knife, and the man who'd sold it.",
-   "missed": "Nobody had seen anything. They told {A} so one after another."
+   "missed": "Nobody had seen anything. They told {A} so one after another.",
+   "left": "You sent nobody. He lay there until the evening, and everybody walked round him."
   }
  ],
  "siege": [
@@ -681,7 +701,8 @@
     ]
    ],
    "done": "{A} brought her in between two of them with the oars wrapped in cloth.",
-   "missed": "They heard her. You could see her burning from the wall."
+   "missed": "They heard her. You could see her burning from the wall.",
+   "left": "Nobody went out to guide her in. You could see her burning from the wall."
   },
   {
    "id": "s_spartan",
@@ -712,7 +733,8 @@
    ],
    "source": "Diodorus 14.63.4, 14.70.1",
    "done": "{A} drank with him. He told the assembly that he'd been sent to fight Carthage and not to overthrow Dionysius.",
-   "missed": "He told the assembly that the Syracusans had weapons in their hands, and could think what to do with them."
+   "missed": "He told the assembly that the Syracusans had weapons in their hands, and could think what to do with them.",
+   "left": "He told the assembly that the Syracusans had weapons in their hands, and could think what to do with them."
   },
   {
    "id": "s_temple",
@@ -742,8 +764,9 @@
     ]
    ],
    "source": "Diodorus 14.63.1",
-   "done": "{A} saw to it that they heard. There's plague in his camp now, and his men think that they know why.",
-   "missed": "People remembered whose temples you've robbed."
+   "done": "{A} saw to it that they heard. There are men in his camp who won't sleep near what they took from her.",
+   "missed": "People remembered whose temples you've robbed.",
+   "left": "Nobody spoke of it. People have begun to remember whose temples you've robbed."
   },
   {
    "id": "s_sortie",
@@ -771,7 +794,8 @@
    ],
    "source": "Diodorus 14.72",
    "done": "{A} took all three before sunrise.",
-   "missed": "They were awake. {A} got half of his men back."
+   "missed": "They were awake. {A} got half of his men back.",
+   "left": "The forts were left alone. The army lay in the trenches opposite them, and fell sick."
   },
   {
    "id": "s_deserters",
@@ -800,7 +824,8 @@
     ]
    ],
    "done": "{A} sat beside the rope until its owner came for it.",
-   "missed": "Two hundred went in one night, and they took the rope."
+   "missed": "Two hundred went in one night, and they took the rope.",
+   "left": "Two hundred went in one night, and they took the rope."
   }
  ]
 }

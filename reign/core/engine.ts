@@ -221,12 +221,12 @@ export function fxText(s: State, fx: Fx[], r: Roles = {}): string[] {
     else if (k === "storm") out.push(`Himilcon ${sgn(n)}`);
     else if (k === "landing") out.push(n < 0 ? "Carthage comes a season sooner" : "Carthage comes a season later");
     else if (k === "plot" || k === "plotSilver") out.push(`The plot ${sgn(n)}`);
-    else if (k === "clue" || k === "trueclue") out.push("A clue about the plot");
+    else if (k === "clue" || k === "trueclue") out.push(s.plot || s.t < 1 ? "A clue about the plot" : "A clue, if there's a plot");
     else if (k === "reveal") out.push(`You learn what ${who(a)} feels`);
     else if (k === "revealWorst") out.push("You learn who likes you least");
     else if (k === "love") out.push(`${who(a)}: heart ${sgn(b as number)}`);
     else if (k === "loveId") { if (s.men[a as string]?.status === "table") out.push(`${short(a as string)}: heart ${sgn(b as number)}`); }
-    else if (k === "loveFaction") out.push(`${FACTION_NAME[a as Faction]}: hearts ${sgn(b as number)}`);
+    else if (k === "loveFaction") { const f = table(s).filter((m) => MEN[m].faction === a).map(short); if (f.length) out.push(`${f.join(" and ")}: heart ${sgn(b as number)}`); }
     else if (k === "might") out.push(`${who(a)}: might ${sgn(b as number)}`);
     else if (k === "kill") out.push(`${who(a)} dies`, `Dread +${mine(s, "ruthless") ? 1 : 2}`);
     else if (k === "exile") out.push(`${who(a)} joins Himilcon`, ...(mine(s, "patient") ? [] : ["Dread +1"]));
@@ -648,7 +648,7 @@ export function newGame(seed: number, mode: Mode = "tyrant", rise = true): State
     posts: Object.fromEntries(POSTS.map((p) => [p.id, null])), rivals: [], friends: [["leptines", "philistus"]], used: [], flags: { brides: 2 }, goals: [], hurt: 0, trial: null, scenes: [], steps: [], over: null, story: [], inputs: [],
   };
   for (let i = 0; i < 5; i++) rnd(s);
-  if (rise) s.scenes = PROLOGUE.map((p) => ({ kind: "rise", id: p.id, art: p.art, title: p.title, text: p.text, source: p.source, history: p.history, tag: p.year, options: p.options.map((o) => ({ label: o.label, fx: o.fx, after: o.after, hint: [o.trait ? `${YOURS[o.trait].name}: ${YOURS[o.trait].does}` : o.who ? `${name(o.who)} starts closer to you.` : fxText(s, o.fx).join(". ")].join(""), tag: o.trait ?? o.who })) }) as Scene);
+  if (rise) s.scenes = PROLOGUE.map((p) => ({ kind: "rise", id: p.id, art: p.art, title: p.title, text: p.text, source: p.source, history: p.history, tag: p.year, options: p.options.map((o) => ({ label: o.label, fx: o.fx, after: o.after, hint: [o.trait ? `${YOURS[o.trait].name}: ${YOURS[o.trait].does}` : o.who ? `${name(o.who)} starts closer to you.` : ""].join(""), tag: o.trait ?? o.who })) }) as Scene);
   else { for (const p of PROLOGUE) { const o = pick(s, p.options); if (o.trait) s.traits.push(o.trait); else if (o.who) s.flags.backer = o.who; apply(s, o.fx); } seatTable(s); }
   return s;
 }
@@ -674,6 +674,9 @@ export function ruleOn(s: State) {
   story(s, `You ruled on. In Carthage they chose ${foe(s)} as the next general.`, true);
   openSeason(s);
 }
+
+/** The same report when it was you who went: the verb is past tense, so only the pronouns change. */
+const asYou = (x: string) => x.split(/(?<=[.?!"]) (?=[A-Z{"])/).map((q) => (!q.includes("{A}") ? q : q.replace(/\{A\}'s/g, "your").replace(/\{A\} was\b/g, "you were").replace(/\{A\} says/g, "you say").replace(/\{A\}/g, "you").replace(/ half of his men/, " half of your men").replace(/half his own/, "half your own").replace(/his beard/, "your beard").replace(/cursed you by name, and he came/, "cursed you by name, and you came").replace(/^(["']?)([a-z])/, (_m, a, b) => a + b.toUpperCase()))).join(" ");
 
 // ---------- the start of a season ----------
 function openSeason(s: State) {
@@ -758,6 +761,7 @@ function checkGoals(s: State, add: (x: Step) => void) {
     } else add({ kind: "goal", title: `${g.name}: not this year`, text: "You'd told the assembly that you would. Somebody has written it on a wall.", good: false });
   }
 }
+const OFFER = new Set(["stairs", "corn", "letter", "spring", "boy"]); // dirty work a man offers to do for you: every reign should see one
 function audience(s: State): Scene | null {
   if (s.t === 0) return null;
   const t = table(s), y = s.t;
@@ -778,12 +782,12 @@ function audience(s: State): Scene | null {
     if (a.A) { const f = t.filter((id) => manFit(a.A, id)); if (!f.length) continue; r.A = pick(s, f); }
     if (a.friends && s.rivals.some(([p, q]) => p === r.A || q === r.A)) continue;
     if (a.B) { const f = t.filter((id) => id !== r.A && manFit(a.B, id)); if (!f.length) continue; r.B = pick(s, f); }
-    cands.push({ a, r, w: (a.force === y ? 99 : a.force ? -99 : 0) + (a.prio ?? 3) * 0.4 + rnd(s) * 8 - (last !== undefined ? 3 : 0) + (a.marked ? 5 : 0) });
+    cands.push({ a, r, w: (a.force === y ? 99 : a.force ? -99 : 0) + (a.prio ?? 3) * 0.4 + rnd(s) * 8 - (last !== undefined ? 3 : 0) + (a.marked ? 5 : 0) + (OFFER.has(a.id) && !s.flags.offered && y >= 2 ? 7 : 0) + (a.A?.holds && (s.landed || (s.plot && plotAll(s) >= guardNow(s) - 2) || y - s.flags[`s_${a.A.holds}`] >= 5) ? 50 : 0) });
   }
   const best = cands.filter((c) => c.w > 0).sort((p, q) => q.w - p.w)[0];
   s.flags.tookTown = undefined;
   if (!best) return null;
-  const { a, r } = best; s.flags[`a_${a.id}`] = y;
+  const { a, r } = best; s.flags[`a_${a.id}`] = y; if (OFFER.has(a.id)) s.flags.offered = true;
   const say = (x: string) => N.fillE(s, fill(s, x, r));
   return { kind: "audience", id: a.id, ...(r as any), art: a.art, source: a.source, history: a.kind === "history", title: say(a.title), text: say(a.text), options: a.options.filter((o: any) => (!o.ifYou || mine(s, o.ifYou)) && (!o.ifA || (r.A && has(s, r.A, o.ifA)))).map((o: any) => ({ tag: o.ifYou ? YOURS[o.ifYou].name : o.ifA ? `${short(r.A!)}: ${TRAITS[o.ifA].name}` : undefined, label: say(o.label), fx: o.fx, cost: o.cost, after: say(o.after) })).concat(a.options.filter((o: any) => o.ifYou && !mine(s, o.ifYou)).slice(0, 1).map((o: any) => ({ tag: YOURS[o.ifYou].name, label: say(o.label), fx: [], cost: undefined, after: "", blocked: "You didn't become that man" }))) };
 }
@@ -810,7 +814,7 @@ export function choose(s: State, i: number) {
   const r: Roles = { A: sc.A, B: sc.B, X: sc.X, K: sc.K, N: sc.N, W: sc.W };
   if (sc.kind === "rise") {
     if (o.tag && YOURS[o.tag]) s.traits.push(o.tag); else if (o.tag) s.flags.backer = o.tag;
-    sc.resultFx = [...(o.tag && YOURS[o.tag] ? [`You are ${/^[A-Z]/.test(YOURS[o.tag].name) ? YOURS[o.tag].name.toLowerCase() : ""}`] : []), ...fxText(s, o.fx)].filter((x) => x !== "Guard 0"); apply(s, o.fx); story(s, (o.after ?? "").split("\n")[0], true, sc.tag); sc.result = o.after ?? ""; return;
+    sc.resultFx = [...(o.tag && YOURS[o.tag] ? [`You are now: ${YOURS[o.tag].name}`] : []), ...fxText(s, o.fx)].filter((x) => x !== "Guard 0"); apply(s, o.fx); story(s, (o.after ?? "").split("\n")[0], true, sc.tag); sc.result = o.after ?? ""; return;
   }
   if (sc.kind === "goal") { s.goals.push(s.flags.goalOpts[i]); s.flags.harsh = false; s.scenes.shift(); return next(s); }
   if (sc.kind === "landing" || sc.kind === "plague") { s.scenes.shift(); return next(s); }
@@ -861,17 +865,17 @@ export function endSeason(s: State) {
   // matters
   for (const m of s.matters) {
     const spot = `matter:${m.uid}`, id = Object.keys(s.plan).find((x) => s.plan[x] === spot), def = matterDef(m.id);
-    const ttl = N.fillE(s, def.title), en = def.id.startsWith("n_") ? N.enemy(s)?.face : undefined, lost = def.missed ? N.fillE(s, def.missed) : "Nobody went.";
-    if (!id) { apply(s, def.lose); N.after(s, def, null, add); add({ kind: "matter", who: en, title: ttl, text: lost, delta: fxText(s, def.lose), good: false }); continue; }
+    const ttl = N.fillE(s, def.title), en = def.id.startsWith("n_") ? N.enemy(s)?.face : undefined, told = (x: string, by: string | null) => N.fillE(s, by === YOU ? asYou(x) : x.replace(/\{A\}/g, by ? short(by) : "nobody"), by ?? undefined), lost = def.left ?? def.missed ?? "Nobody went.";
+    if (!id) { apply(s, def.lose); N.after(s, def, null, add); add({ kind: "matter", who: en, title: ttl, text: told(lost, null), delta: fxText(s, def.lose), good: false }); continue; }
     const pv = preview(s, id, spot);
-    if (pv.result === "fail") { apply(s, def.lose); if (id !== YOU) { grow(s, id, -1); feel(s, id, -1, `he failed at "${def.title}"`); } else s.guard = Math.max(1, s.guard - 1); N.after(s, def, null, add); add({ kind: "matter", who: id, title: ttl, text: `${id === YOU ? "You" : short(id)} failed. ${def.missed ? lost : ""}`.trim(), delta: fxText(s, def.lose), good: false }); continue; }
+    if (pv.result === "fail") { apply(s, def.lose); if (id !== YOU) { grow(s, id, -1); feel(s, id, -1, `he failed at "${def.title}"`); } else s.guard = Math.max(1, s.guard - 1); N.after(s, def, null, add); add({ kind: "matter", who: id, title: ttl, text: def.missed ? told(def.missed, id) : `${id === YOU ? "You" : short(id)} failed.`, delta: fxText(s, def.lose), good: false }); continue; }
     if (pv.result === "price") { if (s.silver >= 2) s.silver -= 2; else { s.silver = 0; s.people = clamp(s.people - 1, 0, 10); } }
     const sent = sentFor(s, id, def);
     const d = [...fxText(s, def.win), ...(sent ? fxText(s, sent.fx, { M: id }) : [])];
     apply(s, def.win, {}, def.title); if (sent) apply(s, sent.fx, { M: id }, def.title); if (pv.result === "price") d.push("Silver −2");
     if (def.star) { if (id === YOU) { s.guard = clamp(s.guard + 1, 1, 15); d.push("Guard +1"); } else { grow(s, id, 1); d.push(`${short(id)}: might +1`); } }
     if (id !== YOU) { const w = s.men[id].want; feel(s, id, (def.star ? 1 : 0) + (w === "glory" && def.skill === "war" ? 1 : 0), "you gave him work worth doing"); if (w === "glory" && def.skill === "war") s.men[id].wantKnown = true; }
-    N.after(s, def, id, add); add({ kind: "matter", who: id, title: ttl, text: [def.done ? N.fillE(s, def.done, id) : sent ? "" : id === YOU ? "You saw to it yourself." : `${short(id)} saw to it.`, sent?.say ?? ""].filter(Boolean).join(" "), delta: d, good: true });
+    N.after(s, def, id, add); add({ kind: "matter", who: id, title: ttl, text: [def.done ? told(def.done, id) : sent ? "" : id === YOU ? "You saw to it yourself." : `${short(id)} saw to it.`, sent?.say ?? ""].filter(Boolean).join(" "), delta: d, good: true });
     if (def.star) story(s, `${id === YOU ? "You" : name(id)} settled it: ${def.title.toLowerCase()}.`);
   }
   // words and war
