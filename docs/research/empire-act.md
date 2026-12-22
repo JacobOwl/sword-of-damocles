@@ -4,6 +4,23 @@ What `reign/empire/` rests on. **Status: history** for the passages; how a turn 
 
 Diodorus is quoted from the Loeb translation (C. H. Oldfather, Books 14 and 15; C. L. Sherman, Book 15.20 on and Book 16) saved in the read-only Phoenician-Punic World repo.
 
+## The act as it is now (rebuilt 22 December, evening)
+
+It covers 395 to 392 BC, Diodorus 14.78 to 14.96. All passages were opened in the saved Loeb text unless a link is given. The later sections of this file (Adriatic, league, Olympia, Carthage from the inside) belong to the version before and are kept for later acts.
+
+- **Leontini for the soldiers' pay** (14.78.2 to 14.78.3): he "offered to the mercenaries, who numbered about ten thousand, in lieu of their pay the city and territory of the Leontines."
+- **The towns free again** (14.78.4): "the survivors from the cities of Sicily that had been enslaved gathered together, gained back their native lands, and revived their strength."
+- **Messana filled, and Sparta offended** (14.78.5): "a thousand Locrians, four thousand Medmaeans, and six hundred Messenians from the Peloponnesus"; then, because the Spartans took offence, "he removed them from Messene, and giving them a place on the sea". That they'd fight for you if you kept them is invention.
+- **Rhegium** (14.87.2): saw Messana as a fort against itself. The grain ships are invention.
+- **Towns that threw him off** (14.88.5): "the Acragantini and Messenians banished the partisans of Dionysius, asserted their freedom, and renounced their alliance with the tyrant."
+- **Magon wins by kindness** (14.90.3): "he showed kindness to the subject cities and received the victims of Dionysius' wars. He also formed alliances with most of the Siceli."
+- **Agyris** (14.95.4 to 14.95.7): he had "murdered the wealthiest citizens"; Dionysius went in "with a small company" and "persuaded Agyris to join him as a genuine ally".
+- **The army goes home, and the slaves are freed** (14.96.2 to 14.96.3): "Provoked to anger at this the Syracusans deserted him"; he "proclaimed freedom for the slaves", then after the peace "sent back the slaves to their masters".
+- **The peace** (14.96.4): the Sicels "were to be subject to Dionysius".
+- **Athens's vote, 394/3 BC**: a decree praising Dionysius, "the ruler of Sicily", with Leptines, Thearides and Polyxenus: https://atticinscriptions.com/inscription/RO/10. That the embassy wanted him to keep his ships from Sparta: Lysias 19.19 to 19.20 (paraphrase): https://cts.perseids.org/read/greekLit/tlg0540/tlg019/perseus-eng2/17-20.
+
+**Invention:** that his own men held the towns as governors in these years, their letters, every betrayal, Magon asking for a man by name, the fires on Epipolae, and all numbers. In Diodorus, Magon never reaches Syracuse in this war.
+
 ## The men you send, and what became of them
 
 - Diodorus 14.102.3: "Leptines went surety for the ransom money, reconciled the Italian Greeks with the Leucanians, and persuaded them to conclude peace. He won great acclaim among the Italian Greeks, having settled the war, as he had, to his own advantage, but without any profit to Dionysius. For Dionysius hoped that, if the Italian Greeks were embroiled in war with the Leucanians, he might appear and easily make himself master of affairs in Italy, but if they were rid of such a dangerous war, his success would be difficult. Consequently he relieved Leptines of his command and appointed Thearides, his other brother, commander of the fleet."

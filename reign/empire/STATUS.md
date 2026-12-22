@@ -1,17 +1,20 @@
-# Empire act: where it stands (2026-12-22)
+# After the siege: where it stands (2026-12-22)
 
-**Playable, tested, and not in the live game.** Jacob plays the first act first; his reaction decides whether this goes in.
+Playable from four sieges that were really won, or straight on from a first act won on the same page. Its own page, **not in the live game**: Jacob's reaction to the first act decides that. Design: `docs/empire-design.md`. Sources: `docs/research/empire-act.md`.
 
-- **Play it:** https://claude.ai/artifact/MYC4XuGVmB7SyUQFKnEa9X, or `node scripts/build-empire.ts` and open `reign/empire/dist/index.html`. Four reigns that really won the siege to start from, or paste a save.
-- **Test it:** `node --test tests/reign-empire.test.ts` (16 tests), `node scripts/empire-sim.ts 100` (eight scripted players on 100 won first acts).
-- **Switch it on:** `git apply reign/empire/switch-on.patch`. It changes only `reign/ui/main.ts`: a "Build the empire" button on the siege's last page, and the first act goes quiet while the empire is up. Tried against thread 66's builds 7358059 and 70ba50a: button, play, reload, resume, end, title page. If the patch no longer applies, the same eight small edits can be made by hand. The page grows from about 8.5 to 9.5 MB. Turning it off again is `git apply -R`.
-- **Design:** `docs/empire-design.md`. **Sources:** `docs/research/empire-act.md`.
+## Files
 
-| File | What it does |
-|---|---|
-| `core.ts` | A turn: letters, court, sending men, orders, two years |
-| `crowns.ts` | The man who means to be a king: how he starts, his traces, accusing him |
-| `wars.ts` | Wars and battles (the first act's battles), what becomes of a town |
-| `end.ts` | Who would stand if you died tonight, the deathbed, getting up from under the sword |
-| `bots.ts` | Scripted players |
-| `ui/` | The screen. `mountEmpire(state, { save, leave })` returns a function that puts it away |
+- `realm.ts`: the whole act. `data/realm.json`: its scenes. `data/letters.json`: what the men write.
+- `ui/realm-ui.ts`: the town panel, letters, start page. `ui/start.ts` loads the act and then the first act's own page.
+- `bots.ts`, `scripts/empire-sim.ts`: scripted players. `tests/reign-empire.test.ts`.
+
+## How it joins the first act
+
+Two empty slots: `reign/core/acts.ts` (rules) and `reign/ui/acts.ts` (page). The first act asks them at a few points in `engine.ts`, `clear.ts`, `agenda.ts` and `main.ts`. The live page loads no act, so every question comes back empty; a test checks that a reign plays the same either way.
+
+To switch it on in the live game: `import "../empire/ui/realm-ui.ts"` before `main.ts` in the live page, and change `key` and `title` in it so that the live page keeps its own save and title. Thread 66 owns those files and has to agree.
+
+## Play, build, test
+
+- `node scripts/build-empire.ts` writes `reign/empire/dist/index.html`.
+- `node scripts/empire-sim.ts 100` plays it. `node --test tests/reign-empire.test.ts` tests it.

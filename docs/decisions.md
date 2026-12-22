@@ -955,3 +955,15 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Second playtest (same tester, two endings, both lost):** fair, and a story worth retelling. Fixed from it: the plot is counted again when a man leaves it; a murdered man is told what stood, what became of his son, and that he'd accused his killer; errands get harder from 384 and have second versions; the army warning comes four years early. Counted after that: 34% for the best scripted player, 22% if it also frees every town, 9% or less for the rest.
 - **Decided:** being murdered is never a win, even with enough towns standing.
 - **Open:** whether it's fun. No person has played it yet, only testers and scripts.
+
+## 2026-12-22, evening (thread 74: the second act, rebuilt)
+
+- **Asked:** Jacob: "Can you get started on another stage or character". The coordinator chose the empire, rebuilt to play on the first act's season screen, after Jacob's "You're right I don't want spore" and "yeah I don't want to get swamped and lose focus of core pillar".
+- **Decided:** no new screen and no new turn. A town is a seat. Sending a man there takes him off the table and out of sight. That is the only new rule.
+- **Decided:** it runs 395 to 392 BC, 12 seasons, against Magon, and ends when he goes home. The 28-year version with old age and an heir is dropped; it was a second game.
+- **Decided:** the page shows what ties a man and what his town can stand against, and never whether he'll hold.
+- **Decided:** a gate opened from inside costs more than one that falls: the man brings half his might to Magon.
+- **Decided:** 5 towns to win. With 4, players who never looked at their men won a third of the time.
+- **Decided:** the last season is a fight at home, because Magon arriving with 7 against 21 was no ending.
+- **Counted:** 250 won first acts each: attention to the men 31%, the best fixed habit 21%.
+- **Open:** whether it's fun. No person has played it.

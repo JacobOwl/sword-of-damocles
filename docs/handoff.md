@@ -22,18 +22,18 @@
 1. In the mock-up, was there a moment you didn't know what to do next?
 2. Does a button that names the next thing help, or does it play the game for you?
 
-## 2026-12-22: the empire act (thread 74)
+## 2026-12-22, evening: the second act, rebuilt on the season screen (thread 74)
 
-**Built.** The last act, playable from a siege you've just won, on its own page and not in the live game. Where it stands and how to switch it on: `reign/empire/STATUS.md`. Sources: `docs/research/empire-act.md`.
+**Built.** After a won siege you go on with the same men on the same screen. Each town is a seat you send a man to; then you only have his letters, until Magon comes to his gate. On its own page, not in the live game. Where it stands: `reign/empire/STATUS.md`. Design: `docs/empire-design.md`.
 
-**Changed.** Nothing in the first act.
+**Changed.** The old empire act (own map, two-year turns) is gone. The first act got two empty slots for a second act (`reign/core/acts.ts`, `reign/ui/acts.ts`). Without one it plays the same, checked by a test. Two small repairs in it: taking a Carthaginian town back no longer says "Himilcon −undefined", and bad news like "You lose an ally" shows red.
 
-**Broke.** Nothing known.
+**Broke.** Nothing known. Found in the first act, not touched: one saying costs 1 silver a season (`reign/core/sayings.ts`) without a line in the season's report.
 
 **Questions for the next design session.**
-1. After the first act, did you want to go on with the same men, or start again?
-2. Did you work out who meant to be a king before he did it?
-3. Did the ending feel like yours, or like arithmetic?
+1. When you sent a man away, did you know why you chose him?
+2. Did any letter make you suspicious? Were you right?
+3. When Magon came to a gate, were you afraid of him or of your own man?
 
 ## 2026-12-22: clarity, after Jacob's first play (thread 66)
 
@@ -45,7 +45,7 @@ Later the same day: the report in the side panel, one report a season, silver th
 
 Then, from the fun study: a living plot is always first on the list, as a question, and a betrayal recalls what was between you (`between()` in `reign/core/engine.ts`, `reign/data/vows.json`).
 
-**Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
+**Broke.** Nothing known.
 
 **Questions for the next design session.**
 1. In the first season, did you know what to do without being told?
