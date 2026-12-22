@@ -1,6 +1,6 @@
 # The web: how the reign's systems hold each other (draft, thread 76)
 
-*Status: draft notes, nothing built, not yet agreed with thread 66. Read against thread 66's branch at c41f660 (2026-12-21); check the engine again before building. Rows marked "to check" haven't been opened in a saved text.*
+*Status (2026-12-22): rule 1 is built, in a smaller and sharper form, as the men with plans: see `docs/reign-rivals.md`. The rest stays parked. Draft notes, nothing built, not yet agreed with thread 66. Read against thread 66's branch at c41f660 (2026-12-21); check the engine again before building. Rows marked "to check" haven't been opened in a saved text.*
 
 **In one line:** today every chain runs from you to a man. In the web, the men hold each other too, and somebody holds you.
 

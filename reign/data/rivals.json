@@ -24,7 +24,7 @@
   "Somebody has bought back the arms that your soldiers had pawned, and given them to the men whose they were.",
   "A company of the guard drank a health last night to \"our friend\". They wouldn't tell your officer who that was."
  ],
- "ask": "It's being said in three different houses that {P} ought to have a better man in it. Somebody is saying it first.",
+ "ask": "It's being said in three different houses that {P} ought to be in better hands. Somebody is saying it first.",
  "rumour": [
   "They're saying at the barber's that {B} has a house in Carthage, with a garden. Nobody there has seen it. They'd all heard it from someone.",
   "A sailor swears that {B} dined with a Carthaginian at Motya. He swore it twice, in the same words.",
@@ -37,6 +37,7 @@
  "coin": "Three gold pieces with a horse's head on them were changed at the banker's by the harbour. A slave brought them, and he'd been told not to say whose slave he was.",
  "post": "A fisherman pulled in a sealed jar at the mouth of the Great Harbour. In it was a drawing of {P}, with the hours of the watch written beside it. The writing was Greek.",
  "gate": "They came straight to {P} in the dark, without a torch, as though they'd been shown the way.",
+ "dropped": "Nobody is talking about {P} any more. ",
  "quiet": "The man you've been hearing about has gone quiet. The visits have stopped, and the slaves have nothing to report.",
  "pact": "Two men who've never agreed in council have begun to agree. Each of them says it's chance.",
  "lost": "{B} has sent something back, by daylight, to a house in Achradina. He didn't want a receipt.",

@@ -1,5 +1,5 @@
 // The field: two armies as dark figures against the painted sky, and the place where they meet. Pictures only; the line comes from core/battle.ts.
-export interface FieldState { mode: "land" | "sea" | "walls"; punic: boolean; line: number; won: boolean | null; dead: number }
+export interface FieldState { mode: "land" | "sea" | "walls"; punic: boolean; line: number; won: boolean | null; dead: number; assault?: boolean }
 type P = (c: CanvasRenderingContext2D) => void;
 const DARK = "#0b0705", TAU = Math.PI * 2;
 const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -67,14 +67,15 @@ export function field(cv: HTMLCanvasElement, get: () => FieldState, from: number
     }
     for (let i = 0; i < s.dead * 4; i++) { const x = W * 0.5 + (((i * 61) % 100) / 100 - 0.5) * W * 0.42, y = H * (0.9 + ((i * 13) % 9) / 110) + Math.sin(t + i) * 2; c.strokeStyle = "#140b07"; c.lineWidth = 3.4 * unit; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 26 * unit, y - 3 * unit); c.stroke(); }
   };
-  const walls = (s: FieldState, t: number) => { // he climbs; the lower the line, the more ladders stand and the higher they are
-    const sc = Math.max(W / 1600, H / 640), top = H - (640 - 366) * sc, ox = (W - 1600 * sc) / 2, base = H * 1.0, threat = Math.max(0, Math.min(1, (4 - front) / 9)), lads = [330, 420, 720, 800, 880, 1160, 1250], n = Math.round(1 + threat * 6), over = s.won === false ? flee : 0;
+  const walls = (s0: FieldState, t: number) => { // your men hold the wall, or, in an assault, climb it: he climbs; the lower the line, the more ladders stand and the higher they are
+    const s = s0.assault ? { ...s0, won: s0.won === null ? null : !s0.won } : s0, on = s0.assault ? foe : "greek", up = s0.assault ? "greek" : foe, ln = s0.assault ? -front : front;
+    const sc = Math.max(W / 1600, H / 640), top = H - (640 - 366) * sc, ox = (W - 1600 * sc) / 2, base = H * 1.0, threat = Math.max(0, Math.min(1, (4 - ln) / 9)), lads = [330, 420, 720, 800, 880, 1160, 1250], n = Math.round(1 + threat * 6), over = s.won === false ? flee : 0;
     lads.slice().sort((a, b) => ((a * 7) % 11) - ((b * 7) % 11)).slice(0, n).forEach((lx, i) => {
       const x = ox + lx * sc, fall = s.won ? flee : 0, reach = (top + 4 * sc) - base, lean = 34 * sc; c.save(); c.translate(x, base); c.rotate(fall * (i % 2 ? 1.2 : -1.2)); c.strokeStyle = "#1a0f09"; c.lineWidth = 3.6 * sc; c.beginPath(); c.moveTo(-lean - 8 * sc, 0); c.lineTo(-7 * sc, reach); c.moveTo(-lean + 8 * sc, 0); c.lineTo(7 * sc, reach); c.stroke(); c.lineWidth = 2.2 * sc; c.beginPath(); for (let r = 0.04; r < 1; r += 0.055) { const px = -lean * (1 - r); c.moveTo(px - 7.5 * sc, reach * r); c.lineTo(px + 7.5 * sc, reach * r); } c.stroke();
-      const m = 3; for (let q = 0; q < m; q++) { const p = ((t * 0.055 + q / m + i * 0.13) % 1) * (0.42 + threat * 0.62), px = -lean * (1 - p); man(foe, px, reach * p + 26 * unit, (t * 1.2 + q * 0.3) % 1, 0, i % 2 ? 1 : -1, 0.72 * sc / unit); } c.restore();
+      const m = 3; for (let q = 0; q < m; q++) { const p = ((t * 0.055 + q / m + i * 0.13) % 1) * (0.42 + threat * 0.62), px = -lean * (1 - p); man(up, px, reach * p + 26 * unit, (t * 1.2 + q * 0.3) % 1, 0, i % 2 ? 1 : -1, 0.72 * sc / unit); } c.restore();
     });
-    for (let i = 0; i < 11; i++) { const x = ox + (225 + i * 104 + ((i * 31) % 40)) * sc; if (((i * 104 + 225) % 445) > 300) continue; man("greek", x + Math.sin(t * 1.4 + i) * 3, top + 13 * sc, 0.1, Math.sin(t * 1.8 + i * 2) > 0.1 ? 1 : 0, i % 2 ? 1 : -1, 0.6 * sc / unit); if (over && i < 7) man(foe, x + 26 * sc, top + 13 * sc, (t + i) % 1, 1, i % 2 ? -1 : 1, 0.6 * sc / unit); }
-    for (let row = 0; row < 3; row++) for (let i = 0; i < 26; i++) { const x = (i + 0.5 + (row % 2) * 0.5) * (W / 25), run = s.won ? flee * (H * 0.5) : 0; man(foe, x + Math.sin(t * 1.2 + i * 1.3) * 3, base + (22 + row * 15) * unit + run - threat * 10 * unit - Math.abs(Math.sin(t * 3 + i * 2.1)) * 2, (t + i * 0.3) % 1, 0, i % 2 ? 1 : -1, 1); }
+    for (let i = 0; i < 11; i++) { const x = ox + (225 + i * 104 + ((i * 31) % 40)) * sc; if (((i * 104 + 225) % 445) > 300) continue; man(on, x + Math.sin(t * 1.4 + i) * 3, top + 13 * sc, 0.1, Math.sin(t * 1.8 + i * 2) > 0.1 ? 1 : 0, i % 2 ? 1 : -1, 0.6 * sc / unit); if (over && i < 7) man(up, x + 26 * sc, top + 13 * sc, (t + i) % 1, 1, i % 2 ? -1 : 1, 0.6 * sc / unit); }
+    for (let row = 0; row < 3; row++) for (let i = 0; i < 26; i++) { const x = (i + 0.5 + (row % 2) * 0.5) * (W / 25), run = s.won ? flee * (H * 0.5) : 0; man(up, x + Math.sin(t * 1.2 + i * 1.3) * 3, base + (22 + row * 15) * unit + run - threat * 10 * unit - Math.abs(Math.sin(t * 3 + i * 2.1)) * 2, (t + i * 0.3) % 1, 0, i % 2 ? 1 : -1, 1); }
   };
   const step = (now: number) => {
     if (!cv.isConnected) return; const s = get(), dt = Math.min(0.05, (now - last) / 1000), t = still() ? 1 : now / 1000; last = now; size(); if (!W) { requestAnimationFrame(step); return; }

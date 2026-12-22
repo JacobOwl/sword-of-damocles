@@ -167,7 +167,7 @@ function ending(s: State, b: Battle): any {
 export function startBattle(s: State, x: Setup): Battle {
   const b: Battle = { kind: x.kind, town: x.town, front: x.front, lead: x.who, second: x.kind === "siege" ? null : secondFor(s, x.who, x.kind), line: 0, start: 0, back: "", moment: null, beats: [], hitText: "", raw: null, who: null, other: null, won: null, done: false, lost: [] };
   b.line = b.start = clamp(x.margin - (x.kind === "town" ? 1 : 0), -4, 1);
-  const raw = opening(s, b); b.back = raw.back ?? "battle-hill";
+  const raw = opening(s, b); b.back = raw.back ?? (b.kind === "town" ? "battle-town" : "battle-hill");
   b.moment = build(s, b, raw, "open"); return b;
 }
 /** Answer the moment in front of you. Effects land at once; the next moment, or the end, is ready when it returns. */

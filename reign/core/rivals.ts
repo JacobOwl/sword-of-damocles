@@ -12,7 +12,7 @@ export type Aim = "chair" | "ruin" | "gate";
 export type Way = "friends" | "seat" | "crowd" | "soldiers";
 interface Won { id: string; h: number; offer: string }
 export interface Rival {
-  who: string; aim: Aim; target?: string; born: number; men: Won[]; court: Record<string, number>; ask?: string; asked?: string; sore: Partial<Record<Way, number>>;
+  who: string; aim: Aim; target?: string; born: number; men: Won[]; court: Record<string, number>; ask?: string; asked?: string; dropped?: string; sold?: boolean; sore: Partial<Record<Way, number>>;
   step: number; blocks: number; low: number; known: boolean; clear: string[]; due?: "letter" | "letter2"; pact?: string; struck?: boolean; ready?: boolean; turned?: boolean; over?: string;
   traces: { t: number; text: string }[]; log: { t: number; text: string; turn?: boolean }[];
 }
@@ -54,6 +54,7 @@ export function rows(s: State): Row[] {
 }
 function trace(s: State, r: Rival, add: (x: Step) => void, text: string, about: (string | undefined)[], delta: string[] = []) {
   for (const id of G.table(s)) if (id !== r.who && (about.includes(id) || G.away(s, id)) && !r.clear.includes(id)) r.clear.push(id);
+  if (r.dropped) { text = fill(D.dropped, { P: r.dropped }) + text; r.dropped = undefined; } // you hear that he's turned to something else
   r.traces.push({ t: s.t, text });
   const left = suspects(s, r), one = !r.known && left.length === 1 && left[0] === r.who;
   if (one) { r.known = true; delta = [...delta, `It can only be ${G.short(r.who)}`]; }
@@ -125,7 +126,7 @@ function blocked(s: State, r: Rival, add: (x: Step) => void) {
     r.men = r.men.filter((y) => y !== x); sore("friends"); note(s, r, gone ? `He lost ${G.short(x.id)}, whom he'd counted on.` : `You took ${G.short(x.id)} back from him.`, true);
     if (back && !G.away(s, r.who)) trace(s, r, add, fill(D.lost, { B: x.id }), [x.id], [`${G.short(x.id)} is yours again`]);
   }
-  if (r.asked) { const p = r.asked; r.asked = undefined; if (G.postOf(s, r.who) !== p) { sore("seat"); note(s, r, `He asked for ${seatName(p)}, and you gave him nothing.`, true); } else note(s, r, `He asked for ${seatName(p)}, and you gave it to him.`); }
+  if (r.asked) { const p = r.asked; r.asked = undefined; if (G.postOf(s, r.who) !== p) { sore("seat"); note(s, r, `He asked for ${seatName(p)}, and you gave him nothing.`, true); if (r.traces.length) r.dropped = p; } else note(s, r, `He asked for ${seatName(p)}, and you gave it to him.`); }
   if (r.struck && !s.plot?.members.includes(r.who)) { // it came apart, and he's still here
     r.struck = false; r.men = []; r.blocks += 2; r.low = s.t + 3;
     if (G.hold(s, r.who) >= 4) return end(s, r, "beaten", "It came to nothing, and you had too much hold on him for a second try.");
@@ -228,7 +229,7 @@ export function open(s: State): Scene | null {
   }
   if (s.landed || s.scenes.some((x) => x.kind === "landing")) return null;
   const l = active(s).find((r) => r.due && at(s, r.target)); if (l) return letter(s, l);
-  const pair = active(s).filter((r) => r.pact && !r.turned && !(r as any).sold && planOf(s, r.pact)).sort((a, b) => G.hold(s, b.who) - G.hold(s, a.who))[0];
+  const pair = active(s).filter((r) => r.pact && !r.turned && !r.sold && planOf(s, r.pact)).sort((a, b) => G.hold(s, b.who) - G.hold(s, a.who))[0];
   if (pair && planOf(s, pair.pact!)!.blocks + pair.blocks >= 2) return sale(s, pair);
   return null;
 }
@@ -246,7 +247,7 @@ function letter(s: State, r: Rival): Scene {
   ] } as Scene;
 }
 function sale(s: State, r: Rival): Scene {
-  (r as any).sold = true; const post = POSTS.find((p) => p.skill === best(r.who) && s.posts[p.id] !== r.who)?.id ?? "treasury"; (r as any).price = post;
+  r.sold = true; const post = POSTS.find((p) => p.skill === best(r.who) && s.posts[p.id] !== r.who)?.id ?? "treasury";
   return { kind: "rival", id: "sale", who: r.who, A: r.who, art: "coins", title: fill(D.scenes.sale.title, roles(r)), text: fill(D.scenes.sale.text, { A: r.who, P: post }), options: [
     { label: "\"You'll have it.\"", fx: [["promise", "A"], ["might", "A", 1], ["love", "A", 1]], after: "" },
     { label: "Offer silver instead", cost: 4, fx: [["silver", -4]], after: "", hint: "Silver −4. He tells you the name, and leaves something out." },

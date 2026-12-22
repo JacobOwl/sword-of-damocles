@@ -21,6 +21,7 @@ import { embers } from "../../ui/look/fx.ts";
 import { icon } from "../../ui/components/icons.ts";
 import { mapSvg, paint, W, H } from "./map.ts";
 import { esc, tip } from "./tips.ts";
+import { chipTip, gloss, tips } from "./gloss.ts";
 import { battleView, mountBattle } from "./battle.ts";
 import { ambience, sfx, toggleSound, soundOn } from "../sound/sound.ts";
 import * as T_ from "../core/ties.ts";
@@ -50,7 +51,7 @@ const MOMENT_ART: Record<string, string> = { tie: "coins", plot: "dagger", raise
 /** The couch under the sword, with whoever is lying on it. */
 const couch = (id: string | null, end = false) => `<div class="couch"><div class="stage"><img class="paint" src="${ART.paint[end ? "swordend" : "swordfeast"]}" alt="">${id ? face(id, "guest") : ""}</div></div>`;
 const BAD = /knows what you did|Two houses, one side| owes (?!you)|You don.t know who|kin will help|may refuse, or lie|walks out bigger|haunted|treaty|envy|insulted|snaps|sleep lightly|wounded|Spends a debt/i;
-const chip = (x: string) => `<span class="fx ${BAD.test(x) ? "bad" : /^The table votes|^Convict/.test(x) ? "mixed" : /might \+/i.test(x) ? "mixed" : /−|dies|dead|breach|enemies|lost|sooner|joins Himilcon|more loyal/i.test(x) ? (/^(Dread|Himilcon|The plot) −|: might −/.test(x) ? "good" : "bad") : /^(Dread|Himilcon|The plot) \+/.test(x) ? "bad" : "good"}">${say(x)}</span>`;
+const chip = (x: string) => `<span ${chipTip(x) ? T(chipTip(x)) : ""} class="fx ${BAD.test(x) ? "bad" : /^The table votes|^Convict/.test(x) ? "mixed" : /might \+/i.test(x) ? "mixed" : /−|dies|dead|breach|enemies|lost|sooner|joins Himilcon|more loyal/i.test(x) ? (/^(Dread|Himilcon|The plot) −|: might −/.test(x) ? "good" : "bad") : /^(Dread|Himilcon|The plot) \+/.test(x) ? "bad" : "good"}">${say(x)}</span>`;
 const chips = (xs?: string[]) => (xs?.length ? `<span class="fxs">${xs.map(chip).join("")}</span>` : "");
 const pips = (n: number, max = 5) => `<span class="pips" aria-label="${n} of ${max}">${Array.from({ length: Math.max(max, n) }, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
 const T = (key: string) => `data-tip="${esc(key)}"`;
@@ -268,7 +269,7 @@ function spotPanel(sp0: string) {
   else if (k0 === "camp") { title = `${G.foe(st)}'s camp`; text = "Tents to the horizon, on the wettest ground in Sicily. Break it and it's over."; need = `<p class="need">Army and general need <b>${G.campNeed(st)}</b>. You have an army of ${st.army}.</p>`; }
   else {
     const t = TOWNS[arg], h = st.towns[arg], can = t.talk && h.holder !== "ally" && h.holder !== "you"; title = t.name; if (!can) ui.way = "war"; sp = `${ui.way}:${arg}`;
-    text = { you: h.fate === "sacked" ? "Yours, and burnt. It pays nothing." : h.fate === "settled" ? "Yours. Your old soldiers live in the good houses." : "Yours, and grateful, on the whole.", ally: "Your ally. Pays a silver a season.", free: "Free, and hoping you're busy.", tribute: "Pays Carthage to be left alone.", carthage: "Carthaginian. Take it and he comes a season sooner, and weaker.", exiles: t.note ?? "" }[h.holder];
+    text = { you: h.fate === "sacked" ? "Yours, and burnt. It pays nothing." : h.fate === "moved" ? "Yours, and empty. Its people live in Syracuse." : h.fate === "settled" ? "Yours. Your old soldiers live in the good houses." : "Yours, and grateful, on the whole.", ally: "Your ally. Pays a silver a season.", free: "Free, and hoping you're busy.", tribute: "Pays Carthage to be left alone.", carthage: "Carthaginian. Take it and he comes a season sooner, and weaker.", exiles: t.note ?? "" }[h.holder];
     if (h.holder === "you") return `${close}<header><h2>${t.name}</h2><p class="lede">${text}</p></header>${t.blocks ? `<p class="note">It stands in ${G.foe(st)}'s way. He'll land ${t.blocks} weaker if you still hold it.</p>` : ""}`;
     if (can) extra = `<div class="tabs"><button aria-selected="${ui.way === "war"}" data-do="way|war">March on it</button><button aria-selected="${ui.way === "talk"}" data-do="way|talk">Send an envoy</button></div>`;
     need = ui.way === "war" ? `<p class="need" ${T("army")}>Army and general need <b>${G.townNeed(st, arg)}</b>. You have an army of ${st.army}.</p>` : `<p class="need" ${T("skill|tongue")}>An envoy needs <b>${G.talkNeed(st, arg)}</b>: his Tongue, and ${Math.floor(st.people / 3)} for your good name.</p>`;
@@ -319,7 +320,7 @@ ${done ? `<div class="after">${(sc.result ? paras(sc.result) : "")}${chips(sc.re
 ${sc.source ? `<p class="src" ${T(`source|${sc.history ? "history" : "invention"}|${sc.source}`)}>${sc.history ? "Real" : "Inspired by"}: ${esc(sc.source)}</p>` : ""}</div></div></div>`;
 }
 /** The few things in a season that deserve the whole screen. */
-const grand = (x: Step) => !!x.who && !!MEN[x.who] && (x.kind === "snap" || (x.kind === "plot" && !/keep it in/.test(x.title)));
+const grand = (x: Step) => (!x.good && !!x.art && (x.kind === "siege" || x.kind === "town")) || !!x.who && !!MEN[x.who] && (x.kind === "snap" || (x.kind === "plot" && !/keep it in/.test(x.title)));
 /** A season plays back as a few lines. The seats go into one line; everything else gets its own. */
 function stepView(steps: Step[], kind: "steps" | "moment") {
   if (kind === "moment") { const x = steps[0]; return `<div class="screen moment"><div class="card one ${x.good ? "good" : "ill"}">${picBox(x.kind === "example" ? "fire" : x.kind === "snap" ? "storm" : x.kind === "call" ? "letter" : x.art ?? MOMENT_ART[x.kind] ?? "assembly", x.who ? `<div class="cast n1"><figure>${face(x.who)}<figcaption>${esc(nm(x.who))}</figcaption></figure></div>` : "")}<div class="words"><h2>${say(x.title)}</h2>${paras(x.text)}${chips(x.delta)}<button class="go next" data-do="moment">Go on</button></div></div></div>`; }
@@ -387,7 +388,7 @@ function draw() {
   const o = overlay(); if (last.over !== o) { last.over = o; over.innerHTML = o; over.querySelector(".screen")?.scrollTo(0, 0); if (s?.scenes[0]?.kind === "fight") mountBattle(over, s, s.scenes[0]); }
   document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); (app as any).inert = !!o;
   ambience(!s ? "sea" : s.over ? "" : s.landed ? "siege" : "hall");
-  hideTip(); save();
+  gloss(document, RULES); hideTip(); save();
 }
 
 // ---------- doing ----------
@@ -469,23 +470,11 @@ document.addEventListener("pointerup", (e) => {
 });
 
 // ---------- tooltips ----------
-let tipFor: HTMLElement | null = null, tipTimer = 0;
 function manTip(id: string) { const st = s!, m = st.men[id], r = G.reading(st, id); return `<h4>${esc(MEN[id].name)}</h4><p>${esc(MEN[id].who)}. <b>${r.label}</b>, might ${m.might}. ${m.traits.map((t) => TRAITS[t].name).join(", ")}.</p>${st.barks[id] ? `<p><i>${esc(st.barks[id])}</i></p>` : ""}`; }
-function showTip(el: HTMLElement) {
-  const key = el.dataset.tip!, html = key.startsWith("man|") ? manTip(key.slice(4)) : tip(s, key); if (!html) return;
-  tipFor = el; tipEl.innerHTML = say2(html); tipEl.hidden = false; const r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight, vw = innerWidth, vh = innerHeight;
-  const x = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 10 > 8 ? r.top - h - 10 : Math.min(vh - h - 8, r.bottom + 10); tipEl.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
-}
-const say2 = (x: string) => (s ? x.replace(/Himilcon/g, G.foe(s)) : x);
-function hideTip() { clearTimeout(tipTimer); tipFor = null; tipEl.hidden = true; }
-document.addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse" || drag?.ghost) return; const el = (e.target as HTMLElement).closest<HTMLElement>("[data-tip]"); if (el === tipFor) return; hideTip(); if (el) tipTimer = window.setTimeout(() => showTip(el), 220); });
-document.addEventListener("focusin", (e) => { const el = (e.target as HTMLElement).closest<HTMLElement>("[data-tip]"); if (el && el.matches(":focus-visible")) showTip(el); });
-// On a phone: a tap on anything that isn't a button shows its tip; a long press works on everything.
-let press = 0;
-document.addEventListener("touchstart", (e) => { const el = (e.target as HTMLElement).closest<HTMLElement>("[data-tip]"); hideTip(); if (!el) return; press = window.setTimeout(() => { showTip(el); dragged = true; }, 420); }, { passive: true });
-document.addEventListener("touchend", (e) => { clearTimeout(press); const t = e.target as HTMLElement, el = t.closest<HTMLElement>("[data-tip]"); if (el && tipEl.hidden && !t.closest("[data-do]")?.contains(el)) showTip(el); }, { passive: true });
-document.addEventListener("touchmove", () => clearTimeout(press), { passive: true });
-document.addEventListener("contextmenu", (e) => { if ((e.target as HTMLElement).closest("[data-tip]") && matchMedia("(pointer:coarse)").matches) e.preventDefault(); });
+const tipHtml = (key: string) => { const x = key.startsWith("man|") ? manTip(key.slice(4)) : tip(s, key); return s ? x.replace(/Himilcon/g, G.foe(s)) : x; };
+const TIPS = tips(tipEl, tipHtml, () => !!drag?.ghost), hideTip = () => TIPS.hide();
+/** Where rule words get their dotted lines. Never in the stories. */
+const RULES = ".hint, .need, .note, .lede, .opt small, .arms li, .year p, .works p, .job + small";
 
 // ---------- start, keeping a game across a new version of the page ----------
 const hot = (window as any).claude?.hot;

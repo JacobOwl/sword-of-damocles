@@ -172,7 +172,7 @@ blockquote{font:italic 19px/1.32 var(--read);padding:12px 2px 2px}
 .hearts{display:grid;gap:5px;margin-top:11px}.hearts li{display:grid;grid-template-columns:44px 104px minmax(0,1fr) minmax(0,215px);gap:11px;align-items:center}.hearts b{font:400 18px var(--cut)}.killer{background:#a3271d33;border-radius:4px}.cells{display:flex;gap:2px}.cells i{flex:1;height:27px;border-radius:2px;max-width:32px}.key{font-size:15px;margin-top:9px;color:var(--ink2)}.key i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-left:8px}
 .story{font:17.5px/1.42 var(--read);margin-top:9px}.story li{padding:2px 0}.story .big{font-weight:700}.story small{font:14.5px var(--ui);color:var(--ink2);margin-right:5px}
 /* tips */
-#tip{position:fixed;left:0;top:0;z-index:50;max-width:min(350px,calc(100vw - 16px));background:#170f0a;color:var(--ivory);border:1px solid var(--bronze);border-radius:5px;padding:11px 14px;font-size:16px;line-height:1.35;pointer-events:none;box-shadow:0 10px 34px #000c}#tip h4{font:400 19px/1.1 var(--cut);color:var(--bronze2);margin-bottom:5px}#tip p+p{margin-top:5px}#tip ul{margin:6px 0}
+#tip,.tip{position:fixed;left:0;top:0;z-index:50;max-width:min(350px,calc(100vw - 16px));background:#170f0a;color:var(--ivory);border:1px solid var(--bronze);border-radius:5px;padding:11px 14px;font-size:16px;line-height:1.35;pointer-events:none;box-shadow:0 10px 34px #000c}#tip h4,.tip h4{font:400 19px/1.1 var(--cut);color:var(--bronze2);margin-bottom:5px}#tip p+p,.tip p+p{margin-top:5px}#tip ul,.tip ul{margin:6px 0}
 .ladder li{display:grid;grid-template-columns:84px 1fr;gap:9px;padding:3px 7px;border-radius:3px;color:#c4b394}.ladder .at{background:#6b2a1c;color:#fff}
 .ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none}.ghost .face{width:78px;margin:-44px 0 0 -39px;border-radius:50%;border:3px solid var(--bronze2);box-shadow:0 12px 30px #000}.dragging,.dragging *{cursor:grabbing!important}
 
@@ -225,3 +225,11 @@ main{display:block}#map{container-type:inline-size;display:block;padding-bottom:
 /* the men with plans of their own */
 .plans h3{cursor:help}.plans .clues small{display:block;opacity:.65}.plans .suspects button.clear{opacity:.35;filter:grayscale(1)}
 .aims section{display:flex;gap:16px;align-items:flex-start;margin:0 0 22px;text-align:left}.aims section>.face{flex:0 0 64px;width:64px;height:64px}.aims section>div{flex:1}.aims h3,.aims p{margin:0 0 4px}
+.town.t-messana>span:not(.odds):not(.face){margin-left:-58px}
+.town.t-panormus>span:not(.odds):not(.face){margin-left:-52px}
+/* rule words, and tips you can move into */
+u.term{text-decoration:underline dotted 1.5px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px;cursor:help}
+u.term:hover{text-decoration-style:solid;text-decoration-color:currentColor}
+.tip u.term,#tip u.term{color:#f3cf86}
+#tip.locked,.tip.locked{pointer-events:auto;border-color:#f0c36a;box-shadow:0 0 0 1px #f0c36a66,0 10px 34px #000c}
+.fx[data-tip]{cursor:help}
