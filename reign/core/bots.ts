@@ -1,12 +1,11 @@
 // Scripted players, to check that no fixed routine wins and that attention does.
+import * as W from "./works.ts";
 import { MEN, POSTS, TOWNS, YOU, matterDef } from "./data.ts";
 import * as G from "./engine.ts";
-import { fightBot } from "./battle.ts";
 import type { State } from "./types.ts";
 
 type R = () => number;
 export interface Bot { id: string; name: string; scene: (s: State, r: R) => number; plan: (s: State, r: R) => void }
-const fighting = (s: State) => s.scenes[0].kind === "fight";
 const free = (s: State) => [YOU, ...G.table(s)].filter((id) => !(id === YOU ? s.hurt > s.t : s.men[id].hurt > s.t));
 const okOpts = (s: State) => s.scenes[0].options.map((o, i) => (G.optionBlocked(s, o) ? -1 : i)).filter((i) => i >= 0);
 
@@ -65,6 +64,8 @@ export const attentive: Bot = {
   plan: (s) => {
     const t = G.table(s), sus = suspects(s);
     if (G.feastReady(s) && s.plot && s.plot.clues.length >= 2) { G.holdFeast(s); return; }
+    if (W.canPay(s) && s.silver >= 8) { W.pay(s); if ((s.phase as string) !== "plan") return; }
+    if (W.canStart(s) && s.silver >= 10) { W.start(s); return; }
     const seen = (id: string) => G.reading(s, id);
     const sour = t.filter((id) => ["Hates you", "Bitter"].includes(seen(id).label));
     const danger = !!s.plot && s.plot.reported + 2 > G.guardNow(s);
@@ -88,16 +89,39 @@ export const attentive: Bot = {
     else { const w = [...sour, ...t.filter((x) => seen(x).label === "Unsure")][0]; if (w) G.decree(s, { kind: "honour", who: w }); }
   },
 };
+// Generous to everyone: honours or marries somebody every season, takes the next town, never strikes and never reads a clue.
+export const generous: Bot = {
+  id: "generous", name: "Generous to everybody",
+  scene: (s, r) => { const sc = s.scenes[0]; if (sc.kind === "saying") { const i = sc.options.findIndex((o) => o.tag === "Enrich your friends"); if (i >= 0) return i; } return attentive.scene(s, r); },
+  plan: (s) => {
+    routine(s, true); if (s.phase !== "plan") return;
+    const t = [...G.table(s)].sort((a, b) => s.men[a].love - s.men[b].love), wed = t.find((x) => G.decreeInfo(s, { kind: "bind", who: x }).ok);
+    if (t.length < 6) G.decree(s, { kind: "raise", who: G.candidates(s)[0] }); else if (wed) G.decree(s, { kind: "bind", who: wed }); else for (const who of t) if (G.decree(s, { kind: "honour", who })) break;
+  },
+};
+// The conqueror: soldiers first, a town every season he can, and the best general every time. He honours his general and nobody else.
+export const warpath: Bot = {
+  id: "warpath", name: "Marches every season", scene: (s, r) => { const sc = s.scenes[0], ok = okOpts(s); return sc.kind === "fate" ? 2 : sc.kind === "battle" ? (ok.includes(0) ? 0 : 1) : sc.kind === "goal" ? 0 : attentive.scene(s, r); },
+  plan: (s) => {
+    const men = free(s), t = G.table(s), used = new Set<string>(), by = (k: any) => [...men].filter((x) => !used.has(x)).sort((a, b) => G.skillIn(s, b, k) - G.skillIn(s, a, k))[0];
+    const gen = by("war"), spots = s.landed ? ["camp"] : Object.values(TOWNS).filter((x) => x.need && s.towns[x.id].holder !== "you").sort((a, b) => a.need! - b.need!).map((x) => `war:${x.id}`);
+    const go = spots.find((x) => { const p = G.preview(s, gen, x); return p.ok && (p.result === "sure" || (p.result === "close" && s.army >= 8)); });
+    if (go) { G.place(s, gen, go); used.add(gen); }
+    const door = [...men].filter((x) => !used.has(x) && x !== YOU).sort((a, b) => G.doorMight(s, b) - G.doorMight(s, a))[0]; if (door) { G.place(s, door, "post:door"); used.add(door); }
+    for (const [post, k] of [["army", "war"], ["treasury", "silver"], ["spies", "secrets"], ["walls", "silver"], ["ships", "war"], ["bread", "tongue"]] as const) { if (s.landed && s.attacks.length && !s.attacks.some((a) => a.on === post) && ["walls", "ships"].includes(post)) continue; const id = by(k); if (!id) break; G.place(s, id, `post:${post}`); used.add(id); }
+    if (t.length < 6) G.decree(s, { kind: "raise", who: G.candidates(s)[0] }); else G.decree(s, { kind: s.men[gen]?.oath ? "honour" : "oath", who: gen === YOU ? t[0] : gen });
+  },
+};
 export function suspects(s: State): string[] {
   if (!s.plot) return [];
   const t = G.table(s), score = (id: string) => s.plot!.clues.filter((c) => G.fits(s, id, c)).length + (s.plot!.known.includes(id) ? 9 : 0) - (["Loyal", "Devoted"].includes(G.reading(s, id).label) ? 2 : 0) + (["Hates you", "Bitter"].includes(G.reading(s, id).label) ? 2 : 0);
   return [...t].sort((a, b) => score(b) - score(a));
 }
-export const BOTS = [idle, random, autopilot, attentive];
+export const BOTS = [idle, random, autopilot, warpath, generous, attentive];
 export function play(seed: number, bot: Bot, mode: any = "tyrant"): State {
   const s = G.newGame(seed, mode, false); const st = { rng: seed * 7919 + 13 }; const r = () => G.rnd(st);
   for (let n = 0; n < 900 && !s.over; n++) {
-    if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, fighting(s) ? fightBot(s, r, bot.id === "attentive") : bot.scene(s, r)); }
+    if (s.phase === "scene") { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, bot.scene(s, r)); }
     else { bot.plan(s, r); if ((s.phase as string) === "plan" && !s.over) { if (s.decreeUsed || !s.flags.tried) G.endSeason(s); } }
   }
   return s;

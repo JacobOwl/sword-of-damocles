@@ -1,0 +1,137 @@
+{
+ "note": "Sayings you can live by, after Disco Elysium's thoughts and the beliefs of the older version of this game. The words are quoted from saved texts (cards in docs/research/tables-freedmen-philosophers.md); the rules they carry are invention.",
+ "sayings": [
+  {
+   "id": "mightIsRight",
+   "kind": "history",
+   "name": "Justice is what the strong want",
+   "quote": "I affirm that the just is nothing else than the advantage of the stronger",
+   "source": "Thrasymachus, in Plato, Republic 1.338c",
+   "who": "A sophist from Chalcedon, over the fish",
+   "gain": "Fear holds every man one link tighter.",
+   "cost": "Your favours warm hearts by 1 less.",
+   "likes": "harsh"
+  },
+  {
+   "id": "equality",
+   "kind": "history",
+   "name": "Equality, the loveliest name",
+   "quote": "the rule of the multitude has in the first place the loveliest name of all, equality",
+   "source": "Otanes, in Herodotus 3.80.6",
+   "who": "A reader of Herodotus",
+   "gain": "While the people are at 6 or more, guard +3.",
+   "cost": "While dread is 3 or more, people −1 every season.",
+   "likes": "people"
+  },
+  {
+   "id": "enrichFriends",
+   "kind": "history",
+   "name": "Enrich your friends",
+   "quote": "enrich your friends, for so you will enrich yourself",
+   "source": "Simonides, in Xenophon, Hiero 11.13",
+   "who": "A poet, quoting Simonides",
+   "gain": "Your favours warm hearts by 1 more, and nobody envies the man you honour.",
+   "cost": "You spend 1 silver on gifts every season, and every man you honour grows by 2 might, not 1.",
+   "likes": "rich"
+  },
+  {
+   "id": "menOfSense",
+   "kind": "history",
+   "name": "Beware the friend with sense",
+   "quote": "he was on his guard against his friends who were men of sense, because he knew that they would rather be tyrants than subjects of a tyrant",
+   "source": "Plutarch, Dion 9",
+   "who": "Something you thought yourself, one night",
+   "gain": "Every season you learn the true heart of the biggest man at your table.",
+   "cost": "A man you raise comes to you wary: heart −2.",
+   "likes": "plot"
+  },
+  {
+   "id": "oneBest",
+   "kind": "history",
+   "name": "The rule of the one best man",
+   "quote": "One could describe nothing better than the rule of the one best man",
+   "source": "Darius, in Herodotus 3.82.2",
+   "who": "A reader of Herodotus",
+   "gain": "While you hold a seat yourself, it does twice the work and your guard is +2.",
+   "cost": "Every man with might 6 or more loses 1 heart a year.",
+   "likes": "any"
+  },
+  {
+   "id": "justBlessed",
+   "kind": "history",
+   "name": "The just man is blessed",
+   "quote": "the life of the just was blessed, while that of the unjust was wretched",
+   "source": "Plato, in Plutarch, Dion 5",
+   "who": "A guest from Athens, who knew Socrates",
+   "gain": "A trial needs one vote fewer, and a conviction gives people +2.",
+   "cost": "The knife and the example are closed to you.",
+   "likes": "any"
+  },
+  {
+   "id": "greatestState",
+   "kind": "history",
+   "name": "The saviour of Sicily",
+   "quote": "he not only delivered it from the dangers which then threatened, but also made it the greatest",
+   "source": "Isocrates, Nicocles 23",
+   "who": "A pupil of Isocrates",
+   "gain": "Your army is never tired. Each town you take gives people +1.",
+   "cost": "A season with no march and no siege costs guard 1.",
+   "likes": "war"
+  },
+  {
+   "id": "friendSaying",
+   "kind": "history",
+   "name": "A friend worth dying for",
+   "quote": "you would admit me as the third in your friendship",
+   "source": "Cicero, Tusculans 5.63",
+   "who": "Two Pythagoreans",
+   "gain": "The first time they come for you, a friend takes the sword instead.",
+   "cost": "You go unsearched among friends: guard −2.",
+   "likes": "loved"
+  },
+  {
+   "id": "archytas",
+   "kind": "history",
+   "name": "The philosopher general",
+   "quote": "he was generalissimo of his city seven times, while the law excluded all others even from a second year of command",
+   "source": "Archytas of Tarentum, in Diogenes Laertius 8.79",
+   "who": "A Pythagorean from Tarentum, of Archytas",
+   "gain": "Your own War is +2, and leaving the city doesn't weaken your guard.",
+   "cost": "When you stay home, the army loses 1 a year.",
+   "likes": "war"
+  },
+  {
+   "id": "goddesses",
+   "kind": "history",
+   "name": "The goddesses keep the city",
+   "quote": "for which acts of impiety against the divinity he quickly suffered a fitting penalty",
+   "source": "Diodorus 14.63.1 (Himilcon and the temple of Demeter and Kore, 396)",
+   "who": "The priestess of Demeter and Kore",
+   "gain": "The great oath is three links, and nobody is insulted when you ask for it.",
+   "cost": "Kill any man and people −2 more.",
+   "likes": "any"
+  },
+  {
+   "id": "purge",
+   "kind": "history",
+   "name": "Leave no one of worth",
+   "quote": "the tyrant must do away with all such if he is to maintain his rule, until he has left no one of any worth, friend or foe",
+   "source": "Plato, Republic 8.567b (Plato's account of the tyrant, not advice)",
+   "who": "The same guest from Athens, describing a tyrant",
+   "gain": "Killing raises no dread, and each man you kill gives guard +2.",
+   "cost": "Nobody's heart can rise above Loyal.",
+   "likes": "harsh"
+  },
+  {
+   "id": "knowThyself",
+   "kind": "history",
+   "name": "Know thyself",
+   "quote": "Know thyself",
+   "source": "Delphic maxim, in Pausanias 10.24.1",
+   "who": "The envoy back from Delphi",
+   "gain": "Dread never hides a man's heart from you.",
+   "cost": "Every winter you look at what you did: people −1 if you killed or exiled anyone.",
+   "likes": "plot"
+  }
+ ]
+}
