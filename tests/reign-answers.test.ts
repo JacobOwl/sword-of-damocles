@@ -31,3 +31,21 @@ test("a city that hates you comes up the hill, and every answer costs something"
   const sc = s.scenes[0]; assert.equal(sc?.id, "square"); assert.equal(sc.options.length, 4); assert.ok(sc.options.every((o) => o.fx.some((f) => typeof f.at(-1) === "string" || (f[0] !== "dread" && (f.at(-1) as number) < 0))));
   const who = sc.A!; G.choose(s, 0); assert.notEqual(s.men[who].status, "table");
 });
+
+test("an oath binds both sides: harm a sworn man who isn't guilty, and the other oaths go", () => {
+  const s = G.newGame(5, "tyrant", false), [a, b, c] = G.table(s); s.plot = null;
+  for (const x of [a, b]) s.men[x].oath = true;
+  assert.deepEqual(G.oathsAtRisk(s, a), [b]); assert.deepEqual(G.oathsAtRisk(s, c), []);
+  G.exile(s, a); assert.equal(s.men[b].oath, false); assert.ok(s.scenes.some((x) => x.title === "You swore it too"));
+  const g = G.newGame(5, "tyrant", false), [d, e] = G.table(g); for (const x of [d, e]) g.men[x].oath = true;
+  g.plot = { members: [d], silver: 3, born: 0, clues: [], reported: 5, known: [] }; G.exile(g, d); assert.equal(g.men[e].oath, true);
+});
+
+test("a plot's strength is an estimate that always holds the truth, unless the spymaster is in it", () => {
+  const s = G.newGame(8, "tyrant", false), men = G.table(s);
+  for (let t = 0; t < 12; t++) for (const sp of [null, ...men]) {
+    s.t = t; s.posts.spies = sp as string; const lead = men.find((x) => x !== sp)!; s.plot = { members: [lead], silver: 3, born: t, clues: [], reported: 8, known: [] };
+    const q = G.plotGuess(s); assert.ok(q.lo <= 8 && q.hi >= 8, `${sp} ${q.lo}-${q.hi}`);
+    if (sp) { s.plot.members.push(sp as string); assert.ok(G.plotGuess(s).hi < 8); }
+  }
+});

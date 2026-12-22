@@ -855,6 +855,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done:** the map has four seasons (`scripts/look/make_map.py`, same terrain source) and snow in winter; the season's report is a full page with a picture; towns, seats and jobs have a picture at the head of their panels; bigger heads on the men's panels; the reign so far is a line of years. Code in `ui/look/seasons.ts` and `ui/look/panels.css`.
 - **Decided:** autumn stays dull brown and gold, not orange, so your red land still reads as yours.
 - **Done, second pass:** the empty chair shows each man as a head on his own dark plaque with his skills as marks; the great works choice shows a wall going up instead of helmets; the season page shows each job by its medal.
+- **Done, third pass:** the season column was up to 2,150 pixels tall and is now 1,140 to 1,320 on the same four saved games. Danger comes first on a dark band, then everything waiting on you in one list, then what you may buy. Older signs and long descriptions are in the tips.
+
 
 ## 2026-12-22: the men play back (thread 76)
 - Jacob wants other men who react to him and do their own things, not an opinion number. He also asked whether rivals are too ambitious. Size held to: two at a time, three possible goals, about eight moves, a trace for every move, one off switch.
@@ -871,3 +873,5 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built:** tips inside tips (`reign/ui/gloss.ts`), what moved each number last season, a fourth choice for a fallen town, a surrender for each town, men who do their work in their own way, big moments for breaches and lost towns, and stories that rest for two reigns after you've seen them.
 - **Merged:** men with plans (thread 76), seasons and panels (thread 67).
 - **Open:** whether the men with plans make it more fun. They come out if they don't (`plans.on` in `reign/core/rivals.ts`).
+- **Asked (Jacob):** "Consider if raw numbers is the best way to measure every stat". **Decided:** what a ruler can count stays an exact number (silver, walls, ships, army, guard). The people's mood and dread keep their number but show the stage beside it ("People: sullen"), because the stage is what changes the rules. A plot's strength is now an estimate, from "6 to 9" with a fair spymaster to exact with the best one or once you know every man in it. A spymaster who is in the plot reports it low.
+- **Oaths bind both ways:** harm a sworn man who isn't guilty and every other sworn man is free. The best learned player swore everybody, then broke whom it liked.

@@ -233,3 +233,4 @@ u.term:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 .tip u.term,#tip u.term{color:#f3cf86}
 #tip.locked,.tip.locked{pointer-events:auto;border-color:#f0c36a;box-shadow:0 0 0 1px #f0c36a66,0 10px 34px #000c}
 .fx[data-tip]{cursor:help}
+.weigh .pl{background:linear-gradient(90deg,var(--red) var(--lo,100%),#a8483a80 var(--lo,100%))}
