@@ -608,7 +608,7 @@ function underTheSword(s: State, sc: Scene, id: string) {
 /** What Damocles says to you this season. The more you're feared, the sweeter it gets. */
 export function flattery(s: State): string {
   const fit = DAMOCLES.flattery.filter(({ if: c }) => !(c.sat && !s.flags.damoclesSat) && !(c.notSat && s.flags.damoclesSat) && !(c.dreadMin && s.dread < c.dreadMin) && !(c.siege && !s.landed) && !(c.killed && s.flags.killedAt !== s.t - 1) && !(c.example && !s.flags.example) && !(c.peopleMax !== undefined && s.people > c.peopleMax) && !(c.towns && Object.values(s.towns).filter((t) => t.holder === "you").length <= c.towns) && !(c.plot && !s.plot) && !(c.first && s.t > 0));
-  const g = fit[0] ?? DAMOCLES.flattery[DAMOCLES.flattery.length - 1]; return g.say[(s.t + s.seed) % g.say.length];
+  const all = DAMOCLES.flattery, g = (s.t % 2 && s.t > 0 && fit[1]) || fit[0] || all[all.length - 1]; return g.say[(Math.floor(s.t / 2) + s.seed) % g.say.length];
 }
 
 // ---------- the law ----------
@@ -868,6 +868,7 @@ function audience(s: State): Scene | null {
   const t = table(s), y = s.t;
   const exiles = Object.values(s.men).filter((m) => m.status === "exile").map((m) => m.id);
   const manFit = (c: any, id: string) => !(c.id && c.id !== id) && !(c.faction && MEN[id].faction !== c.faction) && !(c.notFaction && MEN[id].faction === c.notFaction) && !(c.want && s.men[id].want !== c.want) && !(c.mightMin && s.men[id].might < c.mightMin) && !(c.loveMax !== undefined && s.men[id].love > c.loveMax) && !(c.post && s.posts[c.post] !== id) && !(c.idle && postOf(s, id)) && !(c.dug && !(dug(s, id) && postOf(s, id))) && !(c.flag && s.flags[c.flag] !== id) && !(c.best && bestSkill(id) !== c.best) && !(c.trait && !has(s, id, c.trait)) && !(c.not && has(s, id, c.not)) && !(c.holds && s.flags.holds?.[id] !== c.holds) && !(!c.holds && c.fresh && s.flags.holds?.[id]);
+  const stale: string[] = s.flags.stale ?? []; // what you saw in your last two reigns waits its turn
   const cands: { a: (typeof AUDIENCES)[number]; r: Roles; w: number }[] = [];
   for (const a of AUDIENCES) {
     const last = s.flags[`a_${a.id}`];
@@ -883,9 +884,9 @@ function audience(s: State): Scene | null {
     if (a.A) { const f = t.filter((id) => manFit(a.A, id)); if (!f.length) continue; r.A = pick(s, f); }
     if (a.friends && s.rivals.some(([p, q]) => p === r.A || q === r.A)) continue;
     if (a.B) { const f = t.filter((id) => id !== r.A && manFit(a.B, id)); if (!f.length) continue; r.B = pick(s, f); }
-    cands.push({ a, r, w: (a.force === y ? 99 : a.force ? -99 : 0) + (a.prio ?? 3) * 0.4 + rnd(s) * 8 - (last !== undefined ? 3 : 0) + (a.marked ? 5 : 0) + (OFFER.has(a.id) && !s.flags.offered && y >= 2 ? 7 : 0) + (a.A?.holds && (s.landed || (s.plot && plotAll(s) >= guardNow(s) - 2) || y - s.flags[`s_${a.A.holds}`] >= 5) ? 50 : 0) });
+    cands.push({ a, r, w: (a.force === y ? 99 : a.force ? -99 : 0) + (a.prio ?? 3) * 0.4 + rnd(s) * 8 - (last !== undefined ? 3 : 0) + (a.marked ? 5 : 0) - (stale.includes(a.id) && !a.marked ? 6 : 0) + (OFFER.has(a.id) && !s.flags.offered && y >= 2 ? 7 : 0) + (a.A?.holds && (s.landed || (s.plot && plotAll(s) >= guardNow(s) - 2) || y - s.flags[`s_${a.A.holds}`] >= 5) ? 50 : 0) });
   }
-  const best = cands.filter((c) => c.w > 0).sort((p, q) => q.w - p.w)[0];
+  const best = cands.filter((c) => c.w > 0 || stale.includes(c.a.id)).sort((p, q) => q.w - p.w)[0];
   s.flags.tookTown = undefined;
   if (!best) return null;
   const { a, r } = best; s.flags[`a_${a.id}`] = y; if (OFFER.has(a.id)) s.flags.offered = true;
@@ -1041,6 +1042,19 @@ export function won(s: State, id: string, town: string | undefined, loss: number
     { label: "Bring its people to Syracuse", fx: [["people", -2], ["army", 1]], after: f.after[3], hint: "The empty town pays nothing, but the new citizens pay 1 silver a season for good, even if Carthage takes it. The other towns don't grow warier" },
   ] });
 }
+/** The people have no knives, but there are a great many of them. At 1 or less they come up the hill, and they don't go home for a speech. */
+export const squareFull = (s: State) => s.people <= 1 && s.t - (s.flags.square ?? -9) >= 3;
+function square(s: State) {
+  if (!squareFull(s) || s.over) return;
+  const t = s.posts.treasury, A = t && t !== YOU && s.men[t].status === "table" ? t : [...table(s)].sort((a, b) => s.men[b].might - s.men[a].might)[0]; if (!A) return;
+  const n = short(A), again = s.flags.square !== undefined; s.flags.square = s.t; story(s, "The people came up the hill.", true);
+  s.scenes.push({ kind: "audience", id: "square", A, art: "riot", history: false, source: "Our scene. In about 404 BC the citizens did rise and shut Dionysius up in the citadel: Diodorus 14.7 to 14.9", title: again ? "They've come back" : "They've come up the hill", text: `${again ? "They know the way now. They've brought a beam for the gate." : "It began with the women, over the price of barley. Now the whole of the lower town is in front of the citadel gate, and those at the back are pushing."}\n\nThey aren't asking for you. They're shouting for ${n}${t === A ? ", because it's his men who come for the tax" : ", because he's the one whose house they walk past"}. He's standing beside you at the window. He hasn't said anything.`, options: [
+    { label: `Give them ${n}`, fx: [["execute", "A"], ["people", 5]], after: `He asked if he might send for his cloak. You said there wasn't time. By evening the square was empty and somebody had begun to sweep it.`, hint: "The others will have watched you do it" },
+    { label: "Open the granaries", fx: [["silver", -5], ["people", 4]], cost: 5, after: "They carried it away in sacks and jars, and in their cloaks. An old man took off his hat to you." },
+    { label: "Send the soldiers down", fx: [["dread", 2], ["people", 1], ["guard", -1], ["army", -1]], after: "It was over before noon. Some of the soldiers had brothers in the square, and those have handed in their shields." },
+    { label: "Go down to them yourself", fx: [["people", 3], ["guard", -3]], after: "You went down without a guard. You stood in the middle of them until it was dark, and heard about barley. They took your ring, your belt and one of your shoes, and then they went home.", hint: "It will cost you your standing with the men who carry spears" },
+  ] } as any);
+}
 /** Your allies are free towns, and Carthage has envoys too. Two or more allies, and they start going the round of them. */
 function court(s: State, add: (x: Step) => void) {
   const c = s.flags.courted as { town: string; t: number } | undefined;
@@ -1073,6 +1087,7 @@ function rest(s: State) { // after the war is decided: siege, intents, hearts, p
   stepPlot(s, add);
   for (const id of table(s)) s.men[id].hist[s.t] = s.men[id].love;
   if (s.flags.master) { s.flags.master = false; s.over = { won: true, how: "master", title: "Master of Sicily", text: "Every town in Sicily has opened its gates to you. No Greek has ever held so much, and you began as a clerk in a public office.", epithet: "the Great" }; story(s, "All Sicily was yours.", true); return finish(s); }
+  square(s);
   if (s.scenes.length) { s.phase = "scene"; s.flags.pending = "turn"; return; }
   turn(s);
 }

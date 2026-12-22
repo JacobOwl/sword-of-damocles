@@ -25,3 +25,9 @@ test("Carthage courts an ally, and an envoy keeps it", () => {
     G.endSeason(s); settle(s); assert.equal(s.towns.leontini.holder, send ? "ally" : "free");
   }
 });
+test("a city that hates you comes up the hill, and every answer costs something", () => {
+  const s = start(); s.t = 4; s.people = 0; s.silver = 0; for (const p of ["bread", "treasury"]) s.posts[p] = null;
+  G.endSeason(s); for (let n = 0; n < 40 && s.phase === "scene" && s.scenes[0].id !== "square" && !s.over; n++) { if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, 0); }
+  const sc = s.scenes[0]; assert.equal(sc?.id, "square"); assert.equal(sc.options.length, 4); assert.ok(sc.options.every((o) => o.fx.some((f) => typeof f.at(-1) === "string" || (f[0] !== "dread" && (f.at(-1) as number) < 0))));
+  const who = sc.A!; G.choose(s, 0); assert.notEqual(s.men[who].status, "table");
+});

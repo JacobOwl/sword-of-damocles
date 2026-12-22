@@ -40,6 +40,9 @@ let ui: Ui = fresh();
 function fresh(): Ui { return { sel: null, tab: "bind", way: "war", seen: 0, moment: null, other: false, log: false, sure: "", feast: false, endTab: "hearts", verdict: null }; }
 const KEY = "adamant-reign-1";
 const save = () => { try { s ? localStorage.setItem(KEY, JSON.stringify({ s, ui })) : 0; } catch { /* private window */ } };
+/** The stories of your last two reigns, so that the next one tells you others. */
+const SEEN = "reign-seen", seenBefore = (): string[] => { try { return (JSON.parse(localStorage.getItem(SEEN) ?? "[]") as string[][]).flat(); } catch { return []; } };
+function remember(st: State) { if (st.flags.counted) return; st.flags.counted = true; const now = [...Object.keys(st.flags).filter((k) => k.startsWith("a_")).map((k) => k.slice(2)), ...[...(st.flags.arcs?.done ?? []), ...(st.flags.arcs?.live ?? [])].map((x: { arc: string }) => `arc:${x.arc}`)]; try { const old = JSON.parse(localStorage.getItem(SEEN) ?? "[]") as string[][]; localStorage.setItem(SEEN, JSON.stringify([now, ...old].slice(0, 2))); } catch { /* private window */ } }
 const stored = (): { s: State; ui: Ui } | null => { try { const j = JSON.parse(localStorage.getItem(KEY) ?? "null"); return j?.s?.men ? j : null; } catch { return null; } };
 
 // ---------- small pieces ----------
@@ -175,6 +178,7 @@ ${st.plot ? plotBox() : ""}
 ${plansBox()}
 ${workBox()}
 ${G.canHire(st) ? `<section class="work"><h3>Ships from Campania</h3><p>${st.flags.hired ? "They've come back, and they've told their cousins." : "There are men on them with their own shields, looking for a paymaster."} Army +3. They'll want feeding.</p><button class="go quiet" data-do="hire">Hire them: ${G.hireCost(st)} silver</button></section>` : ""}
+${st.people <= 2 && st.t - (st.flags.square ?? -9) >= 2 ? `<section class="arms"><h3>The lower town</h3><p>They've stopped shouting at the tax men and begun to talk among themselves. If the people are at 1 or less when a season ends, they'll come up the hill.</p></section>` : ""}
 ${want ? `<section><h3>At your table</h3><ul class="list">${want}</ul></section>` : ""}
 <section><h3>On the map</h3><ul class="list">${st.flags.courted ? `<li><button data-do="spot|war:${st.flags.courted.town}">${G.occupant(st, `talk:${st.flags.courted.town}`) ? face(G.occupant(st, `talk:${st.flags.courted.town}`)!) : `<i class="ic">${emblem("tongue")}</i>`}<span><b>A Carthaginian is dining in ${TOWNS[st.flags.courted.town].name}</b><br>${G.occupant(st, `talk:${st.flags.courted.town}`) ? "Your envoy is going." : "Send an envoy too, or you lose your ally there."}</span></button></li>` : ""}${jobs}</ul></section>
 ${enemyRow}
@@ -391,12 +395,13 @@ function draw() {
   const o = overlay(); if (last.over !== o) { last.over = o; over.innerHTML = o; over.querySelector(".screen")?.scrollTo(0, 0); if (s?.scenes[0]?.kind === "fight") mountBattle(over, s, s.scenes[0]); }
   document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); (app as any).inert = !!o;
   ambience(!s ? "sea" : s.over ? "" : s.landed ? "siege" : "hall");
+  if (s?.over) remember(s);
   gloss(document, RULES); hideTip(); save();
 }
 
 // ---------- doing ----------
 function act(verb: string, a: string, b: string, c: string) {
-  if (verb === "start") { s = G.newGame(Math.floor(Math.random() * 1e9), a as Mode, true); ui = fresh(); sfx("coin"); return draw(); }
+  if (verb === "start") { s = G.newGame(Math.floor(Math.random() * 1e9), a as Mode, true); s.flags.stale = seenBefore(); ui = fresh(); sfx("coin"); return draw(); }
   if (verb === "resume") { const o = stored(); if (o) { s = o.s; ui = { ...fresh(), ...o.ui }; } return draw(); }
   if (verb === "sound") { toggleSound(); return draw(); }
   if (!s) return;
@@ -442,7 +447,7 @@ function act(verb: string, a: string, b: string, c: string) {
     case "log": ui.log = !ui.log; break;
     case "etab": ui.endTab = a as "hearts"; break;
     case "ruleon": G.ruleOn(st); ui = fresh(); break;
-    case "again": case "quit": s = null; ui = fresh(); try { localStorage.removeItem(KEY); } catch { /* fine */ } break;
+    case "again": case "quit": if (s) remember(s); s = null; ui = fresh(); try { localStorage.removeItem(KEY); } catch { /* fine */ } break;
     case "copy": { const txt = JSON.stringify({ seed: st.seed, mode: st.mode, t: st.t, over: st.over?.how, inputs: st.inputs }); navigator.clipboard?.writeText(txt).then(() => { const el = document.querySelector('[data-do="copy"]'); if (el) el.textContent = "Copied"; }, () => {}); return; }
   }
   void c; draw();

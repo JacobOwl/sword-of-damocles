@@ -161,7 +161,7 @@ export function arcScene(s: State): Scene | null {
   const b = book(s), roll = dice(s, 7);
   for (const l of [...b.live].sort((p, q) => p.t - q.t)) { const bt = settle(s, l, roll); if (bt && !bt.quiet && bt.options) return toScene(s, l, bt, roll); }
   if (b.live.length >= 4 || (b.lastStart === s.t - 1 && roll() < 0.35)) return null;
-  const c = ARCS.map((a) => ({ a, r: castArc(s, a, roll) })).filter((x): x is { a: Arc; r: Roles } => !!x.r).map((x) => ({ ...x, w: (x.a.weight ?? 3) + roll() * 5 })).sort((p, q) => q.w - p.w);
+  const c = ARCS.map((a) => ({ a, r: castArc(s, a, roll) })).filter((x): x is { a: Arc; r: Roles } => !!x.r).map((x) => ({ ...x, w: (x.a.weight ?? 3) + roll() * 5 - ((s.flags.stale as string[] | undefined)?.includes(`arc:${x.a.id}`) ? 6 : 0) })).sort((p, q) => q.w - p.w);
   for (const { a, r } of c) {
     const l: Live = { arc: a.id, beat: a.start, t: s.t, r, lines: [] }; b.live.push(l); const bt = settle(s, l, roll);
     if (bt && !bt.quiet && bt.options) { b.lastStart = s.t; return toScene(s, l, bt, roll); }
