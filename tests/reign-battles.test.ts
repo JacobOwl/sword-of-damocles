@@ -28,3 +28,9 @@ test("a battle can be lost, and the commander's skill and heart both matter", ()
 test("a march is fought out only when it is close, and the camp always is", () => { assert.ok(isFight("war", 0) && isFight("war", -3) && !isFight("war", 2) && !isFight("war", -4) && isFight("camp", 5)); });
 test("battles replay exactly from the same seed", () => { const bot = BOTS[BOTS.length - 1]; assert.equal(JSON.stringify(play(7, bot)), JSON.stringify(play(7, bot))); });
 test("nobody is left dead and at the table, or in a seat", () => { for (let i = 1; i <= 25; i++) { const s = play(i, BOTS[BOTS.length - 1]); for (const id of Object.values(s.posts)) if (id && id !== "you") assert.equal(s.men[id].status, "table"); } });
+test("the landing and the camp open in different ways, each can always be answered, and the plague one waits for the plague", () => {
+  for (const kind of ["landing", "camp"] as const) {
+    const seen = new Set<string>(); for (let i = 1; i <= 80; i++) { const s = G.newGame(i, "tyrant", false); s.ships = 0; s.army = 0; s.silver = 0; const m = startBattle(s, { kind, who: "you", margin: -1 }).moment!; seen.add(m.id); assert.ok(m.choices.some((c) => !c.blocked), m.id); }
+    assert.ok(seen.size >= 3, kind); assert.ok(!seen.has("sickcamp"));
+  }
+});

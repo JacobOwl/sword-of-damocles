@@ -66,7 +66,7 @@ const chipsOf = (s: State, b: Battle, x: any) => {
   return out;
 };
 function toChoice(s: State, b: Battle, o: any, key: string): Choice {
-  const c: Choice = { key, label: fill(s, b, o.label), chips: chipsOf(s, b, o), cost: o.cost, hint: o.hint };
+  const c: Choice = { key, label: fill(s, b, o.label), chips: chipsOf(s, b, o), cost: o.cost, hint: o.hint ?? (o.go === "stop" ? "No battle" : undefined) };
   if (o.roll) { c.odds = odds(s, b, o.roll).seen; c.winLine = o.win.line; c.loseLine = o.lose.line; c.win = chipsOf(s, b, o.win); c.lose = chipsOf(s, b, o.lose); } else if (o.line !== undefined) c.line = o.line;
   if (o.cost && s.silver < o.cost) c.blocked = `Needs ${o.cost} silver`;
   for (const [k, n] of (o.fx ?? []) as Fx[]) if (["army", "ships", "walls"].includes(k) && (n as number) < 0 && (s as any)[k] < -(n as number)) c.blocked = `Needs ${k === "army" ? "an army" : k} of ${-(n as number)}`;
@@ -108,7 +108,7 @@ function opening(s: State, b: Battle): any {
       return raw;
     }
     const f = all.filter((m) => m.front === b.front); raw = f.find((m) => !used.includes(m.id)) ?? f[Math.floor(G.rnd(s) * f.length)];
-  } else raw = all[0];
+  } else { const can = all.filter((m) => m.needs !== "plague" || s.plagued), fresh = can.filter((m) => !used.includes(m.id)); raw = pick(s, fresh.length ? fresh : can); }
   used.push(raw.id); return raw;
 }
 
