@@ -38,6 +38,8 @@ export function gloss(root: ParentNode, where: string, skip = "") {
 
 // ---------- tips that open tips ----------
 /** Hold still for a moment and the tip stays put: then you can move into it and point at the words inside. */
+/** A face says whose it is, above the note of whatever it sits on. */
+const pointed = (at: HTMLElement): HTMLElement | null => { const f = at.closest<HTMLElement>("[data-who]"), el = at.closest<HTMLElement>("[data-tip]"); if (!f || f.closest("figure")?.querySelector("figcaption") || (el && f.contains(el) && el !== f)) return el; if (el?.dataset.tip?.startsWith("man|")) return el; f.dataset.tip = `who|${f.dataset.who}|${f.parentElement?.closest<HTMLElement>("[data-tip]")?.dataset.tip ?? ""}`; return f; };
 export function tips(first: HTMLElement, html: (key: string) => string, busy: () => boolean) {
   const layers: { el: HTMLElement; src: HTMLElement | null; locked: boolean; timer: number }[] = [{ el: first, src: null, locked: false, timer: 0 }];
   let open = 0, close = 0;
@@ -52,7 +54,7 @@ export function tips(first: HTMLElement, html: (key: string) => string, busy: ()
     if (l.el.querySelector(".term")) { if (touch) lock(); else l.timer = window.setTimeout(lock, 750); }
   };
   document.addEventListener("pointerover", (e) => {
-    if (e.pointerType !== "mouse" || busy()) return; const at = e.target as HTMLElement, d = depth(at), el = at.closest<HTMLElement>("[data-tip]");
+    if (e.pointerType !== "mouse" || busy()) return; const at = e.target as HTMLElement, d = depth(at), el = pointed(at);
     clearTimeout(close); clearTimeout(open);
     if (d >= 0) { if (el && layers[d].el.contains(el)) { if (layers[d + 1]?.src !== el) open = window.setTimeout(() => show(el, d + 1), 200); } else close = window.setTimeout(() => hide(d + 1), 260); return; }
     if (el && el === layers[0].src) return;
@@ -64,8 +66,8 @@ export function tips(first: HTMLElement, html: (key: string) => string, busy: ()
   document.addEventListener("scroll", () => hide(), true);
   // On a phone: a tap on anything that isn't a button shows its tip, a long press works on everything, and words inside a tip can be tapped.
   let press = 0, held = false;
-  document.addEventListener("touchstart", (e) => { const at = e.target as HTMLElement, el = at.closest<HTMLElement>("[data-tip]"); held = false; if (depth(at) >= 0) return; hide(); if (el) press = window.setTimeout(() => { show(el, 0, true); held = true; }, 420); }, { passive: true });
-  document.addEventListener("touchend", (e) => { clearTimeout(press); if (held) return; const at = e.target as HTMLElement, d = depth(at), el = at.closest<HTMLElement>("[data-tip]"); if (d >= 0) { if (el && layers[d].el.contains(el)) show(el, d + 1, true); else if (d) hide(d + 1); return; } if (el && !at.closest("[data-do]")?.contains(el)) show(el, 0, true); }, { passive: true });
+  document.addEventListener("touchstart", (e) => { const at = e.target as HTMLElement, el = pointed(at); held = false; if (depth(at) >= 0) return; hide(); if (el) press = window.setTimeout(() => { show(el, 0, true); held = true; }, 420); }, { passive: true });
+  document.addEventListener("touchend", (e) => { clearTimeout(press); if (held) return; const at = e.target as HTMLElement, d = depth(at), el = pointed(at); if (d >= 0) { if (el && layers[d].el.contains(el)) show(el, d + 1, true); else if (d) hide(d + 1); return; } if (el && !at.closest("[data-do]")?.contains(el)) show(el, 0, true); }, { passive: true });
   document.addEventListener("touchmove", () => clearTimeout(press), { passive: true });
   document.addEventListener("click", (e) => { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener("contextmenu", (e) => { if ((e.target as HTMLElement).closest("[data-tip]") && matchMedia("(pointer:coarse)").matches) e.preventDefault(); });

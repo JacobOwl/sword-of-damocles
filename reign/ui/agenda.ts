@@ -1,0 +1,45 @@
+// What this season wants from you, worst first, each with its reason. It ticks itself off as you deal with things.
+import * as G from "../core/engine.ts";
+import * as C from "../core/clear.ts";
+import { POSTS, TOWNS, YOU, matterDef } from "../core/data.ts";
+import type { State } from "../core/types.ts";
+
+export interface Item { what: string; why: string; do: string; tone: "bad" | "now" | "may"; done?: boolean; face?: string; art?: string }
+const list = (xs: string[]) => xs.join(", ").replace(/, ([^,]*)$/, " and $1"), low = (x: string) => x.replace(/^The /, "the ").replace(/^Your /, "your ");
+const SAYS: Record<string, string> = { door: "your guard is thinner", spies: "you hear nothing about plots", treasury: "no extra silver comes in", bread: "nothing cheers the people", army: "the army doesn't grow", ships: "the ships don't grow", walls: "the walls don't grow" };
+/** What a lost job costs, in words that can stand after "you'll lose". */
+export const stakes = (s: State, uid: string) => list(G.jobStakes(s, uid).lose.map((q) => (/^(Silver|People|Dread|Walls|Ships|Army|Guard) /.test(q) ? q[0].toLowerCase() + q.slice(1) : q)));
+
+export function agenda(s: State): Item[] {
+  const out: Item[] = [], add = (x: Item) => out.push(x), n = G.short, foe = G.foe(s);
+  for (const a of s.attacks) {
+    const d = G.defence(s, a.on), have = d.total + G.readied(s, a.on), gap = a.force - have, where = { walls: "the walls", ships: "the harbour", army: "the field" }[a.on];
+    add({ what: gap > 0 ? `Hold ${where}: ${gap} short` : `Hold ${where}`, why: `${a.force} are coming and you'll have ${have}${d.who ? `, with ${d.who === YOU ? "you" : n(d.who)} in command` : ", with nobody in command"}. ${gap > 4 ? "They'll break in. A man with War in that seat adds his War." : gap > 0 ? "It will be fought out, and you may lose. A man with War in that seat adds his War." : gap > -2 ? "It should hold, but it may have to be fought for." : "It holds."} Three breaches and the city falls.`, do: `spot|post:${a.on}`, tone: gap > 0 ? "bad" : "now", done: gap < -1, art: a.on });
+  }
+  if (s.plot) {
+    const g = G.guardNow(s), q = G.plotGuess(s), young = s.t - s.plot.born < 2, over = q.hi >= g;
+    add({ what: over ? "Get your guard above the plot" : "The plot is weaker than your guard", why: `The plot is ${q.lo === q.hi ? q.lo : `${q.lo} to ${q.hi}`} strong and you have ${g} on guard. ${over ? `If it's stronger when a season ends, they kill you.${young ? " They aren't ready yet, so you have this season." : ""} Put a mightier man on your door, or take a man out of the plot.` : "Keep it that way, and find out who's in it."}`, do: "goto|.plot", tone: over ? "bad" : "now", done: !over, art: "door" });
+  }
+  const fc = C.forecast(s), end = s.silver - G.committed(s) + fc.silver.n;
+  if (end < 0) add({ what: "Find silver", why: `You'll be ${-end} short when the season ends. Soldiers who aren't paid go home. A treasurer brings in the most.`, do: "spot|post:treasury", tone: "bad", art: "treasury" });
+  if (s.people <= 2) add({ what: "Calm the people", why: `They're at ${s.people}. At 1 or less they come up the hill for you. Put somebody on the market.`, do: "spot|post:bread", tone: s.people + fc.people.n > 1 ? "now" : "bad", done: s.people + fc.people.n > 2, art: "bread" });
+  for (const m of s.matters) {
+    const sp = `matter:${m.uid}`, who = G.occupant(s, sp), d = matterDef(m.id), pv = who ? G.preview(s, who, sp) : null, t = G.jobTitle(s, m.uid), cost = stakes(s, m.uid);
+    add({ what: t, why: !who ? `Send somebody with ${G.SKILL_NAME[d.skill]} ${m.need}. If nobody goes: ${cost || "nothing"}.` : pv!.result === "fail" ? `${who === YOU ? "You" : n(who)} will fail: this needs ${G.SKILL_NAME[d.skill]} ${m.need}. If it goes wrong: ${cost || "nothing"}.` : `${who === YOU ? "You" : n(who)} will do it.`, do: `spot|${sp}`, tone: pv?.result === "fail" ? "bad" : "now", done: !!pv && pv.result !== "fail", face: who ?? undefined, art: d.skill });
+  }
+  const c = s.flags.courted?.town; if (c) { const who = G.occupant(s, `talk:${c}`); add({ what: `Keep ${TOWNS[c].name} on your side`, why: who ? `${who === YOU ? "You're" : `${n(who)} is`} going.` : "A Carthaginian is dining there. Send an envoy too, or you lose your ally and the silver it pays.", do: `spot|war:${c}`, tone: "now", done: !!who, face: who ?? undefined, art: "tongue" }); }
+  const idle = G.table(s).filter((id) => !G.jobOf(s, id) && s.men[id].hurt <= s.t), empty = C.openPosts(s).filter((p) => !s.posts[p.id]);
+  if (idle.length) add({ what: `Find work for ${list(idle.map(n))}`, why: `A man with nothing to do likes you less every season.${empty.length ? ` Nobody has ${list(empty.map((p) => low(p.name)))}, so ${list(empty.map((p) => SAYS[p.id]))}.` : ""}`, do: `man|${idle[0]}`, tone: "now", face: idle[0] });
+  else add({ what: "Everyone has work", why: empty.length ? `Still empty: ${list(empty.map((p) => low(p.name)))}.` : "Every seat is filled.", do: "back", tone: "now", done: true, art: "people" });
+  for (const i of s.intents) {
+    const w = i.who, m = s.men[w]; if (!m || m.status !== "table") continue;
+    if (i.kind === "seat") { const p = POSTS.find((x) => x.id === i.post)!; if (C.shut(s, p.id)) continue; add({ what: `${n(w)} wants ${low(p.name)}`, why: "Give it to him and he likes you better for it (heart +2). Any other work will keep him quiet.", do: `man|${w}`, tone: "may", done: G.postOf(s, w) === p.id, face: w }); }
+    if (i.kind === "feast") add({ what: `Stop ${n(w)}'s feast`, why: `He's feasting the soldiers, and his might will grow by 2. Send him out of the city${C.shut(s, "watch") ? "" : ", or have him watched,"} and it doesn't happen.`, do: `man|${w}`, tone: "may", done: G.away(s, w) || s.watch === w, face: w });
+    if (i.kind === "quarrel") add({ what: `Keep ${n(w)} and ${n(i.other!)} apart`, why: "They're about to fall out for good, and both would blame you. Send one of them out of the city.", do: `man|${w}`, tone: "may", done: G.away(s, w) || G.away(s, i.other!), face: w });
+  }
+  const l = C.loosest(s)[0];
+  add({ what: s.decreeUsed ? "Your order is given" : "Give your one order", why: s.decreeUsed ? "One a season." : `One a season: do a man a favour${C.shut(s, "bind") ? "" : ", bind him, or break him"}. ${l && !["held", "says"].includes(l.r.k) ? `${n(l.id)} is the man you hold least.` : "Nobody looks ready to turn, so it can wait."}`, do: l ? `man|${l.id}` : "back", tone: l && !["held", "says"].includes(l.r.k) ? "now" : "may", done: s.decreeUsed, face: l?.id });
+  const g = s.goals[s.goals.length - 1]; if (g && g.done === undefined && !s.landed) { const at = g.base !== undefined ? ` You have ${(s as any)[g.id]}.` : g.id === "loved" ? ` They're at ${s.people}.` : g.id === "rich" ? ` You have ${s.silver}.` : ""; add({ what: g.id === "town" ? `This year: win ${TOWNS[g.arg!].name}` : `This year: ${g.name.replace(/^(The|A|An) /, (x) => x.toLowerCase())}`, why: `You promised the assembly. ${g.text}${at} ${g.reward} if you do it.`, do: g.id === "town" ? `spot|war:${g.arg}` : ["walls", "ships", "army"].includes(g.id) && !C.shut(s, g.id) ? `spot|post:${g.id}` : "back", tone: "may", art: g.id === "town" ? "war" : ({ walls: "walls", ships: "ships", army: "army", rich: "silver", loved: "people" } as Record<string, string>)[g.id] ?? "people" }); }
+  const rank = (x: Item) => (x.done ? 3 : x.tone === "bad" ? 0 : x.tone === "now" ? 1 : 2);
+  return out.map((x, i) => ({ x, i })).sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i).map((q) => q.x).map((x) => ({ ...x, what: x.what.replace(/Himilcon/g, foe), why: x.why.replace(/Himilcon/g, foe) }));
+}
