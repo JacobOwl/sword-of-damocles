@@ -4,6 +4,7 @@ import "./style.css";
 import "../../ui/look/board.css";
 import "../../ui/look/stage.css";
 import "../../ui/look/panels.css";
+import "../../ui/look/faces.css";
 import terrain from "../../ui/look/art/map.webp";
 import swordArt from "../../ui/look/art/sword.webp";
 import { LINK_ART, drawChain, linksReady, pen, type Bond } from "../../ui/look/look.ts";
@@ -18,6 +19,7 @@ import { storyOf, grudgesOf, epilogue } from "../arcs/arcs.ts";
 import { MEN, POSTS, TOWNS, TRAITS, WANTS, YOURS, YOU, MOODS, matterDef, dateOf } from "../core/data.ts";
 import type { Call, Decree, Mode, Scene, Skill, State, Step } from "../core/types.ts";
 import { emblem } from "../../ui/look/emblems.ts";
+import { clothRules, faceStyle } from "../../ui/look/faces.ts";
 import { embers } from "../../ui/look/fx.ts";
 import { panelHead, seasonArt, turnSeason } from "../../ui/look/seasons.ts";
 import { icon } from "../../ui/components/icons.ts";
@@ -48,7 +50,7 @@ const stored = (): { s: State; ui: Ui } | null => { try { const j = JSON.parse(l
 // ---------- small pieces ----------
 const say = (x: string) => esc(s ? E.fillE(s, x.replace(/Himilcon/g, G.foe(s))) : x);
 const paras = (x: string) => say(x).split("\n\n").map((q) => `<p>${q}</p>`).join("");
-const face = (id: string, cls = "") => `<span class="face ${cls}${ART.old.includes(id) ? " mosaic" : ""}"><img src="${ART.faces[id] ?? ""}" alt="" draggable="false"></span>`;
+const face = (id: string, cls = "") => `<span class="face ${cls}${ART.old.includes(id) ? " mosaic" : ""}"${faceStyle(id)}><img src="${ART.faces[id] ?? ""}" alt="" draggable="false"></span>`;
 const painted = (id?: string) => !!ART.paint[id ?? ""];
 const pic = (id?: string) => (painted(id) ? `<img class="paint" src="${ART.paint[(s?.t ?? 0) % 2 ? `${id}-2` : id!] ?? ART.paint[id!]}" alt="">` : ART.scenes[id ?? ""] ?? `<img class="paint" src="${ART.paint.dagger}" alt="">`);
 const picBox = (id: string | undefined, inner = "") => `<div class="pic${painted(id) ? " painted" : ""}">${pic(id)}${inner}</div>`;
@@ -60,6 +62,7 @@ const chip = (x: string) => `<span ${chipTip(x) ? T(chipTip(x)) : ""} class="fx 
 const chips = (xs?: string[]) => (xs?.length ? `<span class="fxs">${xs.map(chip).join("")}</span>` : "");
 const pips = (n: number, max = 5) => `<span class="pips" aria-label="${n} of ${max}">${Array.from({ length: Math.max(max, n) }, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
 const T = (key: string) => `data-tip="${esc(key)}"`;
+document.head.insertAdjacentHTML("beforeend", `<style>${clothRules()}</style>`);
 const isYou = (id: string) => id === YOU;
 const nm = (id: string) => G.short(id);
 const SPOT_ICON: Record<Skill, string> = { war: "war", silver: "silver", tongue: "embassy", secrets: "spies" };
@@ -324,7 +327,7 @@ function title() {
 }
 function scene(sc: Scene & { tag?: string }) {
   const st = s!, done = sc.result !== undefined, said = `${sc.title} ${sc.text} ${sc.result ?? ""} ${sc.options.map((o) => o.label).join(" ")}`, who = [sc.who, sc.A, sc.B].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && (x === YOU || x === "damocles" || !!MEN[x]) && (x === sc.who || said.includes(nm(x)))); // a man stands on stage only if the scene is about him
-  const opts = sc.kind === "feast" ? `<div class="faces big">${sc.options.map((o, i) => `<button data-do="choose|${i}">${face(o.tag!)}<span>${esc(o.label)}</span></button>`).join("")}</div>` : sc.options.map((o, i) => { const b = G.optionBlocked(st, o), fx = o.hint && !["rise", "fate", "enemy"].includes(sc.kind) ? [] : G.fxText(st, o.fx, sc as any), riseTrait = sc.kind === "rise" && o.tag && YOURS[o.tag]; return `<button class="opt" ${b ? "disabled" : ""} data-do="choose|${i}"><b>${o.tag && !riseTrait && sc.kind !== "rise" ? `<em>${esc(o.tag)}</em> ` : ""}${say(o.label)}${o.cost ? `<small>${o.cost} silver</small>` : ""}</b>${b ? `<span>${esc(b)}</span>` : o.cost2 ? `<span class="fxs"><span class="fx good">${esc(o.hint)}</span><span class="fx bad">${esc(o.cost2)}</span></span>` : o.hint ? `<span>${say(o.hint)}</span>` : ""}${b ? "" : chips(fx.filter((x) => x !== "Guard 0"))}</button>`; }).join("");
+  const opts = sc.kind === "feast" ? `<div class="faces big">${sc.options.map((o, i) => `<button data-do="choose|${i}">${face(o.tag!)}<span>${esc(o.label)}</span></button>`).join("")}</div>` : sc.options.map((o, i) => { const b = G.optionBlocked(st, o), fx = o.hint && !["rise", "fate", "enemy", "break"].includes(sc.kind) ? [] : G.fxText(st, o.fx, sc as any), riseTrait = sc.kind === "rise" && o.tag && YOURS[o.tag]; return `<button class="opt" ${b ? "disabled" : ""} data-do="choose|${i}"><b>${o.tag && !riseTrait && sc.kind !== "rise" ? `<em>${esc(o.tag)}</em> ` : ""}${say(o.label)}${o.cost ? `<small>${o.cost} silver</small>` : ""}</b>${b ? `<span>${esc(b)}</span>` : o.cost2 ? `<span class="fxs"><span class="fx good">${esc(o.hint)}</span><span class="fx bad">${esc(o.cost2)}</span></span>` : o.hint ? `<span>${say(o.hint)}</span>` : ""}${b ? "" : chips(fx.filter((x) => x !== "Guard 0"))}</button>`; }).join("");
   const cast = who.length ? `<div class="cast n${who.length}">${who.map((id) => `<figure>${face(id)}<figcaption>${id === "damocles" ? "Damocles" : esc(nm(id))}</figcaption></figure>`).join("")}</div>` : "";
   return `<div class="screen scene k-${sc.kind}"><div class="card">${sc.kind === "feast" ? couch(done ? sc.who ?? null : null) : picBox(sc.art, cast)}<div class="words">${sc.kind === "rise" ? `<p class="kick">The rise. ${esc((sc as any).tag ?? "")}</p>` : `<p class="kick">${dateOf(st.t)}</p>`}<h2>${say(sc.title)}</h2>
 ${done ? `<div class="after">${(sc.result ? paras(sc.result) : "")}${chips(sc.resultFx?.filter((x) => !/^You are $/.test(x)))}</div><button class="go next" data-do="next">Go on</button>` : `${paras(sc.text)}<div class="opts">${opts}</div>`}
