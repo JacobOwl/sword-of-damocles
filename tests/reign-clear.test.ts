@@ -51,3 +51,9 @@ test("what was between you is recalled, and only what happened", () => {
   const x = G.between(s, a).join(" "); assert.ok(x.includes(VOWS[0])); assert.match(x, /great oath/); assert.match(x, /your door, 3 seasons before/);
 });
 test("every promise is a line somebody can say", () => { const all = BARKS.flatMap((b) => b.say); for (const v of VOWS) assert.ok(all.includes(v), v); });
+
+test("a town taken twice has another scene the second time, and an ally is never the year's goal", () => {
+  const take = (before: string[]) => { const s = first(5); s.flags.held = before; s.scenes = []; G.won(s, YOU, "gela", 0, () => {}); return s.scenes.find((x) => x.kind === "fate")!; };
+  const a = take([]), b = take(["gela"]); assert.notEqual(a.text, b.text); assert.notEqual(a.options[0].after, b.options[0].after);
+  for (let seed = 1; seed <= 20; seed++) { const s = G.newGame(seed, "learn", false); s.t = 4; for (const id in s.towns) if (id !== "syracuse") s.towns[id].holder = "ally"; const g = (G as any).goalScene(s); assert.ok(!s.flags.goalOpts.some((x: any) => x.id === "town"), g.title); }
+});

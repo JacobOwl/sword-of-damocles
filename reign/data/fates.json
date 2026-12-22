@@ -1,5 +1,10 @@
 {
  "note": "What each town says when it opens its gate, and what became of it. The towns' own details are from Diodorus; the scenes are ours.",
+ "again": {
+  "text": ["You've been here before, and so have they. The same men are standing in the same place with the same keys. Nobody has written a speech this time.", "They've taken down whatever the last man put up, and they're waiting beside the gate to hear what they are now. An old man asks if it's to be the same as before.", "Half the houses are shut up. The people who are left have been handed from one master to the next so often that they've stopped coming out to look."],
+  "source": "Our scene", "history": false,
+  "after": ["You told them to go home. They'd already started to.", "There was less to take than there had been. The soldiers were told that this was their pay, and they looked at it.", "The soldiers have the best of the houses. They've kept the old doorposts, with other people's children's heights cut in them.", "They walked to Syracuse with what they could carry. They've been given houses near the harbour, and they've asked how long for."]
+ },
  "leontini": {
   "text": "The people of Leontini have come out with branches in their hands. Behind them their carts are loaded already. They've heard what was done at Naxos, and they'd like to know whether they're to be citizens or slaves, because it makes a difference to what they pack.",
   "source": "Diodorus 14.15.4: Leontini gave itself up from fear of what had happened to Naxos and Catana", "history": true,

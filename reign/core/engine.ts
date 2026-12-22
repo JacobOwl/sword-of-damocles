@@ -889,9 +889,9 @@ function intents(s: State) {
   if (out.length < 2 && rnd(s) < 0.45) { const a = t[0], b = t.slice(1).find((x) => !isFriend(s, a, x) && !isRival(s, a, x)); if (a && b) out.push({ who: a, kind: "quarrel", other: b }); }
   s.intents = out.slice(0, s.t < 4 ? 1 : 2);
 }
-function goalScene(s: State): Scene {
+export function goalScene(s: State): Scene {
   const by = s.t + 3, opts: Goal[] = [];
-  const next = Object.values(TOWNS).filter((t) => t.need && s.towns[t.id].holder !== "you" && canMarch(s, t.id)).sort((a, b) => a.need! - b.need!);
+  const next = Object.values(TOWNS).filter((t) => t.need && !["you", "ally"].includes(s.towns[t.id].holder) && canMarch(s, t.id)).sort((a, b) => a.need! - b.need!);
   const g = (id: string, nm: string, text: string, reward: string, extra: Partial<Goal> = {}) => opts.push({ id, name: nm, text, reward, by, ...extra });
   const nt = next[Math.min(next.length - 1, int(s, 0, 1))];
   if (nt) g("town", `The road to ${nt.name}`, `Take ${nt.name}, or make it your ally, by winter's end.`, "Guard +1", { arg: nt.id });
@@ -923,7 +923,7 @@ function audience(s: State): Scene | null {
   if (s.t === 0) return null;
   const t = table(s), y = s.t;
   const exiles = Object.values(s.men).filter((m) => m.status === "exile").map((m) => m.id);
-  const manFit = (c: any, id: string) => !(c.id && c.id !== id) && !(c.faction && MEN[id].faction !== c.faction) && !(c.notFaction && MEN[id].faction === c.notFaction) && !(c.want && s.men[id].want !== c.want) && !(c.mightMin && s.men[id].might < c.mightMin) && !(c.loveMax !== undefined && s.men[id].love > c.loveMax) && !(c.post && s.posts[c.post] !== id) && !(c.idle && postOf(s, id)) && !(c.dug && !(dug(s, id) && postOf(s, id))) && !(c.flag && s.flags[c.flag] !== id) && !(c.best && bestSkill(id) !== c.best) && !(c.trait && !has(s, id, c.trait)) && !(c.not && has(s, id, c.not)) && !(c.holds && s.flags.holds?.[id] !== c.holds) && !(!c.holds && c.fresh && s.flags.holds?.[id]);
+  const manFit = (c: any, id: string) => !(c.id && c.id !== id) && !(c.faction && MEN[id].faction !== c.faction) && !(c.notFaction && MEN[id].faction === c.notFaction) && !(c.want && s.men[id].want !== c.want) && !(c.mightMin && s.men[id].might < c.mightMin) && !(c.loveMax !== undefined && s.men[id].love > c.loveMax) && !(c.post && s.posts[c.post] !== id) && !(c.idle && postOf(s, id)) && !(c.single && s.men[id].bound) && !(c.dug && !(dug(s, id) && postOf(s, id))) && !(c.flag && s.flags[c.flag] !== id) && !(c.best && bestSkill(id) !== c.best) && !(c.trait && !has(s, id, c.trait)) && !(c.not && has(s, id, c.not)) && !(c.holds && s.flags.holds?.[id] !== c.holds) && !(!c.holds && c.fresh && s.flags.holds?.[id]);
   const stale: string[] = s.flags.stale ?? []; // what you saw in your last two reigns waits its turn
   const cands: { a: (typeof AUDIENCES)[number]; r: Roles; w: number }[] = [];
   for (const a of AUDIENCES) {
@@ -1081,7 +1081,7 @@ function spyWork(s: State, id: string, add: (x: Step) => void) {
 export function won(s: State, id: string, town: string | undefined, loss: number, add: (x: Step) => void, credit?: string, easy?: { total: number; need: number }) {
   s.army = Math.max(0, s.army - loss);
   if (!town || town === "camp") { s.over = { won: true, how: "broke", title: "The camp is burning", text: `${id === YOU ? "You" : name(id)} went over the ditch before dawn. By noon the tents were burning. Himilcon got away to sea with the citizens of Carthage, and left everyone else on the beach.`, epithet: epithet(s, true, true) }; story(s, `${id === YOU ? "You" : name(id)} broke the siege.`, true); return; }
-  const was = s.towns[town].holder; s.towns[town] = { id: town, holder: "you" }; if (!(s.flags.held ??= []).includes(town)) s.flags.held.push(town); if (Y.holds(s, "greatestState")) s.people = clamp(s.people + 1, 0, 10);
+  const was = s.towns[town].holder, had = !!s.flags.held?.includes(town); s.towns[town] = { id: town, holder: "you" }; if (!(s.flags.held ??= []).includes(town)) s.flags.held.push(town); if (Y.holds(s, "greatestState")) s.people = clamp(s.people + 1, 0, 10);
   if (credit) { if (id !== YOU && s.men[id].status === "table") { if (credit !== "yours" && s.men[id].titles.length < 3) s.men[id].titles.push(`Taker of ${TOWNS[town].name}`); s.flags.tookTown = id; } }
   else if (id === YOU) s.guard = clamp(s.guard + 1, 1, 15);
   else { grow(s, id, 2); if (s.men[id].titles.length < 3) s.men[id].titles.push(`Taker of ${TOWNS[town].name}`); s.flags.tookTown = id; feel(s, id, s.men[id].want === "glory" ? 2 : 1, `he took ${TOWNS[town].name}`); }
@@ -1096,7 +1096,8 @@ export function won(s: State, id: string, town: string | undefined, loss: number
   add({ kind: "war", who: id, title: `${TOWNS[town].name} is yours`, text: credit === "men" || credit === "second" || credit === "none" ? "The army went in at the gate before dark." : easy ? `There was no battle. ${id === YOU ? "You" : short(id)} came with ${easy.total} against ${easy.need}, and they opened the gate.` : id === YOU || credit === "yours" ? "They carried you through the gate." : `They carried ${short(id)} through the gate.`, delta: [`Army −${loss}`, ...(credit ? [] : [id === YOU ? "Guard +1" : `${short(id)}: might +2`]), ...(was === "carthage" ? [...(TOWNS[town].blocks ? [`Himilcon −${TOWNS[town].blocks}`] : []), ...(sooner ? ["He's coming a season sooner"] : [])] : was === "tribute" ? ["The treaty is broken: Himilcon +1"] : []), ...(envious.length ? [`${envious.map(short).join(" and ")}: envy, heart −1`] : [])], good: true, art: "gate" });
   story(s, `${id === YOU ? "You" : name(id)} took ${TOWNS[town].name}.`, true);
   const home = town === "aetna" ? N.atAetna(s, id) : null; if (home) { s.scenes.push(home); return; }
-  const f = (fatesJ as any)[town] as { text: string; source: string; history: boolean; after: string[] };
+  // a town taken a second time isn't the town in the old story any more
+  const f = (had ? { ...(fatesJ as any).again, text: fill(s, inTurn(s, "again", (fatesJ as any).again.text), {}) } : (fatesJ as any)[town]) as { text: string; source: string; history: boolean; after: string[] };
   s.scenes.push({ kind: "fate", town, art: "gate", title: `${TOWNS[town].name} waits`, text: `${easy ? `${id === YOU ? "You" : short(id)} came with ${easy.total}, and ${TOWNS[town].name} had ${easy.need}. They saw how many you were and opened the gate without a fight. ` : ""}${f.text}`, source: f.source, history: f.history, options: [
     { label: "Spare it", fx: [["people", 1]], after: f.after[0], hint: `Pays ${(TOWNS[town].silver ?? 0) + 1} silver a season. It keeps its spears: if the people are below 5 when Carthage lands, it goes over` },
     { label: "Sack it", fx: [["silver", 6], ["dread", 1]], after: f.after[1], hint: "Pays nothing after" },
