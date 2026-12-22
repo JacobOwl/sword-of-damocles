@@ -3,6 +3,7 @@
 // as things stand, and changes course when you block him. He pays for nothing with nothing: he uses the men, seats and might
 // he really has, he can't act while he's out of the city, and every move leaves a trace that rules somebody out.
 import * as G from "./engine.ts";
+import { shut } from "./clear.ts";
 import * as T from "./ties.ts";
 import { MEN, POSTS } from "./data.ts";
 import D from "../data/rivals.json" with { type: "json" };
@@ -61,7 +62,7 @@ function trace(s: State, r: Rival, add: (x: Step) => void, text: string, about: 
   const left = suspects(s, r), one = !r.known && left.length === 1 && left[0] === r.who;
   if (one) { r.known = true; delta = [...delta, `It can only be ${G.short(r.who)}`]; }
   const b = about.find((x) => at(s, x));
-  add({ kind: "rival", who: r.known ? r.who : b, other: r.known ? b : undefined, title: r.known ? G.short(r.who) + (r.aim === "chair" ? " is at work" : r.aim === "gate" ? " and Carthage" : ` against ${G.short(r.target!)}`) : fill(D.title[r.aim], { B: r.target }), text, delta: [...delta, ...(r.known ? [] : [`${left.length} men it could be`])], good: false });
+  add({ kind: "rival", who: r.known ? r.who : undefined, other: b, title: r.known ? G.short(r.who) + (r.aim === "chair" ? " is at work" : r.aim === "gate" ? " and Carthage" : ` against ${G.short(r.target!)}`) : fill(D.title[r.aim], { B: r.target }), text, delta: [...delta, ...(r.known ? [] : [`${left.length} men it could be`])], good: false });
 }
 const note = (s: State, r: Rival, text: string, turn = false) => { r.log.push({ t: s.t, text: cap(text), ...(turn ? { turn } : {}) }); };
 function end(s: State, r: Rival, why: string, text: string) { r.over = why; note(s, r, text, true); }
@@ -70,7 +71,7 @@ function end(s: State, r: Rival, why: string, text: string) { r.over = why; note
 /** Who'd listen to him: not a man you hold well, not his enemy. */
 const wins = (s: State, r: Rival, x: string) => x !== r.who && !r.men.some((m) => m.id === x) && !G.isRival(s, r.who, x) && !s.men[x].oath && !s.men[x].hostage && !G.has(s, x, "coward") && !planOf(s, x) && G.hold(s, x) <= 6 && !(s.men[x].love >= 1 && G.hold(s, x) >= 4);
 function begin(s: State) {
-  const now = active(s), max = s.mode === "learn" || s.t < 3 ? 1 : 2; if (now.length >= max || s.t < (s.mode === "damocles" ? 0 : 1)) return;
+  const now = active(s), max = s.mode === "learn" || s.t < 3 ? 1 : 2; if (shut(s, "plans") || now.length >= max || s.t < (s.mode === "damocles" ? 0 : 1)) return;
   const last = Math.max(-9, ...all(s).map((r) => r.log[r.log.length - 1]?.t ?? r.born)); if (s.t - last < 2 && all(s).length && !now.length) return; // a season to breathe
   if (dice(s, 1) > (now.length ? 0.35 : 0.7)) return;
   const free = G.table(s).filter((x) => !planOf(s, x) && s.men[x].since < s.t && !s.plot?.members.includes(x) && !all(s).some((r) => r.who === x && s.t - r.born < 6)), m = s.men, near = s.landing - s.t;
