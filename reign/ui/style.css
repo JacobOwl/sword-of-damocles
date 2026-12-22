@@ -222,3 +222,5 @@ main{display:block}#map{container-type:inline-size;display:block;padding-bottom:
 @media(max-width:600px){.minted{grid-template-columns:104px 1fr;gap:14px}.coin{width:104px;height:104px}}
 @media(prefers-reduced-motion:reduce){.turn{animation:none;transition:none}}
 .suspects .may{opacity:1}.suspects .may b{color:#8a5a10}
+.town.t-messana>span:not(.odds):not(.face){margin-left:-58px}
+.town.t-panormus>span:not(.odds):not(.face){margin-left:-52px}

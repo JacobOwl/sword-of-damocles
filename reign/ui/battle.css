@@ -27,7 +27,7 @@
 .below{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:24px;padding:14px max(24px,calc(50vw - 720px)) 18px;background:#0f0906;max-height:52vh;overflow:auto}
 .tale{background:url(../../ui/look/art/parchment.webp) #ecdcb8;color:#22160c;border-radius:5px;padding:14px 22px 14px;font:18.5px/1.4 var(--read,var(--text));align-self:start}
 .tale h2{font:400 28px/1.12 var(--display,serif);margin:0 0 6px;color:#2a1b10}.tale p{margin:0 0 6px}.tale .src{font:14px/1.3 var(--plain,sans-serif);color:#6b533b;margin:8px 0 0}.tale .note{color:#5b442e;font-size:17px}
-.past{border-left:4px solid #b98a4a;padding:1px 0 3px 13px;margin-bottom:11px;font-size:17.5px;color:#3a2817}.past:only-child{border:0;padding:0;margin:0;font-size:20px}
+.battle .past{border-left:4px solid #b98a4a;padding:1px 0 3px 13px;margin-bottom:11px;font-size:17.5px;color:#3a2817}.battle .past:only-child{border:0;padding:0;margin:0;font-size:20px}
 .roll{display:inline-flex;gap:8px;align-items:center;font:700 15px var(--plain,sans-serif);margin-bottom:3px}.roll i{display:grid;place-items:center;width:27px;height:27px;border-radius:5px;font:700 17px var(--plain,sans-serif);background:#f7ecd0;border:1.5px solid #6b533b;font-style:normal;box-shadow:0 2px 4px #0005;animation:tumble .7s cubic-bezier(.2,.8,.3,1) both}.roll.ok{color:#3d5a20}.roll.bad{color:#8f1d17}
 @keyframes tumble{from{transform:rotate(-420deg) scale(.3)}}
 .mv{font:700 14.5px/1.2 var(--plain,sans-serif);padding:3px 8px;border-radius:3px;background:#3a2c1c;color:#e4d2ab;white-space:nowrap}.mv.up{background:#4d6a2b;color:#f4f7df}.mv.dn{background:#8f1d17;color:#ffe6da}

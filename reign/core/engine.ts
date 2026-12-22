@@ -5,6 +5,7 @@ import * as N from "./enemy.ts";
 import * as Y from "./sayings.ts";
 import * as T from "./ties.ts";
 import * as W from "./works.ts";
+import fatesJ from "../data/fates.json" with { type: "json" };
 import deedsJ from "../data/deeds.json" with { type: "json" };
 import linesJ from "../data/lines.json" with { type: "json" };
 import { arcScene, arcChoose, arcsEnd, arcFxText, arcApply, arcBark } from "../arcs/arcs.ts";
@@ -23,7 +24,13 @@ const int = (s: State, a: number, b: number) => a + Math.floor(rnd(s) * (b - a +
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 export const YOU_ID = YOU;
 /** The next line of a kind of everyday report. */
-const line = (s: State, k: Exclude<keyof typeof linesJ, "note">) => { const n = ((s.flags.lines ??= {})[k] = (s.flags.lines[k] ?? s.seed % 7) + 1); return linesJ[k][n % linesJ[k].length]; };
+const line = (s: State, k: Exclude<keyof typeof linesJ, "note" | "his">) => { const n = ((s.flags.lines ??= {})[k] = (s.flags.lines[k] ?? s.seed % 7) + 1); return linesJ[k][n % linesJ[k].length]; };
+/** How the work went: about half the time, how this man in particular did it (each of those once a reign). */
+const workLine = (s: State, id: string, post: "treasury" | "bread" | "walls" | "ships" | "army") => {
+  const his = linesJ.his as Record<string, string>, told: string[] = (s.flags.told ??= []), k = id === YOU ? undefined : s.men[id].traits.map((t) => `${post}:${t}`).find((x) => his[x] && !told.includes(x));
+  if (k && (s.t + s.seed + post.length) % 3) { told.push(k); return his[k].replace(/\{A\}/g, short(id)); }
+  return line(s, post);
+};
 export const sgn = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 export const name = (id: string) => (id === YOU ? "You" : MEN[id].name);
 export const short = (id: string) => (id === YOU ? "You" : MEN[id].name.replace(/ (the|of) .*/, ""));
@@ -937,15 +944,15 @@ export function endSeason(s: State) {
     const id = s.posts[p.id]; if (!id || away(s, id)) continue;
     const bad = id !== YOU && (s.plot?.members.includes(id) || s.men[id].love <= -3 || s.men[id].mood === "bitter") ? 1 : 0, y = Math.max(0, postYield(s, id, p.id) - bad);
     const slack = bad ? " Less than you expected." : "";
-    if (p.id === "treasury") { const skim = id !== YOU && s.men[id].want === "silver" && !s.men[id].wantKnown; s.silver += y; s.people = clamp(s.people - 1, 0, 10); if (id !== YOU && s.men[id].want === "silver") feel(s, id, s.men[id].love < 3 ? 1 : 0, "his hands are near the money"); add({ kind: "seat", who: id, title: p.name, text: line(s, "treasury") + slack, delta: [`Silver +${y}`, "People −1"], good: true }); if (skim && s.t - s.men[id].since >= 2) s.men[id].wantKnown = true; }
+    if (p.id === "treasury") { const skim = id !== YOU && s.men[id].want === "silver" && !s.men[id].wantKnown; s.silver += y; s.people = clamp(s.people - 1, 0, 10); if (id !== YOU && s.men[id].want === "silver") feel(s, id, s.men[id].love < 3 ? 1 : 0, "his hands are near the money"); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, "treasury") + slack, delta: [`Silver +${y}`, "People −1"], good: true }); if (skim && s.t - s.men[id].since >= 2) s.men[id].wantKnown = true; }
     else if (p.id === "door") { if (has(s, id, "cruel")) { s.people = clamp(s.people - 1, 0, 10); add({ kind: "seat", who: id, title: p.name, text: "They'd sooner walk round by the harbour than pass your gate.", delta: ["People −1"], good: false }); } }
     else if (p.id === "spies") spyWork(s, id, add);
     else {
       const price = p.id === "bread" ? 1 : workCost(s, p.id);
-      if (s.silver < price) { add({ kind: "seat", who: id, title: p.name, text: `The work cost ${price} silver this season, and you had ${s.silver} left.`, good: false }); continue; }
+      if (s.silver < price) { add({ kind: "seat", who: id, title: p.name, text: line(s, "unpaid").replace("{n}", String(price)).replace("{m}", String(s.silver)), good: false }); continue; }
       s.silver -= price;
-      if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: line(s, "bread") + slack, delta: [`People +${y}`], good: true }); }
-      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: line(s, k) + slack, delta: [`${k[0].toUpperCase()}${k.slice(1)} +${y}`], good: true }); }
+      if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, "bread") + slack, delta: [`People +${y}`], good: true }); }
+      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, k) + slack, delta: [`${k[0].toUpperCase()}${k.slice(1)} +${y}`], good: true }); }
     }
   }
   // matters
@@ -1017,10 +1024,11 @@ export function won(s: State, id: string, town: string | undefined, loss: number
   add({ kind: "war", who: id, title: `${TOWNS[town].name} is yours`, text: credit === "men" || credit === "second" || credit === "none" ? "The army went in at the gate before dark." : id === YOU || credit === "yours" ? "They carried you through the gate." : `They carried ${short(id)} through the gate.`, delta: [`Army −${loss}`, ...(credit ? [] : [id === YOU ? "Guard +1" : `${short(id)}: might +2`]), ...(was === "carthage" ? [`Himilcon −${TOWNS[town].blocks}`, "He's coming a season sooner"] : was === "tribute" ? ["The treaty is broken: Himilcon +1"] : []), ...(envious.length ? [`${envious.map(short).join(" and ")}: envy, heart −1`] : [])], good: true, art: "gate" });
   story(s, `${id === YOU ? "You" : name(id)} took ${TOWNS[town].name}.`, true);
   const home = town === "aetna" ? N.atAetna(s, id) : null; if (home) { s.scenes.push(home); return; }
-  s.scenes.push({ kind: "fate", town, art: "gate", title: `${TOWNS[town].name} waits`, text: "They've opened the gates. The old men have come out with branches in their hands to ask you for their lives, and your soldiers are looking past them at the houses.", options: [
-    { label: "Spare it", fx: [["people", 1]], after: "You gave them back their fields. They kept their doors barred until the harvest, and then they stopped.", hint: `Pays ${(TOWNS[town].silver ?? 0) + 1} silver a season` },
-    { label: "Sack it", fx: [["silver", 6], ["dread", 1]], after: "The soldiers had three days there. What could be carried was sold, and so were the people.", hint: "Pays nothing after" },
-    { label: "Give it to your soldiers", fx: [["army", 2], ["people", -1]], after: "The soldiers drew lots for the houses. Some of them kept the wives.", hint: `Pays ${TOWNS[town].silver ?? 0} silver a season` },
+  const f = (fatesJ as any)[town] as { text: string; source: string; history: boolean; after: string[] };
+  s.scenes.push({ kind: "fate", town, art: "gate", title: `${TOWNS[town].name} waits`, text: f.text, source: f.source, history: f.history, options: [
+    { label: "Spare it", fx: [["people", 1]], after: f.after[0], hint: `Pays ${(TOWNS[town].silver ?? 0) + 1} silver a season` },
+    { label: "Sack it", fx: [["silver", 6], ["dread", 1]], after: f.after[1], hint: "Pays nothing after" },
+    { label: "Give it to your soldiers", fx: [["army", 2], ["people", -1]], after: f.after[2], hint: `Pays ${TOWNS[town].silver ?? 0} silver a season` },
   ] });
 }
 function rest(s: State) { // after the war is decided: siege, intents, hearts, plot, sword
@@ -1063,8 +1071,8 @@ function siege(s: State, add: (x: Step) => void) {
 function resolveIntent(s: State, i: Intent, add: (x: Step) => void) {
   const m = s.men[i.who]; if (!m || m.status !== "table") return;
   if (i.kind === "seat") { const has = postOf(s, i.who) || away(s, i.who); if (!has) { feel(s, i.who, -1, "you left him on the bench again"); add({ kind: "intent", who: i.who, title: `${short(i.who)} is still on the bench`, text: `He wanted ${POSTS.find((p) => p.id === i.post)!.name.toLowerCase()}. He got nothing.`, delta: ["Heart −1 more"], good: false }); } else if (postOf(s, i.who) === i.post) { feel(s, i.who, 2, `you gave him ${POSTS.find((p) => p.id === i.post)!.name.toLowerCase()}`); add({ kind: "intent", who: i.who, title: `${short(i.who)} gets what he wanted`, text: `${POSTS.find((p) => p.id === i.post)!.name}, and everyone saw you give it.`, delta: ["Heart +2"], good: true }); } }
-  if (i.kind === "feast") { if (away(s, i.who) || s.watch === i.who) add({ kind: "intent", who: i.who, title: `${short(i.who)}'s party is off`, text: away(s, i.who) ? "He was out of the city." : "Your man sat at the next table, and the soldiers went home early.", good: true }); else { grow(s, i.who, 2); add({ kind: "intent", who: i.who, title: `${short(i.who)} feasts the soldiers`, text: "He gave them wine and an ox to each company. They sang his name in the streets until it was light.", delta: ["His might +2"], good: false }); } }
-  if (i.kind === "quarrel" && s.men[i.other!]?.status === "table") { if (away(s, i.who) || away(s, i.other!)) add({ kind: "intent", who: i.who, other: i.other, title: "The quarrel cools", text: "One of them was out of the city, and it was forgotten.", good: true }); else { s.rivals.push([i.who, i.other!]); feel(s, i.who, -1, `${short(i.other!)} insulted him and you did nothing`); feel(s, i.other!, -1, `${short(i.who)} insulted him and you did nothing`); add({ kind: "intent", who: i.who, other: i.other, title: `${short(i.who)} and ${short(i.other!)} are enemies now`, text: "It was about a couch at dinner. They won't plot together now, and they won't help each other.", delta: ["Both hearts −1"], good: false }); } }
+  if (i.kind === "feast") { if (away(s, i.who) || s.watch === i.who) add({ kind: "intent", who: i.who, title: `${short(i.who)}'s party is off`, text: away(s, i.who) ? "He was out of the city." : "Your man sat at the next table, and the soldiers went home early.", good: true }); else { grow(s, i.who, 2); add({ kind: "intent", who: i.who, title: `${short(i.who)} feasts the soldiers`, text: line(s, "feast"), delta: ["His might +2"], good: false }); } }
+  if (i.kind === "quarrel" && s.men[i.other!]?.status === "table") { if (away(s, i.who) || away(s, i.other!)) add({ kind: "intent", who: i.who, other: i.other, title: "The quarrel cools", text: "One of them was out of the city, and it was forgotten.", good: true }); else { s.rivals.push([i.who, i.other!]); feel(s, i.who, -1, `${short(i.other!)} insulted him and you did nothing`); feel(s, i.other!, -1, `${short(i.who)} insulted him and you did nothing`); add({ kind: "intent", who: i.who, other: i.other, title: `${short(i.who)} and ${short(i.other!)} are enemies now`, text: line(s, "quarrel"), delta: ["Both hearts −1"], good: false }); } }
 }
 function hearts(s: State, add: (x: Step) => void) {
   const dugIn: string[] = [], start = s.flags.start ?? {}, winter = s.t % 4 === 3, tab = table(s);

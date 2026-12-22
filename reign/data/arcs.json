@@ -547,7 +547,7 @@
     {"mem":"swore","say":["\"I can still smell the torch.\"","\"It's a long stair down. It's longer coming up.\""]},
     {"mem":"married","say":["\"Your niece says hello. She says it in a certain way.\"","\"We're very happy. You can write that down.\""]},
     {"mem":"honoured","say":["\"I wore the crown to breakfast. My wife took it off me.\"","\"I had the front seat. You can see the actors spit.\""]},
-    {"mem":"moved","say":["\"I walked to {p} this morning, out of habit. There was somebody in my chair.\""]},
+    {"mem":"moved","say":["\"I went up to my old post this morning, out of habit. There was somebody in my chair.\""]},
     {"mem":"lied","say":["\"You said by the end of the season. I expect you meant a different one.\"","\"Oh, I'm not waiting for anything. I just like this bench.\""]},
     {"mem":"acquitted","say":["\"Not guilty. I had it carved over the door.\"","\"I see some of my jury here tonight. Good evening.\""]},
     {"mem":"accused","say":["\"I've been thinking about what you asked me. I think about it most nights.\""]},
