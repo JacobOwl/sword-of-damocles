@@ -27,7 +27,7 @@ export function meet(s: State) {
   if (k === "relentless") { e.title = "the Burned"; e.grudges.push({ t: 0, text: "You killed his friends in the street.", say: "Thirty of my friends died in your street." }); } else if (k === "forgiving") e.grudges.push({ t: 0, text: "You let him go, and he's ashamed of it.", say: "You let me ride out once. I've had to hear about it ever since." }); else e.grudges.push({ t: 0, text: "Your wife died in the house he broke into, and he knows you know.", say: "I'm told you never go into the front room." });
   s.flags.enemy = e;
   G.story(s, `${e.name} raised the exiles at Aetna against you.`, true);
-  s.scenes.push({ kind: "enemy", who: face, art: k === "relentless" ? "fire" : "horse", title: `${e.name}, at Aetna`, history: true, source: "The horsemen and their flight to Aetna: Diodorus 13.112 to 13.113, 14.7 to 14.8. Who leads them is invented.", text: `${fillE(s, enemyJ.arrive[k])}\n\n${e.line}`, options: [{ label: "Remember his name", fx: [], after: "", hint: "He makes a move most seasons. It shows on the map. Stop him and he shrinks. Leave him and he grows, and he'll be on the first ship when Carthage lands." }] });
+  s.scenes.push({ kind: "enemy", who: face, art: k === "relentless" ? "fire" : "horse", title: `${e.name}, at Aetna`, history: true, source: "The horsemen and their flight to Aetna: Diodorus 13.112 to 13.113, 14.7 to 14.8. Who leads them is invented.", text: `${fillE(s, enemyJ.arrive[k])}\n\n${e.line}`, options: [{ label: "Remember his name", fx: [], after: "You had it written on a tablet, and the tablet put where you'd see it in the mornings.", hint: "He makes a move most seasons. It shows on the map. Stop him and he shrinks. Leave him and he grows, and he'll be on the first ship when Carthage lands." }] });
 }
 /** A man you send away goes to him, or becomes him. */
 export function sentAway(s: State, id: string) {
@@ -73,7 +73,7 @@ export function corner(s: State, who: string) {
   const e = enemy(s)!; if (e.status !== "out") return; e.status = "caught";
   const me = who === YOU, by = me ? "You" : G.short(who); G.story(s, `${me ? "You" : G.name(who)} took ${enemyFull(e)} alive.`, true);
   s.scenes.push({ kind: "enemy", who: e.face, art: "trial", title: `${enemyFull(e)}, in chains`, text: `${by} brought him in tied to a mule. ${e.scars.length ? `${e.scars.map((x) => x.replace(/^./, (c) => c.toLowerCase())).join(", ").replace(/^/, "He has changed: ")}. ` : ""}He doesn't kneel.\n\n"${e.man ? "I ate at your table," : "I was in your house once,"}" he says. "You remember it. I remember it too."`, options: [
-    { label: "Kill him in the market, at noon", fx: [["dread", 2], ["guard", 2]], after: "It took one blow. Afterwards the people went home without talking, and for some weeks nobody spoke of Aetna.", tag: "" },
+    { label: "Kill him in the market, at noon", fx: [["dread", s.traits.includes("ruthless") ? 1 : 2], ["guard", 2]], after: "It took one blow. Afterwards the people went home without talking, and for some weeks nobody spoke of Aetna.", tag: "" },
     { label: "Send him to the quarries", fx: [["silver", 2], ["dread", 1]], after: "He cut stone for your wall. The other prisoners stood up when he passed, and the overseer reported it to you each month.", hint: "He lives. He may come back" },
     { label: "Give him a chair at your table", fx: [["people", 2]], after: "He was silent for a long time. Then he asked which chair.", hint: "He owes you two debts. He hates you", blocked: G.table(s).length >= 7 ? "There's no empty chair" : undefined },
   ] });

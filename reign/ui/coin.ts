@@ -20,5 +20,5 @@ export const coinSays = (c: Coin) => { const f = FRONTS[c.front], b = BACKS[c.ba
 export function box(): string {
   const all = purse(); if (!all.length) return "";
   const seen = new Set(all.flatMap((c) => [c.front, c.back])), total = Object.keys(FRONTS).length + Object.keys(BACKS).length;
-  return `<div class="purse"><p>Your coins. ${seen.size} of ${total} designs struck.</p><div>${[...all].reverse().slice(0, 8).map((c) => `<span class="pc" tabindex="0" data-tip="text|Dionysius ${c.epithet.replace(/[|"<>&]/g, "")}. ${coinSays(c)}">${side(c.front, true, c.mine)}</span>`).join("")}</div></div>`;
+  return `<div class="purse"><p>Your coins. ${seen.size} of ${total} designs struck.</p><div>${[...all].reverse().slice(0, 5).map((c) => `<span class="pc" tabindex="0" data-tip="text|Dionysius ${c.epithet.replace(/[|"<>&]/g, "")}. ${coinSays(c)}">${side(c.front, true, c.mine)}</span>`).join("")}</div></div>`;
 }

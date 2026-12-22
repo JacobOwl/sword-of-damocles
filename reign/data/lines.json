@@ -1,10 +1,59 @@
 {
  "note": "What a season's ordinary work looked like. All invention. The engine walks through each list so that no line comes twice in a year.",
- "treasury": ["The tax was collected. A man in the potters' street paid it all in the smallest coins there are, and made them count it.", "The collectors went round with an escort this time.", "Silver came in from the harbour dues, and a petition came in with it.", "The rich paid late and the poor paid in kind. There are four hundred hens at the treasury.", "They paid. Nobody said good morning to the collector.", "The tax on the fishing boats was new, and the fishermen came to look at your window."],
- "bread": ["Bread was sold at a fair price, and there was enough of it.", "The grain was weighed out in the open, where everybody could see the scales.", "An old woman walked in from Plemmyrion to see whether it was true about the price.", "The bakers worked through the night before the festival, and the city smelled of it.", "There was bread left over in the evening, and they gave it away."],
- "walls": ["The wall is higher by three courses.", "They brought the stone down from the heights on sledges, sixty oxen to each.", "One of the towers has a roof on it now, and swallows in the roof.", "The masons finished the stretch above the quarry road, and scratched their names on it.", "They found an Athenian helmet in the ditch, with the man in it. They built over him."],
- "ships": ["There are new hulls in the water.", "The fir came down from Aetna, and the pitch came from Italy. The yards stink of it.", "They launched one at night by torchlight, and she floated level.", "Three keels were laid down in one day. The boys climb about in them after dark.", "The new rowers went twice round the harbour, and were sick."],
- "army": ["The new men drill until it's dark.", "Four hundred Campanians came off a ship and asked who paid them.", "They've learned to turn to the left together. They're learning to turn to the right.", "Some Spartans came, and laughed at the drill, and then stayed to correct it.", "New shields were given out, with nothing painted on them yet."],
- "spies": ["They heard nothing. They say that there's nothing to hear.", "They followed a man for three weeks. He was visiting his sister.", "They sat in the wine shops all season, and they've sent you the bill.", "The slaves at two houses were questioned. They complained about the food.", "Somebody was cursing you by the fountain. It turned out to be about his landlord."],
- "honour": ["You gave him a crown, and a feast, and a seat in the front row at the theatre. He said that he didn't deserve it, and he looked round to see who'd come.", "You had the herald read out what he'd done for the city. It took some time, and he corrected the herald once.", "You walked with him through the market with your hand on his shoulder. He walked slowly.", "His mother was brought to the palace and given the best couch. She told everybody what he'd been like as a boy.", "You sent him a horse from your own stable. He rode it past the houses of all the others on his way home."]
+ "treasury": [
+  "The tax was collected. A man in the potters' street paid it all in the smallest coins there are, and made them count it.",
+  "The collectors went round with an escort this time.",
+  "Silver came in from the harbour dues, and a petition came in with it.",
+  "The rich paid late and the poor paid in kind. There are four hundred hens at the treasury.",
+  "They paid. Nobody said good morning to the collector.",
+  "The tax on the fishing boats was new, and the fishermen came to look at your window."
+ ],
+ "bread": [
+  "Bread was sold at a fair price, and there was enough of it.",
+  "The grain was weighed out in the open, where everybody could see the scales.",
+  "An old woman walked in from Plemmyrion to see whether it was true about the price.",
+  "The bakers worked through the night before the festival, and the city smelled of it.",
+  "There was bread left over in the evening, and they gave it away."
+ ],
+ "walls": [
+  "The wall is higher by three courses.",
+  "They brought the stone down from the heights on sledges, sixty oxen to each.",
+  "One of the towers has a roof on it now, and swallows in the roof.",
+  "The masons finished the stretch above the quarry road, and scratched their names on it.",
+  "They found an Athenian helmet in the ditch, with the man in it. They built over him."
+ ],
+ "ships": [
+  "There are new hulls in the water.",
+  "The fir came down from Aetna, and the pitch came from Italy. The yards stink of it.",
+  "They launched one at night by torchlight, and she floated level.",
+  "Three keels were laid down in one day. The boys climb about in them after dark.",
+  "The new rowers went twice round the harbour, and were sick."
+ ],
+ "army": [
+  "The new men drill until it's dark.",
+  "Four hundred Campanians came off a ship and asked who paid them.",
+  "They've learned to turn to the left together. They're learning to turn to the right.",
+  "Some Spartans came, and laughed at the drill, and then stayed to correct it.",
+  "New shields were given out, with nothing painted on them yet."
+ ],
+ "spies": [
+  "They heard nothing. They say that there's nothing to hear.",
+  "They followed a man for three weeks. He was visiting his sister.",
+  "They sat in the wine shops all season, and they've sent you the bill.",
+  "The slaves at two houses were questioned. They complained about the food.",
+  "Somebody was cursing you by the fountain. He said that he'd meant his landlord."
+ ],
+ "honour": [
+  "You gave him a crown, and a feast, and a seat in the front row at the theatre. He said that he didn't deserve it, and he looked round to see who'd come.",
+  "You had the herald read out what he'd done for the city. It took some time, and he corrected the herald once.",
+  "You walked with him through the market with your hand on his shoulder. He walked slowly.",
+  "His mother was brought to the palace and given the best couch. She told everybody what he'd been like as a boy.",
+  "You sent him a horse from your own stable. He rode it past the houses of all the others on his way home."
+ ],
+ "outgrown": [
+  "You came back early from the harbour and found {A} in your chair, with his hands on the arms. He got up slowly. He said that he'd wondered what the light was like from there.",
+  "A petitioner bowed to {A} this morning by mistake. {A} told him that it didn't matter, and heard the petition.",
+  "{A} gave a dinner, and there were more people at it than there were at yours. He'd put himself on the middle couch.",
+  "Somebody asked {A} in the market when he would be general. He could have said never. He said that it wasn't for him to say."
+ ]
 }

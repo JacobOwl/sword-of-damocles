@@ -19,7 +19,7 @@
           {"label":"Take the oars out of his ship","fx":[["love","A",-3],["dread",1],["might","A",-1]],"after":"They're being mended. All of them. He nods, and goes back up the hill with his bags.","end":"oars"}
         ]},
         "glory": {"wait":2,"route":[{"if":{"when":{"siege":true}},"to":"wing"},{"to":"cloak"}]},
-        "cloak": {"art":"feast","title":"One cloak between two","text":"It's late, and he's drunk, and kind. \"Remember when we only had the one cloak? You always let me have it.\" You didn't. You took it. He's had it wrong for twenty years.","options":[
+        "cloak": {"art":"feast","title":"One cloak between two","text":"It's late, and he's drunk, and kind. \"Remember when we only had the one cloak? You always let me have it.\" It was you who took it, every night that winter.","options":[
           {"label":"\"It was my pleasure\"","fx":[["trait","A","yours"],["love","A",1]],"after":"He falls asleep on your couch. You find something to put over him.","end":"cloak"},
           {"label":"\"I took it. Every time\"","fx":[["love","A",-1],["trait","A","frank"]],"after":"He thinks about it for a while. \"Oh,\" he says. \"Well. They were cold winters.\" He'll never lie to you now.","end":"truth"},
           {"label":"Ask him who's been talking","fx":[["love","A",-1],["clue"],["guard",1]],"after":"He tells you, because you're his brother. Then he sees why you got him drunk, and he goes home.","end":"asked"}
@@ -421,7 +421,7 @@
         ]},
         "short": {"wait":2,"art":"letter","title":"Two lines","text":"This month's letter is two lines long. {A} is well. The weather's good. Either nothing at all is happening in that house, or your niece has stopped telling you about it.","options":[
           {"label":"Invite yourself to dinner","fx":[["reveal","A"],["love","A",-1]],"after":"They finish each other's sentences. You've taken three cities by treachery, and you know a wall when you see one.","to":"night"},
-          {"label":"\"I'm glad\"","fx":[["love","A",3]],"after":"It's the shortest letter you've ever written. She keeps it. You only find that out later.","to":"night"},
+          {"label":"\"I'm glad\"","fx":[["love","A",3]],"after":"It's the shortest letter you've ever written. Her maid says that she keeps it in the box with her earrings.","to":"night"},
           {"label":"Buy the cook","fx":[["silver",-1],["guard",1]],"after":"The cook says they're happy. The cook says it as if you'd asked about a fever.","to":"night"}
         ]},
         "night": {"wait":2,"route":[{"if":{"A":{"plot":true}},"to":"warn"},{"to":"cradle"}]},
@@ -431,7 +431,7 @@
           {"label":"Give her a ship","fx":[["leave","A"],["guard",1],["people",1]],"after":"They're gone by the morning. There's a letter, from Italy. It's six pages long.","end":"ship"}
         ]},
         "cradle": {"art":"wedding","title":"They've named him after you","text":"It's a boy. {A} says the name was her idea. She says it was his. He was crying when you came in. He's got hold of your thumb now, and he's stopped.","options":[
-          {"label":"Stay for a while","fx":[["love","A",2],["trait","A","yours"],["dread",-1]],"after":"You had three envoys waiting. They're still waiting.","end":"thumb"},
+          {"label":"Stay for a while","fx":[["love","A",2],["trait","A","yours"],["dread",-1]],"after":"You sent word to the envoys that you'd been kept.","end":"thumb"},
           {"label":"\"Which of you was against it?\"","fx":[["love","A",-1],["trait","A","frank"]],"after":"They look at each other. \"Me,\" says {A}. You find that you like him a great deal better.","end":"against"},
           {"label":"Give the boy a farm at Leontini","fx":[["silver",-2],["love","A",2],["might","A",1],["owe","A",1]],"after":"He's sick on the deed. It's still valid.","end":"deed"}
         ]}
