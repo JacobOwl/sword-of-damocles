@@ -804,3 +804,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Fixed (found here):** `drawEvents` never drew the events in `data/court.json` (thread 63), so none fired; they and the own-man events now draw on their own only when one is eligible (no extra die otherwise). 30 games with thread 63's switches: 0 fired before, 104 after. Thread 63 told.
 - **Count (120 Test 6 bot games each, not tuned):** night assault: bots tried it 3 times (walled sieges are rare for bots); own men: 78 men reached "his own man", 70 rises to "a power in the city", peace 60, wedding 61, cheer 1, 33 plots from dismissals; Leptines ended the rule in 3 games.
 - **Decided (Jacob, 2026-12-19: "Yee"):** `nightAssault` and `ownMan` join the `test6` preset. Thread 63's own fix for the court draw (PR 164) is kept; the own-man events join that same draw.
+## 2026-12-21 (thread 67, the new game's look and sound)
+- **Built:** the look for the overhaul in `ui/look/` (heads, map, sword, chains, emblems, scenes, battle backdrops, title, ending) from `scripts/look/`, and sound in `reign/sound/sound.ts`. Thread 66 wires it in.
+- **Decided:** you are the only bronze head, your men are marble or clay, Carthage is limestone; red means danger only; the man who speaks is the biggest thing on screen. Why: Jacob asked for looks first, with Darkest Dungeon and Sovereign Tower as inspiration.
+- **Sources of pictures:** The Met's Open Access (CC0) photos. Every one is credited in `ui/look/art/portraits.json` and `credits.json`; a missing date or accession number means it was not checked.
+- **Open:** nobody has listened to the sound yet. The battle backdrops wait for the battle scenes. The game has no page showing the picture credits.
