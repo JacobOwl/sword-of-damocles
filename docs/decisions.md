@@ -857,6 +857,7 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done, second pass:** the empty chair shows each man as a head on his own dark plaque with his skills as marks; the great works choice shows a wall going up instead of helmets; the season page shows each job by its medal.
 - **Done, third pass:** the season column was up to 2,150 pixels tall and is now 1,140 to 1,320 on the same four saved games. Danger comes first on a dark band, then everything waiting on you in one list, then what you may buy. Older signs and long descriptions are in the tips.
 - **Done, from Jacob's "when small the people look pretty similar":** each man is recoloured as a different ancient stone (marble, grey marble, clay, red, yellow, porphyry, basalt), small tiles crop to the face, and each man has his own muted dyed cloth behind him. You stay the only bronze. No drawn outlines: "Neon green outline or something would be awful".
+- **Done, from Jacob's "personal bias towards maps and coins":** each town on the map is marked by its own coin (`scripts/look/coin_towns.py`, real types from `docs/research/coins-405-380.md`, our carving). The rim shows who holds it, a town you take is struck with your coin, and a sacked or emptied one goes dark. Aetna has a blank: we found no coin for the exiles there.
 
 
 ## 2026-12-22: the men play back (thread 76)
