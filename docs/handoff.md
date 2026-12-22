@@ -1,5 +1,17 @@
 # Handoff
 
+## 2026-12-22: a clearer screen, study and mock-up (thread 81)
+
+**Built.** One playable year with a clearer main screen, in `mock/clear` (README there). It uses the real rules but isn't part of the game. Study: https://claude.ai/artifact/7mUi9BQm2PccgMjzJHB3T7.
+
+**Changed.** Nothing in the game. Two pieces were handed to thread 66: the report as the same list, and a line for each suspect in a plot.
+
+**Broke.** Nothing known.
+
+**Questions for the next design session.**
+1. In the mock-up, was there a moment you didn't know what to do next?
+2. Does a button that names the next thing help, or does it play the game for you?
+
 ## 2026-12-22: clarity, after Jacob's first play (thread 66)
 
 **Built.** A list of what the season needs, a forecast beside every number, "Held / Could turn / Ready to turn", and a first reign that starts small. Files: `reign/core/clear.ts`, `reign/ui/agenda.ts`, tests in `tests/reign-clear.test.ts`.

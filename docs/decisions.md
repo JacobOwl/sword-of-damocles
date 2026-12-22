@@ -916,3 +916,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **The end of a reign says what would have saved you.** On the first level you can play that season again. The two harder levels don't offer it.
 - **From a second tester who only skimmed** (`/mnt/project-files/playtests/2026-12-22-skimmer/`): the list says what a job pays, which jobs bring silver, which seats can't be paid and which arm is weakest against Carthage; "Held, but bitter"; a line when a plot is over; a warning on any choice that makes men hide what they feel; lasting costs as chips; the red button only for a man who can do the job.
 - **Words:** the skills are now War, Money, Speech and Spying.
+
+**2026-12-22, afternoon: a clearer screen (thread 81)**
+
+- **Studied** how EU4, Civ V, Into the Breach, Slay the Spire, Against the Storm, Wildermyth, Suzerain and CK3 show what to do and why. Sources are in the study: https://claude.ai/artifact/7mUi9BQm2PccgMjzJHB3T7.
+- **Our proposal, not yet Jacob's decision:** one list says what will happen if you end the season now, and afterwards the same list says what did. Surprises go in their own box. One new thing a season. Red, amber and green mean only "will hurt you", "could be better" and "fine".
+- **Mock-up:** `mock/clear`, a demonstration only. `node mock/clear/check.ts` plays 600 games and compares every promise with the result.
+- **Lesson:** a forecast has to be tested against the engine. Ours was wrong several times before it was right.
