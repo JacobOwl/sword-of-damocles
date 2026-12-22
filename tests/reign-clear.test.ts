@@ -31,3 +31,11 @@ test("the season's list never says nothing, and ticks off a job once somebody ca
   for (let i = 1; i < 30; i++) { const s = first(i), xs = agenda(s); assert.ok(xs.length >= 3); for (const x of xs) assert.doesNotMatch(`${x.what} ${x.why}`, /undefined|NaN|\{|  /);
     const m = s.matters[0], sp = `matter:${m.uid}`, id = [YOU, ...G.table(s)].find((q) => G.preview(s, q, sp).result === "sure"); if (id) { G.place(s, id, sp); assert.ok(agenda(s).find((x) => x.do === `spot|${sp}`)!.done); } }
 });
+
+test("the report shows where the silver went, not only where it came from", () => {
+  const s = G.newGame(5, "learn", false, true); s.scenes = []; s.phase = "plan"; s.silver = 12;
+  G.endSeason(s);
+  const row = s.steps.find((x) => x.title === G.DUES); assert.ok(row, "there is a line for dues and pay");
+  const told = s.steps.flatMap((x) => x.delta ?? []).map((d) => /^Silver ([+−])(\d+)$/.exec(d)).filter(Boolean).reduce((a, m) => a + (m![1] === "+" ? 1 : -1) * +m![2], 0);
+  assert.equal(told, s.silver - s.flags.before.silver);
+});

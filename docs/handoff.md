@@ -6,6 +6,8 @@
 
 **Changed.** Shorter season report with small news folded away. Seats say their rule in words and show how long a man has had them. Map numbers belong to the man who's going. Any face gives its name. Taking a town has its own screen.
 
+Later the same day: the report in the side panel, one report a season, silver that adds up, "If it's him", what would have saved you, and the skimming tester's ten findings.
+
 **Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
 
 **Questions for the next design session.**

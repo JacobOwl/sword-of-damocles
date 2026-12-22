@@ -298,3 +298,5 @@ u.term:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 /* if it's him */
 .ifs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}.ifs button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:6px 9px;border-radius:4px;background:#4e6a30;color:#fff}.ifs .bad button{background:#a8281a}.ifs .may button{background:#94600f}.ifs .face{width:42px!important}.ifs b{display:block;font:600 16.5px/1.2 var(--ui);color:#fff!important}.ifs small{display:block;font:400 14.5px/1.25 var(--ui);color:#fff;opacity:.92}.ifs em{font:700 15.5px/1.2 var(--ui);font-style:normal;text-align:right}
 .plate .bs{color:#e9c877!important;font-weight:600}.idle .plate .bs{color:#ffd98a!important}
+/* a plot that has ended */
+.over{background:#4e6a30!important;color:#fff;padding:12px 18px!important}.over h3{color:#fff!important;margin:0 0 3px}.over p{margin:0;color:#fff}

@@ -51,7 +51,7 @@ export const moveCost = (s: State, id: string, to: string | null) => { const m =
 export const COUNTED = ["silver", "people", "dread", "walls", "ships", "army", "guard"] as const;
 export type Counted = (typeof COUNTED)[number];
 /** Adds up everything you've been told: the seats, the jobs, the dues, the pay. What men hide from you isn't in it. */
-export function forecast(s: State): Record<Counted, { n: number; why: { label: string; n: number }[] }> {
+export function forecast(s: State, unpaid: { post: string; cost: number; have: number }[] = []): Record<Counted, { n: number; why: { label: string; n: number }[] }> {
   const out = Object.fromEntries(COUNTED.map((k) => [k, { n: 0, why: [] as { label: string; n: number }[] }])) as unknown as Record<Counted, { n: number; why: { label: string; n: number }[] }>;
   const add = (k: Counted, n: number, label: string) => { if (!n) return; out[k].n += n; const w = out[k].why.find((x) => x.label === label); if (w) w.n += n; else out[k].why.push({ label, n }); };
   const read = (xs: string[], label: string) => { for (const x of xs) { const m = /^(Silver|People|Dread|Walls|Ships|Army|Guard) ([+−])(\d+)$/.exec(x); if (m) add(m[1].toLowerCase() as Counted, (m[2] === "+" ? 1 : -1) * +m[3], label); } };
@@ -59,7 +59,7 @@ export function forecast(s: State): Record<Counted, { n: number; why: { label: s
   for (const p of POSTS) {
     const id = s.posts[p.id]; if (!id || G.away(s, id) || shut(s, p.id)) continue;
     const gives = G.preview(s, id, `post:${p.id}`).gives.filter((x) => !/^Guard/.test(x)), silver = gives.map((x) => /^Silver ([+−])(\d+)$/.exec(x)).filter(Boolean).reduce((a, m) => a + (m![1] === "+" ? 1 : -1) * +m![2], 0);
-    if (silver < 0 && purse < -silver) continue; // no silver, no work
+    if (silver < 0 && purse < -silver) { unpaid.push({ post: p.id, cost: -silver, have: Math.max(0, purse) }); continue; } // no silver, no work
     purse += silver; read(gives, p.name);
   }
   for (const m of s.matters) {

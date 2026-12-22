@@ -358,7 +358,7 @@ export function vacate(s: State, id: string) { const p = postOf(s, id); if (p) s
 export function leavePlot(s: State, id: string) {
   if (!s.plot) return;
   s.plot.members = s.plot.members.filter((x) => x !== id);
-  if (!s.plot.members.length) { s.plot = null; s.flags.quiet = s.t + 2; story(s, "The plot fell apart."); }
+  if (!s.plot.members.length) { s.plot = null; s.flags.quiet = s.t + 2; s.flags.broken = { t: s.t, who: id }; story(s, "The plot fell apart."); }
 }
 /** An oath has two ends. Harm a sworn man you can't show to be guilty, and every other man who swore is free of his. */
 export const oathsAtRisk = (s: State, id: string) => (s.men[id]?.oath && !s.plot?.known.includes(id) ? table(s).filter((x) => x !== id && s.men[x].oath) : []);
@@ -903,7 +903,7 @@ function checkGoals(s: State, add: (x: Step) => void) {
       const fx: Record<string, Fx[]> = { town: [["guard", 1]], walls: [["silver", 5]], ships: [["silver", 5]], army: [["silver", 5]], loved: [["guard", 1], ["dread", -1]], clean: [], hearts: [["guard", 2]], rich: [["army", 4]] };
       apply(s, fx[g.id]); if (g.id === "clean") table(s).forEach((id) => feel(s, id, 1, "a year without blood"));
       add({ kind: "goal", title: g.name, text: "You told the assembly that you'd do it, and it's done.", good: true, delta: [g.reward] }); story(s, `You kept your word: ${g.name.toLowerCase()}.`);
-    } else add({ kind: "goal", title: `${g.name}: not this year`, text: "You'd told the assembly that you would. Somebody has written it on a wall.", good: false });
+    } else add({ kind: "goal", title: `${g.name}: not this year`, text: g.id === "hearts" ? `${table(s).filter((id) => s.men[id].love < 0).map(short).join(" and ")} left your table bitter. You'd told the assembly that nobody would.` : "You'd told the assembly that you would. Somebody has written it on a wall.", good: false });
   }
 }
 const OFFER = new Set(["stairs", "corn", "letter", "spring", "boy"]); // dirty work a man offers to do for you: every reign should see one
@@ -1008,8 +1008,8 @@ export function endSeason(s: State) {
       const price = p.id === "bread" ? 1 : workCost(s, p.id);
       if (s.silver < price) { add({ kind: "seat", who: id, title: p.name, text: line(s, "unpaid").replace("{n}", String(price)).replace("{m}", String(s.silver)), good: false }); continue; }
       s.silver -= price;
-      if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, "bread"), delta: [`People +${y}`], good: true }); }
-      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, k), delta: y ? [`${k[0].toUpperCase()}${k.slice(1)} +${y}`] : ["Nothing gained"], good: y > 0 }); }
+      if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, "bread"), delta: [`People +${y}`, `Silver −${price}`], good: true }); }
+      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, k), delta: [y ? `${k[0].toUpperCase()}${k.slice(1)} +${y}` : "Nothing gained", ...(price ? [`Silver −${price}`] : [])], good: y > 0 }); }
     }
   }
   // matters
@@ -1111,6 +1111,8 @@ function court(s: State, add: (x: Step) => void) {
   }
   delete s.flags.courted;
 }
+/** The line of the report for money that comes and goes without anybody being told to fetch it. */
+export const DUES = "Dues and pay";
 function rest(s: State) { // after the war is decided: siege, intents, hearts, plot, sword
   const add = (x: Step) => { s.steps.push(x); };
   if (s.over) return finish(s);
@@ -1122,9 +1124,10 @@ function rest(s: State) { // after the war is decided: siege, intents, hearts, p
   arcsEnd(s, add);
   checkGoals(s, add);
   if (s.people >= 8) s.people -= 1; // the loved are soon taken for granted
-  for (const id of table(s)) if (s.men[id].mood === "thieving") { s.silver -= 1; s.men[id].might = clamp(s.men[id].might + (s.t % 2), 1, 12); }
+  let gone = 0; for (const id of table(s)) if (s.men[id].mood === "thieving") { gone += 1; s.silver -= 1; s.men[id].might = clamp(s.men[id].might + (s.t % 2), 1, 12); }
   // purse
-  const inc = income(s).reduce((a, x) => a + x.n, 0); s.silver += inc;
+  const dues = [...income(s), ...(gone ? [{ label: "Missing from the chest", n: -gone }] : [])], inc = dues.reduce((a, x) => a + x.n, 0); s.silver += inc + gone;
+  add({ kind: "seat", title: DUES, text: `${dues.map((x, i) => `${i ? x.label.replace(/^./, (c) => c.toLowerCase()) : x.label} ${sgn(x.n)}`).join(", ")}.`, delta: [inc ? `Silver ${sgn(inc)}` : "It comes out even"], good: inc >= 0 });
   if (s.silver < 0) { s.silver = 0; s.army = Math.max(0, s.army - 1); table(s).filter((id) => MEN[id].faction === "guard" || s.men[id].want === "silver").forEach((id) => feel(s, id, -1, "the pay was late")); add({ kind: "note", title: "The purse is empty", text: "There was no pay, and some of the soldiers have gone home.", delta: ["Army −1"], good: false }); }
   if (s.guard > 6 && (s.t % 2 === 1 || s.guard > 8)) s.guard -= 1; // a guard goes slack
   if (s.t % 4 === 3) { s.dread = clamp(s.dread - 1, 0, 10); s.storm += 1; } else if (s.t % 2 === 1 && !s.landed) s.storm += 1;
@@ -1205,7 +1208,7 @@ function breaking(s: State, id: string, add: (x: Step) => void) {
   m.mood = k; m.broke = s.t;
   const worst = [...m.log].filter((x) => x.love < 0 && x.why !== "gratitude fades").sort((a, b) => a.love - b.love)[0]?.why ?? "it has been a long year";
   if (k === "vengeful") grow(s, id, 2); if (k === "frank") { m.love = 0; m.seen = s.t; m.wantKnown = true; leavePlot(s, id); }
-  s.scenes.push({ kind: "break", who: id, A: id, art: d.art, title: d.title.replace("{A}", short(id)), text: d.text.replace(/\{A\}/g, short(id)).replace(/\{why\}/g, (d.text.includes('"{why}') ? mouth(worst) : worst).replace(/^./, (c) => c.toUpperCase())), options: d.good ? [{ label: "Hear him out", fx: [], after: "", hint: d.does }] : [
+  s.scenes.push({ kind: "break", who: id, A: id, art: d.art, title: d.title.replace("{A}", short(id)), text: d.text.replace(/\{A\}/g, short(id)).replace(/\{why\}/g, (d.text.includes('"{why}') ? mouth(worst) : worst).replace(/^./, (c) => c.toUpperCase())), options: d.good ? [{ label: "Hear him out", fx: [], after: "You let him finish. Nobody else at the table looked up.", hint: d.does }] : [
     { label: "Leave him to it", fx: [], after: "", hint: d.does },
     { label: "Send your guards away and sit with him tonight", fx: [["guard", -1], ["love", "A", 2]], after: "He talked until the lamp went out, and then he talked in the dark. You learned the names of his dogs.", hint: "He's himself again once his heart is above 0" },
     { label: "Say before the whole table that you wronged him", fx: [["love", "A", 3], ["dread", -2]], after: inTurn(s, "sorry", ["You said it standing up. He looked at the table all the while you were speaking. The others looked at you.", "You'd worked out beforehand what you would say, and you said about half of it. He got up and poured your wine himself.", "He asked you to say it again, because Philistus was writing it down. You said it again."].filter((x) => s.men[id]?.status === "table" && (id !== "philistus" && s.men.philistus?.status === "table" || !/Philistus/.test(x)))), hint: "They'll all have heard you say it" },
