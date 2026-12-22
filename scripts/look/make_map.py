@@ -61,37 +61,47 @@ def ramp(v,st):
     for k in range(3): o[...,k]=np.interp(v,p,[s[1][k] for s in st])
     return o
 ev=El+n1*70
-base=ramp(ev,[(0,c(178,160,112)),(120,c(160,146,96)),(420,c(132,126,84)),(800,c(116,106,74)),(1250,c(112,88,60)),(1750,c(116,98,82)),(2500,c(214,206,196)),(3300,c(246,242,236))])
-# grainland and scrub: small patchy fields, invention only
-patch=np.clip(n2*.5+.5,0,1)[...,None]; base=base*(1-.38*patch)+c(92,108,62)*.38*patch
-key=c(255,232,190)*1.16; sky=c(92,104,132)*.62
-li=np.clip(lam,0,1.9)[...,None]
-lit=base*(key*(li**1.35)*(1-.72*shadow[...,None])+sky*.62)
-edge=np.exp(-Din/2.2)[...,None]; lit=lit*(1-.35*edge)+c(255,224,160)*.20*edge
-# the wine-dark sea
-bathy=np.clip(-G(E,3),0,3600)
-sea=ramp(bathy+n1*60,[(0,c(66,112,112)),(60,c(44,88,96)),(250,c(27,62,78)),(900,c(17,42,60)),(2000,c(12,29,46)),(3500,c(9,21,36))])
-ns=normals(np.minimum(E,0),2.2,3.5); sl=np.clip(ns@Lv,0,1)/Lv[2]; sea*=(.55+.45*sl)[...,None]
-sea*=(1+.07*n2+.05*n1)[...,None]
-# engraver's water lines hugging the coast
-for r,w,a in((4,.8,.40),(9,.75,.27),(15,.7,.19),(23,.7,.12),(33,.7,.07)):
-    sea+=(np.exp(-((D-r-n2*1.2)/w)**2)*a)[...,None]*c(196,214,190)
-sea+=np.exp(-D/9)[...,None]*c(120,150,130)*.22
-# low sun on the water, from the west
-yy,xx=np.mgrid[0:oh,0:ow].astype(np.float32); 
-gl=np.exp(-(((xx/ow+.02)/.42)**2+((yy/oh-.12)/.5)**2))
-sea+=gl[...,None]*c(214,140,74)*(.17+.05*np.clip(n2,-1,2))[...,None]
-img=sea*(1-A)+lit*A
-# land lifts off the water
-ds=G(cv2.warpAffine(land.astype(np.float32),np.float32([[1,0,9],[0,1,10]]),(ow,oh)),8)
-img*=(1-.50*ds[...,None]*(1-A))
-img*=(1+.022*grain)[...,None]
-v=np.clip(np.hypot((xx/ow-(PAD[0]+.50*FW)/W)/.50,(yy/oh-(PAD[1]+.46*FH)/H)/.56),0,1.6)
-img*=(1-.80*np.clip((v-.50)/.95,0,1)**1.15)[...,None]
-img*=c(255,238,212)
-img=np.clip(img*1.06,0,None); img=img*(1+.12*img)/(1+.22*img)
-out=(np.clip(img,0,1)**.93*255+.5).astype(np.uint8)
-Image.fromarray(out).save(os.path.join(ROOT,'ui/look/art/map.webp'),quality=80,method=5)
+# the same island in four seasons; summer is the plain map.webp
+R=lambda *v:[(e,c(*q)) for e,q in zip((0,120,420,800,1250,1750,2500,3300),v)]
+SEASONS={'summer':dict(ramp=R((178,160,112),(160,146,96),(132,126,84),(116,106,74),(112,88,60),(116,98,82),(214,206,196),(246,242,236)),field=c(92,108,62),snow=0,key=c(255,232,190)*1.16,sky=c(92,104,132)*.62,wash=c(255,238,212),sea=1.,sun=c(214,140,74)),
+'spring':dict(ramp=R((142,158,84),(118,146,72),(98,130,66),(98,116,66),(110,98,64),(128,116,100),(230,226,222),(250,250,250)),field=c(74,128,48),snow=2000,key=c(255,240,206)*1.18,sky=c(100,122,150)*.66,wash=c(250,246,224),sea=c(250,275,268),sun=c(214,170,110)),
+'autumn':dict(ramp=R((168,146,88),(150,128,72),(134,106,60),(120,82,48),(108,74,48),(112,90,74),(208,198,190),(246,242,236)),field=c(128,100,46),snow=2500,key=c(255,214,158)*1.14,sky=c(96,92,120)*.60,wash=c(255,228,196),sea=c(250,240,232),sun=c(226,120,56)),
+'winter':dict(ramp=R((126,124,102),(112,114,92),(104,104,88),(108,106,98),(120,116,112),(150,150,152),(236,240,246),(250,252,255)),field=c(84,96,74),snow=560,key=c(232,232,236)*1.10,sky=c(100,118,150)*.74,wash=c(232,240,255),sea=c(210,232,255),sun=c(130,130,140))}
+for n0,k in (('spring',.50),('autumn',.34)):   # only part of the way from summer, so the land stays Sicily
+    q,s0=SEASONS[n0],SEASONS['summer']; q['ramp']=[(e,v*k+u*(1-k)) for (e,v),(_,u) in zip(q['ramp'],s0['ramp'])]
+for name,Q in SEASONS.items():
+    base=ramp(ev,Q['ramp'])
+    # grainland and scrub: small patchy fields, invention only
+    patch=np.clip(n2*.5+.5,0,1)[...,None]; base=base*(1-.38*patch)+Q['field']*.38*patch
+    if Q['snow']: s0=np.clip((El+n1*150+n2*110-Q['snow'])/420,0,1)[...,None]*(.55+.45*np.clip(nl[...,2:3]*1.5-.4,0,1)); base=base*(1-s0)+c(238,242,250)*1.05*s0
+    key=Q['key']; sky=Q['sky']
+    li=np.clip(lam,0,1.9)[...,None]
+    lit=base*(key*(li**1.35)*(1-.72*shadow[...,None])+sky*.62)
+    edge=np.exp(-Din/2.2)[...,None]; lit=lit*(1-.35*edge)+c(255,224,160)*.20*edge
+    # the wine-dark sea
+    bathy=np.clip(-G(E,3),0,3600)
+    sea=ramp(bathy+n1*60,[(0,c(66,112,112)),(60,c(44,88,96)),(250,c(27,62,78)),(900,c(17,42,60)),(2000,c(12,29,46)),(3500,c(9,21,36))])
+    ns=normals(np.minimum(E,0),2.2,3.5); sl=np.clip(ns@Lv,0,1)/Lv[2]; sea*=(.55+.45*sl)[...,None]
+    sea*=(1+.07*n2+.05*n1)[...,None]
+    # engraver's water lines hugging the coast
+    for r,w,a in((4,.8,.40),(9,.75,.27),(15,.7,.19),(23,.7,.12),(33,.7,.07)):
+        sea+=(np.exp(-((D-r-n2*1.2)/w)**2)*a)[...,None]*c(196,214,190)
+    sea+=np.exp(-D/9)[...,None]*c(120,150,130)*.22
+    # low sun on the water, from the west
+    yy,xx=np.mgrid[0:oh,0:ow].astype(np.float32); 
+    gl=np.exp(-(((xx/ow+.02)/.42)**2+((yy/oh-.12)/.5)**2))
+    sea=sea*Q['sea']; sea+=gl[...,None]*Q['sun']*(.17+.05*np.clip(n2,-1,2))[...,None]
+    img=sea*(1-A)+lit*A
+    # land lifts off the water
+    ds=G(cv2.warpAffine(land.astype(np.float32),np.float32([[1,0,9],[0,1,10]]),(ow,oh)),8)
+    img*=(1-.50*ds[...,None]*(1-A))
+    img*=(1+.022*grain)[...,None]
+    v=np.clip(np.hypot((xx/ow-(PAD[0]+.50*FW)/W)/.50,(yy/oh-(PAD[1]+.46*FH)/H)/.56),0,1.6)
+    img*=(1-.80*np.clip((v-.50)/.95,0,1)**1.15)[...,None]
+    img*=Q['wash']
+    img=np.clip(img*1.06,0,None); img=img*(1+.12*img)/(1+.22*img)
+    out=(np.clip(img,0,1)**.93*255+.5).astype(np.uint8)
+    Image.fromarray(out).save(os.path.join(ROOT,f"ui/look/art/{'map' if name=='summer' else 'map-'+name}.webp"),quality=80,method=5)
 json.dump({'file':'map.webp','w':W,'h':H,'scale':S,'frame':[FW,FH],'pad':PAD,'box':box,'left':LEFT,'k':K,'credit':"Relief from AWS Terrain Tiles (SRTM, ETOPO1 and other public elevation data, via Mapzen). Today's coastline."},open(os.path.join(ROOT,'ui/look/art/map.json'),'w'),indent=1)
 print(ow,oh,os.path.getsize(os.path.join(ROOT,'ui/look/art/map.webp'))//1024,'KB')
 

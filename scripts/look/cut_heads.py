@@ -11,16 +11,22 @@ C={
 'himilcon':('242401',89,27,224,222),'magon':('242393',110,25,210,210),'arcesilaus':('252470',91,33,141,216),'argeius':('250709',105,25,195,212),'exaenetus':('248144',94,43,180,206),'antisthenes':('248117',93,31,111,190),
 'menes':('252536',89,37,207,206),'pharacidas':('252932',90,24,171,220),'marsyas':('250678',115,15,198,205),'philoxenus':('256530',94,51,186,188),
 'magius':('251040',94,36,161,216),'eucles':('248800',94,46,191,218),'bodostor':('242387',107,34,224,226),'telesides':('251037',105,23,131,190),'doris':('257433',88,46,186,228),'aristomache':('254498',111,19,147,205),'damocles':('252953',111,28,176,188),
+'aristus':('248804',112,25,209,212),
 'hanno':('242388',94,44,201,215),
 }
 N=640
+# heads whose background is too close to the stone to find by itself: outline traced by hand, in photo pixels
+P=[(485,62),(560,65),(625,57),(700,75),(780,103),(845,145),(885,188),(925,240),(940,295),(975,345),(1000,410),(1000,510),(985,575),(955,612),(960,675),(973,735),(962,800),(918,855),(915,1050),(893,1155),(800,1208),(755,1237),(700,1232),(655,1272),(605,1290),(560,1310),(500,1325),(440,1308),(395,1328),(335,1326),(300,1278),(258,1262),(238,1205),(215,1110),(196,1075),(190,990),(182,930),(184,800),(192,770),(180,700),(150,698),(128,655),(104,615),(98,560),(72,505),(74,440),(80,395),(125,335),(150,270),(180,215),(240,155),(350,115),(420,85)]
+OUTLINE={'248804':[(600+2.5*x,300+2.5*y) for x,y in P]}
+GAMMA={'248804':.62}   # a dark photograph, opened up
 SRC=os.environ.get('LOOK_SRC','.cache/met')
 def load(mid,k=0):
     f=f'{SRC}/{mid}_{k}.jpg'
     if not os.path.exists(f):
         os.makedirs(SRC,exist_ok=True); import urllib.request; open(f,'wb').write(urllib.request.urlopen(f'https://storage.googleapis.com/gcs-public-data--met/{mid}/{k}.jpg',timeout=90).read())
-    return cv2.imread(f)
-def cut(im,cx,top,chin,fade,hard=False):
+    im=cv2.imread(f)
+    return cv2.LUT(im,(255*(np.arange(256)/255)**GAMMA[mid]).astype(np.uint8)) if mid in GAMMA else im
+def cut(im,cx,top,chin,fade,hard=False,outline=None):
     """returns bgr float crop NxN, soft mask"""
     H,W=im.shape[:2]
     s=min(230/W,260/H)/1.044  # image px -> sheet px
@@ -32,6 +38,9 @@ def cut(im,cx,top,chin,fade,hard=False):
     src=cv2.GaussianBlur(im,(0,0),pre*0.45) if pre>1.3 else im
     c=cv2.warpAffine(src,M,(N,N),flags=cv2.INTER_AREA if side>N else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     inside=cv2.warpAffine(np.full((H,W),255,np.uint8),M,(N,N))
+    if outline is not None:
+        q=cv2.transform(np.float32([outline]),M)[0]; a=np.zeros((N,N),np.uint8); cv2.fillPoly(a,[np.round(q).astype(np.int32)],1); a=cv2.erode(a,np.ones((3,3)))
+        return c.astype(np.float32)/255,cv2.GaussianBlur(a.astype(np.float32),(0,0),1.3),a,min(int((fade-y0)*N/side),N)
     # background: fit smooth model from borders, then grabcut
     m=np.full((N,N),cv2.GC_PR_BGD,np.uint8)
     q=int(N*0.66)
@@ -68,7 +77,7 @@ if __name__=='__main__':
     ids=sys.argv[1:] or list(C)
     rows=[]
     for i in ids:
-        mid,*r=C[i]; c,af,a,fy=cut(load(mid),*r)
+        mid,*r=C[i]; c,af,a,fy=cut(load(mid),*r,outline=OUTLINE.get(mid))
         v=(c*af[...,None]+np.array([.55,.1,.55])*(1-af[...,None]))
         v=(v*255).astype(np.uint8); v=cv2.resize(v,(280,280)); cv2.putText(v,i,(4,14),0,.5,(0,255,255),1); rows.append(v)
     while len(rows)%7: rows.append(np.zeros((280,280,3),np.uint8))

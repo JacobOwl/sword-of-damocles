@@ -11,12 +11,12 @@ export type Front = "walls" | "ships" | "army";
 export interface Setup { kind: Kind; who: string | null; margin: number; town?: string; front?: Front }
 /** Chances are always in sixths. lo and hi differ when you can't tell what a man feels; ifLoyal means the number trusts the face he shows you. */
 export interface Odds { lo: number; hi: number; note: string }
-export interface Choice { key: string; label: string; chips: string[]; line?: number; odds?: Odds; cost?: number; blocked?: string; hint?: string; tag?: Link["kind"] | "want"; win?: string[]; lose?: string[]; winLine?: number; loseLine?: number }
+export interface Choice { key: string; label: string; chips: string[]; line?: number; odds?: Odds; cost?: number; blocked?: string; hint?: string; tag?: Link["kind"] | "want"; win?: string[]; lose?: string[]; winLine?: number; loseLine?: number; home?: boolean }
 export interface Moment { id: string; stage: "open" | "crisis" | "end"; title: string; text: string; art: string; source?: string; history?: boolean; who?: string; choices: Choice[] }
 export interface Beat { label: string; text: string; chips: string[]; from: number; to: number; roll?: { needed: number; got: number; ok: boolean }; who?: string; push?: { n: number; why: { text: string; n: number }[] } }
 export interface Battle {
   kind: Kind; town?: string; front?: Front; lead: string | null; second: string | null; line: number; start: number; back: string;
-  moment: Moment | null; beats: Beat[]; hitText: string; raw: any; who: string | null; other: string | null; won: boolean | null; done: boolean; lost: string[];
+  moment: Moment | null; beats: Beat[]; hitText: string; raw: any; who: string | null; other: string | null; won: boolean | null; done: boolean; lost: string[]; fled?: boolean;
 }
 const D = J as any;
 export const LINE_MAX = 6, PUSH = -4;
@@ -58,6 +58,16 @@ function odds(s: State, b: Battle, r: any): { real: number; seen: Odds } {
 }
 export const oddsText = (o: Odds) => (o.lo === o.hi ? `${o.lo} in 6` : `${o.lo} to ${o.hi} in 6`);
 
+/** What winning and losing are worth, said before you choose. */
+export function stakes(b: Battle): { win: string[]; rout?: string[]; lose: string[] } | null {
+  if (b.kind === "town") return { win: ["The town is yours"], rout: ["Silver +2"], lose: ["Army −2"] };
+  if (b.kind === "camp") return { win: ["The war is over"], lose: ["Army −3"] };
+  if (b.kind === "landing") return { win: ["Himilcon −3", "Ships −1"], rout: ["Himilcon −5"], lose: ["Himilcon −1", "Ships −4"] };
+  return null;
+}
+/** By how much you have to be ahead at the end for it to be a rout. */
+export const ROUT = 3;
+
 // ---------- turning a data entry into choices ----------
 const chipsOf = (s: State, b: Battle, x: any) => {
   const r = roles(b), out = G.fxText(s, (x.fx ?? []) as Fx[], r).filter((c) => !/^You: | owes you/.test(c));
@@ -66,7 +76,7 @@ const chipsOf = (s: State, b: Battle, x: any) => {
   return out;
 };
 function toChoice(s: State, b: Battle, o: any, key: string): Choice {
-  const c: Choice = { key, label: fill(s, b, o.label), chips: chipsOf(s, b, o), cost: o.cost, hint: o.hint ?? (o.go === "stop" ? "No battle" : undefined) };
+  const c: Choice = { key, label: fill(s, b, o.label), chips: chipsOf(s, b, o), cost: o.cost, hint: o.hint ?? (o.go === "stop" ? "No battle" : undefined) }; if (o.go === "home") c.home = true;
   if (o.roll) { c.odds = odds(s, b, o.roll).seen; c.winLine = o.win.line; c.loseLine = o.lose.line; c.win = chipsOf(s, b, o.win); c.lose = chipsOf(s, b, o.lose); } else if (o.line !== undefined) c.line = o.line;
   if (o.cost && s.silver < o.cost) c.blocked = `Needs ${o.cost} silver`;
   for (const [k, n] of (o.fx ?? []) as Fx[]) if (["army", "ships", "walls"].includes(k) && (n as number) < 0 && (s as any)[k] < -(n as number)) c.blocked = `Needs ${k === "army" ? "an army" : k} of ${-(n as number)}`;
@@ -90,6 +100,8 @@ function build(s: State, b: Battle, raw: any, stage: Moment["stage"]): Moment {
       for (const k of ks.slice(0, raw.options.length > 3 ? 1 : 2)) list.push({ ...D.chain[k], line: o.line + (k === "fear" ? -1 : 0), link: k });
     } else if (o.want) { const m = s.men[b.who!], w = D.want[m.wantKnown ? m.want : "unknown"]; list.push({ ...w, want: true }); } else list.push(o);
   }
+  // When it's going badly there is always the road home, and it's a loss that you can afford.
+  if (stage === "crisis" && b.line < 0 && (b.kind === "town" || b.kind === "camp")) list.push(D.home);
   b.raw = list;
   const m: Moment = { id: raw.id, stage, title: fill(s, b, raw.title), text: fill(s, b, raw.text), art: raw.art, source: raw.source || undefined, history: raw.kind === "history", who: stage === "crisis" ? b.who ?? undefined : undefined, choices: list.map((o, i) => { const c = toChoice(s, b, o, String(i)); if (o.dead) { c.blocked = o.dead; c.chips = []; } if (o.link) c.tag = o.link; if (o.want) c.tag = "want"; return c; }) };
   return m;
@@ -167,7 +179,7 @@ function ending(s: State, b: Battle): any {
 export function startBattle(s: State, x: Setup): Battle {
   const b: Battle = { kind: x.kind, town: x.town, front: x.front, lead: x.who, second: x.kind === "siege" ? null : secondFor(s, x.who, x.kind), line: 0, start: 0, back: "", moment: null, beats: [], hitText: "", raw: null, who: null, other: null, won: null, done: false, lost: [] };
   b.line = b.start = clamp(x.margin - (x.kind === "town" ? 1 : 0), -4, 1);
-  const raw = opening(s, b); b.back = raw.back ?? "battle-hill";
+  const raw = opening(s, b); b.back = raw.back ?? (b.kind === "town" ? "battle-town" : "battle-hill");
   b.moment = build(s, b, raw, "open"); return b;
 }
 /** Answer the moment in front of you. Effects land at once; the next moment, or the end, is ready when it returns. */
@@ -193,7 +205,7 @@ export function battleMove(s: State, b: Battle, i: number): void {
     run(part);
   }
   if (o.sends) { b.lead = o.sends; b.who = null; }
-  beat.text = fill(s, b, part.say || (o.end === "lie" ? D.ends[m.id].options.lie[beat.roll!.ok ? "win" : "lose"] : "")); beat.to = b.line; b.beats.push(beat);
+  beat.text = fill(s, b, (Array.isArray(part.say) ? pick(s, part.say as string[]) : part.say) || (o.end === "lie" ? D.ends[m.id].options.lie[beat.roll!.ok ? "win" : "lose"] : "")); beat.to = b.line; b.beats.push(beat);
   if (m.stage === "end") { finish(s, b, o.end); return; }
   if (o.go === "stop") { b.done = true; b.moment = null; return; }
   if (m.stage === "open") {
@@ -202,10 +214,12 @@ export function battleMove(s: State, b: Battle, i: number): void {
     const raw = crisis(s, b);
     if (raw) { b.moment = build(s, b, raw, "crisis"); return; }
   }
-  b.won = b.line >= 0; const k = (b.kind === "landing" ? "sea" : b.kind) + (b.won ? "Won" : "Lost"); b.hitText = fill(s, b, pick(s, D.after[k] as string[]));
-  if (b.kind === "landing") { G.apply(s, b.won ? [["storm", b.line >= 3 ? -5 : -3], ["ships", -1]] : [["storm", -1], ["ships", -4]]); if (alive(s, b.lead) && b.lead !== YOU) G.grow(s, b.lead, b.won ? 2 : -1); beat.chips.push(...(b.won ? [`Himilcon −${b.line >= 3 ? 5 : 3}`, "Ships −1"] : ["Himilcon −1", "Ships −4"])); }
+  if (o.go === "home") b.fled = true;
+  b.won = !b.fled && b.line >= 0; const k = (b.kind === "landing" ? "sea" : b.kind) + (b.won ? "Won" : "Lost"); b.hitText = b.fled ? "" : fill(s, b, pick(s, D.after[k] as string[]));
+  if (b.kind === "landing") { G.apply(s, b.won ? [["storm", b.line >= ROUT ? -5 : -3], ["ships", -1]] : [["storm", -1], ["ships", -4]]); if (alive(s, b.lead) && b.lead !== YOU) G.grow(s, b.lead, b.won ? 2 : -1); beat.chips.push(...(b.won ? [`Himilcon −${b.line >= ROUT ? 5 : 3}`, "Ships −1"] : ["Himilcon −1", "Ships −4"])); }
   if (b.kind === "siege") { finish(s, b, ""); return; }
-  if (!b.won && b.kind !== "landing") { const n = b.kind === "camp" ? 3 : 2; s.army = Math.max(0, s.army - n); beat.chips.push(`Army −${n}`); }
+  if (!b.won && b.kind !== "landing") { const n = b.fled ? 1 : b.kind === "camp" ? 3 : 2; s.army = Math.max(0, s.army - n); beat.chips.push(`Army −${n}`); }
+  if (b.won && b.kind === "town" && b.line >= ROUT) { s.silver += 2; beat.chips.push("Silver +2"); beat.text += " They ran so fast that they left the pay chest on its cart."; }
   b.who = null; b.moment = build(s, b, ending(s, b), "end");
 }
 function fall(s: State, b: Battle, id: string) { // killed by the enemy: no dread, no feud, and nobody can prove anything
@@ -223,10 +237,10 @@ function finish(s: State, b: Battle, end: string) {
   if (b.kind === "landing") { G.story(s, b.won ? `${who} beat ${G.foe(s)}'s fleet off Catana.` : `${G.foe(s)} beat your fleet off Catana. ${who} commanded.`, true); return; }
   if (b.kind === "town") {
     if (b.won) { G.won(s, b.lead ?? YOU, b.town, 1, add, end || "none"); return; }
-    add({ kind: "war", who: b.lead ?? undefined, title: `Beaten at ${at}`, text: b.hitText, delta: ["Army −2"], good: false, art: "arms" }); G.story(s, end === "lie" ? `${who} lost at ${at}. You announced a victory.` : `${who} ${b.lead === YOU ? "were" : "was"} beaten at ${at}.`, true); return;
+    add({ kind: "war", who: b.lead ?? undefined, title: `Beaten at ${at}`, text: b.hitText || D.home.say, delta: [b.fled ? "Army −1" : "Army −2"], good: false, art: "arms" }); G.story(s, end === "lie" ? `${who} lost at ${at}. You announced a victory.` : `${who} ${b.lead === YOU ? "were" : "was"} beaten at ${at}.`, true); return;
   }
-  if (!b.won) { add({ kind: "war", who: b.lead ?? undefined, title: "The attack on the camp fails", text: b.hitText, delta: ["Army −3"], good: false, art: "camp" }); G.story(s, `${who} ${b.lead === YOU ? "were" : "was"} beaten at ${at}.`, true); return; }
-  const e = D.camp[end], w = end === "take" ? "the Patient" : G.epithet(s, true, true); if (end === "take") s.flags.talents = true;
+  if (!b.won) { add({ kind: "war", who: b.lead ?? undefined, title: "The attack on the camp fails", text: b.hitText || D.home.say, delta: [b.fled ? "Army −1" : "Army −3"], good: false, art: "camp" }); G.story(s, `${who} ${b.lead === YOU ? "were" : "was"} beaten at ${at}.`, true); return; }
+  const e = D.camp[end], w = end === "take" && !s.flags.example && !(s.flags.innocents > 0) ? "the Patient" : G.epithet(s, true, true); if (end === "take") s.flags.talents = true;
   s.over = { won: true, how: "broke", title: fill(s, b, e.title), text: fill(s, b, e.text), epithet: w };
   G.story(s, end === "take" ? `${who} broke the siege. You took three hundred talents and let ${G.foe(s)} sail.` : `${who} broke the siege.`, true);
 }

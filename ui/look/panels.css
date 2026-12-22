@@ -1,0 +1,78 @@
+/* The season's report, the heads of the side panels, the reign so far, and snow. */
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.terrain.was{z-index:0}
+/* a strip of picture over each town, seat and job */
+.ph{position:relative;height:clamp(112px,17vh,168px);margin:-16px -18px 0;overflow:hidden;background:#120c09}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) saturate(1.05)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a060433,#0a060400 40%,#0a0604e6);box-shadow:inset 0 -1px #a87b3f}
+.ph+header{position:relative;margin:-46px -18px 0;padding:0 18px}
+.ph+header h2{color:#f8e8c4!important;text-shadow:0 2px 12px #000,0 0 3px #000;margin:0 0 24px!important}
+.x:has(+.ph){color:#f8e8c4;text-shadow:0 1px 6px #000}
+/* the season's report: the year's picture beside the news */
+.report{background:#080504b8!important}
+.report .scroll{position:relative;width:min(1120px,95vw)!important;min-height:min(600px,86vh);max-height:90vh;padding:34px 40px 30px calc(min(1120px,95vw)*.37 + 38px)!important;display:flex;flex-direction:column}
+.report .sp{position:absolute;left:0;top:0;bottom:0;width:37%;overflow:hidden;background:#120c09;border-radius:6px 0 0 6px;box-shadow:3px 0 0 #6b4a24,10px 0 26px #0008}
+.report .sp img{object-position:50% 25%;width:100%;height:100%;object-fit:cover;animation:drift 14s ease-out both}
+.report .sp::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 45% 40%,#0000 40%,#0a0604b0)}
+@keyframes drift{from{transform:scale(1.09)}to{transform:none}}
+.report .kick{margin:0;color:#8a5a22;font:600 16px/1.2 var(--ui)}
+.report h2{font-size:clamp(30px,2.5vw,40px)!important;margin:2px 0 16px!important}
+.report ol{gap:0!important;margin:0;overflow:auto;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:#a98d5a transparent}
+.report ol>li{padding:13px 4px!important;border-top:1px solid #7a5a2e40;align-items:center!important}
+.report ol>li:first-child{border-top:0;padding-top:0!important}
+.report ol .face{width:66px!important;flex:none}
+.report ol .big{background:linear-gradient(90deg,#fff8,#fff0)!important;padding:14px 12px!important;border-radius:0!important}
+.report ol .big .face{width:92px!important}
+.report ol .big.ill{box-shadow:inset 3px 0 #8c1f16}.report ol .big.good{box-shadow:inset 3px 0 #4c6b2c}
+.report .ws{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;width:100%}
+.report .w1{display:grid!important;grid-template-columns:58px 1fr;column-gap:10px;row-gap:3px;align-content:center;align-items:center;padding:7px;margin:0!important;background:linear-gradient(#2b2019,#150e0a);border:1px solid #6b4a24;border-radius:4px;color:#f1e4c8}
+.report .w1 .face{grid-row:span 2;width:58px!important;margin:0}
+.report .w1 b{font:400 17.5px/1.1 var(--cut)!important;align-self:end}.report .w1>:last-child{align-self:start}
+.report .work{padding-bottom:16px!important}
+.report .go{align-self:flex-start;flex:none;min-width:190px}
+/* the reign so far: a line of years */
+.steps:not(.report) .scroll h3{margin:20px 0 4px;color:#8a5a22;font:400 22px/1.2 var(--cut)}
+.steps:not(.report) .story{position:relative;margin:0 0 0 7px!important;padding-left:22px;border-left:2px solid #a87b3f88}
+.steps:not(.report) .story li{position:relative;padding:5px 0!important;background:none!important;font-weight:400!important}
+.steps:not(.report) .story li::before{content:"";position:absolute;left:-27px;top:14px;width:8px;height:8px;border-radius:50%;background:#e6d5ac;border:1px solid #a87b3f}
+.steps:not(.report) .story .big{font-size:19px}.steps:not(.report) .story .big::before{left:-30px;width:14px;height:14px;top:11px;background:#8c1f16;border-color:#5a120c}
+@media(max-width:980px){
+.ph{height:118px;border-radius:12px 12px 0 0}
+.report .scroll{padding:186px 16px 20px!important;width:100%!important;max-height:none;min-height:0}
+.report .sp{width:auto;right:0;bottom:auto;height:168px;border-radius:6px 6px 0 0;box-shadow:0 3px 0 #6b4a24}
+.report ol{overflow:visible}.report .ws{grid-template-columns:1fr 1fr}.report .w1{grid-template-columns:46px 1fr}.report .w1 .face{width:46px!important}.report .go{align-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){.report .sp img{animation:none}}
+/* the man himself, at the size he deserves, on a desktop */
+@media(min-width:981px){
+#panel .mh{grid-template-columns:154px 1fr!important;gap:0 10px;min-height:206px;padding:14px 32px 14px 0!important;align-items:center;background:radial-gradient(70% 95% at 22% 38%,#8a5424 0,#3a2110 46%,#120c08 100%);box-shadow:inset 0 -1px #a87b3f}
+#panel .mh.caught{background:radial-gradient(70% 95% at 22% 38%,#94261a 0,#3a100b 50%,#120807 100%)}
+#panel .mh .face.big{width:206px!important;margin:0 0 -34px -30px!important;align-self:end;filter:drop-shadow(8px 6px 12px #000a)}
+#panel .mh h2{font-size:29px!important;line-height:1.05;text-shadow:0 2px 10px #000}
+}
+.report .medal{background:none!important;border:0!important;width:54px!important;height:54px!important;flex:none}.report .medal .emblem{width:100%;height:100%;display:block}
+/* men who could be raised: each one stands on his own dark plaque */
+.cand{grid-template-columns:104px 1fr!important;column-gap:12px!important;align-items:center;min-height:128px;padding:10px 12px 10px 0!important;overflow:hidden;background:radial-gradient(60% 110% at 17% 40%,#7a4a20 0,#2f1b0e 48%,#130c08)!important;border-color:#6b4a24!important;color:#f1e4c8}
+.cand:hover:not(:disabled){background:radial-gradient(60% 110% at 17% 40%,#a8682c 0,#40250f 50%,#180f09)!important;border-color:#d9a65a!important}
+.cand .face{width:156px!important;margin:-30px -26px -34px -26px;align-self:center}
+.cand>b{font:400 21px/1.1 var(--cut)!important;color:#f8e8c4}.cand>span{color:#d9c7a4!important}
+.cand .sk{display:grid!important;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:7px}
+.cand .sk i{display:flex;justify-content:space-between;align-items:center;font:500 14.5px/1.2 var(--ui)}
+.cand .pips{gap:2px}.cand .pips i{display:block;width:6px;height:11px;border-color:#8a6a3c}.cand .pips .on{background:linear-gradient(#e0a552,#a8702a);border-color:#e0a552}
+/* the season's column: danger first, then the jobs, then what you may buy */
+#panel>header>.aim{margin-top:5px;font:15.5px/1.35 var(--ui);color:#4b3822}
+#panel>section{background:none!important;padding-top:0!important;margin-top:17px!important}
+#panel>.offers,#panel>.heard{background:var(--key) 0 0/20px 10px repeat-x!important;padding-top:19px!important}
+#panel>header+section{margin-top:12px!important}
+#panel .plot{margin-inline:-18px!important;padding:12px 18px 13px!important;background:radial-gradient(120% 130% at 10% 0,#4a1a12,#1d0f0b 62%)!important;border:0!important;border-radius:0!important;border-block:1px solid #a87b3f!important;color:#f1e4c8}
+.plot h3{font:400 21px/1.1 var(--cut);color:#f8e8c4;margin-bottom:8px}
+.plot .weigh{display:flex;gap:3px}.plot .weigh span{width:auto;min-width:98px;flex:0 1 var(--w);padding:3px 10px;text-align:left}.plot .weigh .gd{text-align:right}
+.plot .warn{color:#ffb09a}.clueline{font:16.5px/1.36 var(--read);margin:7px 0 9px;color:#e6d5b4}
+.plot .suspects button{opacity:.8}.plot .suspects button b{color:#e6d5b4!important}.plot .suspects button .face{box-shadow:0 0 0 1px #a87b3f88}.plot .suspects .face{width:46px}.plot .suspects .all,.plot .suspects .known{opacity:1}.plot .suspects .all .face{box-shadow:0 0 0 3px #e09a35}.plot .suspects .known .face{box-shadow:0 0 0 3px #d9382a}.plot .suspects .may b,.plot .suspects .all b{color:#ffc766!important}.plot .suspects .known b{color:#ff9d8a!important}
+.nemrow{display:flex!important;padding:4px!important;gap:10px!important;border-left:0!important;box-shadow:inset 3px 0 var(--red);background:linear-gradient(100deg,#5e1f1626,#0000)!important}.nemrow .face{width:44px!important}
+.trace{font:16.5px/1.36 var(--read)}
+.plans .hint{margin:2px 0 0}.plans .hint span{border-bottom:1px dotted;cursor:help}
+.could{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px;font-weight:600}.could .face{width:42px}.could button:hover .face{box-shadow:0 0 0 2px #d08a2a}.could .known .face{box-shadow:0 0 0 3px var(--red)}
+.offer{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;line-height:1.28;padding:4px 0}.offer+.offer{border-top:1px solid #7a5a2e33;padding-top:9px;margin-top:5px}
+.offer>span{cursor:help}.offer .go{width:auto!important;min-width:112px;margin:0!important;padding:7px 13px!important;font-size:17px!important;min-height:44px}.offer .stages{margin:5px 0}
+.offer em{font-style:normal;color:var(--ink2)}

@@ -54,6 +54,28 @@ def battle_walls():
     lay(b,slit,C(.95,.42,.12)*.8); men=Ink()
     for u in list(range(210,500,37))+list(range(650,930,41))+list(range(1100,1370,33)): u+=rng.uniform(-9,9); t0=top(u); men.box(u-4,t0-26,u+4,t0); men.poly([(u-4,t0-28),(u,t0-36),(u+4,t0-28)]); men.box(u+6,t0-50,u+7.4,t0)
     lay(b,men,C(.035,.022,.02)); return fires(b,[(340,424,1.),(785,424,1.),(1220,424,1.)])
+def battle_town():   # the hill backdrop with a small town's wall across it; towers and wall-top stand where battle_walls has them, so ladders and defenders fit either
+    b=battle_hill(); r=np.random.default_rng(41); top=lambda u:372+10*np.sin(u/260.); st=ashlar(0,15,9)
+    for k in range(34):   # flat roofs behind the wall
+        u=r.uniform(20,W-20); w2=r.uniform(34,78); h2=r.uniform(16,64)*(1.25 if 300<u<1000 else .8); y0=top(u)-h2; q=Ink(); q.box(u-w2/2,y0,u+w2*.18,top(u)+6); lay(b,q,C(.58,.36,.21)*r.uniform(.55,.85)); q=Ink(); q.box(u+w2*.18,y0,u+w2/2,top(u)+6); lay(b,q,C(.20,.115,.075)*r.uniform(.8,1.1)); q=Ink(); q.box(u-w2/2-2,y0-3,u+w2/2+2,y0+1); lay(b,q,C(.42,.22,.12)); q=Ink(); q.box(u-w2*.22,y0+9,u-w2*.12,y0+17); lay(b,q,C(1.1,.60,.22) if r.random()<.45 else C(.06,.035,.025))
+    wl=Ink(); wl.poly([(0,H),(0,top(0))]+[(u,top(u)) for u in range(0,W+20,20)]+[(W,H)])
+    for u in range(-6,W,40): wl.box(u,top(u)-15,u+25,top(u)+4)
+    tw=[(120,96,176),(560,104,192),(1010,108,204),(1430,100,184)]
+    for cx,w2,h2 in tw:
+        t0=top(cx)-h2+100; wl.box(cx-w2/2,t0,cx+w2/2,H)
+        for k in range(4): wl.box(cx-w2/2+k*(w2-19)/3,t0-14,cx-w2/2+19+k*(w2-19)/3,t0+3)
+    sh=.60+.16*fbm(180,3,14)
+    for cx,w2,h2 in tw: u=(x-cx)/(w2/2); sh=np.where(np.abs(u)<1,1.0-.62*np.clip((u+.35)/1.35,0,1),sh); sh=np.where((u>=1)&(u<1.75),sh*(.50+.5*(u-1)/.75),sh)
+    stain=np.clip(fbm(46,4,15)*.5+.5,0,1)*np.clip((y-372)/60,0,1); sh=sh*(1-.28*stain)*(1-.42*np.clip((y-430)/190,0,1))
+    lay(b,wl,C(.80,.55,.35)*(st*sh)[...,None]*.92); e=Ink()   # evening light along the top edges
+    for u in range(-6,W,40):
+        if all(u+25<cx-w2/2 or u>cx+w2/2 for cx,w2,_ in tw): e.box(u,top(u)-15,u+25,top(u)-12.5)
+    for cx,w2,h2 in tw:
+        t0=top(cx)-h2+100; [e.box(cx-w2/2+k*(w2-19)/3,t0-14,cx-w2/2+19+k*(w2-19)/3,t0-11.5) for k in range(4)]; e.box(cx-w2/2-3,t0+13,cx+w2/2+3,t0+16)
+    lay(b,e,C(1.15,.76,.44)*.95); d=Ink()
+    for cx,w2,h2 in tw: [d.box(cx+k*w2*.24-6,top(cx)-h2+128,cx+k*w2*.24+6,top(cx)-h2+150) for k in(-1,1)]
+    d.poly([(630,H),(634,474),(682,474),(686,H)]); lay(b,d,C(.045,.028,.022)); g=Ink(); g.box(622,460,694,475); lay(b,g,C(.80,.52,.32)*.8); g=Ink(); g.box(637,480,657,H); g.box(659,480,679,H); lay(b,g,C(.17,.095,.05))
+    return fires(b,[(560,top(560)-112,.8),(1010,top(1010)-124,.8)])
 def battle_camp():
     hz=386; b=np.vstack([crop(11324,.02,.06,.98,.725,W,hz),crop(11324,.02,.76,.70,.90,W,H-hz)]); b=night(b,(.60,.62,.84),.95,.55); b+=glow(x,y,1180,hz,560,70)*C(.40,.20,.12)*.7
     ms=Ink()
@@ -103,6 +125,6 @@ def street():   # Wals's towers by night, one lamp lit
     for px,py,k in((604,470,1.),): f+=glow(*g,px,py,150*k,130*k,1.2)*C(1.0,.45,.13)*.55
     finish(oil(f,3,.4)).save(A+'/scenes/street.webp',quality=74,method=5)
 if __name__=='__main__':
-    for n in sys.argv[1:] or('battle_hill','battle_sea','battle_walls','battle_camp','battle_motya','harvest','fire','street'):
+    for n in sys.argv[1:] or('battle_hill','battle_sea','battle_walls','battle_town','battle_camp','battle_motya','harvest','fire','street'):
         r=globals()[n]()
         if r is not None: end(r,n=n.replace('_','-'))

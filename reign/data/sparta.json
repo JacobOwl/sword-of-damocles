@@ -1,0 +1,53 @@
+{
+ "note": "One foreign power, played by one man. Aristus is real, and so are his trick, the murder of Nicoteles and the thirty ships (Pharacidas commanded those; here Aristus comes back with them). What he says and the prices are invented. The seasons are moved.",
+ "man": {"id": "aristus", "name": "Aristus of Sparta"},
+ "first": {
+  "kind": "history", "art": "gate", "title": "A friend from Sparta",
+  "source": "Diodorus 14.10.2 to 14.10.3: Sparta sent him \"ostensibly pretending that they would overthrow the government, but in truth with intent to increase the power of the tyranny\"",
+  "text": "Aristus came up by the back stairs, in a plain cloak. He's been sent to give the Syracusans their liberty, and he'll be telling them so in the market tomorrow.\n\nHe asked for wine. Then he told you what Sparta wants, which is a friend in Sicily who has ships. What you do to the citizens is your own affair.",
+  "options": [
+   {"key": "trap", "label": "Let him make his speech, and see who comes to him", "fx": [["people", -1]], "hint": "Next season he'll tell you who. You'll owe Sparta a favour", "after": "He spoke well. An old man kissed his hands. By the evening there was a line of people outside the house where he's staying."},
+   {"key": "open", "label": "Take his hand in the theatre, where they can all see it", "fx": [["guard", 2], ["people", -2]], "hint": "You'll owe Sparta a favour", "after": "It was very quiet. He told you on the way out that he'd had worse receptions at home."},
+   {"key": "cold", "label": "Put him back on his ship, and tell the citizens why", "fx": [["people", 2], ["guard", -1]], "hint": "Sparta won't come when Carthage does", "after": "You repeated what he'd said on the stairs, word for word. He listened to it with his arms folded. The sailors had to carry him the last part of the way."}
+  ]
+ },
+ "names": {
+  "kind": "history", "art": "letter", "title": "Nicoteles is dead",
+  "source": "Diodorus 14.10.3: \"then he slew Nicoteles the Corinthian, a leader of the Syracusans, made strong the tyrant by betraying those who put their faith in him\"",
+  "text": "Nicoteles the Corinthian was the man whom the citizens trusted. He trusted Aristus, and he was found this morning behind the fish market.\n\nAristus has brought you a tablet. It has the names of everyone who came to him about their liberty. He wrote them small, so as to get them all in. He says that two of them eat with you.",
+  "options": [
+   {"key": "read", "label": "Read it", "fx": [["dread", 1]], "hint": "You learn what two men at your table feel: the two who like you least", "after": "{A} was the fourth name. {B} was near the end, and had asked him twice not to write it down."},
+   {"key": "burn", "label": "Burn it at dinner, in front of them all", "fx": [["loveAll", 1], ["dread", -2]], "hint": "You'll never know whose names they were", "after": "You held it over the lamp and said that you hadn't read it. The wax ran down on to the cloth. Two of them wouldn't look at each other."},
+   {"key": "tell", "label": "Read it to the assembly, and tell them who wrote it", "fx": [["people", 3], ["guard", -1]], "hint": "Sparta won't come when Carthage does", "after": "They'd come to hear who was going to be arrested. You gave them Aristus. They followed him down to the harbour, throwing whatever there was."}
+  ]
+ },
+ "price": {
+  "kind": "history", "art": "warship", "title": "The friend from Sparta is back",
+  "source": "Diodorus 14.10.2: they \"hoped that by helping to establish the rule of Dionysius they would obtain his ready service\". The amounts are invented",
+  "text": "Aristus came in by the front door this time, and he's put on weight. Sparta has a war in Asia, and she's short of ships. He reminded you what he did for you here.\n\nHe has seen what's being built at Carthage. He says that friends come when they're called, if they've been friends.",
+  "options": [
+   {"key": "ships", "label": "Give him three ships", "fx": [["ships", -3]], "hint": "Sparta will come when Carthage lands", "after": "He walked along all three with a hammer, knocking on the planks. He took the crews too."},
+   {"key": "silver", "label": "Give him the price of them", "cost": 5, "fx": [["silver", -5]], "hint": "Sparta will come when Carthage lands", "after": "Spartans aren't allowed silver. He had a man with him who isn't a Spartan, to carry it."},
+   {"key": "late", "label": "\"Next year.\"", "fx": [], "hint": "If he comes at all, he'll have something to say about it", "after": "He said that he quite understood. He finished what was in his cup and turned it upside down on the table."}
+  ]
+ },
+ "paid": {
+  "kind": "history", "art": "warship", "title": "Thirty sails from the south",
+  "source": "Thirty ships came to help, under Pharacidas the Spartan: Diodorus 14.63.4",
+  "text": "They heard the pipes on the wall before they could see the ships. There are thirty of them. Aristus was in the first, standing up in the bows with a wreath on.\n\nHe says that they were passing.",
+  "options": [
+   {"key": "sea", "label": "Put them across the mouth of the harbour", "fx": [["ships", 5]], "after": "They went in between your ships without being told where. By dark you couldn't tell which were whose, except that theirs were quiet."},
+   {"key": "wall", "label": "Bring the men up on to the wall", "fx": [["walls", 3], ["guard", 2]], "after": "They walked up through the city in their red cloaks. People who'd been packing stopped to look at them."}
+  ]
+ },
+ "unpaid": {
+  "kind": "history", "art": "warship", "title": "Thirty sails from the south",
+  "source": "Thirty ships came under Pharacidas the Spartan (Diodorus 14.63.4). When the citizens looked to him to free them, he said he'd been sent to fight Carthage, and not to overthrow Dionysius (14.70.1)",
+  "text": "There are thirty ships lying off the island with their sails down. They're near enough for you to count the shields, and they haven't come in.\n\nAristus has sent a boy in a small boat. The boy wants to know about some ships that were going to be sent to Sparta next year. He's been told to wait for the answer.",
+  "options": [
+   {"key": "double", "label": "Send the boy back with the silver", "cost": 8, "fx": [["silver", -8], ["ships", 5]], "after": "They were rowing before the boy had been pulled up over the side."},
+   {"key": "speech", "label": "Let him come in, and say what he likes to the citizens", "fx": [["ships", 5], ["guard", -3]], "after": "He told the assembly that they had swords in their hands, and could think for themselves what those were for. Then he went down to fight for you. He was very good."},
+   {"key": "home", "label": "\"Tell him there aren't any ships.\"", "fx": [["people", 1]], "after": "The boy said it over to himself twice, to be sure of it. The sails went up in the afternoon. People stood on the wall and called them names."}
+  ]
+ }
+}
