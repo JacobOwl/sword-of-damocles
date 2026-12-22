@@ -86,12 +86,25 @@ export const attentive: Bot = {
     else { const w = [...sour, ...t.filter((x) => seen(x).label === "Unsure")][0]; if (w) G.decree(s, { kind: "honour", who: w }); }
   },
 };
+// The conqueror: soldiers first, a town every season he can, and the best general every time. He honours his general and nobody else.
+export const warpath: Bot = {
+  id: "warpath", name: "Marches every season", scene: (s, r) => { const sc = s.scenes[0], ok = okOpts(s); return sc.kind === "fate" ? 2 : sc.kind === "battle" ? (ok.includes(0) ? 0 : 1) : sc.kind === "goal" ? 0 : attentive.scene(s, r); },
+  plan: (s) => {
+    const men = free(s), t = G.table(s), used = new Set<string>(), by = (k: any) => [...men].filter((x) => !used.has(x)).sort((a, b) => G.skillIn(s, b, k) - G.skillIn(s, a, k))[0];
+    const gen = by("war"), spots = s.landed ? ["camp"] : Object.values(TOWNS).filter((x) => x.need && s.towns[x.id].holder !== "you").sort((a, b) => a.need! - b.need!).map((x) => `war:${x.id}`);
+    const go = spots.find((x) => { const p = G.preview(s, gen, x); return p.ok && (p.result === "sure" || (p.result === "close" && s.army >= 8)); });
+    if (go) { G.place(s, gen, go); used.add(gen); }
+    const door = [...men].filter((x) => !used.has(x) && x !== YOU).sort((a, b) => G.doorMight(s, b) - G.doorMight(s, a))[0]; if (door) { G.place(s, door, "post:door"); used.add(door); }
+    for (const [post, k] of [["army", "war"], ["treasury", "silver"], ["spies", "secrets"], ["walls", "silver"], ["ships", "war"], ["bread", "tongue"]] as const) { if (s.landed && s.attacks.length && !s.attacks.some((a) => a.on === post) && ["walls", "ships"].includes(post)) continue; const id = by(k); if (!id) break; G.place(s, id, `post:${post}`); used.add(id); }
+    if (t.length < 6) G.decree(s, { kind: "raise", who: G.candidates(s)[0] }); else G.decree(s, { kind: s.men[gen]?.oath ? "honour" : "oath", who: gen === YOU ? t[0] : gen });
+  },
+};
 export function suspects(s: State): string[] {
   if (!s.plot) return [];
   const t = G.table(s), score = (id: string) => s.plot!.clues.filter((c) => G.fits(s, id, c)).length + (s.plot!.known.includes(id) ? 9 : 0) - (["Loyal", "Devoted"].includes(G.reading(s, id).label) ? 2 : 0) + (["Hates you", "Bitter"].includes(G.reading(s, id).label) ? 2 : 0);
   return [...t].sort((a, b) => score(b) - score(a));
 }
-export const BOTS = [idle, random, autopilot, attentive];
+export const BOTS = [idle, random, autopilot, warpath, attentive];
 export function play(seed: number, bot: Bot, mode: any = "tyrant"): State {
   const s = G.newGame(seed, mode, false); const st = { rng: seed * 7919 + 13 }; const r = () => G.rnd(st);
   for (let n = 0; n < 900 && !s.over; n++) {

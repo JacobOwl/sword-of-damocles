@@ -81,7 +81,7 @@
       {"label":"\"I kept the ledgers. Shall I read them out?\"","trait":"ledger","fx":[["silver",2]],"after":"You read three names. You didn't have to read the fourth. He was already leaving."}]},
     {"id":"fine","history":true,"art":"coins","year":"The same afternoon","title":"The magistrates fine you","source":"Diodorus 13.91.4","text":"It's more money than you'll see in your life. Someone behind you says: pay it, and let him talk. I'll pay it all day long.\n\nWho was it?",
      "options":[
-      {"label":"Philistus, rich and clever","who":"philistus","fx":[],"after":"He'll write the history of all this, he says. He's already smiling at how it starts."},
+      {"label":"Philistus, rich and clever","who":"philistus","fx":[["guard",1]],"after":"He'll write the history of all this, he says. He's already smiling at how it starts."},
       {"label":"Hipparinus, a general, and older than you","who":"hipparinus","fx":[["silver",3]],"after":"\"You and I, side by side,\" he says. He means side by side for now."},
       {"label":"The crowd. They passed round a hat","who":"damon","fx":[["people",2],["silver",-1]],"after":"A smith brings it up to you, heavy with bronze. \"Don't forget what it's made of,\" he says."}]},
     {"id":"wound","history":true,"art":"camp","year":"Leontini, 405 BC","title":"You need a bodyguard","source":"Diodorus 13.95.4 to 13.95.6","text":"They've made you general. A general can be unmade. You need six hundred men who answer only to you, and the people must be the ones to offer them.",
