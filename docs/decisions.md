@@ -861,3 +861,13 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - Our decisions: a man acts only with what he really has; his moves are paced, never made stronger because the player is winning; the page crosses out suspects for the player.
 - Win rates in 200 scripted reigns each, plans off then on: Tyrant 21 to 27% then 20 to 24%; first level 49 to 50% then 43 to 46%.
 - Open: whether it's fun. No person has played it yet.
+
+## 2026-12-22 (overnight, thread 66: hard when you play it well)
+
+- **Asked (Jacob):** a game that stays challenging "even when I'm optimizing and playing smart", other men who react to him, and Paradox-style tooltips on any term or number. Also: "Don't optimize the fun out of the game", and strong strategies are fine.
+- **Rule we follow:** we don't tune to a win rate. When a trick always works, somebody in the game answers it.
+- **Built:** `scripts/reign-optimizer.ts`, a player that sees only what you see and breeds the weights that win most. Against the build of 1 AM it won 74% on Tyrant, by trimming every man with favours, swearing everybody, and ignoring the people.
+- **Answers:** one embassy a season, and Carthage courts your allies. The man who began a plot lies when a debt is called. A debt can't be called in the season it's made. Making a man decline his honours costs his heart 1 (2 if he's proud). A spared town goes over when Carthage lands if the people are below 5. If the people are at 1 or less when a season ends, they come up the hill, and all four answers cost something.
+- **Built:** tips inside tips (`reign/ui/gloss.ts`), what moved each number last season, a fourth choice for a fallen town, a surrender for each town, men who do their work in their own way, big moments for breaches and lost towns, and stories that rest for two reigns after you've seen them.
+- **Merged:** men with plans (thread 76), seasons and panels (thread 67).
+- **Open:** whether the men with plans make it more fun. They come out if they don't (`plans.on` in `reign/core/rivals.ts`).
