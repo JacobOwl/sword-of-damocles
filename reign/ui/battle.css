@@ -45,3 +45,4 @@
 .below{grid-template-columns:1fr;max-height:none;overflow:visible;padding:12px 12px 26px;gap:12px}.tale{padding:14px 16px}.tale h2{font-size:24px}.battle .bopt:hover:not(:disabled){transform:none}.battle .next{max-width:none}}
 @media(max-height:640px) and (min-width:981px){.battle{overflow:auto!important}}
 .battle .worth{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:5px 0 0}.battle .worth span{display:inline-flex;align-items:center;gap:7px}.battle .worth u{text-decoration:none;opacity:.75}
+.battle .rail b.late{animation:late 1.5s both}@keyframes late{0%,80%{opacity:0}to{opacity:1}}
