@@ -263,7 +263,7 @@ function spotPanel(sp0: string) {
   else if (k0 === "camp") { title = `${G.foe(st)}'s camp`; text = "Tents to the horizon, on the wettest ground in Sicily. Break it and it's over."; need = `<p class="need">Army and general need <b>${G.campNeed(st)}</b>. You have an army of ${st.army}.</p>`; }
   else {
     const t = TOWNS[arg], h = st.towns[arg], can = t.talk && h.holder !== "ally" && h.holder !== "you"; title = t.name; if (!can) ui.way = "war"; sp = `${ui.way}:${arg}`;
-    text = { you: h.fate === "sacked" ? "Yours, and burnt. It pays nothing." : h.fate === "settled" ? "Yours. Your old soldiers live in the good houses." : "Yours, and grateful, on the whole.", ally: "Your ally. Pays a silver a season.", free: "Free, and hoping you're busy.", tribute: "Pays Carthage to be left alone.", carthage: "Carthaginian. Take it and he comes a season sooner, and weaker.", exiles: t.note ?? "" }[h.holder];
+    text = { you: h.fate === "sacked" ? "Yours, and burnt. It pays nothing." : h.fate === "moved" ? "Yours, and empty. Its people live in Syracuse." : h.fate === "settled" ? "Yours. Your old soldiers live in the good houses." : "Yours, and grateful, on the whole.", ally: "Your ally. Pays a silver a season.", free: "Free, and hoping you're busy.", tribute: "Pays Carthage to be left alone.", carthage: "Carthaginian. Take it and he comes a season sooner, and weaker.", exiles: t.note ?? "" }[h.holder];
     if (h.holder === "you") return `${close}<header><h2>${t.name}</h2><p class="lede">${text}</p></header>${t.blocks ? `<p class="note">It stands in ${G.foe(st)}'s way. He'll land ${t.blocks} weaker if you still hold it.</p>` : ""}`;
     if (can) extra = `<div class="tabs"><button aria-selected="${ui.way === "war"}" data-do="way|war">March on it</button><button aria-selected="${ui.way === "talk"}" data-do="way|talk">Send an envoy</button></div>`;
     need = ui.way === "war" ? `<p class="need" ${T("army")}>Army and general need <b>${G.townNeed(st, arg)}</b>. You have an army of ${st.army}.</p>` : `<p class="need" ${T("skill|tongue")}>An envoy needs <b>${G.talkNeed(st, arg)}</b>: his Tongue, and ${Math.floor(st.people / 3)} for your good name.</p>`;
@@ -314,7 +314,7 @@ ${done ? `<div class="after">${(sc.result ? paras(sc.result) : "")}${chips(sc.re
 ${sc.source ? `<p class="src" ${T(`source|${sc.history ? "history" : "invention"}|${sc.source}`)}>${sc.history ? "Real" : "Inspired by"}: ${esc(sc.source)}</p>` : ""}</div></div></div>`;
 }
 /** The few things in a season that deserve the whole screen. */
-const grand = (x: Step) => !!x.who && !!MEN[x.who] && (x.kind === "snap" || (x.kind === "plot" && !/keep it in/.test(x.title)));
+const grand = (x: Step) => (!x.good && !!x.art && (x.kind === "siege" || x.kind === "town")) || !!x.who && !!MEN[x.who] && (x.kind === "snap" || (x.kind === "plot" && !/keep it in/.test(x.title)));
 /** A season plays back as a few lines. The seats go into one line; everything else gets its own. */
 function stepView(steps: Step[], kind: "steps" | "moment") {
   if (kind === "moment") { const x = steps[0]; return `<div class="screen moment"><div class="card one ${x.good ? "good" : "ill"}">${picBox(x.kind === "example" ? "fire" : x.kind === "snap" ? "storm" : x.kind === "call" ? "letter" : x.art ?? MOMENT_ART[x.kind] ?? "assembly", x.who ? `<div class="cast n1"><figure>${face(x.who)}<figcaption>${esc(nm(x.who))}</figcaption></figure></div>` : "")}<div class="words"><h2>${say(x.title)}</h2>${paras(x.text)}${chips(x.delta)}<button class="go next" data-do="moment">Go on</button></div></div></div>`; }

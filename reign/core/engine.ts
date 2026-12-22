@@ -126,11 +126,12 @@ export function income(s: State): { label: string; n: number }[] {
   let towns = 0, allies = 0;
   for (const t of Object.values(s.towns)) {
     if (t.id === "syracuse") continue;
-    if (t.holder === "you") towns += t.fate === "sacked" ? 0 : (TOWNS[t.id].silver ?? 0) + (t.fate === "spared" ? 1 : 0);
+    if (t.holder === "you") towns += t.fate === "sacked" || t.fate === "moved" ? 0 : (TOWNS[t.id].silver ?? 0) + (t.fate === "spared" ? 1 : 0);
     if (t.holder === "ally") allies += 1;
   }
   if (towns) out.push({ label: "Your towns", n: towns });
   if (allies) out.push({ label: "Allies", n: allies });
+  if (s.flags.newCitizens) out.push({ label: "New citizens", n: s.flags.newCitizens });
   if (W.built(s, "stoas")) out.push({ label: "Rents from the long porches", n: 2 });
   const up = Math.max(0, Math.floor(s.army / 4) + Math.floor(s.ships / 4) - (mine(s, "paymaster") ? 1 : 0));
   if (up) out.push({ label: "Soldiers and rowers", n: -up });
@@ -155,7 +156,7 @@ const seatWork = (s: State, id: string, post: string) => {
 };
 export const canMarch = (s: State, town: string) => (TOWNS[town].near ?? []).some((n) => s.towns[n].holder === "you" || s.towns[n].holder === "ally");
 /** Every town you take makes the next one readier: the walls are manned before you arrive. */
-export const wary = (s: State) => Math.max(0, Object.values(s.towns).filter((t) => t.holder === "you" && t.id !== "syracuse").length);
+export const wary = (s: State) => Math.max(0, Object.values(s.towns).filter((t) => t.holder === "you" && t.fate !== "moved" && t.id !== "syracuse").length);
 export const townNeed = (s: State, town: string) => (TOWNS[town].need ?? 0) + Math.floor(s.t / 3) + wary(s);
 /** An army that marched last season marches badly. */
 export const tired = (s: State) => (s.flags.marched !== undefined && s.flags.marched === s.t - 1 && !Y.holds(s, "greatestState") ? 3 : 0);
@@ -914,7 +915,7 @@ export function choose(s: State, i: number) {
   if (sc.kind === "feast") { underTheSword(s, sc, o.tag!); return; }
   if (sc.kind === "fight") { battleMove(s, sc.fight, i); mirror(sc, sc.fight); if (s.over) s.scenes = [sc]; return; }
   sc.resultFx = fxText(s, o.fx, r);
-  if (sc.kind === "fate") { const f = (["spared", "sacked", "settled"] as const)[i]; s.towns[sc.town!].fate = f; story(s, `You ${f === "spared" ? "spared" : f === "sacked" ? "sacked" : "settled your soldiers in"} ${TOWNS[sc.town!].name}.`); }
+  if (sc.kind === "fate") { const f = (["spared", "sacked", "settled", "moved"] as const)[i]; s.towns[sc.town!].fate = f; if (f === "moved") s.flags.newCitizens = (s.flags.newCitizens ?? 0) + 1; story(s, `You ${f === "spared" ? "spared" : f === "sacked" ? "sacked" : f === "moved" ? "brought to Syracuse the people of" : "settled your soldiers in"} ${TOWNS[sc.town!].name}.`); }
   const dk = `${sc.id}#${o.arc ?? o.n ?? i}`, dd = (deedsJ as Record<string, string>)[dk]; apply(s, o.fx, r, dd ? N.fillE(s, fill(s, dd, r)) : "you gave him an answer that he hasn't forgotten", "you gave him an answer that he liked");
   if (sc.id === "damocles" && i === 0) { s.scenes.splice(1, 0, feast(s)); }
   if (sc.kind === "sentence" && i === 3) story(s, `You forgave ${name(sc.who!)}, in public.`);
@@ -1029,6 +1030,7 @@ export function won(s: State, id: string, town: string | undefined, loss: number
     { label: "Spare it", fx: [["people", 1]], after: f.after[0], hint: `Pays ${(TOWNS[town].silver ?? 0) + 1} silver a season` },
     { label: "Sack it", fx: [["silver", 6], ["dread", 1]], after: f.after[1], hint: "Pays nothing after" },
     { label: "Give it to your soldiers", fx: [["army", 2], ["people", -1]], after: f.after[2], hint: `Pays ${TOWNS[town].silver ?? 0} silver a season` },
+    { label: "Bring its people to Syracuse", fx: [["people", -2], ["army", 1]], after: f.after[3], hint: "The empty town pays nothing, but the new citizens pay 1 silver a season for good, even if Carthage takes it. The other towns don't grow warier" },
   ] });
 }
 function rest(s: State) { // after the war is decided: siege, intents, hearts, plot, sword
@@ -1062,10 +1064,10 @@ function siege(s: State, add: (x: Step) => void) {
     const d = defence(s, a.on), f = s.flags.fought?.on === a.on && s.flags.fought.t === s.t ? s.flags.fought : null, what = a.on === "walls" ? "the walls" : a.on === "ships" ? "the harbour" : "the field";
     if (f) d.who = f.who; // fought as a scene: already decided
     if (f ? f.held : d.total >= a.force) { s.storm = Math.max(3, s.storm - 1); s[a.on] = Math.max(0, s[a.on] - 1); if (d.who && d.who !== YOU) grow(s, d.who, 1); else if (d.who) s.guard = clamp(s.guard + 1, 1, 15); add({ kind: "siege", who: d.who ?? undefined, title: `Held: ${what}`, text: f ? f.text : `${a.force} came. ${d.total} were waiting.`, delta: ["Himilcon −1", `${a.on[0].toUpperCase()}${a.on.slice(1)} −1`, ...(d.who && d.who !== YOU ? [`${short(d.who)}: might +1`] : [])], good: true }); story(s, `You held ${what}.`); }
-    else { s.breaches += 1; s[a.on] = Math.max(0, s[a.on] - 2); s.people = clamp(s.people - 1, 0, 10); add({ kind: "siege", who: d.who ?? undefined, title: `Breach: ${what}`, text: f ? f.text : `${a.force} came. Only ${d.total} were waiting.${d.who ? "" : " Nobody was in command."}`, delta: [`Breach ${Math.min(3, s.breaches)} of 3`, "People −1"], good: false }); story(s, `Himilcon broke through ${what}.`, true); }
+    else { s.breaches += 1; s[a.on] = Math.max(0, s[a.on] - 2); s.people = clamp(s.people - 1, 0, 10); add({ kind: "siege", who: d.who ?? undefined, title: `Breach: ${what}`, ...(f ? {} : { art: a.on === "ships" ? "warship" : a.on === "army" ? "battle" : "sack" }), text: f ? f.text : `${a.force} came. Only ${d.total} were waiting.${d.who ? "" : " Nobody was in command."}`, delta: [`Breach ${Math.min(3, s.breaches)} of 3`, "People −1"], good: false }); story(s, `Himilcon broke through ${what}.`, true); }
   }
   // he takes the outer towns one at a time
-  const outer = ["panormus", "motya", "acragas", "gela", "messana", "catana"].find((t) => s.towns[t].holder === "you" || s.towns[t].holder === "ally"); if (outer) { s.towns[outer] = { id: outer, holder: "carthage" }; add({ kind: "town", title: `${TOWNS[outer].name} is lost`, text: "Himilcon's horsemen have it now.", good: false }); }
+  const outer = ["panormus", "motya", "acragas", "gela", "messana", "catana"].find((t) => s.towns[t].holder === "you" || s.towns[t].holder === "ally"); if (outer) { s.towns[outer] = { id: outer, holder: "carthage" }; add({ kind: "town", title: `${TOWNS[outer].name} is lost`, art: "sack", text: "Himilcon's horsemen came to the gate in the evening, and somebody opened it. They have it now, and whatever it paid you.", good: false }); }
   if (s.breaches >= 3) { s.over = { won: false, how: "breach", title: "Syracuse falls", text: "They came in by the third breach a little before dawn. There was smoke over Achradina, and then there were Libyans in the market. Your friends had a ship ready. You were still looking for your brother when the gate went.", epithet: epithet(s, false) }; story(s, "Carthage took the city.", true); }
 }
 function resolveIntent(s: State, i: Intent, add: (x: Step) => void) {

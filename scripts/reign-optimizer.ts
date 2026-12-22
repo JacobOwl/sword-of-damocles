@@ -14,7 +14,7 @@ const KINDS = ["honour", "bind", "oath", "hostage", "strip", "try", "example", "
 const FEATS = ["always", "might", "love", "suspect", "links", "danger", "owes"];
 const FX = ["silver", "people", "dread", "walls", "ships", "army", "guard", "storm", "love", "might", "clue", "kill", "exile", "bind", "owe", "recruit", "plot"];
 const SPOT = ["door", "spies", "treasury", "bread", "army", "ships", "walls", "poor", "hated", "attacked", "spyPlot", "skill", "stay", "bigMan", "youDoor", "town", "townMight", "matter", "matterYou", "talk", "camp", "armyCap", "navyCap", "wallCap", "early"];
-const MISC = ["workAt", "hireAt", "watch", "walk", "small", "smallAt", "feast", "decreeMin", "fate0", "fate1", "fate2", "saying"];
+const MISC = ["workAt", "hireAt", "watch", "walk", "small", "smallAt", "feast", "decreeMin", "fate0", "fate1", "fate2", "fate3"];
 export const NAMES = [...KINDS.flatMap((k) => FEATS.map((f) => `${k}:${f}`)), ...FX.map((f) => `fx:${f}`), ...SPOT.map((f) => `spot:${f}`), ...MISC.map((f) => `misc:${f}`)];
 const IX = Object.fromEntries(NAMES.map((n, i) => [n, i]));
 const seenLove: Record<string, number> = { "Hates you": -4, Bitter: -1.5, Unsure: 0.5, Loyal: 2.5, Devoted: 4.5, '"Loyal"': 1.5, '"Devoted"': 1, "Careful words": 0 };
@@ -27,7 +27,7 @@ export function player(w: number[]): Bot {
     id: "optimizer", name: "Optimizes",
     scene: (s, r) => {
       const sc = s.scenes[0], ok = sc.options.map((o, i) => (G.optionBlocked(s, o) ? -1 : i)).filter((i) => i >= 0);
-      if (sc.kind === "fate") return [0, 1, 2].sort((a, b) => W(`misc:fate${b}`) - W(`misc:fate${a}`))[0];
+      if (sc.kind === "fate") return [0, 1, 2, 3].sort((a, b) => W(`misc:fate${b}`) - W(`misc:fate${a}`))[0];
       if (sc.kind === "feast") { const q = suspects(s)[0]; return Math.max(0, sc.options.findIndex((o) => o.tag === q)); }
       let best = ok[0], bv = -1e9;
       for (const i of ok) {
