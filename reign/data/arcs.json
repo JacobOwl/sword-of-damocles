@@ -427,7 +427,7 @@
         "night": {"wait":2,"route":[{"if":{"A":{"plot":true}},"to":"warn"},{"to":"cradle"}]},
         "warn": {"art":"gate","title":"She's come without a cloak","text":"It's past midnight, and your niece is at the gate. \"{A} is going to do it,\" she says. \"Soon. I want him to live. You chose him for me, and you owe me that.\"","options":[
           {"label":"\"He'll live\"","fx":[["leaveplot","A"],["owe","A",3],["love","A",2]],"after":"You go back with her. {A} is sitting up with the lamp lit. He looks at her first, before he looks at you, and you see that she's told him too.","end":"lived"},
-          {"label":"\"I never promised that\"","fx":[["execute","A"],["dread",1]],"after":"You find her another husband. She writes every month. It's always two lines.","end":"two"},
+          {"label":"\"I never promised that\"","fx":[["execute","A"]],"after":"You find her another husband. She writes every month. It's always two lines.","end":"two"},
           {"label":"Give her a ship","fx":[["leave","A"],["guard",1],["people",1]],"after":"They're gone by the morning. There's a letter, from Italy. It's six pages long.","end":"ship"}
         ]},
         "cradle": {"art":"wedding","title":"They've named him after you","text":"It's a boy. {A} says the name was her idea. She says it was his. He was crying when you came in. He's got hold of your thumb now, and he's stopped.","options":[

@@ -263,6 +263,7 @@ export function fxText(s: State, fx: Fx[], r: Roles = {}): string[] {
 export function apply(s: State, fx: Fx[], r: Roles = {}, why = "what you decided") {
   for (const [k, a, b, c] of fx) {
     const n = a as number, id = r[a as string] ?? (a as string);
+    if (k === "letGo") { leavePlot(s, id); s.men[id].seen = s.t; story(s, `${name(id)} told you to your face that nobody should have what you have, and you gave the assembly back its vote.`, true); continue; }
     if (W.workFx(s, k as string, a as string)) continue;
     if (k === "silver") s.silver = Math.max(0, s.silver + n);
     else if (k === "people") s.people = clamp(s.people + n, 0, 10);
@@ -370,6 +371,13 @@ const TESTS: Record<string, (s: State, id: string, v: string) => boolean> = {
   fond: (s, id) => s.men[id].love >= 2,
 };
 export const fits = (s: State, id: string, c: Clue) => { const [k, v] = c.test.split(":"); return TESTS[k](s, id, v); };
+/** The same question, answered only from what you've been shown: a man whose wants or heart you can't see may fit or may not. */
+export const seems = (s: State, id: string, c: Clue): boolean | null => {
+  const k = c.test.split(":")[0];
+  if (k === "want" && !s.men[id].wantKnown) return null;
+  if (k === "fond") { const l = reading(s, id).label; return ["Loyal", "Devoted"].includes(l) ? true : ["Unsure", "Bitter", "Hates you"].includes(l) ? false : null; }
+  return fits(s, id, c);
+};
 const FAC_CLUE: Record<Faction, string> = { family: "One of them is your own family.", rich: "One of them comes from the rich families.", citizens: "One of them speaks for the citizens.", guard: "One of them came up through the mercenaries." };
 const SK_CLUE: Record<Skill, string> = { war: "One of them is a soldier before anything else.", silver: "One of them is best with money.", tongue: "One of them could talk a crowd into anything.", secrets: "One of them is best at keeping secrets." };
 const WANT_CLUE: Record<Want, string> = { glory: "One of them wants glory.", silver: "One of them wants silver.", respect: "One of them wants respect.", safety: "One of them is only afraid.", people: "One of them says it's for the people.", power: "One of them wants your chair." };
@@ -532,6 +540,7 @@ export function decree(s: State, d: Decree): Step | null {
     return { kind: k, who, good: true, title: `${n} joins your house`, text: "They brought the girl to his house by torchlight, singing, with her mother walking behind. His sons will be your kin.", delta: info.gives }; }
   if (k === "hostage") { m.hostage = true; feel(s, who, -2, "you took his son to court"); s.dread = clamp(s.dread + 1, 0, 10); s.flags.harsh = true; story(s, `${n}'s son came to live at your court.`); return { kind: k, who, good: true, title: `${n}'s son comes to court`, text: "He'll have the best tutors in Sicily. There's a guard on his door, for his safety. You've written to his father to say how well he's eating.", delta: info.gives }; }
   if (k === "oath") {
+    if (s.plot?.free === who) { freeTalk(s, who); story(s, `${n} would not swear.`, true); return { kind: k, who, good: false, title: `${n} won't swear`, text: "He took off the purple robe and folded it, and gave it back to the priestess. He said that he'd like to talk to you at home.", delta: ["He's in the plot"] }; }
     const inIt = !!s.plot?.members.includes(who);
     if (inIt && !has(s, who, "schemer") && (has(s, who, "pious") || rnd(s) < 0.5)) { if (!s.plot!.known.includes(who)) s.plot!.known.push(who); story(s, `${n} would not swear.`, true); return { kind: k, who, good: false, title: `${n} won't swear`, text: "He put on the purple robe, and took the torch, and went down with the priestess. He'd said the first line when he stopped. \"I can't,\" he said, and he put the torch down.", delta: ["He's in the plot"] }; }
     m.oath = true; m.falseOath = inIt; if (!Y.holds(s, "goddesses")) feel(s, who, -1, "you made him swear"); story(s, `${n} swore the great oath.`);
@@ -564,8 +573,8 @@ function underTheSword(s: State, sc: Scene, id: string) {
   }
   const m = s.men[id], inIt = !!s.plot?.members.includes(id), r = { A: id }; see(s, id); s.dread = clamp(s.dread + 1, 0, 10); fx.push("Dread +1", `${short(id)}: ${band(m.love).toLowerCase()}`);
   if (inIt) {
-    const lead = s.plot!.members.find((x) => x !== id); leavePlot(s, id); if (s.plot && lead && !s.plot.known.includes(lead)) s.plot.known.push(lead);
-    sc.result = fill(s, lead ? D.plotter : D.lonePlotter, { A: id, B: lead }); fx.push("He leaves the plot", ...(lead ? [`${short(lead)} is in it`] : [])); story(s, `${name(id)} sat under the sword, and told you everything.`, true);
+    const lead = s.plot!.members.find((x) => x !== id), free = s.plot!.free === id; leavePlot(s, id); if (s.plot && lead && !s.plot.known.includes(lead)) s.plot.known.push(lead);
+    sc.result = fill(s, lead ? D.plotter : D.lonePlotter, { A: id, B: lead }) + (free ? "\n\nHe had nothing against you, he said. He'd wanted the city to be free, and he'd thought that it would be simple." : ""); fx.push("He leaves the plot", ...(lead ? [`${short(lead)} is in it`] : [])); story(s, `${name(id)} sat under the sword, and told you everything.`, true);
   } else if (m.want === "power") { m.want = "safety"; feel(s, id, 1, "he sat in your place and understood"); sc.result = fill(s, D.power, r); fx.push("He'll never want your chair again", `${short(id)}: heart +1`); story(s, `${name(id)} sat under the sword, and stopped wanting your chair.`, true); }
   else if (m.love >= 2) { feel(s, id, 1, "he sat under the sword because you asked"); m.titles.push("Sat under the sword"); sc.result = fill(s, D.loyal, r); fx.push(`${short(id)}: heart +1`); story(s, `${name(id)} sat under the sword all evening, because you asked.`, true); }
   else if (has(s, id, "brave")) { grow(s, id, 1); m.titles.push("Laughed at the sword"); sc.result = fill(s, D.brave, r); fx.push(`${short(id)}: might +1`); story(s, `${name(id)} sat under the sword and laughed.`, true); }
@@ -593,7 +602,7 @@ export function votes(s: State): Vote[] {
     if (isFriend(s, id, a)) { n -= 3; why.push("They're friends"); }
     const tie = T.tied(s, id, a); if (tie?.known) { if (tie.kind === "marriage") { n -= 3; why.push("Their houses are married"); } else if (tie.a === a) { n += 2; why.push("He owes him money"); } else { n -= 1; why.push("He's owed money by him"); } }
     if (MEN[id].faction === MEN[a].faction) { n -= 1; why.push("One of his own"); }
-    if (s.men[a].might >= 6) { n -= 1; why.push("He's afraid of him"); }
+    if (s.men[a].might >= 6 && s.men[id].might < s.men[a].might - 2) { n -= 1; why.push(`${short(a)} is a bigger man than he is`); }
     if (s.dread >= 4) { n += s.dread >= 7 ? 2 : 1; why.push("He's afraid of you"); }
     const read = reading(s, id), known = read.sure || read.tone !== "mask";
     const see_ = n + (read.label === "Devoted" ? 3 : read.label === "Loyal" ? 2 : read.label === "Bitter" ? -2 : read.label === "Hates you" ? -4 : 0);
@@ -613,6 +622,7 @@ export function judge(s: State): { yes: number; no: number; votes: Vote[]; convi
   const tr = s.trial; if (!tr) return null;
   s.inputs.push({ k: "judge" });
   const v = votes(s), yes = v.filter((x) => x.guilty).length + (crowdVote(s) ? 1 : 0), no = v.length + 1 - yes, convicted = yes + (Y.holds(s, "justBlessed") ? 1 : 0) > no, a = tr.who, n = short(a);
+  const free = s.plot?.free === a ? ` ${n} was asked if he had anything to say. He said that he'd never been wronged by you in his life, and that he'd been to every assembly since he was twenty, until there weren't any.` : "";
   s.trial = null; s.men[a].tried = true;
   if (!convicted) {
     grow(s, a, 2); feel(s, a, -4, "you put him on trial and lost"); s.guard = Math.max(1, s.guard - 1);
@@ -620,7 +630,7 @@ export function judge(s: State): { yes: number; no: number; votes: Vote[]; convi
     story(s, `You put ${name(a)} on trial, and lost.`, true);
   } else {
     if (Y.holds(s, "justBlessed")) s.people = clamp(s.people + 2, 0, 10);
-    s.scenes.push({ kind: "sentence", who: a, art: "trial", title: "Guilty", text: `${yes} against ${no}. The clerk has written down the verdict, and he's waiting for you to tell him the penalty.`, options: [
+    s.scenes.push({ kind: "sentence", who: a, art: "trial", title: "Guilty", text: `${yes} against ${no}. The clerk has written down the verdict, and he's waiting for you to tell him the penalty.${free}`, options: [
       { label: "\"Death.\"", fx: [["execute", a]], after: "He drank it at home that evening, after he'd paid his debts and spoken to his sons. The law had killed him, and nobody could say otherwise.", hint: "Dread +1. No blood feud: the law did it." },
       { label: "\"Exile.\"", fx: [["banish", a]], after: "He was given until sunset, as the law requires. His old nurse went with him.", hint: `He joins Himilcon (+${Math.ceil(s.men[a].might / 2)}). No dread.` },
       { label: "\"A fine.\"", fx: [["silver", 6], ["might", a, -3], ["love", a, -2]], after: "You took the house, and the farm, and the fishpond. He's living with his brother-in-law.", hint: `Silver +6. ${n}: might −3, heart −2.` },
@@ -651,6 +661,7 @@ export function callIn(s: State, id: string, c: Call): Step | null {
   s.inputs.push({ k: "callIn", id, c }); const m = s.men[id], n = short(id); m.owes--;
   if (c === "truth") { see(s, id); return { kind: "call", who: id, title: `${n} pays with the truth`, text: `${m.love <= -3 ? "\"I hate you. I've hated you for a long while. Is that paid, then?\"" : m.love < 0 ? "\"You've used me badly, and you know it. That's all.\"" : m.love < 2 ? "\"I haven't decided about you. I'd have told you that for nothing.\"" : "\"You needn't have spent it. I'm yours.\""} What he wants: ${WANTS[m.want].name.toLowerCase()}.`, delta: [band(m.love)], good: m.love >= 0 }; }
   if (c === "small") { grow(s, id, -2); return { kind: "call", who: id, title: `${n} declines the honour`, text: "He stood up in front of everyone and said that he wasn't worthy of it, in the words you'd given him.", delta: [`${n}: might −2`], good: true }; }
+  if (s.plot?.free === id) { freeTalk(s, id); return { kind: "call", who: id, title: `${n} won't be bought back`, text: "You read him what he owed you. He said that he'd pay every drachma of it, and that he was still in it. Then he asked if he might sit down.", delta: ["He's in it, and he's told you so"], good: false }; }
   if (s.plot?.members.includes(id)) {
     const lead = s.plot.members.find((x) => x !== id); leavePlot(s, id); see(s, id); feel(s, id, 1, "you gave him a way out");
     if (s.plot && lead && !s.plot.known.includes(lead)) s.plot.known.push(lead);
@@ -659,6 +670,16 @@ export function callIn(s: State, id: string, c: Call): Step | null {
   }
   feel(s, id, -2, "you accused him of plotting, and he wasn't"); s.men[id].seen = s.t; delete s.flags[`lieseen_${id}`];
   return { kind: "call", who: id, title: `${n} doesn't know what you mean`, text: "He'd sworn nothing with anybody. It took him a moment to see what you'd accused him of, and then he got up and asked if he might go.", delta: ["He isn't in it", "Heart −2"], good: false };
+}
+/** The man who loves you says why. There's an answer for him, if you can bear to give it. */
+function freeTalk(s: State, id: string) {
+  const n = short(id); if (!s.plot!.known.includes(id)) s.plot!.known.push(id); see(s, id);
+  s.scenes = [{ kind: "work", who: id, art: "hearth", title: "The city used to vote", text: `"You've been good to me," says ${n}. "You're good to most people. ${MEN[id].faction === "family" ? "Our father wasn't anybody" : "My grandfather wasn't anybody much"}, and he could stand up in the assembly and call a general a thief, and go home to his supper. My son can't. I don't think you're a bad man. I think that nobody should have what you've got."\n\nHe has put the knife on the table, between the cups.`, options: [
+    { label: "\"Then they'll vote again. Tell them so\"", fx: [["letGo", id], ["people", 3], ["dread", -3], ["guard", -3]], after: `The assembly met in the theatre at the new moon, and it voted on the price of fish and on two generals. You sat with everybody else. ${n} sat next to you, and he'd brought a cushion for you.`, hint: "He leaves the plot, and so does his reason. Guard −3, people +3, dread −3" },
+    { label: "\"There's a ship in the harbour. Be on it\"", fx: [["leave", id]], after: "You walked down with him. Neither of you could think of anything to say, and in the end you talked about the wind.", hint: `${n} leaves Sicily. No dread, and no blood feud` },
+    { label: "\"If I put it down, who picks it up?\"", fx: [["guard", 1]], after: `He thought about it honestly. He looked round the table at the other chairs, one after another. "I don't know," he said. He took the knife with him when he went.`, hint: "He's still in it. But now you know him, and he knows that you know" },
+    { label: "Call the guard", fx: [["kill", id]], after: "He didn't get up. He asked them to mind the cups.", hint: "He dies, and everyone will know that he was your friend" },
+  ] } as any]; s.flags.midplan = true; s.phase = "scene";
 }
 export const candidates = (s: State) => s.flags.cands as string[];
 
