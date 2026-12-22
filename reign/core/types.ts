@@ -29,7 +29,7 @@ export interface Scene {
   kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying";
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
   tag?: string;
-  options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string }[];
+  options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string; n?: number; arc?: number }[];
   title: string; text: string; art?: string; source?: string; history?: boolean; result?: string; resultFx?: string[];
 }
 export interface Ending { won: boolean; how: "sword" | "breach" | "held" | "broke" | "master"; title: string; text: string; epithet: string; killers?: string[] }

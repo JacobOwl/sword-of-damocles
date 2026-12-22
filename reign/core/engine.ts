@@ -5,6 +5,7 @@ import * as N from "./enemy.ts";
 import * as Y from "./sayings.ts";
 import * as T from "./ties.ts";
 import * as W from "./works.ts";
+import deedsJ from "../data/deeds.json" with { type: "json" };
 import linesJ from "../data/lines.json" with { type: "json" };
 import { arcScene, arcChoose, arcsEnd, arcFxText, arcApply, arcBark } from "../arcs/arcs.ts";
 import type { State, Man, Skill, Fx, Mode, Scene, Step, Clue, Goal, Decree, Want, Intent, Faction, Vote, Call, Link } from "./types.ts";
@@ -260,7 +261,7 @@ export function fxText(s: State, fx: Fx[], r: Roles = {}): string[] {
   }
   return out;
 }
-export function apply(s: State, fx: Fx[], r: Roles = {}, why = "what you decided") {
+export function apply(s: State, fx: Fx[], r: Roles = {}, why = "you decided against him", good = why) {
   for (const [k, a, b, c] of fx) {
     const n = a as number, id = r[a as string] ?? (a as string);
     if (k === "letGo") { leavePlot(s, id); s.men[id].seen = s.t; story(s, `${name(id)} told you to your face that nobody should have what you have, and you gave the assembly back its vote.`, true); continue; }
@@ -271,7 +272,7 @@ export function apply(s: State, fx: Fx[], r: Roles = {}, why = "what you decided
     else if (k === "accident") { fall(s, id); story(s, `${name(id)} fell down his own stairs in the dark, and died.`, true); }
     else if (k === "holds") { (s.flags.holds ??= {})[id] = b; s.flags[`s_${b}`] = s.t; }
     else if (k === "dropHold") delete s.flags.holds?.[id];
-    else if (k === "loveAll") table(s).forEach((m) => feel(s, m, n, why));
+    else if (k === "loveAll") table(s).forEach((m) => feel(s, m, n, n < 0 ? why : good));
     else if (k === "enemyPeace") { const e = N.enemy(s); if (e) { e.status = "peace"; story(s, `${e.name} made peace with you.`, true); } }
     else if (k === "enemies") { if (!isRival(s, r.A!, r.B!)) s.rivals.push([r.A!, r.B!]); }
     else if (k === "dread") s.dread = clamp(s.dread + n, 0, 10);
@@ -284,9 +285,9 @@ export function apply(s: State, fx: Fx[], r: Roles = {}, why = "what you decided
     else if (k === "trueclue") giveClue(s, true);
     else if (k === "reveal") see(s, id);
     else if (k === "revealWorst") { if (r.W) see(s, r.W); }
-    else if (k === "love") feel(s, id, b as number, why);
-    else if (k === "loveId") feel(s, a as string, b as number, why);
-    else if (k === "loveFaction") table(s).filter((m) => MEN[m].faction === a).forEach((m) => feel(s, m, b as number, why));
+    else if (k === "love") feel(s, id, b as number, (b as number) < 0 ? why : good);
+    else if (k === "loveId") feel(s, a as string, b as number, (b as number) < 0 ? why : good);
+    else if (k === "loveFaction") table(s).filter((m) => MEN[m].faction === a).forEach((m) => feel(s, m, b as number, (b as number) < 0 ? why : good));
     else if (k === "might") grow(s, id, b as number);
     else if (k === "kill") kill(s, id);
     else if (k === "exile") exile(s, id);
@@ -482,6 +483,8 @@ function theSword(s: State, add: (x: Step) => void) {
   s.over = { won: false, how: "sword", title: "The sword falls", killers: names, epithet: epithet(s, false), text: `${names.map(name).join(", ").replace(/, ([^,]*)$/, " and $1")} came for you on a ${["mild", "hot", "wet", "bitter"][s.t % 4]} night, ${str} strong against your ${g}.${traitor ? ` ${name(door!)}, who had the door, opened it for them.` : ""}${inside ? ` ${name(W.work(s)!.who)} had built the wall, and he had the keys.` : ""}\n\n${p.free && names.includes(p.free) ? `${name(p.free)} closed your eyes himself. He had the citadel gates taken off their hinges, and he sent for the assembly, and gave them back the city. They voted all that winter. In the spring they made him general, for a year, with a guard.` : `That night ${name([...names].sort((p, q) => s.men[q].might - s.men[p].might)[0])} sat down in your place. He had them bring more lamps, and he ate a little. Then he looked up, and saw the sword.`}` };
   story(s, `You were killed by ${names.map(name).join(" and ")}.`, true);
 }
+/** The same grievance in his own mouth: he becomes I. */
+export const mouth = (x: string) => x.replace(/\bhimself\b/g, "myself").replace(/\bhim\b/g, "me").replace(/\bhis\b/g, "my").replace(/\bhe's\b/g, "I'm").replace(/\bhe\b(?=('d|'ll)?)/g, "I").replace(/\bHe\b/g, "I").replace(/\bI has\b/g, "I have").replace(/\bI was\b/g, "I was");
 /** Why he came for you, in his own words where he has some. */
 export function cause(s: State, id: string): string {
   const d = s.plot?.drew?.[id], m = s.men[id], n = short(id); if (d) return d.kind === "debt" ? `${n} owed money to ${short(d.by)}, and ${short(d.by)} had asked for it.` : `${n} came because ${short(d.by)} is his kinsman now. He said that he'd had no choice.`;
@@ -860,7 +863,7 @@ function audience(s: State): Scene | null {
   if (!best) return null;
   const { a, r } = best; s.flags[`a_${a.id}`] = y; if (OFFER.has(a.id)) s.flags.offered = true;
   const say = (x: string) => N.fillE(s, fill(s, x, r));
-  return { kind: "audience", id: a.id, ...(r as any), art: a.art, source: a.source, history: a.kind === "history", title: say(a.title), text: say(a.text), options: a.options.filter((o: any) => (!o.ifYou || mine(s, o.ifYou)) && (!o.ifA || (r.A && has(s, r.A, o.ifA)))).map((o: any) => ({ tag: o.ifYou ? YOURS[o.ifYou].name : o.ifA ? `${short(r.A!)}: ${TRAITS[o.ifA].name}` : undefined, label: say(o.label), fx: o.fx, cost: o.cost, after: say(o.after) })).concat(a.options.filter((o: any) => o.ifYou && !mine(s, o.ifYou)).slice(0, 1).map((o: any) => ({ tag: YOURS[o.ifYou].name, label: say(o.label), fx: [], cost: undefined, after: "", blocked: "You didn't become that man" }))) };
+  return { kind: "audience", id: a.id, ...(r as any), art: a.art, source: a.source, history: a.kind === "history", title: say(a.title), text: say(a.text), options: a.options.filter((o: any) => (!o.ifYou || mine(s, o.ifYou)) && (!o.ifA || (r.A && has(s, r.A, o.ifA)))).map((o: any) => ({ n: a.options.indexOf(o), tag: o.ifYou ? YOURS[o.ifYou].name : o.ifA ? `${short(r.A!)}: ${TRAITS[o.ifA].name}` : undefined, label: say(o.label), fx: o.fx, cost: o.cost, after: say(o.after) })).concat(a.options.filter((o: any) => o.ifYou && !mine(s, o.ifYou)).slice(0, 1).map((o: any) => ({ n: -1, tag: YOURS[o.ifYou].name, label: say(o.label), fx: [], cost: undefined, after: "", blocked: "You didn't become that man" }))) };
 }
 const fitsBark = (s: State, id: string, c: any): boolean => { const m = s.men[id]; return !(c.id && c.id !== id) && !(c.owes && !m.owes) && !(c.hostage && !m.hostage) && !(c.oath && !m.oath) && !(c.bound && !m.bound) && !(c.example && !s.flags.example) && !(c.promised && m.promise === null) && !(c.idle && jobOf(s, id)) && !(c.trait && !m.traits.includes(c.trait)) && !(c.want && (m.want !== c.want || !m.wantKnown)) && !(c.loveMin !== undefined && m.love < c.loveMin) && !(c.loveMax !== undefined && m.love > c.loveMax) && !(c.dreadMin && s.dread < c.dreadMin) && !(c.dreadMax && s.dread > c.dreadMax) && !(c.mightMin && m.might < c.mightMin) && !(c.title && !m.titles.some((x) => x.startsWith("Taker"))) && !(c.scar && !m.scars.length) && !(c.hurt && m.hurt <= s.t) && !(c.siege && !s.landed) && !(c.plotter && !s.plot?.members.includes(id)); };
 /** One line a man says this season. It leans on what he feels, so a careful listener learns something. */
@@ -893,7 +896,7 @@ export function choose(s: State, i: number) {
   if (sc.kind === "battle") { battleChoice(s, sc, i); sc.result = o.after ?? ""; return; }
   sc.resultFx = fxText(s, o.fx, r);
   if (sc.kind === "fate") { const f = (["spared", "sacked", "settled"] as const)[i]; s.towns[sc.town!].fate = f; story(s, `You ${f === "spared" ? "spared" : f === "sacked" ? "sacked" : "settled your soldiers in"} ${TOWNS[sc.town!].name}.`); }
-  apply(s, o.fx, r, `your answer to "${sc.title}"`);
+  const dk = `${sc.id}#${o.arc ?? o.n ?? i}`, dd = (deedsJ as Record<string, string>)[dk]; apply(s, o.fx, r, dd ? N.fillE(s, fill(s, dd, r)) : "you gave him an answer that he hasn't forgotten", "you gave him an answer that he liked");
   if (sc.id === "damocles" && i === 0) { s.scenes.splice(1, 0, feast(s)); }
   if (sc.kind === "sentence" && i === 3) story(s, `You forgave ${name(sc.who!)}, in public.`);
   if (sc.kind === "saying") Y.keep(s, sc, i);
@@ -1122,7 +1125,7 @@ function breaking(s: State, id: string, add: (x: Step) => void) {
   m.mood = k; m.broke = s.t;
   const worst = [...m.log].filter((x) => x.love < 0 && x.why !== "gratitude fades").sort((a, b) => a.love - b.love)[0]?.why ?? "it has been a long year";
   if (k === "vengeful") grow(s, id, 2); if (k === "frank") { m.love = 0; m.seen = s.t; m.wantKnown = true; leavePlot(s, id); }
-  s.scenes.push({ kind: "break", who: id, art: d.art, title: d.title.replace("{A}", short(id)), text: d.text.replace(/\{A\}/g, short(id)).replace(/\{why\}/g, worst.replace(/^./, (c) => c.toUpperCase())), options: [{ label: d.good ? "Hear him out" : "So be it", fx: [], after: "", hint: d.does }] });
+  s.scenes.push({ kind: "break", who: id, art: d.art, title: d.title.replace("{A}", short(id)), text: d.text.replace(/\{A\}/g, short(id)).replace(/\{why\}/g, (d.text.includes('"{why}') ? mouth(worst) : worst).replace(/^./, (c) => c.toUpperCase())), options: [{ label: d.good ? "Hear him out" : "So be it", fx: [], after: "", hint: d.does }] });
   story(s, `${short(id)}: ${d.title.replace("{A}", "he").toLowerCase()}. ${worst.replace(/^./, (c) => c.toUpperCase())}.`, true);
 }
 function turn(s: State) {
