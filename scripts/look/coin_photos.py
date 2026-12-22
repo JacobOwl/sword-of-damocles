@@ -1,7 +1,8 @@
 """Photographs of real coins, cut out and brought to one light, for the map and the end of a reign.
 The sources and licences are in ui/look/art/coin-credits.json. The untouched photos are kept in .cache/coins and fetched again if they are missing.
-Run: python3 scripts/look/coin_photos.py [name ...]"""
-import json, os, sys, urllib.request
+Run: python3 scripts/look/coin_photos.py [name ...]
+Before the game is ever sold: --free puts in the versions that are free for any use (ui/look/art/coins-free)."""
+import json, os, shutil, sys, urllib.request
 import cv2, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -9,8 +10,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 SRC, OUT, N = f'{ROOT}/.cache/coins', f'{ROOT}/ui/look/art/coins', 720
 CREDITS = json.load(open(f'{ROOT}/ui/look/art/coin-credits.json'))['coins']
 # where the coin lies in its photo, as shares of the photo's width: middle x, middle y, half width, half height, tilt
-AT = {'town-leontini': (.506, .458, .247, .238, 0), 'town-catana': (.483, .487, .375, .378, 0), 'town-messana': (.500, .492, .366, .338, 0), 'town-gela': (.500, .490, .355, .350, 0),
-      'town-acragas': (.500, .488, .362, .336, 0), 'town-motya': (.486, .514, .366, .366, 0), 'town-panormus': (.500, .492, .316, .310, 0),
+AT = {'town-leontini': (.506, .458, .247, .238, 0), 'town-catana': (.483, .487, .375, .378, 0), 'town-messana': (.7605, .273, .162, .162, 0), 'town-gela': (.500, .490, .355, .350, 0),
+      'town-acragas': (.500, .488, .362, .336, 0), 'town-motya': (.2225, .253, .156, .175, 0), 'town-panormus': (.500, .492, .316, .310, 0),
       'dolphins': (.494, .496, .252, .246, 0), 'gorgon': (.484, .490, .262, .246, 0), 'helmet': (.510, .485, .260, .260, 0), 'grain': (.493, .503, .390, .390, 0)}
 GOLD = {'gorgon', 'helmet'}
 def load(k):
@@ -44,4 +45,7 @@ def light(k):
     ys, xs = np.where(s); r = max(xs.max() - xs.min(), ys.max() - ys.min()) / 2 + 6; cx, cy = (xs.max() + xs.min()) / 2, (ys.max() + ys.min()) / 2
     return Image.fromarray(out, 'RGBA').transform((420, 420), Image.AFFINE, (2 * r / 420, 0, cx - r, 0, 2 * r / 420, cy - r), Image.BICUBIC)
 if __name__ == '__main__':
+    if '--free' in sys.argv:
+        for f in os.listdir(f'{ROOT}/ui/look/art/coins-free'): shutil.copy(f'{ROOT}/ui/look/art/coins-free/{f}', OUT)
+        sys.exit()
     for k in sys.argv[1:] or AT: light(k).save(f'{OUT}/{k}.webp', quality=88, method=5)

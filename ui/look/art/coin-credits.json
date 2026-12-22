@@ -1,5 +1,5 @@
 {
- "note": "Photographs of real coins, cut out, evened in tone and lit alike for the game by scripts/look/coin_photos.py. Our versions of the CC BY-SA photos are under CC BY-SA 4.0 too. Before the game is ever sold: the photographer notes that the museums in Munich, Berlin and Tübingen allow photography for non-commercial use, so ask them or swap those photos first.",
+ "note": "Photographs of real coins, cut out, evened in tone and lit alike for the game by scripts/look/coin_photos.py. use: 'any' means CC0 or our own work, free for anything, selling included. 'ask before selling' means a CC BY-SA 4.0 photo by ArchaiOptix. That license allows selling with credit and the same license on our version, but the photographer says the museum allows photography only for non-commercial use, so ask the museum first. Every such coin has a version free for any use in ui/look/art/coins-free (listed under free_versions). To swap them all in: python3 scripts/look/coin_photos.py --free. To undo: run it without --free.",
  "coins": {
   "town-leontini": {
    "file": "cle-leo.jpg",
@@ -9,7 +9,8 @@
    "photo": "The Cleveland Museum of Art",
    "license": "CC0",
    "image": "https://openaccess-cdn.clevelandart.org/1917.988.b/1917.988.b_print.jpg",
-   "page": "https://www.clevelandart.org/art/1917.988"
+   "page": "https://www.clevelandart.org/art/1917.988",
+   "use": "any"
   },
   "town-catana": {
    "file": "w-cat2.jpg",
@@ -20,18 +21,19 @@
    "page": "https://commons.wikimedia.org/wiki/File:Katane_-_413-403_BC_-_silver_tetradrachm_-_head_of_Apollon_-_charioteer_driving_quadriga_and_Nike_-_M%C3%BCnchen_SMS.jpg",
    "photo": "ArchaiOptix, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
   },
   "town-messana": {
-   "file": "w-mes2.jpg",
-   "coin": "Tetradrachm of Messana: a leaping hare over a grasshopper",
-   "date": "407–396 BC",
-   "museum": "Münzkabinett Berlin",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Zankle-Messene_-_407-396_BC_-_silver_tetradrachm_-_charioteer_driving_mule_team_and_Nike_-_hare_-_Berlin_MK_AM.jpg/1280px-Zankle-Messene_-_407-396_BC_-_silver_tetradrachm_-_charioteer_driving_mule_team_and_Nike_-_hare_-_Berlin_MK_AM.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Zankle-Messene_-_407-396_BC_-_silver_tetradrachm_-_charioteer_driving_mule_team_and_Nike_-_hare_-_Berlin_MK_AM.jpg",
-   "photo": "ArchaiOptix, Wikimedia Commons",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "file": "aic-mes2b.jpg",
+   "coin": "Tetradrachm of Messana: a leaping hare",
+   "date": "476–396 BC",
+   "image": "https://www.artic.edu/iiif/2/bc7a0e84-018c-dceb-cc01-1373a6bed9b9/full/1686,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/9726",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0",
+   "use": "any"
   },
   "town-gela": {
    "file": "w-gela2.jpg",
@@ -42,7 +44,8 @@
    "page": "https://commons.wikimedia.org/wiki/File:Gela_-_420-415_BC_-_silver_tetradrachm_-_charioteer_driving_quadriga_and_Nike_-_forepart_of_river_god_-_M%C3%BCnchen_SMS.jpg",
    "photo": "ArchaiOptix, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
   },
   "town-acragas": {
    "file": "w-crab1.jpg",
@@ -53,18 +56,19 @@
    "page": "https://commons.wikimedia.org/wiki/File:Akragas_-_415-406_BC_-_silver_dekadrachm_-_crab_-_M%C3%BCnchen_SMS.jpg",
    "photo": "ArchaiOptix, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
   },
   "town-motya": {
-   "file": "w-crab2.jpg",
+   "file": "aic-akr.jpg",
    "coin": "Tetradrachm of Acragas: an eagle. Stands in for Motya, which copied this design",
-   "date": "471–430 BC",
-   "museum": "Museum der Universität Tübingen",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Akragas_-_471-430_BC_-_silver_tetradrachm_-_eagle_-_crab_-_T%C3%BCbingen_MUT.jpg/1280px-Akragas_-_471-430_BC_-_silver_tetradrachm_-_eagle_-_crab_-_T%C3%BCbingen_MUT.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Akragas_-_471-430_BC_-_silver_tetradrachm_-_eagle_-_crab_-_T%C3%BCbingen_MUT.jpg",
-   "photo": "ArchaiOptix, Wikimedia Commons",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "date": "472–413 BC",
+   "image": "https://www.artic.edu/iiif/2/b5a1bc9e-689e-b087-0632-a838576e7533/full/1686,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/136515",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0",
+   "use": "any"
   },
   "town-panormus": {
    "file": "w-dog.jpg",
@@ -75,7 +79,8 @@
    "page": "https://commons.wikimedia.org/wiki/File:Panormos_-_415-410_BC_-_silver_didrachm_-_dog_-_head_of_nymph_-_Berlin_MK_AM_18214519.jpg",
    "photo": "ArchaiOptix, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
   },
   "dolphins": {
    "file": "met-1955042.jpg",
@@ -85,7 +90,8 @@
    "photo": "The Metropolitan Museum of Art",
    "license": "CC0",
    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/247140/1955042/main-image",
-   "page": "https://www.metmuseum.org/art/collection/search/247140"
+   "page": "https://www.metmuseum.org/art/collection/search/247140",
+   "use": "any"
   },
   "gorgon": {
    "file": "w-gor1.jpg",
@@ -96,7 +102,8 @@
    "page": "https://commons.wikimedia.org/wiki/File:Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205544.jpg",
    "photo": "ArchaiOptix, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
   },
   "helmet": {
    "file": "w-gor2.jpg",
@@ -107,7 +114,8 @@
    "page": "https://commons.wikimedia.org/wiki/File:Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205542.jpg",
    "photo": "ArchaiOptix, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
   },
   "grain": {
    "file": "w-ear6.jpg",
@@ -118,7 +126,55 @@
    "page": "https://commons.wikimedia.org/wiki/File:Metapontion_-_500_BC_-_silver_stater_-_barley_ear_-_M%C3%BCnchen_SMS.jpg",
    "photo": "ArchaiOptix, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  }
+ },
+ "free_versions": {
+  "town-catana": {
+   "what": "Apollo, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "town-gela": {
+   "what": "the man-faced bull, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "town-panormus": {
+   "what": "the hound, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "gorgon": {
+   "what": "the Gorgon, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "helmet": {
+   "what": "a wreathed helmet, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "town-acragas": {
+   "what": "the crab side of the Acragas coin that Motya uses",
+   "file": "aic-akr.jpg",
+   "use": "any",
+   "image": "https://www.artic.edu/iiif/2/b5a1bc9e-689e-b087-0632-a838576e7533/full/1686,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/136515",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0"
+  },
+  "grain": {
+   "what": "diobol of Metapontum, 500–473 BC",
+   "file": "aic-ear.jpg",
+   "use": "any",
+   "image": "https://www.artic.edu/iiif/2/5e627a4f-63a9-4092-4bab-ed58b053620e/full/843,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/9709",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0"
   }
  }
 }
