@@ -43,7 +43,7 @@ const AIM: Record<Aim, string> = { chair: "He wanted your chair.", ruin: "He wan
 /** Who it could still be. Every move he makes clears the men who were away, and the man he worked on. */
 export const suspects = (s: State, r: Rival) => (r.known ? [r.who] : G.table(s).filter((x) => !r.clear.includes(x)));
 /** The last time he changed his mind, and why: you know him now, so you can follow it. */
-const turn = (r: Rival) => { const l = [...r.log].reverse().find((x) => x.turn); return l ? ` ${l.text}` : ""; };
+const turn = (r: Rival) => { const l = [...r.log].reverse().find((x) => x.turn); return l && l.t > (r.traces[r.traces.length - 1]?.t ?? -1) ? ` ${l.text}` : ""; };
 export interface Row { key: string; who?: string; title: string; text: string; tip: string; suspects: string[]; traces: { t: number; text: string }[] }
 /** What the side panel shows: one row for each plan you've had wind of. */
 export function rows(s: State): Row[] {

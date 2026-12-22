@@ -18,7 +18,7 @@ function scene(s: State, k: Beat): Scene {
   const d = D[k], low = G.table(s).sort((a, b) => s.men[a].love - s.men[b].love), A = low[0], B = low[1] ?? low[0];
   return { kind: "guest", id: `sparta:${k}`, guest: D.man, A, B, art: d.art, title: d.title, text: d.text, source: d.source, history: true, options: d.options.map((o) => {
     const need = -((o.fx as Fx[]).find((x) => x[0] === "ships")?.[1] as number ?? 0);
-    return { label: o.label, fx: o.fx as Fx[], hint: "hint" in o ? o.hint : undefined, cost: "cost" in o ? o.cost : undefined, blocked: need > 0 && s.ships < need ? `Needs ${need} ships` : undefined, after: o.after.replace("{A}", G.short(A)).replace("{B}", G.short(B)), tag: undefined };
+    return { label: o.label, fx: o.fx as Fx[], hint: "hint" in o ? o.hint : undefined, cost: "cost" in o ? o.cost : undefined, blocked: need > 0 && s.ships < need ? `Needs ${need} ships` : undefined, after: k === "names" ? o.after.replace("{A}", G.short(A)).replace("{B}", G.short(B)) : o.after, tag: undefined };
   }) } as Scene;
 }
 /** He comes in the first year, for the bill a year or so later, and once more with the ships. */

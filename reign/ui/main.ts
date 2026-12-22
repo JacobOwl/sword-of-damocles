@@ -5,6 +5,7 @@ import "../../ui/look/board.css";
 import "../../ui/look/stage.css";
 import "../../ui/look/panels.css";
 import "../../ui/look/faces.css";
+import "../../ui/look/towncoins.css";
 import terrain from "../../ui/look/art/map.webp";
 import swordArt from "../../ui/look/art/sword.webp";
 import { LINK_ART, drawChain, linksReady, pen, type Bond } from "../../ui/look/look.ts";
@@ -20,6 +21,7 @@ import { MEN, POSTS, TOWNS, TRAITS, WANTS, YOURS, YOU, MOODS, matterDef, dateOf 
 import type { Call, Decree, Mode, Scene, Skill, State, Step } from "../core/types.ts";
 import { emblem } from "../../ui/look/emblems.ts";
 import { clothRules, faceStyle } from "../../ui/look/faces.ts";
+import { bigCoin, townCoin } from "../../ui/look/towncoins.ts";
 import { embers } from "../../ui/look/fx.ts";
 import { panelHead, seasonArt, turnSeason } from "../../ui/look/seasons.ts";
 import { icon } from "../../ui/components/icons.ts";
@@ -120,9 +122,9 @@ function pins() {
   const st = s!, out: string[] = [], pos = (x: number, y: number) => `style="left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%"`;
   for (const t of Object.values(TOWNS)) {
     const h = st.towns[t.id].holder, war = G.occupant(st, `war:${t.id}`), talk = G.occupant(st, `talk:${t.id}`), who = war ?? talk;
-    if (t.id === "syracuse") { out.push(`<div class="town you home" ${pos(t.x, t.y)} ${T("town|syracuse")}><i></i><span>Syracuse</span></div>`); continue; }
+    if (t.id === "syracuse") { out.push(`<div class="town you home" ${pos(t.x, t.y)} ${T("town|syracuse")}><i>${townCoin("syracuse", "you")}</i><span>Syracuse</span></div>`); continue; }
     const act = h !== "you" && G.canMarch(st, t.id) && !st.landed, sp = `war:${t.id}`, best = act && t.talk && (h !== "ally" || st.flags.courted?.town === t.id) && ui.sel?.k === "man" && G.preview(st, ui.sel.id, `talk:${t.id}`).result === "sure" ? `talk:${t.id}` : sp;
-    out.push(`<button class="town t-${t.id} ${h}${act ? " act" : ""}${act ? badge(best) : ""}${ui.sel?.k === "spot" && ui.sel.id.endsWith(`:${t.id}`) ? " picked" : ""}" ${pos(t.x, t.y)} data-do="spot|${sp}" data-spot="${act ? best : ""}" ${T(`town|${t.id}`)}><i></i>${who ? face(who, "token") : ""}<span>${t.name}</span>${act ? mark(best) : ""}</button>`);
+    out.push(`<button class="town t-${t.id} ${h}${["sacked", "moved"].includes(st.towns[t.id].fate ?? "") ? " fallen" : ""}${act ? " act" : ""}${act ? badge(best) : ""}${ui.sel?.k === "spot" && ui.sel.id.endsWith(`:${t.id}`) ? " picked" : ""}" ${pos(t.x, t.y)} data-do="spot|${sp}" data-spot="${act ? best : ""}" ${T(`town|${t.id}`)}><i>${townCoin(t.id, h)}</i>${who ? face(who, "token") : ""}<span>${t.name}</span>${act ? mark(best) : ""}</button>`);
   }
   for (const m of st.matters) {
     const d = matterDef(m.id), sp = `matter:${m.uid}`, who = G.occupant(st, sp); jobSkill.set(E.fillE(st, d.title), d.skill);
@@ -136,8 +138,11 @@ function jobAt(uid: string, at: [number, number]): [number, number] {
   const placed: [number, number][] = Object.values(TOWNS).map((t) => [t.x, t.y]); if (s!.landed) placed.push([690, 420]);
   let out: [number, number] = at; // and off the panel of seats, bottom left
   for (const m of s!.matters) {
-    let [x, y] = matterDef(m.id).at; x = Math.min(745, Math.max(40, x)); y = Math.min(450, Math.max(30, y)); if (x < 450 && y > 330) y = 325;
-    for (let n = 0; n < 40; n++) { const hit = placed.find(([a, b]) => Math.abs(a - x) < 78 && Math.abs(b - y) < 48); if (!hit) break; const dx = x - hit[0] - 12, dy = y - hit[1] + 9, d = Math.hypot(dx, dy) || 1; x = Math.min(745, Math.max(40, x + (dx / d) * 9)); y = Math.min(450, Math.max(30, y + (dy / d) * 9)); }
+    let [x, y] = matterDef(m.id).at;
+    const keep = () => { x = Math.min(752, Math.max(40, x)); y = Math.min(450, Math.max(34, y)); if (x < 470 && y > 325) y = 325; }; // his label mustn't slide under the seats
+    // the nearest open place, looking outward in rings
+    keep(); const free = () => !placed.some(([a, b]) => Math.abs(a - x) < 82 && y - b < 62 && b - y < 58), [x0, y0] = [x, y];
+    for (let n = 1; n < 160 && !free(); n++) { const a = n * 2.4, r = 9 * Math.sqrt(n); x = x0 + Math.cos(a) * r * 1.5; y = y0 + Math.sin(a) * r; keep(); }
     placed.push([x, y]); if (m.uid === uid) out = [x, y];
   }
   return out;
@@ -286,7 +291,7 @@ function spotPanel(sp0: string) {
   else {
     const t = TOWNS[arg], h = st.towns[arg], wooed = st.flags.courted?.town === arg, can = t.talk && (h.holder !== "ally" || wooed) && h.holder !== "you"; title = t.name; if (!can) ui.way = "war"; sp = `${ui.way}:${arg}`;
     text = { you: h.fate === "sacked" ? "Yours, and burnt. It pays nothing." : h.fate === "moved" ? "Yours, and empty. Its people live in Syracuse." : h.fate === "settled" ? "Yours. Your old soldiers live in the good houses." : "Yours, and grateful, on the whole.", ally: wooed ? "Your ally, for now. There's a Carthaginian staying with the chief magistrate, and he's paying for the festival. Send an envoy this season, or they'll go." : "Your ally. Pays a silver a season.", free: "Free, and hoping you're busy.", tribute: "Pays Carthage to be left alone.", carthage: "Carthaginian. Take it and he comes a season sooner, and weaker.", exiles: t.note ?? "" }[h.holder];
-    if (h.holder === "you") return `${close}${panelHead(arg)}<header><h2>${t.name}</h2><p class="lede">${text}</p></header>${t.blocks ? `<p class="note">It stands in ${G.foe(st)}'s way. He'll land ${t.blocks} weaker if you still hold it.</p>` : ""}`;
+    if (h.holder === "you") return `${close}${panelHead(arg)}${bigCoin(arg, h.holder)}<header><h2>${t.name}</h2><p class="lede">${text}</p></header>${t.blocks ? `<p class="note">It stands in ${G.foe(st)}'s way. He'll land ${t.blocks} weaker if you still hold it.</p>` : ""}`;
     if (can) extra = `<div class="tabs"><button aria-selected="${ui.way === "war"}" data-do="way|war">March on it</button><button aria-selected="${ui.way === "talk"}" data-do="way|talk">Send an envoy</button></div>`;
     need = ui.way === "war" ? `<p class="need" ${T("army")}>Army and general need <b>${G.townNeed(st, arg)}</b>. You have an army of ${st.army}.</p>` : `<p class="need" ${T("skill|tongue")}>An envoy needs <b>${G.talkNeed(st, arg)}</b>: his Tongue, and ${Math.floor(st.people / 3)} for your good name.</p>`;
     if (!G.canMarch(st, arg)) need += `<p class="note">You can't reach it yet. Hold ${(t.near ?? []).filter((n) => n !== "syracuse").map((n) => TOWNS[n].name).join(" or ")} first.</p>`;
@@ -294,7 +299,7 @@ function spotPanel(sp0: string) {
   const back = st.backing[sp] ?? 0, cur = G.occupant(st, sp), canBack = k0 !== "post";
   const rows = [YOU, ...G.table(st)].map((id) => ({ id, pv: G.preview(st, id, sp) })).filter((x) => x.pv.ok).sort((a, b) => k0 === "post" ? rank(b.id, arg) - rank(a.id, arg) : +(b.id === ui.sel?.by) - +(a.id === ui.sel?.by) || (b.pv.total ?? 0) - (a.pv.total ?? 0));
   const reach = rows.length > 0, word = { sure: "He'll do it", price: "He'll do it, for 2 more silver", close: "Too close to call", fail: "He'll fail", steady: "" };
-  return `${close}${panelHead(k0 === "matter" ? st.matters.find((x) => x.uid === arg)!.id : k0 === "camp" ? "camp" : arg, k0 === "matter" ? matterDef(st.matters.find((x) => x.uid === arg)!.id).skill : undefined)}<header><h2>${say(title)}</h2><p class="lede">${say(text)}</p></header>${ui.way === "talk" || k0 !== "war" || true ? need : ""}${extra}
+  return `${close}${panelHead(k0 === "matter" ? st.matters.find((x) => x.uid === arg)!.id : k0 === "camp" ? "camp" : arg, k0 === "matter" ? matterDef(st.matters.find((x) => x.uid === arg)!.id).skill : undefined)}${k0 === "war" || k0 === "talk" ? bigCoin(arg, st.towns[arg].holder) : ""}<header><h2>${say(title)}</h2><p class="lede">${say(text)}</p></header>${ui.way === "talk" || k0 !== "war" || true ? need : ""}${extra}
 ${canBack && reach ? `<div class="back"><span>Put silver behind it</span>${[0, 1, 2].map((n) => `<button class="mini${back === n ? " on" : ""}" data-do="back$|${sp}|${n}">${n}</button>`).join("")}</div>` : ""}
 <div class="cands">${rows.map(({ id, pv }) => { const j = G.jobOf(st, id), gn = G.gain(id, sp, st), you = isYou(id); return `<button class="cand2${cur === id ? " cur" : ""}${ui.sel?.by === id && !cur ? " by" : ""}" data-do="send|${id}|${sp}">${face(id)}<span class="n"><b>${ui.sel?.by === id && !cur ? `Send ${isYou(id) ? "yourself" : nm(id)}` : nm(id)}</b>${pv.need !== undefined ? `<span class="odds ${pv.result}">${pv.total} of ${pv.need}</span>` : ""}</span><span class="t">${pv.need !== undefined ? `${(you ? word[pv.result].replace("He'll", "You'll") : word[pv.result])}. <small>${pv.parts}</small>${sentNote(id, sp)}` : chips(pv.gives)}${gn ? ` <em>${esc(gn)}</em>` : ""}${j && cur !== id ? `<small> Now: ${say(spotName(j).toLowerCase())}.</small>` : cur === id ? `<small> ${you ? "You're" : "He's"} going. Click to call back.</small>` : ""}</span></button>`; }).join("")}</div>`;
 }
