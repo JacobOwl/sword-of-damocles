@@ -222,3 +222,6 @@ main{display:block}#map{container-type:inline-size;display:block;padding-bottom:
 @media(max-width:600px){.minted{grid-template-columns:104px 1fr;gap:14px}.coin{width:104px;height:104px}}
 @media(prefers-reduced-motion:reduce){.turn{animation:none;transition:none}}
 .suspects .may{opacity:1}.suspects .may b{color:#8a5a10}
+/* the men with plans of their own */
+.plans h3{cursor:help}.plans .clues small{display:block;opacity:.65}.plans .suspects button.clear{opacity:.35;filter:grayscale(1)}
+.aims section{display:flex;gap:16px;align-items:flex-start;margin:0 0 22px;text-align:left}.aims section>.face{flex:0 0 64px;width:64px;height:64px}.aims section>div{flex:1}.aims h3,.aims p{margin:0 0 4px}

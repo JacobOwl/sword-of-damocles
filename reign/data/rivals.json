@@ -1,0 +1,50 @@
+{
+ "note": "What a man with a plan of his own leaves behind him. All invention, on the customs of Greek cities: promises of office, paid crowds, forged letters, a postern left unbarred. {B} is the man worked on, {P} a seat. No line here may name the man who did it.",
+ "title": { "chair": "Somebody wants your chair", "ruin": "Somebody wants {B} gone", "gate": "Somebody is talking to Carthage" },
+ "win": {
+  "glory": "{B} was at the armourer's. He's had a general's breastplate made to his measure, and he won't say who told him that he'd need it.",
+  "silver": "{B} has been asking what the treasury holds, and how much of it goes to the man who counts it. It isn't his business yet.",
+  "respect": "{B} was given the first place at a private dinner, above men older than he is. His slave told yours. He didn't say whose house it was.",
+  "safety": "{B} slept well this month, his wife says. Somebody has told him that nothing will happen to him, whatever happens.",
+  "people": "{B} has been telling the potters that the assembly may meet again before long. He says a friend told him.",
+  "power": "{B} said over his wine that a city could do with two men at the head of it. Someone had said it to him first."
+ },
+ "court": [
+  "{B} has had a visitor three nights running. He came in by the garden, with his cloak over his head.",
+  "Someone sent {B} a horse, with no name on the bridle. He's kept it.",
+  "{B} was seen on the harbour wall at dusk, talking with a man who turned his back when your slave came by."
+ ],
+ "crowd": [
+  "They hissed in the theatre when your brother-in-law came in. Eleven of the men who hissed had new sandals.",
+  "Someone has written \"clerk\" on the citadel gate in letters as high as a man. The paint was good, and it wasn't cheap.",
+  "A man stood up in the fish market and asked when there'd last been a vote. He was paid for it. He told the magistrate so, but he didn't know by whom."
+ ],
+ "soldiers": [
+  "The Campanians had meat twice this week. It wasn't on your account.",
+  "Somebody has bought back the arms that your soldiers had pawned, and given them to the men whose they were.",
+  "A company of the guard drank a health last night to \"our friend\". They wouldn't tell your officer who that was."
+ ],
+ "ask": "It's being said in three different houses that {P} ought to have a better man in it. Somebody is saying it first.",
+ "rumour": [
+  "They're saying at the barber's that {B} has a house in Carthage, with a garden. Nobody there has seen it. They'd all heard it from someone.",
+  "A sailor swears that {B} dined with a Carthaginian at Motya. He swore it twice, in the same words.",
+  "It's being said that {B} laughs at your verses when you've left the room, and does your voice."
+ ],
+ "spoil": [
+  "{B} had the credit for the new cisterns until this month. Now the whole city says that it was another man's idea, and nobody can say who told them.",
+  "The dedication that {B} set up was found in the harbour with the name cut off."
+ ],
+ "coin": "Three gold pieces with a horse's head on them were changed at the banker's by the harbour. A slave brought them, and he'd been told not to say whose slave he was.",
+ "post": "A fisherman pulled in a sealed jar at the mouth of the Great Harbour. In it was a drawing of {P}, with the hours of the watch written beside it. The writing was Greek.",
+ "gate": "They came straight to {P} in the dark, without a torch, as though they'd been shown the way.",
+ "quiet": "The man you've been hearing about has gone quiet. The visits have stopped, and the slaves have nothing to report.",
+ "pact": "Two men who've never agreed in council have begun to agree. Each of them says it's chance.",
+ "lost": "{B} has sent something back, by daylight, to a house in Achradina. He didn't want a receipt.",
+ "scenes": {
+  "letter": { "title": "{A} has brought you a letter", "text": "{A} asks for the room to be cleared. Then he lays a letter on the table. It's addressed to a man in Carthage, and it says where your guard is weakest. The seal is {B}'s.\n\n\"I wish I hadn't found it,\" he says." },
+  "letter2": { "title": "{A} has brought a witness", "text": "This time {A} has brought a man with him, a dyer from the harbour, who says that he carried letters for {B} and can say where to. He says it very well. {A} looks at the floor while he talks." },
+  "sale": { "title": "{A} wants to sell you something", "text": "{A} has come alone. He says that there's a man at your table who's been working against you, and that he knows because he was asked to help. He'll tell you the name. He'd like {P} for it." },
+  "talk": { "title": "You've sent for {A}", "text": "You ask {A} to walk with you on the wall. You tell him what you've been told: {K}\n\nHe doesn't say that it isn't true. He looks out at the ships for a while, and then he asks what you're going to do." },
+  "wrong": { "title": "You've sent for {A}", "text": "You ask {A} to walk with you on the wall, and you tell him that you know what he's been doing. He looks at you. \"What have I been doing?\" he says. He'd really like to know." }
+ }
+}

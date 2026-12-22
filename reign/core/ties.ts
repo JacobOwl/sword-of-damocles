@@ -2,6 +2,7 @@
 // Hurt one man and it runs along the line to the next; plots gather along it too.
 import * as G from "./engine.ts";
 import { MEN } from "./data.ts";
+import { wonBy } from "./rivals.ts";
 import tiesJ from "../data/ties.json" with { type: "json" };
 import type { State, Step } from "./types.ts";
 
@@ -18,7 +19,7 @@ export const cut = (s: State, a: string, b: string) => { s.flags.ties = all(s).f
 /** Men who'd follow him if he moved against you. */
 export const followers = (s: State, id: string) => tiesOf(s, id).filter((x) => x.kind === "marriage" || x.a === id).map((x) => (x.a === id ? x.b : x.a));
 /** One man brings another in: his debtor, or his son-in-law, unless you hold that man better. */
-export const drawnBy = (s: State, id: string, members: string[]) => members.find((m) => followers(s, m).includes(id));
+export const drawnBy = (s: State, id: string, members: string[]) => members.find((m) => followers(s, m).includes(id)) ?? wonBy(s, id, members)?.who;
 
 const pick = <T>(s: State, xs: T[]) => xs[Math.floor(G.rnd(s) * xs.length)];
 const say = (x: string, a: string, b: string) => x.replace(/\{A\}/g, G.short(a)).replace(/\{B\}/g, G.short(b));

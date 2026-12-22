@@ -24,13 +24,14 @@ import { esc, tip } from "./tips.ts";
 import { battleView, mountBattle } from "./battle.ts";
 import { ambience, sfx, toggleSound, soundOn } from "../sound/sound.ts";
 import * as T_ from "../core/ties.ts";
+import * as R from "../core/rivals.ts";
 
 const ART = (window as any).__ART as { faces: Record<string, string>; scenes: Record<string, string>; paint: Record<string, string>; battle: Record<string, string>; old: string[] };
 const $ = (q: string, el: ParentNode = document) => el.querySelector<HTMLElement>(q)!;
 const app = $("#app"), over = $("#scenes"), tipEl = $("#tip");
 
 // ---------- what the page remembers ----------
-interface Ui { sel: { k: "man" | "spot" | "chair" | "enemy"; id: string; by?: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; queue?: Step[]; other: boolean; log: boolean; sure: string; feast: boolean; endTab: "hearts" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
+interface Ui { sel: { k: "man" | "spot" | "chair" | "enemy"; id: string; by?: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; queue?: Step[]; other: boolean; log: boolean; sure: string; feast: boolean; endTab: "hearts" | "plans" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
 let s: State | null = null;
 let ui: Ui = fresh();
 function fresh(): Ui { return { sel: null, tab: "bind", way: "war", seen: 0, moment: null, other: false, log: false, sure: "", feast: false, endTab: "hearts", verdict: null }; }
@@ -168,6 +169,7 @@ ${raid ? `<section><h3>${G.foe(st)} attacks</h3><ul class="list">${raid}</ul></s
 ${ui.feast ? `<section class="feast"><h3>The feast of the sword</h3><p>Once in a reign. Seat a man in your place, under a blade on a horsehair. Nobody lies there.</p><button class="go" data-do="feast">Hang the sword</button></section>` : ""}
 ${wk.length ? `<section class="arms"><h3>Not ready for ${G.foe(st)}</h3><ul>${wk.map((x) => `<li><b>${{ walls: "The walls", ships: "The ships", army: "The army" }[x.on]}: ${x.have}.</b> He could bring ${x.need}.</li>`).join("")}</ul><p class="hint">Men in those chairs add to them every season, and a commander with War counts too.</p></section>` : ""}
 ${st.plot ? plotBox() : ""}
+${plansBox()}
 ${workBox()}
 ${G.canHire(st) ? `<section class="work"><h3>Ships from Campania</h3><p>${st.flags.hired ? "They've come back, and they've told their cousins." : "There are men on them with their own shields, looking for a paymaster."} Army +3. They'll want feeding.</p><button class="go quiet" data-do="hire">Hire them: ${G.hireCost(st)} silver</button></section>` : ""}
 ${want ? `<section><h3>At your table</h3><ul class="list">${want}</ul></section>` : ""}
@@ -183,6 +185,10 @@ function workBox() {
   const d = GW.workDef(w.id), left = GW.STAGES - w.paid; if (!left) return "";
   const here = st.men[w.who]?.status === "table";
   return `<section class="work"><h3>${esc(d.name)}</h3><div class="stages" aria-label="${w.paid} of 3 paid">${[0, 1, 2].map((i) => `<i class="${i < w.paid ? "on" : ""}"></i>`).join("")}</div><p>${here ? `${nm(w.who)} has charge of it, and grows by it.` : "It has stopped. Nobody has charge of it."} ${esc(d.does)}.</p>${w.last < st.t ? `<button class="go quiet" data-do="work|pay" ${ok ? "" : "disabled"}>${ok ? `Pay the builders: 4 silver` : "Needs 4 silver to spare"}</button>` : `<p class="hint">Paid for this season.</p>`}</section>`;
+}
+/** The men with plans of their own: what they've left behind them, and who it could be. */
+function plansBox() {
+  const st = s!; return R.rows(st).filter((x) => !(x.who && st.plot?.members.includes(x.who))).map((x) => `<section class="plans"><h3 ${T(`text|${x.tip}`)}>${esc(x.title)}</h3><ul class="clues">${x.traces.map((c) => `<li>${esc(c.text)}<small>${dateOf(c.t)}</small></li>`).join("")}</ul><p>${esc(x.text)}</p><div class="suspects">${G.table(st).map((id) => { const may = x.suspects.includes(id); return `<button data-do="man|${id}" class="${x.who === id ? "known" : may ? "may" : "clear"}" ${T(`text|${x.who === id ? `It's ${nm(id)}. You know that for certain.` : may ? `Nothing clears ${nm(id)}.` : `It isn't ${nm(id)}. He was away when it happened, or it was done to him, or your spies can account for him.`}`)}>${face(id)}<b>${x.who === id ? "It's him" : may ? "?" : "No"}</b></button>`; }).join("")}</div></section>`).join("");
 }
 function plotBox() {
   const st = s!, p = st.plot!, g = G.guardNow(st), t = G.table(st), bad = p.reported >= g;
@@ -203,7 +209,7 @@ function manPanel(id: string): string {
   const evs = st.plot ? (st.plot.known.includes(id) ? "He's in the plot. You know it for certain." : (() => { const n = st.plot!.clues.filter((c) => G.seems(st, id, c)).length; return `${n} of ${st.plot!.clues.length} clues fit him.`; })()) : "";
   const call = (c: Call, label: string) => { const i = G.callInfo(st, id, c); return `<button class="order" ${i.ok ? "" : "disabled"} data-do="call|${id}|${c}"><b>${label}<small>1 debt</small></b><span>${i.ok ? i.gives : i.why}</span></button>`; };
   const tabs = { bind: () => order("honour", id, "Do him a favour", "A crown, a front seat at the theatre, his cousin's debts paid.") + order("bind", id, "Marry him into your house", `You have ${st.flags.brides} left to marry.`) + order("oath", id, "Ask for the great oath", "Down the dark stair to the goddesses, torch in hand.") + order("hostage", id, "Bring his son to court", "For the boy's education."),
-    pull: () => call("truth", "\"Tell me the truth\"") + call("small", "\"Turn the honour down\"") + call("walk", "\"Whatever it is, leave it tonight\""),
+    pull: () => call("truth", "\"Tell me the truth\"") + call("small", "\"Turn the honour down\"") + call("walk", "\"Whatever it is, leave it tonight\"") + (R.rows(st).length || R.planOf(st, id)?.known ? (() => { const i = R.accuseInfo(st, id); return `<button class="order" ${i.ok ? "" : "disabled"} data-do="accuse|${id}"><b>\"I know what you're doing\"<small>no debt</small></b><span>${esc(i.ok ? i.gives : i.why)}</span></button>`; })() : ""),
     break: () => order("try", id, "Put him on trial", "His peers will vote. It's all quite legal.") + (ui.other ? `<div class="order pick"><b>Against whom?</b><div class="faces">${G.table(st).filter((x) => x !== id && !G.isRival(st, x, id)).map((x) => `<button data-do="odds|${id}|${x}">${face(x)}<span>${nm(x)}</span></button>`).join("")}</div></div>` : `<button class="order" ${G.decreeInfo(st, { kind: "odds", who: id }).ok ? "" : "disabled"} data-do="other"><b>Set him against a friend</b><span>Two enemies can't share a plot. Or a jury.</span></button>`) + order("strip", id, "Cut him down", "His titles, read out one at a time and taken back.") + order("kill", id, "The knife", "Quick, and everyone will know.") + order("example", id, "Make the example", "Once in a reign. Not the man. The house.") };
   return `${close}<header class="mh${st.plot?.known.includes(id) ? " caught" : ""}">${face(id, "big free")}<div><h2>${esc(d.name)}</h2><p>${esc(d.who)}. <i ${T(`source|${d.kind}|${d.source ?? ""}`)}>${d.kind === "history" ? "Real" : "Invented"}</i></p><p class="line">${esc(d.line)}</p>${m.titles.length || m.scars.length ? `<p class="titles">${[...m.titles, ...m.scars].map(esc).join(". ")}.</p>` : ""}</div></header>
 ${st.barks[id] ? `<blockquote>${esc(st.barks[id])}</blockquote>` : ""}
@@ -348,8 +354,8 @@ function ending() {
 <section class="minted">${coinHtml(coin)}<div><h3>The coin of your reign</h3><p>${esc(coinSays(coin))}${coin.mine ? " Your name is on the great work. The coin still says ΣΥΡΑΚΟΣΙΩΝ, of the Syracusans." : ""}</p></div></section>
 <section class="obit"><h3>What was written of him</h3><p>${obituary(st).map(esc).join(" ")}</p></section>
 ${o.won ? "" : `<section class="why"><h3>Why you fell</h3><ul>${why(st).map((x) => `<li>${x}</li>`).join("")}</ul></section>`}
-<div class="tabs"><button aria-selected="${ui.endTab === "hearts"}" data-do="etab|hearts">What they really felt</button><button aria-selected="${ui.endTab === "story"}" data-do="etab|story">The story</button></div>
-${ui.endTab === "hearts" ? `<ul class="hearts">${ids.map(row).join("")}</ul><p class="key">Each square is a season. <i style="background:${HEART[0]}"></i> hated you <i style="background:${HEART[5]}"></i> unsure <i style="background:${HEART[10]}"></i> devoted</p>` : `<ul class="story">${st.story.map((x) => `<li class="${x.big ? "big" : ""}"><small>${esc(x.at ?? dateOf(x.t))}</small> ${say(x.text)}</li>`).join("")}</ul>`}
+<div class="tabs"><button aria-selected="${ui.endTab === "hearts"}" data-do="etab|hearts">What they really felt</button>${R.verdicts(st).length ? `<button aria-selected="${ui.endTab === "plans"}" data-do="etab|plans">What they were after</button>` : ""}<button aria-selected="${ui.endTab === "story"}" data-do="etab|story">The story</button></div>
+${ui.endTab === "hearts" ? `<ul class="hearts">${ids.map(row).join("")}</ul><p class="key">Each square is a season. <i style="background:${HEART[0]}"></i> hated you <i style="background:${HEART[5]}"></i> unsure <i style="background:${HEART[10]}"></i> devoted</p>` : ui.endTab === "plans" ? `<div class="aims">${R.verdicts(st).map((v) => `<section>${face(v.who)}<div><h3>${esc(nm(v.who))}</h3><p>${esc(v.aim)}</p><ul class="story">${v.lines.map((l) => `<li class="${l.turn ? "big" : ""}"><small>${dateOf(l.t)}</small> ${say(l.text)}</li>`).join("")}</ul></div></section>`).join("")}</div>` : `<ul class="story">${st.story.map((x) => `<li class="${x.big ? "big" : ""}"><small>${esc(x.at ?? dateOf(x.t))}</small> ${say(x.text)}</li>`).join("")}</ul>`}
 <div class="foot">${o.won && o.how !== "master" ? `<button class="go" data-do="ruleon"><b>Rule on</b><span>The next general is already sailing.</span></button>` : ""}<button class="${o.won ? "" : "go"}" data-do="again">Another reign</button><button data-do="copy">Copy my game</button></div></div></div>`;
 }
 /** The plain reasons a reign ended, worst first. */
@@ -418,6 +424,7 @@ function act(verb: string, a: string, b: string, c: string) {
     case "order": case "odds": { const d: Decree = verb === "odds" ? { kind: "odds", who: a, other: b } : { kind: a as "kill", who: b }; const step = G.decree(st, d); if (!step) break; ui.sure = ""; if (d.kind !== "try") ui.moment = step; if (d.kind === "raise") ui.sel = { k: "man", id: b }; sfx({ honour: "coin", bind: "link", oath: "link", hostage: "link", raise: "coin", try: "crowd", odds: "tap", strip: "snap", kill: "blade", example: "fire" }[d.kind]); break; }
     case "call": ui.moment = G.callIn(st, a, b as Call); sfx("link"); break;
     case "buydebt": ui.moment = T_.buyDebt(st, a); sfx("coin"); break;
+    case "accuse": R.accuse(st, a); ui.sel = null; sfx("seal"); break;
     case "moment": ui.moment = ui.queue?.shift() ?? null; if (ui.moment) sfx(ui.moment.good ? "seal" : "snap"); break;
     case "jcall": G.callVote(st, a); sfx("link"); break;
     case "jbuy": G.buyVote(st, a); sfx("coin"); break;
