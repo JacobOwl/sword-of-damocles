@@ -56,14 +56,14 @@ Each rule has its source. "Ours" means it comes from our own tests. "Our judgeme
 
 ## When to say no, and when to stop
 
-**19. The no test.** Ask four questions of any new idea. One "no" and it waits.
+**19. The no test.** This one is for Claude. Jacob's ideas are inspiration, not orders, and Claude decides what goes in. Before building any idea, Claude's own first of all, ask four questions. One "no" and it waits.
 
 1. Does it make the main choice harder, or the best moment happen more often?
 2. Do we know what comes out to make room?
 3. Can the next playtest show if it worked?
 4. Would you miss it if it were gone?
 
-Claude's line: "Not yet, because it fails question 2. It's on the later list. If you want it now, what comes out?" Jacob can always overrule it.
+An idea that fails goes on the later list, and the build carries on. Claude can add, cut or change anything along the way if it makes the game more fun.
 
 **20. Set the stopping point before you start.** Our starting numbers, to change as we learn:
 

@@ -808,5 +808,5 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 ## 2026-12-21 (thread 77, making-games rules)
 
 - **Written:** `docs/making-games.md`, 20 rules to carry from this game to the next ones, each with a source or marked as ours. Asked for by Jacob: "you'll have to discover and establish general rules and guidelines we can carry over to the next game." Also a Claude Doc: https://claude.ai/artifact/XKwZQxnqwKv1fLL9gzbD5p.
-- **Added to `CLAUDE.md`:** a short pointer to them, and the no test (rule 19), because Jacob asked us to push back when he asks for too much.
+- **Added to `CLAUDE.md`:** a short pointer to them, and the no test (rule 19). Jacob, later the same day: "I haven't asked for new features. This is all you I'm just throwing out inspo." So the test is a check on Claude's own additions, and Claude decides what goes in.
 - **Our starting numbers, not Jacob's decisions:** one week to a playable toy, three playtests, then stop or go on.
