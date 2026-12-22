@@ -900,6 +900,48 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Browser checks:** 80 random games clicked to the end and 3,079 screens from 30 longer games drawn, with no page error and no broken text.
 - **Left alone on purpose:** "generous to everybody" wins about half its games on the first level and about a quarter on Tyrant. That's a strong strategy, not a solved game. Look again after Jacob has played.
 
+**2026-12-22, midday: after Jacob's first play**
+
+- **Verdict:** "in general things are too obtuse. hard to know what to do and why to do it and why things are happening and what things mean". Clarity comes before anything new.
+- **What to do:** `reign/ui/agenda.ts` lists what the season needs, worst first, each with its reason, and ticks itself off. A short copy stays on the map while you look at a man or a seat. The bottom bar names the next thing and takes you there.
+- **Why:** every order says what it would change ("Could turn becomes Held"). A man who works badly on purpose gets his own line in the report. The report also says how each man took the season.
+- **What will happen:** `forecast()` in `reign/core/clear.ts` adds up what you've been told. The change is shown beside each number, with its causes on hover. In about nine seasons in ten it's exact when nothing unforeseen happens. What men hide isn't in it.
+- **Held, Could turn, Ready to turn** replace the mood words under each man. They use only what the player can see. When fear hides what a man feels, the panel says so.
+- **A first reign starts small:** three cards instead of twelve screens before the map, then four seats and one kind of order. Spies, marriage and the oath come in season two, walls, ships and the empty chair in three, trials, hostages and the knife in four, private schemes, the year's goal and great works in five. The other two levels hold nothing back.
+- **Taking a town** has its own screen and says if there was no battle, and why.
+- **The season's report is no longer a page.** It settles row by row in the side panel, beside the map, while the numbers at the top climb. What you couldn't have expected sits in a dark box on top. On a phone it's still a page. (Thread 81's study.)
+- **One season, one report.** After a march there used to be two or three, with different numbers. The report now waits until every battle and town is settled.
+- **Silver adds up:** each seat shows what its work cost, and "Dues and pay" shows the rest.
+- **"If it's him":** when there's a plot, one line for each man who fits, saying what happens tonight if he's in it.
+- **The end of a reign says what would have saved you.** On the first level you can play that season again. The two harder levels don't offer it.
+- **From a second tester who only skimmed** (`/mnt/project-files/playtests/2026-12-22-skimmer/`): the list says what a job pays, which jobs bring silver, which seats can't be paid and which arm is weakest against Carthage; "Held, but bitter"; a line when a plot is over; a warning on any choice that makes men hide what they feel; lasting costs as chips; the red button only for a man who can do the job.
+- **Words:** the skills are now War, Money, Speech and Spying.
+
+**2026-12-22, afternoon: a clearer screen (thread 81)**
+
+- **Studied** how EU4, Civ V, Into the Breach, Slay the Spire, Against the Storm, Wildermyth, Suzerain and CK3 show what to do and why. Sources are in the study: https://claude.ai/artifact/7mUi9BQm2PccgMjzJHB3T7.
+- **Our proposal, not yet Jacob's decision:** one list says what will happen if you end the season now, and afterwards the same list says what did. Surprises go in their own box. One new thing a season. Red, amber and green mean only "will hurt you", "could be better" and "fine".
+- **Mock-up:** `mock/clear`, a demonstration only. `node mock/clear/check.ts` plays 600 games and compares every promise with the result.
+- **Lesson:** a forecast has to be tested against the engine. Ours was wrong several times before it was right.
+
+**2026-12-22, afternoon: other tyrants (thread 84)**
+
+- **Our proposal, not yet Jacob's decision:** each tyrant is one reign with its own shape, not three stages. See the last line of `docs/later.md`. Nothing is being built, and `docs/scope.md` hasn't changed.
+- **From Jacob today:** Jacob doesn't want Spore ("mini games with little connection"). The empire "sounds awesome because I love geopolitics and scale but also yeah I don't want to get swamped and lose focus of core pillar".
+
+## 2026-12-22 (what makes games fun, thread 83)
+
+- **Study written, nothing built.** https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. Its proposals wait for Jacob.
+- **Main finding (ours, not yet Jacob's):** rules should be certain and men uncertain. With scripted players on the first level, a plot able to kill exists in about one season in eight before Carthage lands, only about 6% of a careful ruler's killers had a personal grudge, and two games in three were already decided before the landing.
+- **Stages (proposal):** acts of one game, with the same men, table and actions; nothing taken away at the join; one new pressure an act; each act has its own ending. The empire act would need to move onto the main screen.
+
+**2026-12-22, afternoon: two changes from the fun study (thread 66)**
+
+- **A living plot is the first thing on the season's list,** as a question: "Who wants you dead?" It used to count as done, and drop to the bottom, whenever your guard was stronger. It still says how strong the plot is, whether it can come this season and what to do next. Once you have spies looking, it no longer counts as a thing left to do.
+- **A betrayal recalls what was between you:** something he once told you, what you gave him, his oath and his seat. It shows when he's found out, when he fails, and at the end of the reign. His real reason stays beside it. The lines he can be held to are in `reign/data/vows.json`; when a man says one, it goes to the top of "Overheard".
+- **Measured:** in 120 scripted first reigns, 61 ended by the sword, and 44 of those quoted a killer back.
+- **Not done, waits for Jacob:** clues that leave more suspects, and taking away "You live". A reign begun on the last version still loads.
+
 ## 2026-12-22 (thread 74: the empire act)
 
 - **Asked (coordinator, from Jacob's wish to use the week's usage well):** get the empire act working against the newest first act, on its own branch, ready to switch on, and not live. Jacob's reaction to the first act decides whether it goes in.

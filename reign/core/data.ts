@@ -1,6 +1,7 @@
 import menJ from "../data/men.json" with { type: "json" };
 import men2J from "../data/men-2.json" with { type: "json" };
 import barks2J from "../data/barks-2.json" with { type: "json" };
+import vowsJ from "../data/vows.json" with { type: "json" };
 import courtJ from "../data/damocles.json" with { type: "json" };
 import boardJ from "../data/board.json" with { type: "json" };
 import mattersJ from "../data/matters.json" with { type: "json" };
@@ -47,6 +48,8 @@ export interface TraitDef { name: string; does: string; fit?: string[] }
 export const BORN = traitJ.traits as Record<string, TraitDef>;
 export const TRAITS = { ...BORN, ...arcJ.traits } as Record<string, TraitDef>;
 export const YOURS = traitJ.yours as Record<string, TraitDef>;
+/** Lines a man can be held to later, the strongest first. */
+export const VOWS: string[] = vowsJ.lines;
 export const BARKS = [...barks2J.barks, ...traitJ.barks] as { if: any; p?: number; say: string[] }[];
 export interface PrologueDef { id: string; history?: boolean; art: string; year: string; title: string; source: string; text: string; options: { label: string; trait?: string; who?: string; fx: Fx[]; after: string }[] }
 export const PROLOGUE = traitJ.prologue as unknown as PrologueDef[];

@@ -1,5 +1,27 @@
 # Handoff
 
+## 2026-12-22: what makes games fun, and what ours is missing (thread 83)
+
+**Built.** A study, no code: https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. It has the reading, a played reign, measurements from scripted players, a verdict on stages, and eight ranked changes.
+
+**Changed.** Nothing in the game.
+
+**Broke.** Nothing. Found: in `reign/ui/agenda.ts`, "The plot is weaker than your guard" counts as done, so a live plot sorts to the bottom of the season list.
+
+**Questions for the next design session.**
+1. Which of the five starred changes should go first? The study says: put the plot first, and make betrayal remember.
+2. Is it fine if early clues leave two or three suspects?
+
+## 2026-12-22: a clearer screen, study and mock-up (thread 81)
+
+**Built.** One playable year with a clearer main screen, in `mock/clear` (README there). It uses the real rules but isn't part of the game. Study: https://claude.ai/artifact/7mUi9BQm2PccgMjzJHB3T7.
+
+**Changed.** Nothing in the game. Two pieces were handed to thread 66: the report as the same list, and a line for each suspect in a plot.
+
+**Questions for the next design session.**
+1. In the mock-up, was there a moment you didn't know what to do next?
+2. Does a button that names the next thing help, or does it play the game for you?
+
 ## 2026-12-22: the empire act (thread 74)
 
 **Built.** The last act, playable from a siege you've just won, on its own page and not in the live game. Where it stands and how to switch it on: `reign/empire/STATUS.md`. Sources: `docs/research/empire-act.md`.
@@ -12,6 +34,23 @@
 1. After the first act, did you want to go on with the same men, or start again?
 2. Did you work out who meant to be a king before he did it?
 3. Did the ending feel like yours, or like arithmetic?
+
+## 2026-12-22: clarity, after Jacob's first play (thread 66)
+
+**Built.** A list of what the season needs, a forecast beside every number, "Held / Could turn / Ready to turn", and a first reign that starts small. Files: `reign/core/clear.ts`, `reign/ui/agenda.ts`, tests in `tests/reign-clear.test.ts`.
+
+**Changed.** Shorter season report with small news folded away. Seats say their rule in words and show how long a man has had them. Map numbers belong to the man who's going. Any face gives its name. Taking a town has its own screen.
+
+Later the same day: the report in the side panel, one report a season, silver that adds up, "If it's him", what would have saved you, and the skimming tester's ten findings.
+
+Then, from the fun study: a living plot is always first on the list, as a question, and a betrayal recalls what was between you (`between()` in `reign/core/engine.ts`, `reign/data/vows.json`).
+
+**Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
+
+**Questions for the next design session.**
+1. In the first season, did you know what to do without being told?
+2. Is one new thing a season too slow, or right?
+3. When did you first feel in danger? Which man do you remember?
 
 ## 2026-12-22: the overnight build (thread 66)
 

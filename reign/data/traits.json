@@ -94,7 +94,7 @@
   },
   "charming": {
    "name": "Charming",
-   "does": "Counts as Tongue +1 on any job.",
+   "does": "Counts as Speech +1 on any job.",
    "fit": [
     "polyxenus"
    ]
@@ -115,7 +115,7 @@
  "yours": {
   "orator": {
    "name": "Silver-tongued",
-   "does": "Your Tongue is 5."
+   "does": "Your Speech is 5."
   },
   "soldier": {
    "name": "Soldier",
@@ -123,7 +123,7 @@
   },
   "ledger": {
    "name": "Keeper of ledgers",
-   "does": "Your Secrets is 4."
+   "does": "Your Spying is 4."
   },
   "actor": {
    "name": "Actor",
