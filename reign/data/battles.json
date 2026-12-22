@@ -114,7 +114,7 @@
    {"chain":true,"line":3,"none":"You never bound him to you"},
    {"label":"Give him a reason","want":true},
    {"label":"Go on without him","roll":{"k":"war","of":"O"},"fx":[["might","W",-1]],"win":{"line":4,"say":"The enemy gave way before he had decided. He rode over afterwards to congratulate you."},"lose":{"line":0,"say":"The enemy came through the place where his men should have been."}}]},
-  {"id":"cutoff","in":["town","camp","siege","landing"],"w":{"mightMin":5},"p":6,"art":"arms","kind":"history","source":"Diodorus 14.72.2 to 14.72.3: he let the men he feared be killed by the enemy. Here it's one man","title":"{W} is cut off","text":"{W} went too far forward, and the enemy has closed in behind him. The reserve could reach him if it ran. It's waiting for your order, and nobody would know if the order came late.","options":[
+  {"id":"cutoff","in":["town","camp","siege"],"w":{"mightMin":5},"p":6,"art":"arms","kind":"history","source":"Diodorus 14.72.2 to 14.72.3: he let the men he feared be killed by the enemy. Here it's one man","title":"{W} is cut off","text":"{W} went too far forward, and the enemy has closed in behind him. The reserve could reach him if it ran. It's waiting for your order, and nobody would know if the order came late.","options":[
    {"why":"you sent the reserve in after him","label":"Send the reserve at once","fx":[["army",-2],["love","W",2],["owe","W",1]],"line":3,"say":"They brought him out, grey with dust. He held on to your arm for some time and couldn't speak."},
    {"label":"Send it late","roll":{"k":"fate","of":"W","n":4},"win":{"line":1,"dies":"W","fx":[["people",1]],"say":"They came in time to bring back his body. You gave the funeral speech yourself, and people said they'd never heard a better one."},"lose":{"why":"you sent the reserve too late","line":2,"fx":[["love","W",-4],["might","W",2]],"say":"He cut his way out without them. On his way past he looked at the reserve, and saw how clean their shields were."}},
    {"label":"Keep the reserve and let him fight","roll":{"k":"war","of":"W"},"win":{"line":3,"fx":[["might","W",1],["love","W",-1]],"say":"He came back at noon on another man's horse."},"lose":{"line":0,"hurt":"W","fx":[["love","W",-1]],"say":"They carried him back on a shield. He asked who had been in command of the reserve."}}]},
@@ -192,11 +192,11 @@
   "credit": {"title":"Whose victory is it?","text":"{P} has been taken. The herald has to send word to Syracuse tonight, and he's asking whose name to put first. {L} is standing near enough to hear.","art":"gate","source":"Leptines was relieved of his command: Diodorus 14.102.3. The winning general as the next danger is from the board game Republic of Rome","options":{
    "his":{"label":"{L's}","say":"The soldiers carried him through the gate. In Syracuse they put his name on a tripod."},
    "yours":{"label":"Yours","say":"The herald wrote down your name. {L} read it over his shoulder and went to see to the wounded."},
-   "men":{"label":"The army's","say":"The herald wrote that the soldiers had done it. They had it read to them twice."},
+   "men":{"label":"The army's","say":["The herald wrote that the soldiers had done it. They had it read to them twice.","A Campanian who couldn't read asked the herald which of the words was him.","The names of the companies went up in the market, painted on a board. Old men stood in front of it looking for their sons.","They sang the whole way home. It was about you, and most of it was rude."]},
    "second":{"label":"{S's}","say":"{S} hadn't expected it. {L} shook his hand in front of everyone, and hasn't spoken to him since."}}},
   "creditYou": {"title":"Whose victory is it?","text":"{P} has been taken, and you commanded. The herald has to send word to Syracuse tonight, and he's asking whose name to put first.","art":"gate","source":"","options":{
    "yours":{"label":"Yours","say":"They carried you through the gate. In Syracuse the assembly voted you a crown."},
-   "men":{"label":"The army's","say":"The herald wrote that the soldiers had done it. They had it read to them twice."},
+   "men":{"label":"The army's","say":["The herald wrote that the soldiers had done it. They had it read to them twice.","A Campanian who couldn't read asked the herald which of the words was him.","The names of the companies went up in the market, painted on a board. Old men stood in front of it looking for their sons.","They sang the whole way home. It was about you, and most of it was rude."]},
    "second":{"label":"{S's}","say":"{S} asked the herald if he'd heard you rightly. He had it read out again."}}},
   "blame": {"title":"Whose fault was it?","text":"The army was beaten at {P}. The herald is leaving for Syracuse, where the families of the dead will want a name. {L} is waiting outside your tent.","art":"herald","source":"Announcing a defeat as a victory: Stratocles of Athens, Plutarch, Demetrius 11 (322 BC, so later than this)","options":{
    "his":{"label":"{L's}","say":"He stood and listened while it was read out. Then he asked if he could go."},
@@ -219,15 +219,16 @@
   "burn": {"title":"The camp is burning","text":"Old men and boys rowed out to take what they could from the wrecks, and the whole city stood on the walls to watch. {F} got home with a few ships. He went round the temples of Carthage in a slave's cloak, blaming himself, and then shut his door and starved."},
   "his": {"title":"{L's} victory","text":"{L} said he hadn't lost all those men to sell the last of it, and burned every ship. The people carried him up to the citadel on their shoulders. They went past your house to do it."}
  },
+ "home": {"label":"Bring them away while there's a road","line":0,"go":"home","hint":"You lose the day, and Army −1 instead of the rest","say":"The trumpets blew for it. They went back in their companies, with their shields on their arms, and carried the men who couldn't walk."},
  "after": {
   "townWon": ["The gate gave way a little after noon.","They gave up street by street, and the last of them at the temple.","A boy let down a rope from the north wall. Nobody has found out whose boy.","They asked for a truce to bury the dead, and in the middle of it they opened the gate.","The men on the wall threw down their shields, and after that it was only a matter of finding the stairs."],
-  "townLost": ["The army went back down the road, and the townspeople sang at it from the wall.","The wounded were put on the carts. There weren't enough carts."],
-  "siegeWon": ["The Carthaginians went back over the ditch, and took their ladders with them.","By evening there was no one below the wall but the dead."],
+  "townLost": ["They came out of the gate after us and followed as far as the first milestone.","The army went back down the road, and the townspeople sang at it from the wall.","The wounded were put on the carts. There weren't enough carts."],
+  "siegeWon": ["They left their dead under the wall, and sent a herald at dusk to ask for them.","The Carthaginians went back over the ditch, and took their ladders with them.","By evening there was no one below the wall but the dead."],
   "siegeLost": ["Then there was shouting in Punic from inside the wall.","They came through one at a time, and nobody was there to stop the first."],
-  "campWon": ["The wind carried the fire from ship to ship."],
-  "campLost": ["It grew light, and he could see how few of you there were."],
-  "seaWon": ["His ships began to turn, those at the back first."],
-  "seaLost": ["The ships were taken one after another, each fighting by itself."]
+  "campWon": ["There were men in the sea up to their necks, watching the tents burn.","The wind carried the fire from ship to ship."],
+  "campLost": ["You'd got as far as the horses when their whole camp woke up.","It grew light, and he could see how few of you there were."],
+  "seaWon": ["They ran their ships up on the beach and left them, and swam.","His ships began to turn, those at the back first."],
+  "seaLost": ["People had come down to the shore to watch. They stood there until there was nothing more to see.","The ships were taken one after another, each fighting by itself."]
  },
  "push": {
   "good": "{L} knew the work, and the men did as they were told.",
