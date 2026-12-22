@@ -154,13 +154,13 @@ function ending(s: State, b: Battle): any {
     : mk("seaLost", { home: { fx: [["people", -1]] }, march: { fx: [["army", -3], ["storm", -4]] } });
   if (b.kind === "camp" && b.won) return mk("campWon", { take: { fx: [["silver", 10]] }, burn: { fx: [["people", 2]] }, his: me ? null : { fx: [["might", "L", 3], ["love", "L", 2]] } });
   if (b.won) return mk(me ? "creditYou" : "credit", {
-    his: me ? null : { fx: [["might", "L", 2], ["love", "L", G.has(s, b.lead!, "modest") ? 1 : 2]] },
-    yours: { fx: me ? [["guard", 1]] : [["guard", 1], ["love", "L", -2]] },
+    his: me ? null : { why: "he took {P}", fx: [["might", "L", 2], ["love", "L", G.has(s, b.lead!, "modest") ? 1 : 2]] },
+    yours: { why: "you took the credit for {P}", fx: me ? [["guard", 1]] : [["guard", 1], ["love", "L", -2]] },
     men: { fx: me ? [["army", 1], ["people", 1]] : [["army", 1], ["people", 1], ["might", "L", 1]] },
     second: two ? { fx: [["might", "S", 2], ["love", "S", 2], ...(me ? [] : [["love", "L", -2], ["feud", "L", "S"]])] } : null,
   });
   const lie = { roll: { k: "tongue", of: "you" }, win: { say: "", fx: [["people", 1]] }, lose: { say: "", fx: [["people", -2], ["guard", -1]] } };
-  return mk(me ? "blameYou" : "blame", { his: me ? null : { fx: [["might", "L", -2], ["love", "L", -3]] }, yours: { fx: me ? [["guard", -1]] : [["guard", -1], ["love", "L", 2], ["owe", "L", 1]] }, lie });
+  return mk(me ? "blameYou" : "blame", { his: me ? null : { why: "you blamed him for {P}", fx: [["might", "L", -2], ["love", "L", -3]] }, yours: { why: "you took the blame for {P}", fx: me ? [["guard", -1]] : [["guard", -1], ["love", "L", 2], ["owe", "L", 1]] }, lie });
 }
 
 // ---------- running it ----------
@@ -178,7 +178,7 @@ export function battleMove(s: State, b: Battle, i: number): void {
   const run = (x: any) => {
     let fx = (x.fx ?? []) as Fx[]; const feud = fx.find((f) => f[0] === "feud"); fx = fx.filter((f) => f[0] !== "feud");
     beat.chips.push(...chipsOf(s, b, x)); if (feud) { beat.chips.push("They become enemies"); if (!G.isRival(s, b.lead!, b.second!)) s.rivals.push([b.lead!, b.second!]); }
-    G.apply(s, fx, roles(b), `what happened at ${placeOf(s, b)}`);
+    G.apply(s, fx, roles(b), fill(s, b, x.why ?? `what happened at ${placeOf(s, b)}`));
     if (x.title && b.who && b.who !== YOU && s.men[b.who].titles.length < 3 && !s.men[b.who].titles.includes(x.title)) s.men[b.who].titles.push(x.title);
     if (x.dies) fall(s, b, b.who!); if (x.hurt) wound(s, x.hurt === "you" ? YOU : b.who!);
     b.line = clamp(b.line + (x.line ?? 0), -LINE_MAX, LINE_MAX);

@@ -17,7 +17,7 @@ const winRate = (war: number, love: number, margin: number) => {
   let won = 0, n = 0;
   for (let i = 1; i <= 250; i++) {
     const s = G.newGame(i, "tyrant", false), id = G.table(s).find((x) => G.skillIn(s, x, "war") === war); if (!id) continue;
-    s.men[id].love = love; s.army = 7; s.silver = 6; const b = startBattle(s, { kind: "town", who: id, town: "leontini", margin }), r = { rng: i }; s.scenes = [{ kind: "fight", fight: b } as any];
+    s.men[id].love = love; s.army = 7; s.silver = 6; const b = startBattle(s, { kind: "town", who: id, town: ["leontini", "catana", "gela", "acragas"][i % 4], margin }), r = { rng: i }; s.scenes = [{ kind: "fight", fight: b } as any];
     while (!b.done) battleMove(s, b, fightBot(s, () => G.rnd(r as any))); n++; won += +!!b.won;
   }
   return won / n;

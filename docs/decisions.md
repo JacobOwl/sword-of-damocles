@@ -832,6 +832,7 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built:** one great work a reign (`reign/core/works.ts`, from Diodorus 14.7 and 14.41 to 14.42); soldiers for hire; a warning in the last year before the landing; what was written of him, at the end.
 - **Fixed after playtests 2 and 3:** a broken plot buys two quiet seasons. A man you've made great (might 8 or more, with no oath and no hostage) may start to want your chair, because being generous to everybody still won. "Enrich your friends" now makes men grow faster.
 - **Checks (200 games each):** generous to everybody wins 40% on the first level and 18% on Tyrant, about the same as the attentive bot (41% and 16%). A fixed routine wins 1 to 3%.
+- **Built:** the man who loves you. If the table has been quiet for four seasons, a loyal man with no oath and no hostage may decide that the city shouldn't have a tyrant (once a reign). His first clue says that he doesn't hate you. Modelled on Harmodius and Aristogeiton and on Dion; the scene is invented. **Measured** (150 games a player type): every reign now has a plot, usually from the third or fourth season, about two a reign. In 55 to 86% of reigns the plotters come within 2 points of the guard or beat it.
 
 ## 2026-12-21 (battles for the new game, thread 72)
 
