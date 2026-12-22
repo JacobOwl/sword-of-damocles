@@ -19,6 +19,11 @@ export function art(): Plugin {
       }
       const pdir = "ui/look/art/scenes"; // paintings first; the old red-figure rounds stand in where there isn't one yet
       for (const f of existsSync(pdir) ? readdirSync(pdir).filter((x) => x.endsWith(".webp")) : []) paint[f.replace(".webp", "")] = b64(`${pdir}/${f}`);
+      const battle: Record<string, string> = {}, bdir = "ui/look/art/battle"; // the five fields the battles are fought on
+      for (const f of existsSync(bdir) ? readdirSync(bdir).filter((x) => x.endsWith(".webp")) : []) battle[f.replace(".webp", "")] = b64(`${bdir}/${f}`);
+      const coins: Record<string, string> = {}, relief: Record<string, string> = {}, cdir = "ui/look/art/coins"; // struck coins; an icon in relief stands in until there's a picture
+      for (const f of existsSync(cdir) ? readdirSync(cdir).filter((x) => x.endsWith(".webp")) : []) coins[f.replace(".webp", "")] = b64(`${cdir}/${f}`);
+      for (const [k, f] of Object.entries({ sword: "game/sword", gate: "new/siegetower", dolphins: "new/dolphin", helmet: "game/helmet", legs: "new/triskeles", wall: "new/citywalls", ship: "new/trireme", bolt: "new/catapult", porch: "new/stoa", gorgon: "new/lionmask", grain: "new/sheaf", hands: "new/handshake", pen: "new/tablet" })) if (!coins[k]) relief[k] = readFileSync(`assets/library/made/icons/${f}.svg`, "utf8").replace(/<title>.*?<\/title>|<desc>.*?<\/desc>|<style>.*?<\/style>/gs, "").replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, "");
       const dir = "assets/library/made/events/game";
       for (const f of readdirSync(dir).filter((x) => x.endsWith(".svg"))) {
         const id = f.replace(".svg", ""); if (paint[id]) continue;
@@ -27,7 +32,7 @@ export function art(): Plugin {
         s = s.replace(/<style>[\s\S]*?<\/style>/, `<style>${st.replace(/(^|})\s*([^{}]+)\{/g, (_m, a, sel) => `${a}${sel.split(",").map((x: string) => `.t-${id} ${x.trim()}`).join(",")}{`)}</style>`).replace('class="tondo"', `class="tondo t-${id}"`);
         scenes[id] = s;
       }
-      return [{ tag: "script", children: `window.__ART=${JSON.stringify({ faces, scenes, paint, old }).replace(/<\//g, "<\\/")};`, injectTo: "body-prepend" as const }];
+      return [{ tag: "script", children: `window.__ART=${JSON.stringify({ faces, scenes, paint, battle, old, coins, relief }).replace(/<\//g, "<\\/")};`, injectTo: "body-prepend" as const }];
     },
   };
 }

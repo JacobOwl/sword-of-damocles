@@ -1,6 +1,47 @@
 # Handoff
 
+## 2026-12-21: battles (thread 72)
+
+**Built.** Battles as a full-screen scene in `reign/`: two armies, a moving line, up to three choices, sound. Read `docs/reign-battles.md`.
+
+**Changed.** The old one-choice battle is gone. Marches that used to be sure wins by 0 or 1 are now fought and can be lost. The siege panel says when an assault may be fought out.
+
+**Broke.** Nothing known.
+
+**Questions for the next design session.**
+1. Did you lose a battle, and did you know why?
+2. Did you ever let a man die on purpose?
+
+## 2026-12-21: the new game (thread 66)
+
+**Built.** A new core game in `reign/`: read `docs/reign-design.md` first (one page). Hold a table of up to seven men by debts, marriages, oaths, hostages and fear; send them to too few jobs; read the clues; survive the plot and then Carthage. Art, sound and the stage view are in `ui/look` and `reign/sound`. Build with `node scripts/build-reign.ts` (writes `reign/dist/index.html`), and update the page at https://claude.ai/artifact/D5BYSuDQ5ukxU3DVfD5DnB.
+
+**Changed.** The old game (`src/`, `ui/`, Test 6) is untouched and stays playable. New work goes into `reign/`.
+
+**Broke.** Nothing known.
+
+**Later the same night.** Men remember deeds in plain words, a loyal man may turn on you, a big army makes its general dangerous, and battles are scenes (above).
+
+**Still weak.** Some answers are obvious picks. The oath and favour cards repeat within a reign. Written and tested by bots and Claude's own play only; Jacob hasn't played it.
+
+**Parked, on branches:** an empire after the siege (`claude/project-thread-np3686`), a deeper web of secrets and purses (`claude/project-thread-i80alb`, `docs/web-design.md`).
+
+**Questions for the next design session.**
+1. Which moment did you tell someone about, if any?
+2. Where did you stop caring what happened?
+3. Is an hour right, or should a reign be shorter and harder?
+
+---
+
+*Older handoff, for the game before the overhaul:*
+
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
+
+## Rules for making games (thread 77, 2026-12-21)
+- **Built:** `docs/making-games.md` (20 rules with sources). No code changed.
+- **Changed:** `CLAUDE.md` points to it and names the no test.
+- **Broke:** nothing.
+- **Question for Jacob:** are the stopping numbers in rule 20 right (one week to a toy, three playtests)?
 
 ## The prophecy, built (thread 55, 2026-12-19)
 **Built, switch `prophecy`, off by default; a "new" tickbox beside each preset.** Spec 3 of `docs/council/2026-12-19-three-story-specs.md` (the other two specs, the night assault and the brother, are designed and not built; Jacob's order: prophecy, night assault, brother).

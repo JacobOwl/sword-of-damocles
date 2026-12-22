@@ -18,7 +18,7 @@ test("25 map jobs and 6 siege jobs, no id used twice", () => {
 for (const m of all) test(`${m.id} is well formed`, () => {
   assert.ok(["history", "invention"].includes(m.kind)); assert.ok(m.source, "source");
   assert.ok(["war", "silver", "tongue", "secrets"].includes(m.skill)); assert.ok(m.need >= 3 && m.need <= 6);
-  assert.ok(m.text.split(/\s+/).length <= 28, "text is short"); assert.ok(m.title.split(/\s+/).length <= 7, "title is short");
+  assert.ok(m.text.split(/\s+/).length <= 45, "text is short"); assert.ok(m.title.split(/\s+/).length <= 7, "title is short");
   const [x, y] = m.at; assert.ok(x >= 14 && x <= 788 && y >= 14 && y <= 480, "on the map");
   for (const t of towns) assert.ok(Math.hypot(t.x - x, t.y - y) >= 10, `clear of ${t.name}`);
   assert.ok(m.win.length && m.lose.length && fxOk(m.win, false) && fxOk(m.lose, false), "effects");

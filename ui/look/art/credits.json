@@ -1,0 +1,455 @@
+{
+ "note": "Every picture is made for the game by scripts/look/ from paintings and ancient objects in The Metropolitan Museum of Art, New York (Open Access, CC0): cropped, relit, and often combined with drawing of our own. The paintings are later artists' ideas of other stories, so none of them shows Syracuse as it was. A scene with no works listed is drawn by us. A missing date or accession number means we have not checked it.",
+ "scenes": {
+  "amphora": [
+   "239969",
+   "239942"
+  ],
+  "arms": [
+   "257638",
+   "257635",
+   "257637"
+  ],
+  "assembly": [
+   "437330"
+  ],
+  "assembly-2": [
+   "11324"
+  ],
+  "battle": [
+   "437794"
+  ],
+  "battle-camp": [
+   "11324"
+  ],
+  "battle-hill": [
+   "436455"
+  ],
+  "battle-motya": [
+   "11325"
+  ],
+  "battle-sea": [
+   "11325",
+   "436859"
+  ],
+  "battle-walls": [
+   "438950"
+  ],
+  "camp": [
+   "437327"
+  ],
+  "carthage": [],
+  "coins": [
+   "253072",
+   "253073",
+   "253074",
+   "247144",
+   "255258"
+  ],
+  "coins-2": [],
+  "dagger": [
+   "437286"
+  ],
+  "dice": [],
+  "feast": [
+   "247010",
+   "251098",
+   "255298",
+   "247977",
+   "251091"
+  ],
+  "fire": [
+   "435678"
+  ],
+  "gate": [
+   "437479"
+  ],
+  "grainship": [
+   "436021"
+  ],
+  "hall": [
+   "250942",
+   "255099"
+  ],
+  "harvest": [
+   "11325"
+  ],
+  "hearth": [
+   "253348"
+  ],
+  "herald": [
+   "437788"
+  ],
+  "hilltown": [
+   "436553"
+  ],
+  "horse": [
+   "247598"
+  ],
+  "isle": [
+   "435683"
+  ],
+  "letter": [
+   "247144"
+  ],
+  "lyre": [
+   "247009"
+  ],
+  "mask": [
+   "248389"
+  ],
+  "omen": [
+   "11325"
+  ],
+  "palm": [
+   "248902"
+  ],
+  "poison": [
+   "246647"
+  ],
+  "riot": [
+   "437329"
+  ],
+  "sack": [
+   "438559"
+  ],
+  "sickness": [
+   "437507"
+  ],
+  "siege": [
+   "437795"
+  ],
+  "storm": [
+   "438950"
+  ],
+  "street": [
+   "437983"
+  ],
+  "swordend": [
+   "250942",
+   "249232",
+   "255099",
+   "247977",
+   "251091",
+   "255298"
+  ],
+  "swordfeast": [
+   "250942",
+   "249232",
+   "255099",
+   "247977",
+   "251091",
+   "255298"
+  ],
+  "temple": [
+   "438949"
+  ],
+  "trial": [
+   "437333"
+  ],
+  "walls": [
+   "436455"
+  ],
+  "walls-2": [
+   "11325"
+  ],
+  "warship": [
+   "11325"
+  ],
+  "wedding": [
+   "437268"
+  ]
+ },
+ "works": {
+  "437330": {
+   "title": "Saints Peter and John Healing the Lame Man",
+   "by": "Nicolas Poussin",
+   "date": "1655",
+   "accession": "24.45.2",
+   "url": "https://www.metmuseum.org/art/collection/search/437330"
+  },
+  "437286": {
+   "title": "The Death of Harmonia",
+   "by": "Jean-Baptiste Marie Pierre",
+   "date": "ca. 1740-41",
+   "accession": "69.129",
+   "url": "https://www.metmuseum.org/art/collection/search/437286"
+  },
+  "435678": {
+   "title": "The Temptation of Saint Anthony",
+   "by": "Workshop of Herri met de Bles",
+   "date": "ca. 1550-60",
+   "accession": "1976.100.1",
+   "url": "https://www.metmuseum.org/art/collection/search/435678"
+  },
+  "437479": {
+   "title": "The Return of the Cattle",
+   "by": "Hubert Robert",
+   "date": "ca. 1773-75",
+   "accession": "35.40.1",
+   "url": "https://www.metmuseum.org/art/collection/search/437479"
+  },
+  "437795": {
+   "title": "The Capture of Carthage",
+   "by": "Giovanni Battista Tiepolo",
+   "url": "https://www.metmuseum.org/art/collection/search/437795"
+  },
+  "436553": {
+   "title": "A City on a Rock",
+   "by": "Style of Goya",
+   "date": "19th century",
+   "accession": "29.100.12",
+   "url": "https://www.metmuseum.org/art/collection/search/436553"
+  },
+  "437507": {
+   "title": "The Dream of Aeneas",
+   "by": "Salvator Rosa",
+   "date": "1660-65",
+   "accession": "65.118",
+   "url": "https://www.metmuseum.org/art/collection/search/437507"
+  },
+  "438949": {
+   "title": "Columns of the Temple of Neptune at Paestum",
+   "by": "Constantin Hansen",
+   "date": "1838",
+   "accession": "2007.164.4",
+   "url": "https://www.metmuseum.org/art/collection/search/438949"
+  },
+  "437268": {
+   "title": "Bacchus and Ariadne",
+   "by": "Giovanni Antonio Pellegrini",
+   "date": "1720s",
+   "accession": "1984.458",
+   "url": "https://www.metmuseum.org/art/collection/search/437268"
+  },
+  "436455": {
+   "title": "Evening: Landscape with an Aqueduct",
+   "by": "Théodore Géricault",
+   "date": "1818",
+   "accession": "1989.183",
+   "url": "https://www.metmuseum.org/art/collection/search/436455"
+  },
+  "437788": {
+   "title": "The Triumph of Marius",
+   "by": "Giovanni Battista Tiepolo",
+   "url": "https://www.metmuseum.org/art/collection/search/437788"
+  },
+  "438950": {
+   "title": "A Storm off the Normandy Coast",
+   "by": "Eugène Isabey",
+   "date": "probably 1850s",
+   "accession": "2007.164.5",
+   "url": "https://www.metmuseum.org/art/collection/search/438950"
+  },
+  "437327": {
+   "title": "The Companions of Rinaldo",
+   "by": "Nicolas Poussin",
+   "date": "ca. 1633",
+   "accession": "1977.1.2",
+   "url": "https://www.metmuseum.org/art/collection/search/437327"
+  },
+  "437794": {
+   "title": "The Battle of Vercellae",
+   "by": "Giovanni Battista Tiepolo",
+   "url": "https://www.metmuseum.org/art/collection/search/437794"
+  },
+  "437329": {
+   "title": "The Abduction of the Sabine Women",
+   "by": "Nicolas Poussin",
+   "date": "probably 1633-34",
+   "accession": "46.160",
+   "url": "https://www.metmuseum.org/art/collection/search/437329"
+  },
+  "437333": {
+   "title": "Pilate Washing His Hands",
+   "by": "Mattia Preti",
+   "date": "1663",
+   "accession": "1978.402",
+   "url": "https://www.metmuseum.org/art/collection/search/437333"
+  },
+  "438559": {
+   "title": "The Sack of Jerusalem by the Romans",
+   "by": "François Joseph Heim",
+   "date": "1824",
+   "accession": "2002.69",
+   "url": "https://www.metmuseum.org/art/collection/search/438559"
+  },
+  "435683": {
+   "title": "Island of the Dead",
+   "by": "Arnold Böcklin",
+   "date": "1880",
+   "accession": "26.90",
+   "url": "https://www.metmuseum.org/art/collection/search/435683"
+  },
+  "437983": {
+   "title": "A Roman Landscape with Figures",
+   "by": "Goffredo Wals",
+   "url": "https://www.metmuseum.org/art/collection/search/437983"
+  },
+  "436859": {
+   "title": "Catania and Mount Etna",
+   "by": "Edward Lear",
+   "url": "https://www.metmuseum.org/art/collection/search/436859"
+  },
+  "11325": {
+   "title": "Sunset on the Sea",
+   "by": "John Frederick Kensett",
+   "url": "https://www.metmuseum.org/art/collection/search/11325"
+  },
+  "11324": {
+   "title": "Sunset",
+   "by": "John Frederick Kensett",
+   "url": "https://www.metmuseum.org/art/collection/search/11324"
+  },
+  "436021": {
+   "title": "The Sea",
+   "by": "Gustave Courbet",
+   "url": "https://www.metmuseum.org/art/collection/search/436021"
+  },
+  "247009": {
+   "title": "Wall painting from Room H of the Villa of P. Fannius Synistor at Boscoreale",
+   "by": "Roman",
+   "url": "https://www.metmuseum.org/art/collection/search/247009"
+  },
+  "247010": {
+   "title": "Wall painting from Room H of the Villa of P. Fannius Synistor at Boscoreale",
+   "by": "Roman",
+   "url": "https://www.metmuseum.org/art/collection/search/247010"
+  },
+  "250942": {
+   "title": "Wall painting on red ground, from the imperial villa at Boscotrecase",
+   "by": "Roman",
+   "date": "last decade of the 1st century BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/250942"
+  },
+  "249232": {
+   "title": "Couch and footstool with bone carvings and glass inlays",
+   "by": "Roman",
+   "date": "1st-2nd century CE",
+   "accession": "17.190.2076",
+   "url": "https://www.metmuseum.org/art/collection/search/249232"
+  },
+  "255099": {
+   "title": "Bronze candelabrum",
+   "by": "Etruscan",
+   "date": "ca. 500-475 BCE",
+   "accession": "61.11.3",
+   "url": "https://www.metmuseum.org/art/collection/search/255099"
+  },
+  "253072": {
+   "title": "Gold oktadrachm of Ptolemy IV",
+   "by": "Greek, Ptolemaic",
+   "date": "221-204 BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/253072"
+  },
+  "253073": {
+   "title": "Gold oktadrachm of Ptolemy III",
+   "by": "Greek, Ptolemaic",
+   "date": "ca. 246-221 BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/253073"
+  },
+  "253074": {
+   "title": "Gold oktadrachm of Ptolemy II",
+   "by": "Greek, Ptolemaic",
+   "date": "ca. 261-246 BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/253074"
+  },
+  "255258": {
+   "title": "Silver tetradrachm of Demetrios Poliorketes",
+   "by": "Greek",
+   "date": "ca. 289-288 BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/255258"
+  },
+  "247144": {
+   "title": "Gold stater",
+   "by": "Greek",
+   "date": "ca. 323/2-315 BCE",
+   "accession": "05.44.384",
+   "url": "https://www.metmuseum.org/art/collection/search/247144"
+  },
+  "257638": {
+   "title": "Bronze helmet of Illyrian type",
+   "by": "Greek",
+   "date": "early 5th century BCE",
+   "accession": "2003.407.6",
+   "url": "https://www.metmuseum.org/art/collection/search/257638"
+  },
+  "257635": {
+   "title": "Bronze helmet of Apulian-Corinthian type",
+   "by": "Greek, South Italian",
+   "date": "mid-4th-mid-3rd century BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/257635"
+  },
+  "257637": {
+   "title": "Bronze helmet of South Italian-Corinthian type",
+   "by": "Greek",
+   "date": "mid-4th-mid-3rd century BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/257637"
+  },
+  "248389": {
+   "title": "Terracotta head of a man",
+   "by": "Greek, South Italian, Tarentine",
+   "date": "4th century BCE",
+   "accession": "10.210.102",
+   "url": "https://www.metmuseum.org/art/collection/search/248389"
+  },
+  "251098": {
+   "title": "Terracotta volute-krater",
+   "by": "Attributed to the Karkinos Painter",
+   "date": "ca. 500 BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/251098"
+  },
+  "251091": {
+   "title": "Bronze kylix",
+   "by": "Greek",
+   "date": "4th-3rd century BCE",
+   "accession": "21.88.67",
+   "url": "https://www.metmuseum.org/art/collection/search/251091"
+  },
+  "247977": {
+   "title": "Bronze kylix",
+   "by": "Greek, Late Classical or Hellenistic",
+   "url": "https://www.metmuseum.org/art/collection/search/247977"
+  },
+  "255298": {
+   "title": "Bronze oinochoe",
+   "by": "Greek, Classical",
+   "url": "https://www.metmuseum.org/art/collection/search/255298"
+  },
+  "246647": {
+   "title": "Terracotta kylix",
+   "by": "Manner of the Pistoxenos Painter",
+   "url": "https://www.metmuseum.org/art/collection/search/246647"
+  },
+  "247598": {
+   "title": "Terracotta bell-krater",
+   "by": "Greek, Attic",
+   "date": "late 5th century BCE",
+   "accession": "07.128.2",
+   "url": "https://www.metmuseum.org/art/collection/search/247598"
+  },
+  "248902": {
+   "title": "Panathenaic prize amphora",
+   "by": "Attributed to the Euphiletos Painter",
+   "url": "https://www.metmuseum.org/art/collection/search/248902"
+  },
+  "253348": {
+   "title": "Terracotta lekythos",
+   "by": "Attributed to the Amasis Painter",
+   "date": "ca. 550-530 BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/253348"
+  },
+  "239942": {
+   "title": "Transport amphora",
+   "by": "Rhodian, Hellenistic",
+   "url": "https://www.metmuseum.org/art/collection/search/239942"
+  },
+  "239969": {
+   "title": "Terracotta amphora",
+   "by": "Roman, Early Imperial",
+   "url": "https://www.metmuseum.org/art/collection/search/239969"
+  }
+ },
+ "coins": "Our own designs, carved by scripts/look/make_coins.py after the manner of Syracusan silver of about 405 BC. None copies a real coin. The three legs are a later sign: on Syracuse's coins we have them from Agathocles' time, 317 to 310 BC (docs/research/coins-405-380.md).",
+ "crowd": "The crowd in assembly-2 is made of the heads credited in portraits.json. coins-2 shows our own coins."
+}

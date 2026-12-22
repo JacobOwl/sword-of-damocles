@@ -1,6 +1,6 @@
 // Every word on the screen that means something has a tip here. Ladders show where you stand.
 import * as G from "../core/engine.ts";
-import { MEN, POSTS, TRAITS, WANTS, YOURS, YOU, TOWNS, dateOf } from "../core/data.ts";
+import { MEN, POSTS, TRAITS, WANTS, YOURS, YOU, TOWNS, MOODS, dateOf } from "../core/data.ts";
 import type { State, Skill, Link } from "../core/types.ts";
 
 export const esc = (x: unknown) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -23,6 +23,7 @@ export function tip(s: State | null, key: string): string {
   const h = (x: string) => `<h4>${esc(x)}</h4>`;
   if (k === "skill") return h(G.SKILL_NAME[a as Skill]) + p(SK[a as Skill]) + p("From 0 to 5. A job needs skill plus any silver you put behind it.");
   if (k === "trait") return h(TRAITS[a].name) + p(esc(TRAITS[a].does));
+  if (k === "mood") return h(MOODS[a].name) + p(esc(MOODS[a].does) + ".") + p("He broke, and he acts for himself now. Win his heart back above nothing and it passes.");
   if (k === "yours") return h(YOURS[a].name) + p(esc(YOURS[a].does)) + p("<i>You became this on the way up.</i>");
   if (k === "want") return h(`Wants: ${WANTS[a as "glory"].name.toLowerCase()}`) + p(`<b>Warms him:</b> ${WANTS[a as "glory"].good}`) + p(`<b>Turns him:</b> ${WANTS[a as "glory"].bad}`);
   if (k === "wantq") return h("Nobody knows what he wants") + p("Watch him, or call in a debt for the truth.");
