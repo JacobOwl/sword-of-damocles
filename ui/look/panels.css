@@ -59,3 +59,20 @@
 .cand .sk{display:grid!important;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:7px}
 .cand .sk i{display:flex;justify-content:space-between;align-items:center;font:500 14.5px/1.2 var(--ui)}
 .cand .pips{gap:2px}.cand .pips i{display:block;width:6px;height:11px;border-color:#8a6a3c}.cand .pips .on{background:linear-gradient(#e0a552,#a8702a);border-color:#e0a552}
+/* the season's column: danger first, then the jobs, then what you may buy */
+#panel>header>.aim{margin-top:5px;font:15.5px/1.35 var(--ui);color:#4b3822}
+#panel>section{background:none!important;padding-top:0!important;margin-top:17px!important}
+#panel>.offers,#panel>.heard{background:var(--key) 0 0/20px 10px repeat-x!important;padding-top:19px!important}
+#panel>header+section{margin-top:12px!important}
+#panel .plot{margin-inline:-18px!important;padding:12px 18px 13px!important;background:radial-gradient(120% 130% at 10% 0,#4a1a12,#1d0f0b 62%)!important;border:0!important;border-radius:0!important;border-block:1px solid #a87b3f!important;color:#f1e4c8}
+.plot h3{font:400 21px/1.1 var(--cut);color:#f8e8c4;margin-bottom:8px}
+.plot .weigh{display:flex;gap:3px}.plot .weigh span{width:auto;min-width:98px;flex:0 1 var(--w);padding:3px 10px;text-align:left}.plot .weigh .gd{text-align:right}
+.plot .warn{color:#ffb09a}.clueline{font:16.5px/1.36 var(--read);margin:7px 0 9px;color:#e6d5b4}
+.plot .suspects button{opacity:.8}.plot .suspects button b{color:#e6d5b4!important}.plot .suspects button .face{box-shadow:0 0 0 1px #a87b3f88}.plot .suspects .face{width:46px}.plot .suspects .all,.plot .suspects .known{opacity:1}.plot .suspects .all .face{box-shadow:0 0 0 3px #e09a35}.plot .suspects .known .face{box-shadow:0 0 0 3px #d9382a}.plot .suspects .may b,.plot .suspects .all b{color:#ffc766!important}.plot .suspects .known b{color:#ff9d8a!important}
+.nemrow{display:flex!important;padding:4px!important;gap:10px!important;border-left:0!important;box-shadow:inset 3px 0 var(--red);background:linear-gradient(100deg,#5e1f1626,#0000)!important}.nemrow .face{width:44px!important}
+.trace{font:16.5px/1.36 var(--read)}
+.plans .hint{margin:2px 0 0}.plans .hint span{border-bottom:1px dotted;cursor:help}
+.could{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px;font-weight:600}.could .face{width:42px}.could button:hover .face{box-shadow:0 0 0 2px #d08a2a}.could .known .face{box-shadow:0 0 0 3px var(--red)}
+.offer{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;line-height:1.28;padding:4px 0}.offer+.offer{border-top:1px solid #7a5a2e33;padding-top:9px;margin-top:5px}
+.offer>span{cursor:help}.offer .go{width:auto!important;min-width:112px;margin:0!important;padding:7px 13px!important;font-size:17px!important;min-height:44px}.offer .stages{margin:5px 0}
+.offer em{font-style:normal;color:var(--ink2)}
