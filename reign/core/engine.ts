@@ -396,6 +396,18 @@ export function giveClue(s: State, sure: boolean, liar = false): Clue | null {
   p.clues.push(clue);
   return clue;
 }
+/** Before anybody comes for you: a man whose heart has turned back walks out, and names the leader. */
+function confess(s: State, add: (x: Step) => void) {
+  const p = s.plot; if (!p) return;
+  // a man whose heart has turned back to you walks out, and names the leader
+  for (const id of [...p.members]) if (id !== p.free && s.men[id].love >= 1 && hold(s, id) >= 4) {
+    const lead = p.members.find((x) => x !== id);
+    leavePlot(s, id); s.men[id].seen = s.t; s.men[id].wantKnown = true;
+    if (lead && s.plot && !p.known.includes(lead)) p.known.push(lead);
+    add({ kind: "plot", who: id, title: `${short(id)} comes to you at night`, text: lead ? `He came in by the kitchen, and he was crying. He'd sworn with them to kill you. He says that ${name(lead)} is in it.` : "He came in by the kitchen, and he knelt down and gave you the knife. There had been nobody but him.", good: true });
+    story(s, `${name(id)} left the plot and confessed.`, true);
+  }
+}
 function stepPlot(s: State, add: (x: Step) => void) {
   const shy = (id: string) => has(s, id, "pious") && s.dread <= 3;
   const t = table(s);
@@ -407,30 +419,23 @@ function stepPlot(s: State, add: (x: Step) => void) {
     // kindness doesn't answer everything: once a reign, a man who loves you decides that the city shouldn't have a tyrant at all
     const still = s.t - Math.max(s.flags.quiet ?? 0, s.flags.lastPlot ?? 0), just = !sour.length && !s.flags.freeman && s.t >= 5 && still >= 4 && !s.landed ? t.filter((id) => s.men[id].love >= 2 && !s.men[id].oath && !s.men[id].hostage && s.men[id].want !== "power" && !has(s, id, "coward")).sort((a, b) => s.men[b].might - s.men[a].might)[0] : undefined;
     if (just) {
-      s.flags.freeman = just; s.flags.lastPlot = s.t; s.plot = { members: [just], free: just, silver: 3 + Math.min(4, year(s)), born: s.t, known: [], clues: [{ t: s.t, test: "fond:yes", text: "Whoever leads them doesn't hate you. His heart is Loyal or better." }], reported: 0 }; s.plot.reported = plotAll(s); giveClue(s, true);
+      s.flags.freeman = just; s.flags.lastPlot = s.t; s.plot = { members: [just], free: just, silver: 5 + Math.min(4, year(s)), born: s.t, known: [], clues: [{ t: s.t, test: "fond:yes", text: "Whoever leads them doesn't hate you. His heart is Loyal or better." }], reported: 0 }; s.plot.reported = plotAll(s); giveClue(s, true);
       add({ kind: "plot", title: "Somebody has said the word \"tyrant\"", text: "A slave at one of the good houses heard men talking after dinner about Harmodius and Aristogeiton. One of them wept. He said that he'd never had anything from you but kindness, and that it made no difference.", good: false });
       story(s, "A plot began at your own table, and it was not for hatred.");
       return;
     }
     if (sour.length && s.t >= 1 && (s.flags.quiet ?? -1) < s.t) {
       const lead = sour.reduce((a, b) => (s.men[b].might - s.men[b].love > s.men[a].might - s.men[a].love ? b : a));
-      s.plot = { members: [lead], silver: 1 + Math.min(4, year(s)) + (s.flags.seed ?? 0), born: s.t, clues: [], reported: 0, known: [] }; s.plot.reported = plotAll(s); s.flags.seed = 0;
+      s.plot = { members: [lead], silver: (s.mode === "learn" ? 2 : 3) + Math.min(4, year(s)) + (s.flags.seed ?? 0), born: s.t, clues: [], reported: 0, known: [] }; s.plot.reported = plotAll(s); s.flags.seed = 0;
       s.flags.lastPlot = s.t; giveClue(s, true);
-      add({ kind: "plot", title: "They have begun to meet", text: `Two of the men at your table have met at night and spoken about killing you. ${s.plot.clues[0]?.text ?? ""}`, good: false });
+      add({ kind: "plot", title: "They have begun to meet", text: `A man at your table has been asking, at night, who would stand with him if you were dead. ${s.plot.clues[0]?.text ?? ""}`, good: false });
       story(s, "A plot began at your own table.");
     }
     return;
   }
   const p = s.plot;
   for (const id of table(s)) if (has(s, id, "gossip") && !p.members.includes(id) && rnd(s) < 0.4) { const c = giveClue(s, true); if (c) add({ kind: "plot", who: id, title: `${short(id)} couldn't keep it in`, text: c.text, good: true }); }
-  // a man whose heart has turned back to you walks out, and names the leader
-  for (const id of [...p.members]) if (id !== p.free && s.men[id].love >= 1 && hold(s, id) >= 4) {
-    const lead = p.members.find((x) => x !== id);
-    leavePlot(s, id); s.men[id].seen = s.t; s.men[id].wantKnown = true;
-    if (lead && s.plot && !p.known.includes(lead)) p.known.push(lead);
-    add({ kind: "plot", who: id, title: `${short(id)} comes to you at night`, text: lead ? `He came in by the kitchen, and he was crying. He'd sworn with them to kill you. He says that ${name(lead)} is in it.` : "He came in by the kitchen, and he knelt down and gave you the knife. There had been nobody but him.", good: true });
-    story(s, `${name(id)} left the plot and confessed.`, true);
-  }
+  confess(s, add);
   if (!s.plot) return;
   const join = t.filter((id) => !p.members.includes(id) && !shy(id) && (hold(s, id) <= (mine(s, "merciful") ? 0 : 1) + (T.drawnBy(s, id, p.members) ? 3 : 0) || s.men[id].mood === "vengeful") && !p.members.some((x) => isRival(s, x, id))).sort((a, b) => hold(s, a) - (T.drawnBy(s, a, p.members) ? 4 : 0) - hold(s, b) + (T.drawnBy(s, b, p.members) ? 4 : 0))[0];
   if (join && p.members.length < 4) { const by = T.drawnBy(s, join, p.members); if (by) { const x = T.tied(s, join, by)!; (p.drew ??= {})[join] = { by, kind: x.kind }; } p.members.push(join); p.born = Math.max(p.born, s.t - 3); }
@@ -440,7 +445,7 @@ function stepPlot(s: State, add: (x: Step) => void) {
   if (s.t - p.born >= (p.free ? 7 : 6) && plotAll(s) < guardNow(s)) { story(s, "A plot lost its nerve and broke up."); p.members.forEach((id) => feel(s, id, 1, "the plot came to nothing")); s.plot = null; s.flags.quiet = s.t + 1; add({ kind: "plot", title: "The whispering stops", text: "They counted your guards again, and each of them went home and said nothing to the others.", good: true }); }
 }
 function theSword(s: State, add: (x: Step) => void) {
-  const p = s.plot; if (!p || s.t - p.born < 1) return;
+  const p = s.plot; if (!p || s.t - p.born < 2) return;
   const door = s.posts.door, traitor = !!door && p.members.includes(door) && !away(s, door);
   const inside = !!s.plot && W.knowsDoors(s, s.plot.members), g = guardNow(s) - (traitor ? doorMight(s, door!) : 0) - (inside ? 3 : 0), str = plotHere(s);
   if (str <= g) return;
@@ -522,7 +527,9 @@ export function decree(s: State, d: Decree): Step | null {
   s.inputs.push({ k: "decree", d }); s.decreeUsed = true; s.silver -= info.cost;
   const { kind: k, who } = d, m = s.men[who], n = k === "raise" ? "" : name(who);
   if (k === "honour") { const wt = watcher(s, who); if (wt) feel(s, wt, -1, `you honoured ${short(who)} and not him`); feel(s, who, honourGain(s, who, true), "you honoured him"); m.owes = Math.min(3, m.owes + 1); s.flags[`hon_${who}`] = s.t; grow(s, who, Y.holds(s, "enrichFriends") ? 2 : 1); T.favour(s, who); return { kind: k, who, good: true, title: `You honour ${n}`, text: line(s, "honour"), delta: info.gives }; }
-  if (k === "bind") { s.flags.brides--; bind(s, who); return { kind: k, who, good: true, title: `${n} joins your house`, text: "They brought the girl to his house by torchlight, singing, with her mother walking behind. His sons will be your kin.", delta: info.gives }; }
+  if (k === "bind") { s.flags.brides--; const was = s.plot?.members.includes(who), others = was ? s.plot!.members.filter((x) => x !== who) : []; bind(s, who);
+    if (was && !s.plot?.members.includes(who)) { see(s, who); if (s.plot && others[0] && !s.plot.known.includes(others[0])) s.plot.known.push(others[0]); story(s, `${n} had been plotting. He told you on his wedding night.`, true); return { kind: k, who, good: true, title: `${n} has something to tell you`, text: `He left the wedding couch and came to find you, with the garland still on. He'd sworn to kill you, he said, and now you were his father. ${others[0] ? `He says that ${name(others[0])} is in it.` : "There had been nobody else in it yet."}`, delta: [...info.gives, "He leaves the plot"] }; }
+    return { kind: k, who, good: true, title: `${n} joins your house`, text: "They brought the girl to his house by torchlight, singing, with her mother walking behind. His sons will be your kin.", delta: info.gives }; }
   if (k === "hostage") { m.hostage = true; feel(s, who, -2, "you took his son to court"); s.dread = clamp(s.dread + 1, 0, 10); s.flags.harsh = true; story(s, `${n}'s son came to live at your court.`); return { kind: k, who, good: true, title: `${n}'s son comes to court`, text: "He'll have the best tutors in Sicily. There's a guard on his door, for his safety. You've written to his father to say how well he's eating.", delta: info.gives }; }
   if (k === "oath") {
     const inIt = !!s.plot?.members.includes(who);
@@ -670,7 +677,7 @@ function makeMan(s: State, id: string): Man {
 export function newGame(seed: number, mode: Mode = "tyrant", rise = true): State {
   const s: State = {
     seed, rng: (seed * 2654435761) | 0, t: 0, mode, phase: "scene", traits: [], cycle: 0, barks: {}, silver: 5, people: 5, dread: 2, walls: 2, ships: 2, army: 4, guard: mode === "learn" ? 6 : 5,
-    storm: mode === "learn" ? 22 : mode === "tyrant" ? 28 : 34, landing: 12, plagued: false, landed: false, breaches: 0, kin: 0, men: {}, order: [], pool: [],
+    storm: mode === "learn" ? 24 : mode === "tyrant" ? 31 : 34, landing: 12, plagued: false, landed: false, breaches: 0, kin: 0, men: {}, order: [], pool: [],
     towns: Object.fromEntries(Object.values(TOWNS).map((t) => [t.id, { id: t.id, holder: t.holder as any }])), matters: [], intents: [], attacks: [], plot: null, plan: {}, backing: {}, watch: null, decree: null, decreeUsed: false,
     posts: Object.fromEntries(POSTS.map((p) => [p.id, null])), rivals: [], friends: [["leptines", "philistus"]], used: [], flags: { brides: 2 }, goals: [], hurt: 0, trial: null, scenes: [], steps: [], over: null, story: [], inputs: [],
   };
@@ -1019,6 +1026,7 @@ function rest(s: State) { // after the war is decided: siege, intents, hearts, p
   if (s.silver < 0) { s.silver = 0; s.army = Math.max(0, s.army - 1); table(s).filter((id) => MEN[id].faction === "guard" || s.men[id].want === "silver").forEach((id) => feel(s, id, -1, "the pay was late")); add({ kind: "note", title: "The purse is empty", text: "There was no pay, and some of the soldiers have gone home.", delta: ["Army −1"], good: false }); }
   if (s.guard > 6 && (s.t % 2 === 1 || s.guard > 8)) s.guard -= 1; // a guard goes slack
   if (s.t % 4 === 3) { s.dread = clamp(s.dread - 1, 0, 10); s.storm += 1; } else if (s.t % 2 === 1 && !s.landed) s.storm += 1;
+  confess(s, add);
   theSword(s, add);
   if (s.over) return finish(s);
   stepPlot(s, add);
