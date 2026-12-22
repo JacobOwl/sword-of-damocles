@@ -1,0 +1,54 @@
+/* The main board, second pass. Import after the page's own style.css.
+   One rule each: red only for danger, bronze for what you own, one easing everywhere, words always win over ornament. */
+:root{--ease:cubic-bezier(.2,.9,.3,1);--key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 9H17V1H5V6H12V4' fill='none' stroke='%238a6432' stroke-width='1.4'/%3E%3C/svg%3E")}
+/* the island runs off every edge of its window */
+#map{background:#0a141b}
+.terrain{inset:auto!important;left:var(--tl)!important;top:var(--tt)!important;width:var(--tw)!important;height:auto!important;max-width:none;filter:contrast(1.1) brightness(.94)}
+@media(min-width:981px){#board{top:-20px}}
+#map::after{background:linear-gradient(#0d0a08b3,#0000 13%,#0000 66%,#0d0a08 97%),radial-gradient(75% 85% at 52% 42%,#0000 55%,#0a0705b8)!important;z-index:1}
+.cell{mix-blend-mode:color;transition:fill 1.2s,opacity 1.2s}
+.rim{fill:none;stroke-width:9;stroke-opacity:.55;transition:stroke 1.2s;filter:blur(2px)}
+.march{fill:none;stroke:#160d06;stroke-opacity:.6;stroke-width:1.1}
+.town i{width:17px!important;height:17px!important;border-width:3px;box-shadow:0 0 0 1.5px #e3c18499,0 2px 5px #000c!important}
+.town.home i{width:24px!important;height:24px!important;box-shadow:0 0 0 2.5px #f1d79a,0 0 22px 8px #ffb84c88!important}
+.town span:not(.odds):not(.face){font:400 17px/1.1 var(--cut)!important;letter-spacing:.02em}.town.home span{font-size:22px!important}
+.job i:has(.emblem){background:none!important;border:0!important;box-shadow:none!important;width:54px;height:54px}.emblem{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px #000c)}
+.job.star i{filter:drop-shadow(0 0 9px #f4cf6b)}.job.siege i,.job.camp i{filter:drop-shadow(0 0 9px #ff4a2a)}
+.job>span:not(.odds):not(.face){max-width:128px!important;width:max-content;padding:2px 7px;margin-top:-3px!important;background:#120c08c9;border-radius:3px;text-shadow:none!important;color:#f6e6c6!important}
+/* the seats */
+#seats{background:linear-gradient(#1d140ee8,#0f0a07f2)!important;border:1px solid #7d5c30!important;box-shadow:0 0 0 3px #0c0806,0 0 0 4px #4a3319,0 12px 34px #000c!important}
+.seat{width:68px;transition:transform .16s var(--ease)}.seat:hover{transform:translateY(-3px)}
+.seat i:has(.emblem){border:0;width:50px;height:50px;filter:brightness(.8) saturate(.8);transition:filter .2s}.seat:hover i,.seat.can i{filter:none}
+.seat .token{width:50px;height:50px}.seat .own{position:absolute;right:2px;top:30px;width:25px;height:25px;filter:drop-shadow(0 1px 2px #000)}
+/* the table: firelight behind you, chains across every throat */
+#table{height:286px!important;margin-top:-104px!important}
+#table::before{content:"";position:absolute;inset:-60px 0 60px;pointer-events:none;background:radial-gradient(46% 62% at 50% 62%,#c8611e66,#7a2f1226 55%,#0000 78%),linear-gradient(#0000,#0b0705e6 58%);animation:fire 5.2s ease-in-out infinite}
+@keyframes fire{0%,100%{opacity:1}18%{opacity:.86}31%{opacity:.98}47%{opacity:.8}63%{opacity:.95}82%{opacity:.88}}
+.plank{height:86px!important;box-shadow:0 -1px 0 #e0a55c88,0 -20px 40px 6px #0d0a08cc!important}
+#chains{filter:brightness(1.3) contrast(1.05)}
+.man .face{width:min(164px,122%)!important;margin-bottom:-18px!important}.man.you .who .face{width:min(236px,134%)!important;margin-bottom:-28px!important}
+.man .face img{filter:drop-shadow(0 12px 10px #000d) contrast(1.04)}
+.idle .face img{filter:drop-shadow(0 12px 10px #000d) brightness(.74) saturate(.7)}
+.plate{border-radius:2px}.plate strong{font-size:18.5px!important}.you .plate strong{font-size:23px!important}
+.links{position:absolute!important;left:-8px;right:-8px;bottom:67px;height:44px!important;padding:0!important;z-index:4}
+.links img{width:50px!important;height:50px!important;margin:0 -8px!important;filter:drop-shadow(0 3px 3px #000e) brightness(1.18)!important;transition:transform .18s var(--ease)}
+.links:hover img{transform:translateY(-3px) scale(1.06)}
+.links:has(img:nth-child(4)) img{margin:0 -13px!important}.links:has(img:nth-child(6)) img{margin:0 -17px!important}
+.links.none{font:700 14.5px var(--ui);color:#ffb09a!important;text-shadow:0 1px 4px #000,0 0 8px #000}
+.might{bottom:auto!important;top:6px!important;right:10px!important}.bang{bottom:auto!important;top:6px!important;left:10px!important;width:32px!important;height:32px!important;font-size:21px!important;box-shadow:0 0 14px #ff4a2a}
+.mood{margin-top:5px!important;padding-bottom:5px}.versus{height:32px!important}.chair{padding-bottom:29px!important}
+/* the plot dims the lamps */
+#map,#table::before{transition:filter 1.6s}
+body[data-peril="2"] #board{filter:brightness(.86) saturate(.86)}body[data-peril="3"] #board{filter:brightness(.68) saturate(.7)}
+body[data-peril="3"] #table::before{background:radial-gradient(46% 62% at 50% 62%,#c3231499,#5a120a40 55%,#0000 78%),linear-gradient(#0000,#0b0705e6 58%)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:screen}
+/* the top bar and the panel */
+.stat{display:grid;grid-template-columns:auto auto;column-gap:7px;align-items:center;text-align:left!important}.stat .emblem{width:36px;height:36px}.stat b{font-size:26px!important}.stat b,.stat span{grid-column:2;line-height:1!important}.stat .emblem{grid-row:1/3}.stat em{left:auto!important;right:-3px;top:3px!important;margin:0!important}
+#panel section{border-top:0!important;padding-top:20px!important;background:var(--key) 0 2px/20px 10px repeat-x}#panel header+section{background:none;padding-top:0!important}
+#side{border-left:3px solid #6b4a24;box-shadow:-1px 0 0 #000,-10px 0 34px #000c!important}
+.ic:has(.emblem){background:none!important}
+.end{border:1px solid #e0a55c!important;box-shadow:inset 0 0 0 2px #5a120a,inset 0 2px 0 3px #ff9d8a44,0 4px 14px #000a!important;font-size:22px!important}
+@media(max-width:1500px) and (min-width:981px){.stat .emblem{width:28px;height:28px}.stat{padding:3px 6px!important}}
+@media(max-height:820px) and (min-width:981px){#table{height:236px!important;margin-top:-84px!important}.man .face{width:min(132px,108%)!important}.man.you .who .face{width:min(186px,114%)!important}.links img{width:42px!important;height:42px!important}.seat i:has(.emblem),.seat .token{width:40px;height:40px}.seat .own{top:22px;width:21px;height:21px}}
+@media(max-width:980px){#table{height:auto!important;margin-top:0!important}#table::before,#embers{display:none}.stat .emblem{display:none}.stat{display:block;text-align:center!important}.plank{height:100px!important}.links img{width:40px!important;height:40px!important}.man .face{width:116px!important}.man.you .who .face{width:150px!important}.job i:has(.emblem){width:44px;height:44px}.seat i:has(.emblem),.seat .token{width:42px;height:42px}.seat .own{right:0;top:26px;width:20px;height:20px}.chair{padding-bottom:29px!important}}
+@media(prefers-reduced-motion:reduce){#table::before{animation:none}}

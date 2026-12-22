@@ -1,6 +1,6 @@
 """Scene pictures: cropped old-master paintings and real objects from the Met's Open Access set, graded to one lamp. ui/look/art/scenes/<id>.webp, about 960 px.
 Run: python3 scripts/look/make_scenes.py [id ...]"""
-import os,sys,json,numpy as np,cv2
+import os,sys,numpy as np,cv2
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 from cut_heads import load
