@@ -43,16 +43,26 @@ One man abroad may start working towards a crown. He leaves a trace each turn (s
 | The son kept making toy wagons | Plutarch, *Dion* 9 |
 | Your legacy is judged after you're gone | John Company, Oath (the next game inherits this one) |
 
+## Free towns have friends (added after the first playtest)
+The tester freed every town, won easily, and then had nothing to do. So:
+- A free town listens to **one man at your table**, not to you. He's stronger for having it. If he dies or leaves, you have one turn to send an envoy and give it a new friend.
+- It wants a good name from you: 3 for the first, and one more for every two after that. If your name drops, the newest go first.
+- It asks for help. Whoever you send becomes its friend. If nobody goes, it leaves.
+- When you die it does what its friend does. If its friend is you, it's likely to go.
+
+After Roman patronage and the city friends of Republic of Rome and John Company; the rule itself is invention.
+
 ## What the scripted players say (100 won first acts each, 2026-12-22)
 | Player | Wins |
 |---|---|
 | Does nothing | 0% |
 | Stays home | 0% |
-| Takes everything, reads nothing | 0% |
-| Swears and marries everybody, reads nothing | 11% |
-| Rules by fear | 15% |
-| Frees every town | 18% |
-| Reads the letters and moves the men | 49% |
+| Takes everything, reads nothing | 3% |
+| Swears and marries everybody, reads nothing | 10% |
+| Rules by fear | 7% |
+| Frees every town, reads nothing | 4% |
+| Reads the letters and frees every town | 26% |
+| Reads the letters and moves the men | 38% |
 
 They show that no single routine wins. They can't show that it's fun.
 

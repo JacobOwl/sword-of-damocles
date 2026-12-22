@@ -858,8 +858,11 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done, third pass:** the season column was up to 2,150 pixels tall and is now 1,140 to 1,320 on the same four saved games. Danger comes first on a dark band, then everything waiting on you in one list, then what you may buy. Older signs and long descriptions are in the tips.
 - **Done, from Jacob's "when small the people look pretty similar":** each man is recoloured as a different ancient stone (marble, grey marble, clay, red, yellow, porphyry, basalt), small tiles crop to the face, and each man has his own muted dyed cloth behind him. You stay the only bronze. No drawn outlines: "Neon green outline or something would be awful".
 - **Done:** Aristus of Sparta has a face: a long-haired, bearded marble herm head (Met 13.231.2, Roman, 1st–2nd century CE), colored as green serpentine. No portrait of him is known.
+- **Board after you pick a man:** the chance sits on the coin's edge, the rings are centred, Aetna, Catana and Leontini have their names beside them, and his four skills fit in one row on a laptop screen (`ui/look/towncoins.css`).
+- **Your reign so far** has a picture for each season, and beside a line the face or coin of the man or town it names first (`seasonBand` in `ui/look/seasons.ts`).
+- **Wrong-century pictures removed:** the scene picture `trial` was Pilate with a man in plate armour and is now David's Death of Socrates; `sickness` was a sleeper in plate armour and is now an Athenian funeral plaque of about 520 to 510 BC; two church towers are painted out of `siege`.
 - **Changed, from Jacob's "Why draw coins is that better than real coins pictures":** the coins are photographs of real ones now (`scripts/look/coin_photos.py`, credits and licenses in `ui/look/art/coin-credits.json`). Syracuse is Euainetos's ten-drachma piece at the Met. Leontini, Catana, Messana, Gela, Acragas and Panormus are their own coins. The Gorgon, Athena's helmet and the barley at the end of a reign are real too. Still drawn: the other nine end designs, which no real coin shows, and Aetna's blank.
-- **Open:** Motya shows the Acragas eagle it copied, and says so, because we found no free photo of its own coin. The CC BY-SA photos come from museums that allow photography for non-commercial use, so check again before the game is ever sold.
+- **Open:** Motya shows the Acragas eagle it copied, and says so, because we found no free photo of its own coin. Seven coins use CC BY-SA photos from museums that allow photography for non-commercial use only. Before the game is ever sold, ask those museums or run `coin_photos.py --free`, which swaps in versions free for any use.
 - **Done, from Jacob's "personal bias towards maps and coins":** each town on the map is marked by its own coin (`scripts/look/coin_towns.py`, real types from `docs/research/coins-405-380.md`, our carving). The rim shows who holds it, a town you take is struck with your coin, and a sacked or emptied one goes dark. Aetna has a blank: we found no coin for the exiles there.
 
 
@@ -888,6 +891,15 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **More people get in to see you.** The long stories took nearly every audience: 1.2 ordinary ones a reign, from 25 different scenes in 150 games. Now at least every third season somebody new comes as well: 3.4 a reign, 62 different, and the long stories still finish (2.9 a reign, 3.0 before).
 - **First ten minutes:** the title page says the goal and the danger, and Himilcon's number has his name on it.
 
+**2026-12-22, early morning: second round before Jacob plays**
+
+- **A newcomer's reign** (`/mnt/project-files/playtests/2026-12-22-newcomer/`, won in season 12; the tester had seen some notes, so it says nothing about difficulty). Fixed from it: the season report opens with the biggest news; when a plot grows by 3 or more the panel says why, if somebody honest has your spies; plots and one man's private scheme each say what they are; "If Himilcon came today" shows the siege sums from the first year; under every man on stage you read how he stands with you, and in a battle a line of his story as well; colours of an enemy's strength were backwards; towns that open their gates at the landing are named; the end summary knows which towns you held and that you had your enemy killed.
+- **Fewer repeats:** oaths, public apologies, a cruel doorkeeper and the pay-chest have more than one text.
+- **Town coins are photographs of real coins** (credits in `ui/look/art/coin-credits.json`). Each season in "Your reign so far" has a picture.
+- **Every scene fits a laptop.** Long ones are set smaller, and "More below" shows if anything is still hidden.
+- **Browser checks:** 80 random games clicked to the end and 3,079 screens from 30 longer games drawn, with no page error and no broken text.
+- **Left alone on purpose:** "generous to everybody" wins about half its games on the first level and about a quarter on Tyrant. That's a strong strategy, not a solved game. Look again after Jacob has played.
+
 ## 2026-12-22 (thread 74: the empire act)
 
 - **Asked (coordinator, from Jacob's wish to use the week's usage well):** get the empire act working against the newest first act, on its own branch, ready to switch on, and not live. Jacob's reaction to the first act decides whether it goes in.
@@ -895,5 +907,7 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Decided:** distance is the main rule. The further away a man is, the less holds him, and you only have his letters.
 - **Decided:** one man at a time may mean to be a king, and every step he takes leaves a trace. The first trace never points at fewer than three men.
 - **Decided:** battles, trials, plots and bonds are the first act's own, so there's nothing to learn twice.
-- **Counted:** in 100 won first acts each, the scripted player who reads the letters wins 49%, and the six others 0% to 18%.
-- **Open:** whether it's fun. No person has played it yet.
+- **Counted:** in 100 won first acts each, the scripted player who reads the letters won 49% and the six others 0% to 18% (first version).
+- **A fresh tester won easily by letting every town go free, then waited 24 years.** So a free town now listens to one man at your table. Lose him and you lose the town, and he's the stronger for having it. Freed towns also ask for help, and the good name that they want from you goes up with their number.
+- **Counted again:** reading the letters wins 38%, reading them and freeing every town 26%, oaths and brides 10%, fear 7%, freeing towns without reading 4%, grabbing 3%, staying home or doing nothing 0%.
+- **Open:** whether it's fun. No person has played it yet, only testers and scripts.
