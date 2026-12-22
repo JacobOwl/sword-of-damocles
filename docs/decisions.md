@@ -909,3 +909,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Held, Could turn, Ready to turn** replace the mood words under each man. They use only what the player can see. When fear hides what a man feels, the panel says so.
 - **A first reign starts small:** three cards instead of twelve screens before the map, then four seats and one kind of order. Spies, marriage and the oath come in season two, walls, ships and the empty chair in three, trials, hostages and the knife in four, private schemes, the year's goal and great works in five. The other two levels hold nothing back.
 - **Taking a town** has its own screen and says if there was no battle, and why.
+
+**2026-12-22, afternoon: a clearer screen (thread 81)**
+
+- **Studied** how EU4, Civ V, Into the Breach, Slay the Spire, Against the Storm, Wildermyth, Suzerain and CK3 show what to do and why. Sources are in the study: https://claude.ai/artifact/7mUi9BQm2PccgMjzJHB3T7.
+- **Our proposal, not yet Jacob's decision:** one list says what will happen if you end the season now, and afterwards the same list says what did. Surprises go in their own box. One new thing a season. Red, amber and green mean only "will hurt you", "could be better" and "fine".
+- **Mock-up:** `mock/clear`, a demonstration only. `node mock/clear/check.ts` plays 600 games and compares every promise with the result.
+- **Lesson:** a forecast has to be tested against the engine. Ours was wrong several times before it was right.
