@@ -295,7 +295,10 @@ export function fxText(s: State, fx: Fx[], r: Roles = {}): string[] {
     else if (k === "enemy" || k === "turncoat") { const t = N.enemyFx(s, [k, a] as Fx); if (t) out.push(t); }
     else { const t = arcFxText(s, [k, a, b] as Fx, r); if (t) out.push(t); }
   }
-  return out;
+  // "Dread +1" three times over reads better as "Dread +3".
+  const sums: Record<string, number> = {}; for (const x of out) { const m = x.match(/^(Silver|People|Dread|Guard|Army|Walls|Ships) ([+−-]?\d+)$/); if (m) sums[m[1]] = (sums[m[1]] ?? 0) + Number(m[2].replace("−", "-")); }
+  const met = new Set<string>();
+  return out.reverse().filter((x) => { const k = x.match(/^(Silver|People|Dread|Guard|Army|Walls|Ships) [+−-]?\d+$/)?.[1] ?? ""; if (!k) return true; if (met.has(k)) return false; met.add(k); return true; }).map((x) => { const k = x.match(/^(\w+) [+−-]?\d+$/)?.[1] ?? ""; return k in sums ? `${k} ${sgn(sums[k])}` : x; }).reverse();
 }
 export function apply(s: State, fx: Fx[], r: Roles = {}, why = "you decided against him", good = why) {
   for (const [k, a, b, c] of fx) {
@@ -541,7 +544,7 @@ export function cause(s: State, id: string): string {
   return top.length ? `What ${n} had against you was this: ${top.join(", and ")}.` : `${n} wouldn't say why.`;
 }
 function foiled(s: State, names: string[], _door: string | undefined, text: string) {
-  const reasons = names.map((n) => cause(s, n)).join(" "), one = names.length === 1;
+  const reasons = names.map((n) => cause(s, n)).join(" ").replace(/( He said that he'd had no choice\.)(.*)/s, (_, a, b) => a + b.replaceAll(a, " He said the same.")), one = names.length === 1;
   s.plot = null; s.flags.quiet = s.t + 2;
   const sc: Scene = { kind: "loyal", who: names[0], title: "The hair holds", text: `${text}\n\n${one ? `You have him now. It was ${name(names[0])}. He's` : `You have them now: ${names.map(name).join(", ").replace(/, ([^,]*)$/, " and $1")}. They're`} in the courtyard with ${one ? "his" : "their"} hands tied. ${reasons}`, art: "dagger", options: [
     { label: one ? "Kill him" : "Kill them all", fx: names.map((n) => ["kill", n] as Fx), after: "It took the morning. At dinner nobody asked for the salt." },

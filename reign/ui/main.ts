@@ -60,8 +60,8 @@ const picBox = (id: string | undefined, inner = "") => `<div class="pic${painted
 const MOMENT_ART: Record<string, string> = { tie: "coins", plot: "dagger", raise: "assembly", bind: "wedding", oath: "temple", hostage: "isle", honour: "herald", strip: "gate", odds: "poison", kill: "dagger", exile: "warship", call: "letter" };
 /** The couch under the sword, with whoever is lying on it. */
 const couch = (id: string | null, end = false) => `<div class="couch"><div class="stage"><img class="paint" src="${ART.paint[end ? "swordend" : "swordfeast"]}" alt="">${id ? face(id, "guest") : ""}</div></div>`;
-const BAD = /knows what you did|Two houses, one side| owes (?!you)|You don.t know who|kin will help|may refuse, or lie|walks out bigger|haunted|treaty|envy|insulted|snaps|sleep lightly|wounded|Spends a debt/i;
-const chip = (x: string) => `<span ${chipTip(x) ? T(chipTip(x)) : ""} class="fx ${/^(Hates you|Bitter|Nothing gained)/.test(x) ? "bad" : /^Unsure/.test(x) ? "mixed" : BAD.test(x) ? "bad" : /^The table votes|^Convict/.test(x) ? "mixed" : /might \+/i.test(x) ? "mixed" : /−|dies|dead|breach|enemies|lost|sooner|joins Himilcon|more loyal/i.test(x) ? (/^(Dread|Himilcon|The plot) −|: might −/.test(x) ? "good" : "bad") : /^(Dread|Himilcon|The plot) \+/.test(x) ? "bad" : "good"}">${say(x)}</span>`;
+const BAD = /knows what you did|Two houses, one side| owes (?!you)|You don.t know who|kin will help|may refuse, or lie|walks out bigger|haunted|treaty|envy|insulted|snaps|sleep lightly|wounded|Spends a debt|buys one of your men|: strength \+|has a hold on|plans may be one/i;
+const chip = (x: string) => `<span ${chipTip(x) ? T(chipTip(x)) : ""} class="fx ${/^(Hates you|Bitter|Nothing gained)/.test(x) ? "bad" : /^Unsure/.test(x) ? "mixed" : BAD.test(x) ? "bad" : /^The table votes|^Convict/.test(x) ? "mixed" : /might \+/i.test(x) ? "mixed" : /−|dies|dead|breach|enemies|lost|sooner|joins Himilcon|more loyal/i.test(x) ? (/^(Dread|Himilcon|The plot) −|: might −|: strength −/.test(x) ? "good" : "bad") : /^(Dread|Himilcon|The plot) \+/.test(x) ? "bad" : "good"}">${say(x)}</span>`;
 const chips = (xs?: string[]) => (xs?.length ? `<span class="fxs">${xs.map(chip).join("")}</span>` : "");
 const pips = (n: number, max = 5) => `<span class="pips" aria-label="${n} of ${max}">${Array.from({ length: Math.max(max, n) }, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
 const T = (key: string) => `data-tip="${esc(key)}"`;
@@ -97,6 +97,9 @@ function hang() {
   const el = document.querySelector<HTMLElement>("#sword"), me = document.querySelector<HTMLElement>("#men .you .who"), main = document.querySelector("#map"); if (!el || !me || !main || !s) return;
   const g = G.guardNow(s), near = s.plot ? Math.min(1, (G.plotGuess(s).lo + G.plotGuess(s).hi) / 2 / Math.max(1, g)) : 0, m = main.getBoundingClientRect(), r = me.getBoundingClientRect(), h = Math.min(230, m.height * 0.3), room = r.top + r.height * 0.1 - m.top - h; document.body.dataset.peril = near > 0.85 ? "3" : near > 0.55 ? "2" : s.plot ? "1" : "0";
   el.style.left = `${r.left + r.width / 2 - m.left}px`; el.style.setProperty("--h", `${h}px`); el.style.setProperty("--y", `${Math.max(0, room * (0.06 + 0.94 * near))}px`); el.className = near >= 1 ? "s3" : near > 0.75 ? "s2" : near > 0.4 ? "s1" : "";
+  // a town's coin steps aside so that the blade never lies across it
+  const x = r.left + r.width / 2, tip = m.top + h + Math.max(0, room * (0.06 + 0.94 * near)), half = h / 6;
+  document.querySelectorAll<HTMLElement>("#pins .town").forEach((t) => { t.style.translate = ""; const i = t.querySelector("i")?.getBoundingClientRect(); if (!i?.width || i.top > tip) return; const c = i.left + i.width / 2, need = i.width / 2 + half + 5 - Math.abs(c - x); if (need > 0) t.style.translate = `${(c < x ? -need : need).toFixed(1)}px 0`; });
 }
 addEventListener("resize", () => { hang(); requestAnimationFrame(chains); });
 
@@ -412,6 +415,7 @@ function draw() {
     app.querySelectorAll<HTMLElement>("[data-n]").forEach((el) => { const k = el.dataset.n!, n = Number(el.textContent); if (nums[k] !== undefined && nums[k] !== n) el.classList.add(n > nums[k] ? "rose" : "fell"); nums[k] = n; });
   } else { app.innerHTML = ""; for (const k in last) delete last[k]; }
   const o = overlay(); if (last.over !== o) { last.over = o; over.innerHTML = o; over.querySelector(".screen")?.scrollTo(0, 0); if (s?.scenes[0]?.kind === "fight") mountBattle(over, s, s.scenes[0]); }
+  more();
   document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); { const m = app.querySelector<HTMLElement>("main"); if (m) m.inert = !!o; } bar();
   ambience(!s ? "sea" : s.over ? "" : s.landed ? "siege" : "hall");
   if (s?.over) remember(s);
@@ -421,6 +425,12 @@ function draw() {
 /** The numbers stay on screen above whatever is happening, except on the title page, on the way up and at the end. */
 function bar() { const t = $("#top"), on = !!s && !s.over && s.scenes[0]?.kind !== "rise" && !!t; document.body.classList.toggle("barred", on); over.style.top = on ? `${t.offsetHeight}px` : "0"; }
 addEventListener("resize", bar);
+/** Says so when an answer is hidden below the edge of the screen. */
+function more() {
+  const w = over.querySelector<HTMLElement>(".scene .words"); if (!w || w.querySelector(".more")) return;
+  const m = document.createElement("i"); m.className = "more"; m.textContent = "More below"; w.append(m);
+  const see = () => { m.hidden = w.scrollHeight - w.clientHeight - w.scrollTop < 24; }; w.addEventListener("scroll", see, { passive: true }); requestAnimationFrame(see); setTimeout(see, 500);
+}
 
 // ---------- doing ----------
 const LOOKING = ["peek", "man", "enemy", "chair", "spot", "back", "tab", "way", "log", "sound"];
