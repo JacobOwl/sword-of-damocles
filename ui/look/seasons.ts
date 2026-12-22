@@ -34,6 +34,10 @@ const SEASON_ART = ["hilltown", "harvest", "amphora", "hearth"];
 /** The picture beside the season's report. */
 export const seasonArt = (t: number): string => `<div class="sp"><img src="${src(SEASON_ART[((t % 4) + 4) % 4])}" alt=""></div>`;
 
+const BANDS: [string, number][] = [["hilltown", 22], ["harvest", 45], ["amphora", 40], ["hearth", 50], ["temple", 45], ["grainship", 45], ["storm", 50], ["walls-2", 40]];
+/** The head of one season in the story of your reign: a strip of picture with the date on it. Two years pass before a picture comes round again. */
+export const seasonBand = (t: number, date: string): string => { const [id, y] = BANDS[((t % 8) + 8) % 8]; return `<h3 class="sband"><img src="${src(id)}" style="object-position:50% ${y}%" alt=""><span>${date}</span></h3>`; };
+
 // what stands at the head of a panel: picture, and how far down it to look (percent)
 const HEADS: Record<string, [string, number]> = {
   leontini: ["battle-town", 46], catana: ["battle-sea", 62], aetna: ["battle-hill", 52], messana: ["walls", 40], gela: ["harvest", 40], acragas: ["temple", 45], panormus: ["warship", 48], motya: ["battle-motya", 62], syracuse: ["battle-walls", 60],

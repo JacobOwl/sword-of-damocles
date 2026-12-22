@@ -84,3 +84,13 @@ button.peek:hover,button.peek:focus-visible{background:linear-gradient(#4b3620,#
 button.peek.on{background:linear-gradient(#e2bd74,#a87c38);color:#1d1209;border-color:#f6e0ac}
 button.peek.on::before{display:none}
 @media(max-width:980px){button.peek{padding:6px 10px}}
+/* The story of your reign: a picture for each season, and the face or coin each line is about. */
+.sband{position:relative;height:104px;margin:26px 0 12px!important;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #a87b3f,0 5px 14px #3a201066;background:#1a110b}
+.sband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f0906e0,#0f090666 45%,#0f090600 75%)}
+.sband span{position:absolute;z-index:1;left:18px;bottom:12px;font:400 25px/1.1 var(--cut);color:#f8e8c4;text-shadow:0 2px 8px #000}
+.steps:not(.report) .story li>span:last-child{display:block}
+.steps:not(.report) .story .marked{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;min-height:52px}
+.story .marked .face,.story .tcm{width:46px;height:46px;border-radius:3px}.story .tcm{border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #a87b3f,0 2px 6px #0006}
+.steps:not(.report) .story .marked::before{top:calc(50% - 8px)}
+@media(max-width:980px){.sband{height:76px}.sband span{font-size:21px;left:13px;bottom:9px}}

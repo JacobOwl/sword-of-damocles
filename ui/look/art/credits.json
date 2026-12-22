@@ -117,7 +117,7 @@
    "438559"
   ],
   "sickness": [
-   "437507"
+   "254801"
   ],
   "siege": [
    "437795"
@@ -148,7 +148,7 @@
    "438949"
   ],
   "trial": [
-   "437333"
+   "436105"
   ],
   "walls": [
    "436455"
@@ -204,13 +204,6 @@
    "accession": "29.100.12",
    "url": "https://www.metmuseum.org/art/collection/search/436553"
   },
-  "437507": {
-   "title": "The Dream of Aeneas",
-   "by": "Salvator Rosa",
-   "date": "1660-65",
-   "accession": "65.118",
-   "url": "https://www.metmuseum.org/art/collection/search/437507"
-  },
   "438949": {
    "title": "Columns of the Temple of Neptune at Paestum",
    "by": "Constantin Hansen",
@@ -262,13 +255,6 @@
    "date": "probably 1633-34",
    "accession": "46.160",
    "url": "https://www.metmuseum.org/art/collection/search/437329"
-  },
-  "437333": {
-   "title": "Pilate Washing His Hands",
-   "by": "Mattia Preti",
-   "date": "1663",
-   "accession": "1978.402",
-   "url": "https://www.metmuseum.org/art/collection/search/437333"
   },
   "438559": {
    "title": "The Sack of Jerusalem by the Romans",
@@ -451,6 +437,19 @@
    "title": "Terracotta amphora",
    "by": "Roman, Early Imperial",
    "url": "https://www.metmuseum.org/art/collection/search/239969"
+  },
+  "254801": {
+   "title": "Terracotta funerary plaque",
+   "date": "ca. 520-510 BC",
+   "accession": "54.11.5",
+   "url": "https://www.metmuseum.org/art/collection/search/254801"
+  },
+  "436105": {
+   "title": "The Death of Socrates",
+   "by": "Jacques Louis David",
+   "date": "1787",
+   "accession": "31.45",
+   "url": "https://www.metmuseum.org/art/collection/search/436105"
   }
  },
  "coins": "Our own designs, carved by scripts/look/make_coins.py after the manner of Syracusan silver of about 405 BC. None copies a real coin. The three legs are a later sign: on Syracuse's coins we have them from Agathocles' time, 317 to 310 BC (docs/research/coins-405-380.md).",
