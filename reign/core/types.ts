@@ -11,7 +11,7 @@ export interface ManDef {
 export interface Man {
   id: string; might: number; love: number; want: Want; wantKnown: boolean; seen: number; // last season his heart was read
   liar: boolean; // the best liar at the table: shows Loyal whatever he feels
-  status: "table" | "dead" | "exile" | "gone"; bound: boolean; traits: string[]; tenure: number;
+  status: "table" | "dead" | "exile" | "gone" | "abroad"; bound: boolean; traits: string[]; tenure: number;
   titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
   log: { t: number; love: number; why: string }[]; hist: number[]; // true feeling, season by season (shown only at the end)
   trueDeath?: "guilty" | "innocent"; tried?: boolean;
@@ -26,7 +26,7 @@ export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }
 export interface Step { kind: string; who?: string; other?: string; title: string; text: string; good?: boolean; delta?: string[]; art?: string }
 export interface Scene {
-  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying" | "fight" | "rival" | "guest";
+  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying" | "fight" | "rival" | "guest" | "realm";
   guest?: { id: string; name: string }; // someone from abroad, who has no chair
   fight?: any; // a battle in progress, see battle.ts
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
@@ -34,7 +34,7 @@ export interface Scene {
   options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string; n?: number; arc?: number; /** what the man it hurt remembers of it */ deed?: string }[];
   title: string; text: string; art?: string; source?: string; history?: boolean; result?: string; resultFx?: string[];
 }
-export interface Ending { won: boolean; how: "sword" | "breach" | "held" | "broke" | "master"; title: string; text: string; epithet: string; killers?: string[] }
+export interface Ending { won: boolean; how: "sword" | "breach" | "held" | "broke" | "master" | "peace"; title: string; text: string; epithet: string; killers?: string[] }
 export interface State {
   seed: number; rng: number; t: number; mode: Mode; phase: "scene" | "plan" | "over";
   traits: string[]; cycle: number; barks: Record<string, string>; // your own traits; which invasion this is; what each man says now

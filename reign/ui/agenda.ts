@@ -3,6 +3,7 @@ import * as G from "../core/engine.ts";
 import * as C from "../core/clear.ts";
 import { POSTS, TOWNS, YOU, matterDef } from "../core/data.ts";
 import type { State } from "../core/types.ts";
+import { act } from "../core/acts.ts";
 
 export interface Item { what: string; why: string; do: string; tone: "bad" | "now" | "may"; done?: boolean; /** stays at the top while it lasts */ pin?: boolean; /** nothing more to do about it this season */ calm?: boolean; face?: string; art?: string }
 const list = (xs: string[]) => xs.join(", ").replace(/, ([^,]*)$/, " and $1"), low = (x: string) => x.replace(/^The /, "the ").replace(/^Your /, "your ");
@@ -22,6 +23,7 @@ export function agenda(s: State): Item[] {
     const next = who.length ? `Deal with ${n(who[0])}: click his face.` : asks ? "Your spies are looking for him." : C.shut(s, "watch") ? "Put a man on the spies." : "Put a man on the spies, or have a man watched.";
     add({ what: who.length ? `${list(who.map(n))} ${who.length > 1 ? "want" : "wants"} you dead. Who else?` : "Who wants you dead?", why: over ? `The plot is ${size} strong and you have ${g} on guard. If it's stronger when a season ends, they kill you.${young ? " They aren't ready yet, so you have this season." : ""} Put a mightier man on your door, or take a man out of the plot. ${asks && !who.length ? "" : next}`.trim() : `The plot is ${size} strong and you have ${g} on guard, so they won't come this season. It will grow. ${next}`, do: "goto|.plot", tone: over ? "bad" : "now", pin: over || !s.landed, calm: !over && asks && !who.length, art: "door", face: who[0] });
   }
+  out.push(...(act(s)?.agenda(s) ?? []));
   const unpaid: { post: string; cost: number; have: number }[] = [], fc = C.forecast(s, unpaid), end = s.silver - G.committed(s) + fc.silver.n;
   if (end < 0) {
     const jobs = s.matters.filter((m) => !G.occupant(s, `matter:${m.uid}`)).map((m) => ({ m, n: +(/^Silver \+(\d+)$/.exec(G.jobStakes(s, m.uid).win.find((x) => /^Silver \+/.test(x)) ?? "")?.[1] ?? 0) })).filter((x) => x.n).sort((a, b) => b.n - a.n), spends = fc.silver.why.filter((x) => x.n < 0).sort((a, b) => a.n - b.n).slice(0, 2);

@@ -2,6 +2,7 @@
 import * as G from "./engine.ts";
 import { POSTS, MEN } from "./data.ts";
 import type { State, Decree } from "./types.ts";
+import { act } from "./acts.ts";
 
 // ---------- a first year that starts small ----------
 /** In a first reign some things are kept back until the season given here. Seats go by their id. */
@@ -10,6 +11,7 @@ export const shut = (s: State, key: string) => !!s.flags.staged && s.t < (OPENS[
 export const openPosts = (s: State) => POSTS.filter((p) => !shut(s, p.id));
 /** What the panel says is new, the season it opens. */
 export function news(s: State): { title: string; text: string }[] {
+  const more = act(s)?.news(s); if (more) return more;
   if (!s.flags.staged || s.landed) return [];
   if (s.t === 1) return [
     { title: "The spies", text: "A man you don't hold well enough may plot to kill you. Whoever is on the spies brings you clues about who it is. He can also follow one man and tell you what that man feels." }];

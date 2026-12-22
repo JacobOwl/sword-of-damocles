@@ -1,0 +1,196 @@
+{
+ "note": "The second act's scenes. kind history: the situation is in the source; the choices, the numbers and who plays the part are ours. {A} is the man, {P} his town, {F} the general. far: what it does to a man who is away. fx: the first act's own effects.",
+ "start": {
+  "ruins": {
+   "kind": "history", "art": "sack", "title": "What he left of Messana",
+   "source": "Diodorus 14.58.3 to 14.58.4 and 14.78.4 to 14.78.6. The three choices are ours; he really did settle Locrians and Messenians there",
+   "text": "Himilcon had Messana taken down stone by stone before he left, and the timbers burned, so that nobody would know that people had lived there. It looks across at Italy. Whoever holds it holds the strait.\n\nThe other Greek towns are free again, and their people are walking home. You can fill Messana with whoever you like.",
+   "options": [
+    {"go": "locri", "label": "People from Locri, across the water", "fx": [["silver", -2]], "hint": "Locri is your friend, and offers you a bride to give away", "after": "They came over in fishing boats with their doors and their roof beams, since they'd heard that there weren't any."},
+    {"go": "messenians", "label": "Messenians, whom Sparta drove out of Greece", "fx": [["people", 1]], "hint": "They'll fight for it: its walls count 2 more. Sparta will write to you about it", "after": "They've been moving from place to place for sixty years. The first thing they did was mark out where the temple goes."},
+    {"go": "soldiers", "label": "Your own old soldiers", "fx": [["army", -2]], "hint": "Nobody will talk them into opening the gate. Its walls count 3 more", "after": "They have divided it into plots with a rope. There's already a wine shop, and it's the only building with a roof."}
+   ]
+  },
+  "pay": {
+   "kind": "history", "art": "camp", "title": "The soldiers want their pay",
+   "source": "Diodorus 14.78.1 to 14.78.3: he gave ten thousand mercenaries the city and land of Leontini instead of their pay",
+   "text": "The war is over, and the soldiers who won it haven't been paid since the spring. They've sent you a man from every company. They're standing in the courtyard in the rain, and they aren't leaving.",
+   "options": [
+    {"go": "land", "label": "Give them Leontini instead", "fx": [["army", -1]], "hint": "Leontini is yours, held by old soldiers. It has the best fields in Sicily", "after": "They went out to look at the soil before they agreed to it. One of them ate some."},
+    {"go": "paid", "label": "Pay them, all of it", "fx": [["army", 3], ["silver", -5]], "cost": 5, "hint": "They stay, and Leontini stays as it is", "after": "It took two days to count it out. They cheered you by the wrong name, which was their last employer's."}
+   ]
+  }
+ },
+ "abroad": [
+  {"id": "magon1", "at": 2, "guest": "magon", "kind": "history", "art": "letter", "title": "A letter from Carthage",
+   "source": "Diodorus 14.90.2 to 14.90.3: Magon was gentle with the towns he held, and took in the people whom Dionysius had ruined",
+   "text": "\"Magon to Dionysius. I've been given Himilcon's army, or what there is of it. I shall need two years to make it into one, and then I'll be coming to see you.\n\n\"I've written to your men in the towns as well. They were civil about it. One of them asked me a question.\"",
+   "options": [
+    {"go": "which", "label": "Write back and ask which of them", "fx": [], "hint": "He'll give you a name. It may be the right one, and he may want you to lose a good man", "after": ""},
+    {"go": "aloud", "label": "Send a copy of it to every man you have out there", "fx": [], "hint": "They'll know that you know. Anyone who's wavering thinks again", "after": "You sent it without a word of your own. Four days later the answers began to come in, and they were all rather long."},
+    {"go": "none", "label": "Don't answer", "fx": [["storm", -1]], "hint": "He'll think you're readier than you are", "after": "His messenger stayed for three days and was given very good fish."}
+   ]},
+  {"id": "sparta", "at": 1, "if": "messenians", "guest": "pharacidas", "kind": "history", "art": "herald", "title": "Sparta has heard about Messana",
+   "source": "Diodorus 14.78.5: Sparta was offended to see the Messenians in a famous city, and he moved them out",
+   "text": "The Spartan stood all through dinner. Sparta drove the Messenians out of Greece, and now it hears that they've been given a city with a harbour. Sparta would like to know who thought of that.\n\nIt would be enough, he says, if they were moved somewhere smaller.",
+   "options": [
+    {"go": "move", "label": "Move them to a rock on the north coast", "fx": [["army", 3], ["people", -1]], "hint": "Sparta sends you soldiers. Messana loses the 2 on its walls", "after": "They called the rock Tyndaris. They've started on the temple again."},
+    {"go": "keep", "label": "\"They live there now\"", "fx": [["people", 1]], "hint": "Messana keeps its men, and Sparta won't help you", "after": "He put his cloak on. At the door he said that he'd fought against them once, and that they were good."}
+   ]},
+  {"id": "rhegium", "at": 3, "town": "messana", "kind": "history", "art": "warship", "title": "Rhegium complains about {A}",
+   "source": "Diodorus 14.87.2: Rhegium saw Messana as a fort aimed at itself, took in his exiles and attacked. The complaint is ours",
+   "text": "Rhegium lies across the strait from Messana, so close that you can hear its dogs. Its council has written to you.\n\n{A} has stopped eleven of their grain ships since the spring. He lets them go again when they've paid him. They don't know if you know about this, and they'd be glad to be told.",
+   "options": [
+    {"go": "back", "label": "\"He does what I tell him\"", "fx": [["silver", 3]], "far": [["love", 2], ["might", 1]], "hint": "{A} is pleased with you, and richer. Rhegium will help {F} against Messana (its walls count 3 less)", "after": "You didn't know. {A} wrote to thank you, and he put your share in with the letter."},
+    {"go": "repay", "label": "Make him give it all back", "fx": [], "far": [["love", -2]], "hint": "{A} is shamed in front of his town: heart −2. Rhegium keeps out of the war", "after": "He read your letter out to the captains himself, in a flat voice, and counted out the money."}
+   ]},
+  {"id": "athens", "at": 5, "kind": "history", "art": "herald", "title": "Athens has voted you a crown",
+   "source": "A decree of Athens, 394/3 BC (Rhodes and Osborne 10), praising \"Dionysios the ruler of Sicily and Leptines the brother of Dionysios\" with Thearides and Polyxenos. If Leptines isn't there we put in the greatest man you have",
+   "text": "Two Athenians have brought you a copy of the vote, cut on a small stone so that you can see what the large one is like. They'd like you not to send your ships to Sparta. They don't say that until the second day.\n\nIt praises you as ruler of Sicily. The next line praises {A}, by name.",
+   "options": [
+    {"go": "both", "label": "Have the whole of it read out in the theatre", "fx": [["people", 2]], "far": [["love", 2], ["might", 2]], "hint": "{A}: heart +2, might +2. Everybody hears that he's a great man", "after": "The herald read your name and they clapped. He read {A}'s name, and they clapped for longer."},
+    {"go": "one", "label": "Have it read out as far as your own name", "fx": [["guard", 1]], "far": [["love", -2]], "hint": "{A} will hear about the rest of it from the Athenians: heart −2", "after": "The herald stopped where you'd told him to. One of the Athenians looked at the other one."},
+    {"go": "no", "label": "Send it back, and tell Sparta that you did", "fx": [["army", 3], ["people", -1]], "hint": "Sparta sends soldiers. {A} never hears of it", "after": "They took the stone away with them, wrapped in a blanket. It must have been heavy."}
+   ]},
+  {"id": "locri", "at": 4, "kind": "invention", "art": "wedding", "title": "A father from Locri",
+   "source": "Dionysius took a wife from Locri (Diodorus 14.44.6 to 14.44.7). This visitor is ours",
+   "text": "He has three daughters, and he's brought drawings. He's heard that you have men in every town in Sicily now and that most of them have nobody to cook for them.\n\nHe'd want to know something about the man. He'd want him to be coming home one day.",
+   "options": [
+    {"go": "bride", "label": "Take the eldest into your house, to give away", "fx": [["silver", -2]], "cost": 2, "hint": "You have one more girl to marry to one of your men", "after": "She's nineteen, and she asked to see a map of the island. She wanted to know which of the towns had water."},
+    {"go": "ships", "label": "Ask him for timber instead", "fx": [["ships", 3]], "after": "He was a little hurt. The timber is good, though, and there's a great deal of it."}
+   ]}
+ ],
+ "war": [
+  {"id": "agyris", "at": 0, "kind": "history", "art": "hilltown", "title": "The other tyrant",
+   "source": "Diodorus 14.95.4 to 14.96.1: he went into Agyrium with a few men and won over Agyris, whose people then cut off Magon's supplies",
+   "text": "{F} has landed with every man that Africa could lend him. He isn't going to sit down in a marsh outside Syracuse, as Himilcon did. He's going from town to town, and he's polite.\n\nBetween you and him is Agyris, who is tyrant of Agyrium. He has twenty thousand people and all the grain in the hills. He killed his richest citizens for it. He'd get on well with either of you.",
+   "options": [
+    {"go": "visit", "label": "Go up there yourself, with six men, and ask him", "fx": [["guard", -2], ["storm", -6]], "hint": "He respects a man who does that. Your own guard thinks you're mad", "after": "He met you at the gate in his slippers. You talked for most of the night, mainly about how hard it is to find a cook. In the morning he sent his men down to burn the Carthaginians' hay."},
+    {"go": "gifts", "label": "Send him silver and some land that isn't yours", "fx": [["silver", -5], ["storm", -5]], "cost": 5, "after": "He sent back a receipt. His men were in the passes by the end of the week, taking mules."},
+    {"go": "none", "label": "Leave him alone", "fx": [], "hint": "{F} keeps all his men", "after": "He sold his grain to both sides that summer, at the same price. He was proud of that."}
+   ]},
+  {"id": "desert", "at": 1, "kind": "history", "art": "camp", "title": "They want a battle",
+   "source": "Diodorus 14.96.2 to 14.96.3: the Syracusans wanted to fight at once, he wanted to wait, and they went home; he freed slaves to fill the ranks",
+   "text": "The citizens in the army have been marching up and down hills for a month, and they've seen the Carthaginians twice. They want to fight and go home for the harvest. You've told them that he's running out of food, and that all they have to do is wait. They say that they're running out of it as well.",
+   "options": [
+    {"go": "fight", "label": "Give them their battle", "fx": [], "hint": "An army of 10 or more wins it, and {F} loses 7. A smaller one loses 4 of its own", "after": ""},
+    {"go": "wait", "label": "Wait. Let them go home if they like", "fx": [["army", -3], ["storm", -5]], "after": "They went home. A week later you could see the smoke from his camp thinning, a little more each morning, as they ran out of things to cook."},
+    {"go": "slaves", "label": "Free the slaves, and give them the shields", "fx": [["army", 3], ["people", -2], ["loveFaction", "rich", -1]], "after": "They were given a shield and a new name each, in that order. Some of the old owners came to see them march, to make sure."}
+   ]},
+  {"id": "offer", "at": 2, "kind": "invention", "guest": "magon", "art": "carthage", "title": "{F} would like {P}",
+   "source": "Our scene. The peace of 392 BC was really made by envoys: Diodorus 14.96.3 to 14.96.4",
+   "text": "He's come himself, with one interpreter, whom he doesn't need. He's tired, he says, and his men have had fever since the spring. He'd go home at the end of the season if he had something to show for it.\n\nHe'd like {P}. He'd like {A} as well, who is a name they know in Carthage. You needn't do anything. You'd only have to not send help.",
+   "options": [
+    {"go": "sell", "label": "\"Take him\"", "fx": [["dread", 2]], "hint": "You lose {P}, and {A} for ever. The war is over at the end of this season", "after": "He thanked you. On his way out he stopped and said that he'd have thought less of you, if he hadn't needed it so badly."},
+    {"go": "refuse", "label": "\"He's one of mine\"", "fx": [["people", 1]], "far": [["love", 3]], "hint": "{A} will hear about it: heart +3. The war goes on", "after": "He nodded, and finished his wine. You wrote to {A} that night, and left out what he'd been offered."}
+   ]}
+ ],
+ "gates": {
+  "source": "Diodorus 14.95.2: Magon took most of the Sicel towns from him by going to them; 14.88.5: Acragas and Messana threw out his partisans",
+  "opened": [
+   "{F} stopped a bowshot from the walls of {P} and sent in a basket of figs. In the evening {A} came out by himself and walked over to him. The gates were open behind him.",
+   "There was no fighting at {P}. {A} had the garrison drawn up in the square with their shields on the ground, and he handed {F} the keys on a cushion.",
+   "The people of {P} went to bed under your flag. {A} had it taken down in the night, so as not to upset anybody."
+  ],
+  "held": [
+   "They came at the walls of {P} for nine days. {A} walked along the top of them every evening where they could see him, with a cup in his hand. On the tenth day they'd gone.",
+   "{A} let them put their ladders up at {P}, and then had the gutters emptied. They tried it twice more.",
+   "{F}'s herald asked for {P}, and {A} asked him to say it again, louder, because of the wind. This went on until the reinforcements were in."
+  ],
+  "fell": [
+   "They were over the wall of {P} on the third night, at the place where the old stones meet the new ones. {A} got out through the fishponds.",
+   "{P} held for a week. {A} is on the road home with forty men. He's carrying somebody's child."
+  ],
+  "dead": [
+   "They were over the wall of {P} on the third night. {A} was at the gate with the last of them. {F} had him buried with his helmet, and wrote to you to say so."
+  ],
+  "empty": [
+   "Nobody of yours was in {P}. {F} rode in at noon, and was given lunch.",
+   "They'd shut the gate of {P}, and then they couldn't agree on who should tell him to go away. In the end they opened it."
+  ]
+ },
+ "thread": {
+  "kind": "invention", "art": "walls", "title": "It hangs on {A}",
+  "source": "Our scene",
+  "text": "A boy has got through from {P}. He swam part of it. He says that they're {N} men short of being able to hold the wall, and that {A} wants to know what you'd like him to do. He's to take the answer back.",
+  "options": [
+   {"go": "stand", "label": "\"Hold it, whatever it costs\"", "hint": "He'll do it if he's loyal, or swore to you. It may kill him. If he isn't, he'll walk away from it"},
+   {"go": "out", "label": "\"Bring your men home\"", "hint": "You lose {P}. {A} comes home, and he won't forget it: heart +2"},
+   {"go": "buy", "label": "Pay the Sicels to cut the road behind them", "cost": 4, "hint": "{P} holds"}
+  ],
+  "stood": "The boy went back with it. {A} read it to the men on the wall and then ate it. They held the gate for six days with doors and cart wheels, and after that {F} went away.",
+  "died": "The boy went back with it. {A} held the gate for six days. When it was over they found him sitting down behind it, with his back against the bar.",
+  "left": "The boy went back with it. {A} read it, and laughed, and asked if there was a horse. {P} opened its gates in the morning.",
+  "came": "They came out at night with their shields wrapped in blankets. {A} was the last through the gate, and locked it behind him, which he says he can't explain.",
+  "paid": "The Sicels were very quick about it. {F}'s mules went over a cliff, with the ladders on them."
+ },
+ "last": {
+  "kind": "invention", "art": "siege", "title": "He's coming here",
+  "source": "Our scene. The real Magon ran out of food in the hills and made peace: Diodorus 14.96",
+  "text": "{F} has one season of food left, and he's spending it on you. He's on the road from Leontini with {N}. You can see the dust. You have {H} on the walls of Syracuse, with whoever is in command there.\n\nYour men in the towns can see it as well. If you lit the fires on Epipolae tonight, every one of them would know that you wanted him.",
+  "options": [
+   {"go": "fires", "label": "Light the fires. Call them all home", "hint": "Each man who comes adds his War and half his might to the walls. Each town he leaves may go over. You'll see who comes"},
+   {"go": "alone", "label": "Leave them where they are, and hold it with what's here", "hint": "Your towns keep their men"}
+  ]
+ },
+ "visit": {
+  "kind": "invention", "source": "Our scenes",
+  "good": {"art": "hall", "title": "{A} at {P}", "text": "{A} was on the wall in his shirt when you rode in, shouting at a mason. He didn't have a room ready for you. He gave you his own, and complained all through dinner: the priests, the water, the fish, your letters.\n\nHe walked you to your horse in the morning. He'd got to the fish again."},
+  "mid": {"art": "hall", "title": "{A} at {P}", "text": "Everything was in order. {A} showed you the granary, the armoury and the accounts, and answered what you asked him. He didn't ask you anything. You noticed that the servants looked at him before they poured your wine."},
+  "bad": {"art": "feast", "title": "{A} at {P}", "text": "There was an arch of branches over the gate, and children with flowers. {A} gave you a gold cup and the seat on his right. That's the second-best seat. He was sitting in the other one.\n\nThe guards on your door that night were his. They were very polite, and there were eleven of them."}
+ },
+ "ask": [
+  {"id": "home", "kind": "invention", "art": "letter", "title": "{A} wants to come home", "when": "low", "text": "\"I've been in {P} for {N} seasons,\" {A} writes. \"I know what the owls sound like. I'd like to come home before I start answering them. You said it wouldn't be long.\"\n\nYou don't remember saying that.",
+   "options": [
+    {"go": "yes", "label": "\"Come home\"", "hint": "He's back at your table next season, and {P} has nobody in it", "far": [["love", 2]], "after": "He was on the road before the messenger had finished his soup."},
+    {"go": "year", "label": "\"One more year. I need you there\"", "hint": "Heart −2", "far": [["love", -2]], "after": "He wrote back one line, to say that he'd received it."},
+    {"go": "gift", "label": "Send him your own cook", "hint": "Heart +2, for now", "cost": 2, "fx": [["silver", -2]], "far": [["love", 2]], "after": "The cook went under protest. {A} has written twice about a lamb dish, and hasn't mentioned the owls."}
+   ]},
+  {"id": "men", "kind": "invention", "art": "arms", "title": "{A} wants two hundred men", "when": "any", "text": "{A} says that the wall of {P} is a mile round, and that he has enough men to stand on a third of it. He wants two hundred more. He says that a man who meant you harm wouldn't ask, he'd just hire them.\n\nThat's true. It's also what a clever one would write.",
+   "options": [
+    {"go": "send", "label": "Send them", "hint": "{P}: walls count 3 more. {A}: might +2, and they're his men now", "fx": [["army", -2]], "far": [["love", 1], ["might", 2]], "after": "They went off singing. You've known most of them by name for years. It struck you that he'll know them too."},
+    {"go": "no", "label": "\"Make do\"", "hint": "Heart −1", "far": [["love", -1]], "after": "He has made do. He has written to tell you how."}
+   ]},
+  {"id": "coin", "kind": "invention", "art": "coins", "title": "A coin from {P}", "when": "crown", "text": "It turned up in the harbour dues. It's good silver and the right weight, and it has a horse on it, as the old ones did. On the other side it says {P}. Where your coins have a head of the goddess there's a man with a beard.\n\nIt isn't a bad likeness of {A}.",
+   "options": [
+    {"go": "ask", "label": "Send it back to him, and ask who it is", "hint": "If he can still be frightened, this will do it", "far": [["crown", -1], ["love", -1]], "after": "He wrote that the engraver had been drunk, and has been beaten. He enclosed the engraver's apology. The spelling is {A}'s."},
+    {"go": "money", "label": "Have a thousand struck, with his ears made bigger", "hint": "The whole island laughs at him: might −3, heart −3", "cost": 2, "fx": [["silver", -2]], "far": [["might", -3], ["love", -3]], "after": "They've been going round for a month. Children in {P} have begun to pull their ears at him in the street."},
+    {"go": "keep", "label": "Say nothing. Put it in a drawer", "hint": "Now you know", "after": "You take it out and look at it sometimes."}
+   ]}
+ ],
+ "king": {
+  "kind": "history", "art": "herald", "source": "Diodorus 14.88.5: Acragas and Messana threw out his partisans and \"asserted their freedom\". That one of your own men does it is ours",
+  "title": "{A}, ruler of {P}",
+  "text": "A herald has come from {P}. He has a new coat. He says that {A}, ruler of {P}, greets Dionysius, ruler of Syracuse, as one friend to another.\n\n{B}",
+  "options": [
+   {"go": "war", "label": "\"Tell him I'm coming\"", "hint": "{P} is lost until you take it back. It'll need an army of about {N}"},
+   {"go": "know", "label": "\"Tell him I'm glad to have a friend there\"", "hint": "{P} is an ally. It counts, and it pays a silver, and it's his. He's one more man who got away with it: every man you hold loosely takes note"},
+   {"go": "boy", "label": "Have his son sent for", "if": "hostage", "hint": "He'll give it up for the boy. Dread +2. He'll never forgive you"}
+  ],
+  "after": {
+   "war": "The herald asked if there was any message in writing. You said that he'd be able to see it from the walls.",
+   "know": "You sent him a cup. It's one that he used to drink from at your table.",
+   "boy": "The boy wrote it himself. You only told him where to stand while he did it. {A} came in by the harbour gate six days later, on foot, and took his old chair, and hasn't looked at anybody."
+  }
+ },
+ "taken": {
+  "kind": "invention", "art": "gate", "source": "Our scene", "title": "They've found {A}",
+  "text": "He was in the cellar of his own house in {P}, behind the oil jars, in a kitchen apron. They've brought him up to you in it.",
+  "options": [
+   {"label": "Put him up on the wall, where they can see him from the sea", "fx": [["kill", "A"]], "after": "He asked if he could take off the apron."},
+   {"label": "Give him a horse and a day's start", "fx": [["banish", "A"]], "after": "He took it at a walk until he thought that you couldn't see him.", "hint": "He goes to {F}. No dread"},
+   {"label": "Take him home and give him back his chair", "fx": [["love", "A", 3], ["owe", "A", 3], ["dread", -2], ["people", 1]], "after": "Nobody spoke to him on the road. At the first milestone somebody gave him a cloak.", "hint": "He owes you three debts. Everybody at your table will have something to say about it"}
+  ]
+ },
+ "refuse": [
+  "{A} would come at once, he says, but his back is bad. He's having a chair made that he can be carried in. It may take some time.",
+  "He's written that {P} can't spare him. The town council has signed it as well. It's all in one hand.",
+  "Your messenger was given dinner, and a bed, and dinner again. On the fourth day he worked out that nobody was going to give him an answer."
+ ],
+ "barred": "{A} kept him at the gate of {P} for two days, and then sent him out some bread. {B} has come home. He says there were a good many men on the wall, and they weren't yours.",
+ "ends": {
+  "won": {"title": "The peace with Magon", "text": "The war ended over dinner. Magon keeps the west, and you have the rest of it, down to the last Sicel on the last hill. He sailed on a calm day. You stood on the mole until you couldn't see him, and it was some time before you noticed that nobody had spoken."},
+  "lost": {"title": "A city, and not much else", "text": "Magon went home. He has most of the towns, and he was right about them: he only had to ask. You have Syracuse and its walls, and the men who are sitting at your table. You had more than that once."},
+  "fell": {"title": "Syracuse falls", "text": "They came over the north wall at the place where the great gate was going to be. Somebody had left the scaffolding up. You could see the fires in the other towns from the roof. They were cooking fires."}
+ }
+}

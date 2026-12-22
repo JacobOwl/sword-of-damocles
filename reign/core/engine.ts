@@ -8,6 +8,7 @@ import * as W from "./works.ts";
 import * as R from "./rivals.ts";
 import * as P from "./sparta.ts";
 import { shut } from "./clear.ts";
+import { act } from "./acts.ts";
 import fatesJ from "../data/fates.json" with { type: "json" };
 import deeds1J from "../data/deeds.json" with { type: "json" };
 import aud3J from "../data/audiences-3.json" with { type: "json" };
@@ -150,6 +151,7 @@ export function income(s: State): { label: string; n: number }[] {
   if (allies) out.push({ label: "Allies", n: allies });
   if (s.flags.newCitizens) out.push({ label: "New citizens", n: s.flags.newCitizens });
   if (W.built(s, "stoas")) out.push({ label: "Rents from the long porches", n: 2 });
+  out.push(...(act(s)?.income(s) ?? []));
   const up = Math.max(0, Math.floor(s.army / 4) + Math.floor(s.ships / 4) - (mine(s, "paymaster") ? 1 : 0));
   if (up) out.push({ label: "Soldiers and rowers", n: -up });
   return out;
@@ -174,7 +176,7 @@ const seatWork = (s: State, id: string, post: string) => {
 export const canMarch = (s: State, town: string) => (TOWNS[town].near ?? []).some((n) => s.towns[n].holder === "you" || s.towns[n].holder === "ally");
 /** Every town you take makes the next one readier: the walls are manned before you arrive. */
 export const wary = (s: State) => Math.max(0, Object.values(s.towns).filter((t) => t.holder === "you" && t.fate !== "moved" && t.id !== "syracuse").length);
-export const townNeed = (s: State, town: string) => (TOWNS[town].need ?? 0) + Math.floor(s.t / 3) + wary(s);
+export const townNeed = (s: State, town: string) => act(s)?.need(s, town) ?? (TOWNS[town].need ?? 0) + Math.floor(s.t / 3) + wary(s);
 /** An army that marched last season marches badly. */
 export const tired = (s: State) => (s.flags.marched !== undefined && s.flags.marched === s.t - 1 && !Y.holds(s, "greatestState") ? 3 : 0);
 export const talkNeed = (s: State, town: string) => (TOWNS[town].talk ?? 0) + (s.dread >= 6 ? 2 : 0);
@@ -188,6 +190,7 @@ function closeNote(s: State, id: string) {
   return `This one will be fought out, and can be lost. ${w >= 4 ? `${id === YOU ? "You know" : "He knows"} the work.` : w <= 1 ? `${id === YOU ? "You're" : "He's"} no soldier.` : ""}${!r ? "" : r.tone === "mask" ? " Nobody will tell you if he'll hold." : r.tone === "bad" || r.tone === "poor" ? " He may hang back." : r.label === "Unsure" ? " He may be slow to risk his men." : ""}`.trim();
 }
 export function preview(s: State, id: string, spot: string): Preview {
+  const far = act(s)?.preview(s, id, spot); if (far) return far;
   const back = s.backing[spot] ?? 0;
   if (id === YOU && s.hurt > s.t) return { ok: false, why: "You are wounded this season.", result: "fail", gives: [] };
   if (id !== YOU && s.men[id].hurt > s.t) return { ok: false, why: `${short(id)} is recovering.`, result: "fail", gives: [] };
@@ -824,12 +827,13 @@ function openSeason(s: State) {
   const y = year(s), up = s.t >= 8 ? 1 : 0, yq = Math.min(y, 3);
   const okM = (m: any) => { const w = m.when ?? {}; return !(m.once && s.used.includes(m.id)) && !(P.met(s) && ["liberator", "s_spartan"].includes(m.id)) && !(s.flags[`m_${m.id}`] > s.t - 5) && (w.minYear ?? 0) <= y && (w.maxYear ?? 9) >= yq && (w.minSeason ?? 0) <= s.t && (w.maxSilver ?? 99) >= s.silver && (w.minShips ?? 0) <= s.ships && (!w.town || s.towns[w.town].holder === w.holder) && (!w.plot || !!s.plot) && (!w.siegeSeason || (s.landed && s.t - s.landing >= w.siegeSeason)); };
   const draw = (from: typeof MATTERS, n: number, siege = false) => { const bag = from.filter(okM); for (let i = 0; i < n && bag.length; i++) { const m = bag.splice(Math.floor(rnd(s) * bag.length), 1)[0]; s.used.push(m.id); s.flags[`m_${m.id}`] = s.t; s.matters.push({ uid: `${m.id}-${s.t}`, id: m.id, need: Math.min(6, m.need + (siege ? 0 : up)), siege }); } };
-  if (s.t >= s.landing && !s.landed) land(s);
+  if (s.t >= s.landing && !s.landed && !act(s)) land(s);
   s.barks = barks(s);
   if (s.landed) { draw(SIEGE, 1, true); threaten(s); } else draw(MATTERS, s.t === 0 ? 1 : 2);
   N.meet(s); N.escape(s); N.moves(s); N.gate(s);
   if (s.landed && !s.plagued && s.t === s.landing + 2) plague(s);
   intents(s);
+  act(s)?.open(s);
   if (!shut(s, "sayings")) Y.offer(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4 && !shut(s, "goal")) s.scenes.push(goalScene(s));
   // The long stories come first. But somebody new gets in to see you at least every third season, on top of them if the day is otherwise free.
@@ -991,6 +995,7 @@ export function choose(s: State, i: number) {
   sc.result = o.after ?? "";
   if (sc.kind === "rival") R.answer(s, sc, i);
   if (sc.kind === "guest") P.answer(s, sc, i);
+  if (sc.kind === "realm") act(s)?.choose(s, sc, i);
 }
 export function next(s: State) { // close an answered scene
   if (s.scenes[0]?.result !== undefined) { s.inputs.push({ k: "next" }); s.scenes.shift(); }
@@ -1054,6 +1059,7 @@ export function endSeason(s: State) {
       else { s.army = Math.max(0, s.army - 3); if (id !== YOU) { grow(s, id, -1); feel(s, id, -1, "you sent him to lose"); } else s.guard = Math.max(1, s.guard - 1); add({ kind: "war", who: id, title: k === "camp" ? "The attack on the camp fails" : `Beaten at ${TOWNS[town].name}`, text: "It was never close.", delta: ["Army −3"], good: false, art: "arms" }); story(s, `${id === YOU ? "You were" : `${name(id)} was`} beaten ${k === "camp" ? "at Himilcon's camp" : `at ${TOWNS[town].name}`}.`, true); }
     }
   }
+  act(s)?.jobs(s, add);
   if (s.over) return finish(s);
   if (s.landed && !s.scenes.length) { const a = assault(s); if (a) s.scenes.push(fightScene(s, a)); }
   if (s.scenes.length) { s.phase = "scene"; s.flags.pending = "rest"; return; }
@@ -1150,6 +1156,7 @@ function rest(s: State) { // after the war is decided: siege, intents, hearts, p
   stepPlot(s, add);
   for (const id of table(s)) s.men[id].hist[s.t] = s.men[id].love;
   if (s.flags.master) { s.flags.master = false; s.over = { won: true, how: "master", title: "Master of Sicily", text: "Every town in Sicily has opened its gates to you. No Greek has ever held so much, and you began as a clerk in a public office.", epithet: "the Great" }; story(s, "All Sicily was yours.", true); return finish(s); }
+  act(s)?.season(s, add); if (s.over) return finish(s);
   square(s);
   if (s.scenes.length) { s.phase = "scene"; s.flags.pending = "turn"; return; }
   turn(s);
