@@ -854,3 +854,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 
 - **Done:** the map has four seasons (`scripts/look/make_map.py`, same terrain source) and snow in winter; the season's report is a full page with a picture; towns, seats and jobs have a picture at the head of their panels; bigger heads on the men's panels; the reign so far is a line of years. Code in `ui/look/seasons.ts` and `ui/look/panels.css`.
 - **Decided:** autumn stays dull brown and gold, not orange, so your red land still reads as yours.
+## 2026-12-22: the men play back (thread 76)
+- Jacob wants other men who react to him and do their own things, not an opinion number. He also asked whether rivals are too ambitious. Size held to: two at a time, three possible goals, about eight moves, a trace for every move, one off switch.
+- Our decisions: a man acts only with what he really has; his moves are paced, never made stronger because the player is winning; the page crosses out suspects for the player.
+- Win rates in 200 scripted reigns each, plans off then on: Tyrant 21 to 27% then 20 to 24%; first level 49 to 50% then 43 to 46%.
+- Open: whether it's fun. No person has played it yet.

@@ -5,6 +5,7 @@ import * as N from "./enemy.ts";
 import * as Y from "./sayings.ts";
 import * as T from "./ties.ts";
 import * as W from "./works.ts";
+import * as R from "./rivals.ts";
 import fatesJ from "../data/fates.json" with { type: "json" };
 import deedsJ from "../data/deeds.json" with { type: "json" };
 import linesJ from "../data/lines.json" with { type: "json" };
@@ -428,7 +429,7 @@ export function giveClue(s: State, sure: boolean, liar = false): Clue | null {
 function confess(s: State, add: (x: Step) => void) {
   const p = s.plot; if (!p) return;
   // a man whose heart has turned back to you walks out, and names the leader
-  for (const id of [...p.members]) if (id !== p.free && s.men[id].love >= 1 && hold(s, id) >= 4) {
+  for (const id of [...p.members]) if (id !== p.free && !R.set(s, id) && s.men[id].love >= 1 && hold(s, id) >= 4) {
     const lead = p.members.find((x) => x !== id);
     leavePlot(s, id); s.men[id].seen = s.t; s.men[id].wantKnown = true;
     if (lead && s.plot && !p.known.includes(lead)) p.known.push(lead);
@@ -442,7 +443,7 @@ function stepPlot(s: State, add: (x: Step) => void) {
   if (!s.plot) {
     if ((s.flags.quiet ?? -1) >= s.t) return;
     // no table stays quiet for ever: after four calm seasons somebody's money finds the man you hold most loosely
-    const calm = s.t - Math.max(s.flags.quiet ?? 0, 0) >= 4 && !s.landed ? [...t].filter((id) => !s.men[id].oath && !s.men[id].hostage && hold(s, id) <= 4).sort((a, b) => hold(s, a) - hold(s, b))[0] : undefined;
+    const calm = s.t - Math.max(s.flags.quiet ?? 0, 0) >= 4 && !s.landed && !R.busy(s) ? [...t].filter((id) => !s.men[id].oath && !s.men[id].hostage && hold(s, id) <= 4).sort((a, b) => hold(s, a) - hold(s, b))[0] : undefined;
     const sour = t.filter((id) => id === calm || !shy(id) && !has(s, id, "coward") && (hold(s, id) <= -1 || (s.men[id].want === "power" && s.men[id].might >= 5 && hold(s, id) <= (s.men[id].might >= 8 ? 5 : 2))));
     // kindness doesn't answer everything: once a reign, a man who loves you decides that the city shouldn't have a tyrant at all
     const still = s.t - Math.max(s.flags.quiet ?? 0, s.flags.lastPlot ?? 0), just = !sour.length && !s.flags.freeman && s.t >= 5 && still >= 4 && !s.landed ? t.filter((id) => s.men[id].love >= 2 && !s.men[id].oath && !s.men[id].hostage && s.men[id].want !== "power" && !has(s, id, "coward")).sort((a, b) => s.men[b].might - s.men[a].might)[0] : undefined;
@@ -466,7 +467,7 @@ function stepPlot(s: State, add: (x: Step) => void) {
   confess(s, add);
   if (!s.plot) return;
   const join = t.filter((id) => !p.members.includes(id) && !shy(id) && (hold(s, id) <= (mine(s, "merciful") ? 0 : 1) + (T.drawnBy(s, id, p.members) ? 3 : 0) || s.men[id].mood === "vengeful") && !p.members.some((x) => isRival(s, x, id))).sort((a, b) => hold(s, a) - (T.drawnBy(s, a, p.members) ? 4 : 0) - hold(s, b) + (T.drawnBy(s, b, p.members) ? 4 : 0))[0];
-  if (join && p.members.length < 4) { const by = T.drawnBy(s, join, p.members); if (by) { const x = T.tied(s, join, by)!; (p.drew ??= {})[join] = { by, kind: x.kind }; } p.members.push(join); p.born = Math.max(p.born, s.t - 3); }
+  if (join && p.members.length < 4) { const by = T.drawnBy(s, join, p.members); if (by) { const x = T.tied(s, join, by); (p.drew ??= {})[join] = { by, kind: x?.kind ?? "promise" }; } p.members.push(join); p.born = Math.max(p.born, s.t - 3); }
   if (p.free && p.members.includes(p.free)) { if (p.silver < 10) p.silver += 1; }
   else if (p.silver < 6) p.silver += s.t % 2 || s.landed ? 1 : 0;
   if (s.people === 0) p.silver += 1;
@@ -506,7 +507,7 @@ function theSword(s: State, add: (x: Step) => void) {
 export const mouth = (x: string) => x.replace(/\bhimself\b/g, "myself").replace(/\bhim\b/g, "me").replace(/\bhis\b/g, "my").replace(/\bhe's\b/g, "I'm").replace(/\bhe\b(?=('d|'ll)?)/g, "I").replace(/\bHe\b/g, "I").replace(/\bI has\b/g, "I have").replace(/\bI was\b/g, "I was");
 /** Why he came for you, in his own words where he has some. */
 export function cause(s: State, id: string): string {
-  const d = s.plot?.drew?.[id], m = s.men[id], n = short(id); if (d) return d.kind === "debt" ? `${n} owed money to ${short(d.by)}, and ${short(d.by)} had asked for it.` : `${n} came because ${short(d.by)} is his kinsman now. He said that he'd had no choice.`;
+  const d = s.plot?.drew?.[id], m = s.men[id], n = short(id); if (d) return d.kind === "promise" ? `${n} had been promised ${R.wonBy(s, id, [d.by])?.men.find((x) => x.id === id)?.offer ?? "something"} by ${short(d.by)}.` : d.kind === "debt" ? `${n} owed money to ${short(d.by)}, and ${short(d.by)} had asked for it.` : `${n} came because ${short(d.by)} is his kinsman now. He said that he'd had no choice.`;
   if (s.plot?.free === id) return `${n} said that he had nothing against you. He said that the city used to vote.`;
   if (m.want === "power") return `${n} said that you'd been a clerk, and that he'd have done it better.`;
   const hurt: Record<string, number> = {}; for (const x of m.log) if (x.love < 0 && x.why !== "gratitude fades") hurt[x.why] = (hurt[x.why] ?? 0) - x.love;
@@ -773,7 +774,7 @@ function openSeason(s: State) {
   intents(s);
   Y.offer(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4) s.scenes.push(goalScene(s));
-  const a = arcScene(s) ?? audience(s); if (a) s.scenes.push(a);
+  const a = R.open(s) ?? arcScene(s) ?? audience(s); if (a) s.scenes.push(a);
   if (!s.scenes.length) s.phase = "plan";
 }
 function land(s: State) {
@@ -924,6 +925,7 @@ export function choose(s: State, i: number) {
   if (sc.kind === "audience") story(s, `${sc.title.replace(/[.:]$/, "")}. ${fill(s, o.after ?? "", r).split("\n")[0]}`);
   if (sc.kind === "audience") arcChoose(s, sc, i);
   sc.result = o.after ?? "";
+  if (sc.kind === "rival") R.answer(s, sc, i);
 }
 export function next(s: State) { // close an answered scene
   if (s.scenes[0]?.result !== undefined) { s.inputs.push({ k: "next" }); s.scenes.shift(); }
@@ -1039,7 +1041,7 @@ function rest(s: State) { // after the war is decided: siege, intents, hearts, p
   if (s.landed) siege(s, add);
   if (s.over) return finish(s);
   for (const i of s.intents) resolveIntent(s, i, add);
-  hearts(s, add); T.season(s, add); Y.season(s, add);
+  hearts(s, add); T.season(s, add); R.season(s, add); Y.season(s, add);
   arcsEnd(s, add);
   checkGoals(s, add);
   if (s.people >= 8) s.people -= 1; // the loved are soon taken for granted

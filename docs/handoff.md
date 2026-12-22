@@ -1,5 +1,17 @@
 # Handoff
 
+## 2026-12-22: men with plans (thread 76)
+
+**Built.** At most two men at a time work at a goal of their own over several seasons and change course when blocked. One page: `docs/reign-rivals.md`. Off switch: `plans.on` in `reign/core/rivals.ts`.
+
+**Changed.** The plot that starts by itself after four calm seasons waits while a man is after your chair. The last page has a new tab, "What they were after".
+
+**Broke.** Nothing known.
+
+**Questions for the next design session.**
+1. Did you work out who it was before he moved? Did you enjoy that, or was it homework?
+2. Did a man surprise you by changing his plan, and did you see why?
+
 ## 2026-12-21: battles (thread 72)
 
 **Built.** Battles as a full-screen scene in `reign/`: two armies, a moving line, up to three choices, sound. Read `docs/reign-battles.md`.
