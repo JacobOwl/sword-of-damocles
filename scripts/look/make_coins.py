@@ -61,5 +61,5 @@ from coin_backs import ship,wall,bolt,porch,grain,hands,pen
 def job(k): i,n=k; strike(globals()[n](),11+i*17).save(f'{OUT}/{n}.webp',quality=88,method=5)
 ALL=('sword','gate','helmet','dolphins','legs','ship','wall','bolt','porch','grain','gorgon','hands','pen')
 if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True); ids=sys.argv[1:] or ALL
+    os.makedirs(OUT,exist_ok=True); ids=sys.argv[1:] or [n for n in ALL if n not in('dolphins','helmet','gorgon','grain')]   # those four are photographs of real coins now: coin_photos.py
     with ProcessPoolExecutor(4) as e: list(e.map(job,[(ALL.index(n),n) for n in ids]))

@@ -125,5 +125,5 @@ def blank():   # a flan that was never struck
 ALL=('leontini','catana','messana','gela','acragas','motya','panormus','blank')
 def job(k): i,n=k; strike(globals()[n](),301+i*13,out=360).save(f'{OUT}/town-{n}.webp',quality=86,method=5)
 if __name__=='__main__':
-    ids=sys.argv[1:] or ALL
+    ids=sys.argv[1:] or ['blank']   # the towns are photographs of real coins now: coin_photos.py
     with ProcessPoolExecutor(4) as e: list(e.map(job,[(ALL.index(n),n) for n in ids]))
