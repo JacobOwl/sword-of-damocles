@@ -122,6 +122,16 @@ export const brings = (s: State, id: string) => s.men[id].might + (has(s, id, "s
 export const plotAll = (s: State) => (s.plot ? s.plot.members.reduce((a, id) => a + brings(s, id), 0) + s.plot.silver + s.kin : 0);
 const plotHere = (s: State) => (s.plot ? s.plot.members.filter((id) => !away(s, id)).reduce((a, id) => a + brings(s, id), 0) + s.plot.silver + s.kin : 0);
 
+/** How strong your spies say it is. They count heads in the dark: a good spymaster comes close, no spymaster hardly at all, and one who is in it himself tells you there's nothing to worry about. */
+export function plotGuess(s: State): { lo: number; hi: number; by: string | null } {
+  if (!s.plot) return { lo: 0, hi: 0, by: null };
+  const by = s.posts.spies && !away(s, s.posts.spies) ? s.posts.spies : null, n = s.plot.reported, sk = by ? skillIn(s, by, "secrets") : 0;
+  if (by && by !== YOU && s.plot.members.includes(by) && !s.plot.known.includes(by)) { const low = Math.max(2, Math.round(n * 0.55)); return { lo: low, hi: low + 1, by }; }
+  const wide = s.plot.members.every((x) => s.plot!.known.includes(x)) ? 0 : !by ? 7 : sk >= 5 ? 0 : sk >= 4 ? 1 : sk >= 3 ? 3 : 5, off = wide ? (((s.seed ^ (s.plot.born * 7919)) >>> 3) + s.t * 5) % (wide + 1) : 0;
+  return { lo: Math.max(1, n - off), hi: n + wide - off, by };
+}
+export const PEOPLE = (n: number) => (n <= 1 ? "At the gate" : n <= 2 ? "Hate you" : n <= 4 ? "Sullen" : n <= 7 ? "With you" : "Love you");
+export const DREAD = (n: number) => (n <= 2 ? "Little" : n <= 3 ? "Wary" : n <= 5 ? "Careful" : n <= 6 ? "Afraid" : n <= 8 ? "Masked" : "Silent");
 export function income(s: State): { label: string; n: number }[] {
   const out = [{ label: "Harbour dues", n: 2 }];
   let towns = 0, allies = 0;
@@ -338,8 +348,17 @@ export function leavePlot(s: State, id: string) {
   s.plot.members = s.plot.members.filter((x) => x !== id);
   if (!s.plot.members.length) { s.plot = null; s.flags.quiet = s.t + 2; story(s, "The plot fell apart."); }
 }
+/** An oath has two ends. Harm a sworn man you can't show to be guilty, and every other man who swore is free of his. */
+export const oathsAtRisk = (s: State, id: string) => (s.men[id]?.oath && !s.plot?.known.includes(id) ? table(s).filter((x) => x !== id && s.men[x].oath) : []);
+function breakFaith(s: State, id: string) {
+  const free = oathsAtRisk(s, id); if (!free.length) return;
+  for (const x of free) { s.men[x].oath = false; s.men[x].falseOath = false; feel(s, x, 0, "you broke the oath from your side"); }
+  s.scenes.push({ kind: "work", who: id, art: "temple", title: "You swore it too", text: `The priestess of the two goddesses has sent back the purple robe. It was in a basket, with the torch.\n\nWhen ${short(id)} went down there and swore to be true to you, you swore the same to him. The others who took that oath have heard what became of it. ${free.length === 1 ? `${short(free[0])} considers` : `${free.map(short).join(", ").replace(/, ([^,]*)$/, " and $1")} consider`} the matter closed.`, options: [{ label: "Send the robe back to her", fx: [], after: "", hint: `${free.length === 1 ? "His oath is" : "Their oaths are"} gone. You can ask again` }] } as any);
+  if (s.phase === "plan") { s.phase = "scene"; s.flags.midplan = true; }
+  story(s, `You broke faith with ${name(id)}, and the other oaths went with his.`, true);
+}
 export function kill(s: State, id: string): boolean {
-  const guilty = !!s.plot?.members.includes(id), m = s.men[id];
+  const guilty = !!s.plot?.members.includes(id), m = s.men[id]; if (!guilty) breakFaith(s, id);
   m.status = "dead"; m.trueDeath = guilty ? "guilty" : "innocent"; vacate(s, id);
   const cold = Y.holds(s, "purge"); if (cold) s.guard = clamp(s.guard + 2, 1, 15); else s.dread = clamp(s.dread + (mine(s, "ruthless") ? 1 : 2), 0, 10); if (Y.holds(s, "goddesses")) s.people = clamp(s.people - 2, 0, 10); s.kin += 1; if (m.traits.includes("beloved")) s.people = clamp(s.people - 3, 0, 10); s.flags.killed = id; s.flags.killedAt = s.t; s.flags.kills = (s.flags.kills ?? 0) + 1; s.flags.harsh = true;
   if (guilty) {
@@ -366,6 +385,7 @@ function execute(s: State, id: string) { // by law: no feud, and nobody tells yo
   story(s, `${name(id)} was put to death, by law.`, true);
 }
 export function exile(s: State, id: string) {
+  if (!s.plot?.members.includes(id)) breakFaith(s, id);
   const m = s.men[id]; m.status = "exile"; vacate(s, id); leavePlot(s, id);
   if (!mine(s, "patient")) s.dread = clamp(s.dread + 1, 0, 10); s.storm += Math.ceil(m.might / 2); s.flags.harsh = true; s.flags.exiles = (s.flags.exiles ?? 0) + 1;
   for (const o of table(s)) feel(s, o, (isFriend(s, o, id) ? -2 : 0) - (s.men[o].want === "safety" ? 1 : 0) + (isRival(s, o, id) ? 1 : 0), `you exiled ${short(id)}`);
@@ -546,11 +566,12 @@ export function decreeInfo(s: State, d: Decree): { ok: boolean; why?: string; co
   if (k === "try" && table(s).length < 3) return { ok: false, why: "There aren't enough men left to vote.", cost, gives: [] };
   if (k === "odds" && !d.other) return { ok: true, cost, gives: ["They become enemies and can't plot together", "Both hearts −1"] };
   const hon = honourGain(s, who, false), dk = mine(s, "ruthless") ? 1 : 2;
+  const risk = oathsAtRisk(s, who), oath = risk.length ? [`He swore, and so did you: ${risk.length === 1 ? `${short(risk[0])}'s oath goes` : `${risk.length} other oaths go`}${k === "strip" ? "" : ", unless he's guilty"}`] : [];
   const gives: Record<string, string[]> = {
-    honour: [`Heart +${hon}`, `Might +${Y.holds(s, "enrichFriends") ? 2 : 1}`, "He owes you a debt", ...(watcher(s, who) ? [`${short(watcher(s, who))} is watching: heart −1`] : [])], bind: ["Heart +3", "Might +1", "He owes you a debt", "Two links: marriage"], oath: ["Two links: the great oath", ...(Y.holds(s, "goddesses") ? [] : ["Heart −1: he's insulted you asked"]), "A guilty man may refuse, or lie"], hostage: ["Two links: his son", "Heart −2", "Dread +1"], strip: ["Might −3", `Heart −3`],
+    honour: [`Heart +${hon}`, `Might +${Y.holds(s, "enrichFriends") ? 2 : 1}`, "He owes you a debt", ...(watcher(s, who) ? [`${short(watcher(s, who))} is watching: heart −1`] : [])], bind: ["Heart +3", "Might +1", "He owes you a debt", "Two links: marriage"], oath: ["Two links: the great oath", "It binds you as well", ...(Y.holds(s, "goddesses") ? [] : ["Heart −1: he's insulted you asked"]), "A guilty man may refuse, or lie"], hostage: ["Two links: his son", "Heart −2", "Dread +1"], strip: ["Might −3", `Heart −3`, ...oath],
     try: ["The table votes. You need more than half", "Convict him and his life is yours, by law", "Lose, and he walks out bigger"],
-    example: ["He dies, and his house with him", "Dread +3, people −2", "Any plot breaks. Nobody dares start one for a year", "Once in a reign"],
-    kill: [`Dread +${dk}`, ...(m && m.traits.includes("beloved") ? ["People −3: they love him"] : []), "His kin will help the next plot (+1)", "If he's innocent, every heart sinks"], odds: ["They become enemies and can't plot together", "Both hearts −1"], raise: ["A new man, loyal for now"],
+    example: ["He dies, and his house with him", "Dread +3, people −2", "Any plot breaks. Nobody dares start one for a year", "Once in a reign", ...oath],
+    kill: [`Dread +${dk}`, ...(m && m.traits.includes("beloved") ? ["People −3: they love him"] : []), "His kin will help the next plot (+1)", "If he's innocent, every heart sinks", ...oath], odds: ["They become enemies and can't plot together", "Both hearts −1"], raise: ["A new man, loyal for now"],
   };
   return { ok: true, cost, gives: gives[k] };
 }
@@ -568,9 +589,9 @@ export function decree(s: State, d: Decree): Step | null {
     const inIt = !!s.plot?.members.includes(who);
     if (inIt && !has(s, who, "schemer") && (has(s, who, "pious") || rnd(s) < 0.5)) { if (!s.plot!.known.includes(who)) s.plot!.known.push(who); story(s, `${n} would not swear.`, true); return { kind: k, who, good: false, title: `${n} won't swear`, text: "He put on the purple robe, and took the torch, and went down with the priestess. He'd said the first line when he stopped. \"I can't,\" he said, and he put the torch down.", delta: ["He's in the plot"] }; }
     m.oath = true; m.falseOath = inIt; if (!Y.holds(s, "goddesses")) feel(s, who, -1, "you made him swear"); story(s, `${n} swore the great oath.`);
-    return { kind: k, who, good: true, title: `${n} swears`, text: "He went down into the sanctuary in the goddess's purple, with a burning torch in his hand, and swore by Demeter and Kore to be faithful to you. Men who break that oath, the priestess says, are never buried.", delta: info.gives.slice(0, 2) };
+    return { kind: k, who, good: true, title: `${n} swears`, text: "He went down into the sanctuary in the goddess's purple, with a burning torch in his hand, and swore by Demeter and Kore to be faithful to you. Men who break that oath, the priestess says, are never buried.", delta: info.gives.slice(0, 3) };
   }
-  if (k === "strip") { grow(s, who, -3); feel(s, who, -3, "you stripped his honours"); T.harm(s, who, "cut"); return { kind: k, who, good: false, title: `You cut ${n} down`, text: "A herald read out his honours in the market, one after another, and after each of them he said: \"No longer.\"", delta: info.gives }; }
+  if (k === "strip") { breakFaith(s, who); grow(s, who, -3); feel(s, who, -3, "you stripped his honours"); T.harm(s, who, "cut"); return { kind: k, who, good: false, title: `You cut ${n} down`, text: "A herald read out his honours in the market, one after another, and after each of them he said: \"No longer.\"", delta: info.gives }; }
   if (k === "try") { s.trial = { who, called: [], bought: [] }; return { kind: k, who, title: `${n} is charged`, text: "The herald read the charge from the steps, as the law requires." }; }
   if (k === "example") return example(s, who);
   if (k === "kill") { const guilty = kill(s, who); return { kind: k, who, good: guilty, title: guilty ? `${n} was guilty` : `${n} was innocent`, text: guilty ? "Under his floor they found letters, and a list of names, and a knife. It was wrapped in linen from your own house." : "They searched his house for two days and found nothing but his will. He'd left you his armour.", delta: guilty ? [`Dread +${mine(s, "ruthless") ? 1 : 2}`, "The plot loses him", s.plot ? "You find a clue to the others" : "The plot is broken"] : [`Dread +${mine(s, "ruthless") ? 1 : 2}`, "People −1", "Every heart sinks"] }; }
@@ -666,6 +687,7 @@ export function judge(s: State): { yes: number; no: number; votes: Vote[]; convi
   return { yes, no, votes: v, convicted };
 }
 function example(s: State, who: string): Step {
+  if (!s.plot?.members.includes(who)) breakFaith(s, who);
   const m = s.men[who], n = short(who), others = s.plot ? s.plot.members.filter((x) => x !== who).length : 0;
   m.trueDeath = s.plot?.members.includes(who) ? "guilty" : "innocent"; m.status = "dead"; vacate(s, who);
   s.flags.example = who; s.flags.kills = (s.flags.kills ?? 0) + 1; s.flags.harsh = true; s.flags.quiet = s.t + 4; s.plot = null;

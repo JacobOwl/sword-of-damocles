@@ -71,7 +71,7 @@ export const attentive: Bot = {
     if (W.canStart(s) && s.silver >= 10) { W.start(s); return; }
     const seen = (id: string) => G.reading(s, id);
     const sour = t.filter((id) => ["Hates you", "Bitter"].includes(seen(id).label));
-    const danger = !!s.plot && s.plot.reported + 2 > G.guardNow(s);
+    const danger = !!s.plot && G.plotGuess(s).hi + 1 > G.guardNow(s);
     routine(s, true, [...sus.slice(0, 1), ...sour]);
     if (s.posts.spies && !s.plot) { const w = t.filter((x) => x !== s.posts.spies && s.t - s.men[x].seen > 3).sort((a, b) => s.men[b].might - s.men[a].might)[0]; if (w) G.setWatch(s, w); } else if (s.plot && s.plot.clues.length >= 3 && sus[0] && !s.plot.known.includes(sus[0])) G.setWatch(s, sus[0]);
     const known = s.plot?.known.filter((x) => t.includes(x)) ?? [];

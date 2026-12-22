@@ -43,7 +43,7 @@ export function player(w: number[]): Bot {
       if (WK.canPay(s) && s.silver >= 4 + Math.max(0, W("misc:workAt"))) { WK.pay(s); if ((s.phase as string) !== "plan") return; }
       if (WK.canStart(s) && s.silver >= 6 + Math.max(0, W("misc:workAt"))) { WK.start(s); return; }
       if (G.canHire(s) && s.silver >= 10 + Math.max(0, W("misc:hireAt") * 3)) G.hire(s);
-      const danger = s.plot ? (s.plot.reported + 2 > G.guardNow(s) ? 2 : 1) : 0;
+      const danger = s.plot ? (G.plotGuess(s).hi + 1 > G.guardNow(s) ? 2 : 1) : 0;
       // everyone to his work, best pair first
       const men = free(s); const spots = allSpots(s); for (const p of POSTS) s.posts[p.id] = s.posts[p.id] && men.includes(s.posts[p.id]!) ? s.posts[p.id] : null;
       const was: Record<string, string | null> = Object.fromEntries(men.map((x) => [x, G.postOf(s, x)]));
@@ -75,7 +75,7 @@ export function player(w: number[]): Bot {
       let top: [number, string, string] = [W("misc:decreeMin"), "", ""];
       for (const k of KINDS) for (const id of k === "raise" ? [G.candidates(s)[0]] : t) {
         if (!id || !G.decreeInfo(s, { kind: k, who: id }).ok) continue; const m = s.men[id];
-        const f = k === "raise" ? [1, 0, 0, 0, 0, danger, (6 - t.length)] : [1, (m.might - 4) / 3, love(s, id) / 3, score(id), G.chain(s, id) / 3, danger, m.owes];
+        if ((k === "strip" || k === "kill") && G.oathsAtRisk(s, id).length > 1 && score(id) < 3) continue; const f = k === "raise" ? [1, 0, 0, 0, 0, danger, (6 - t.length)] : [1, (m.might - 4) / 3, love(s, id) / 3, score(id), G.chain(s, id) / 3, danger, m.owes];
         const v = f.reduce((a, x, i) => a + x * W(`${k}:${FEATS[i]}`), 0); if (v > top[0]) top = [v, k, id];
       }
       if (top[1]) {
