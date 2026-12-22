@@ -8,7 +8,7 @@ export const esc = (x: unknown) => String(x).replace(/[&<>"']/g, (c) => ({ "&": 
 const p = (x: string) => `<p>${x}</p>`;
 const ladder = (rows: [string, string][], at: number) => `<ul class="ladder">${rows.map(([a, b], i) => `<li${i === at ? ' class="at"' : ""}><b>${a}</b><span>${b}</span></li>`).join("")}</ul>`;
 const sum = (rows: { label: string; n: number }[], total?: string) => `<ul class="sum">${rows.map((r) => `<li><span>${esc(r.label)}</span><b>${G.sgn(r.n)}</b></li>`).join("")}${total ? `<li class="tot"><span>${total}</span><b>${rows.reduce((a, r) => a + r.n, 0)}</b></li>` : ""}</ul>`;
-const SK: Record<Skill, string> = { war: "Leads armies, holds the walls when Carthage comes, puts down riots.", silver: "Runs the treasury and the shipyard. Buys what can be bought.", tongue: "Talks to crowds, towns and gods. Feeds and drives the city.", secrets: "Finds plots, and hears what isn't meant to be heard." };
+const SK: Record<Skill, string> = { war: "Leads armies, holds the walls when Carthage comes, puts down riots.", silver: "How good he is with money. Runs the treasury and the shipyard. Buys what can be bought.", tongue: "Talks to crowds, towns and gods. Feeds and drives the city.", secrets: "Finds plots, and hears what isn't meant to be heard." };
 const LINK: Record<Link["kind"], string> = {
   debt: "He owes you. Each debt is one link, and you can call it in: for the truth, for a public step down, for a vote at a trial, or to make him walk out of a plot. Calling it in uses the link up.",
   marriage: "Two links. He married into your house, so his sons are your kin. If his heart ever goes completely, she comes home.",

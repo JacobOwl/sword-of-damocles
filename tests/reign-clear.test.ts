@@ -23,7 +23,7 @@ test("a man is held only if the worst he could feel is outweighed", () => {
 test("a first reign opens small and is whole by its second year", () => {
   const s = first(5, true); assert.deepEqual(C.openPosts(s).map((p) => p.id).sort(), ["army", "bread", "door", "treasury"]);
   assert.equal(G.preview(s, G.table(s)[0], "post:walls").ok, false); assert.equal(G.decreeInfo(s, { kind: "kill", who: G.table(s)[0] }).ok, false);
-  for (let t = 0; t < 4 && !s.over; t++) { assert.ok(s.t >= 2 || !s.plot); G.endSeason(s); settle(s); }
+  for (let t = 0; t < 5 && !s.over; t++) { assert.ok(s.t >= 2 || !s.plot); G.endSeason(s); settle(s); }
   assert.ok(s.over || (C.openPosts(s).length === 7 && !C.shut(s, "plans")));
 });
 test("no other reign holds anything back", () => { const s = first(5); assert.equal(C.openPosts(s).length, 7); assert.equal(C.news(s).length, 0); });

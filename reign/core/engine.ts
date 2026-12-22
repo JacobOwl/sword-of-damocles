@@ -58,7 +58,7 @@ export const jobOf = (s: State, id: string) => s.plan[id] ?? (postOf(s, id) ? `p
 export const dug = (s: State, id: string) => id !== YOU && s.men[id].tenure >= 3;
 export const story = (s: State, text: string, big = false, at?: string) => { s.story.push({ t: s.t, text, big, ...(at ? { at } : {}) }); };
 const bestSkill = (id: string): Skill => (["war", "silver", "tongue", "secrets"] as Skill[]).reduce((a, b) => (skillOf(id, b) > skillOf(id, a) ? b : a));
-export const SKILL_NAME: Record<Skill, string> = { war: "War", silver: "Silver", tongue: "Tongue", secrets: "Secrets" };
+export const SKILL_NAME: Record<Skill, string> = { war: "War", silver: "Money", tongue: "Tongue", secrets: "Secrets" };
 export const FACTION_NAME: Record<Faction, string> = { family: "Your family", rich: "The rich families", citizens: "The citizens", guard: "The mercenaries" };
 
 export function feel(s: State, id: string, n: number, why: string) {
@@ -819,11 +819,11 @@ function openSeason(s: State) {
   N.meet(s); N.escape(s); N.moves(s); N.gate(s);
   if (s.landed && !s.plagued && s.t === s.landing + 2) plague(s);
   intents(s);
-  Y.offer(s);
+  if (!shut(s, "sayings")) Y.offer(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4 && !shut(s, "goal")) s.scenes.push(goalScene(s));
   // The long stories come first. But somebody new gets in to see you at least every third season, on top of them if the day is otherwise free.
   const quiet = !s.scenes.length, big = R.open(s) ?? P.open(s), arc = big ?? arcScene(s); if (arc) s.scenes.push(arc);
-  if (!arc || (!big && quiet && s.t >= 3 && s.t - (s.flags.lastAud ?? 0) >= 3)) { const a = audience(s); if (a) { s.scenes.push(a); s.flags.lastAud = s.t; } }
+  if ((!arc && !(s.flags.staged && s.t < 4 && s.scenes.length)) || (!big && quiet && !shut(s, "sayings") && s.t >= 3 && s.t - (s.flags.lastAud ?? 0) >= 3)) { const a = audience(s); if (a) { s.scenes.push(a); s.flags.lastAud = s.t; } }
   if (!s.scenes.length) s.phase = "plan";
 }
 function land(s: State) {
