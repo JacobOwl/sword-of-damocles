@@ -1034,7 +1034,7 @@
    "min": 2,
    "prio": 7,
    "once": true,
-   "text": "Suniatus has written from Carthage again. He gives you the number of ships that Hanno will ask the council for, and the day. He asks you to burn the letter, because they'd kill him for it.",
+   "text": "There's a letter from a man in Carthage called Suniatus, in Greek. He gives you the number of ships that Hanno will ask the council for, and the day. He asks you to burn the letter, because they'd kill him for it.",
    "options": [
     {
      "label": "Burn it, and use it",

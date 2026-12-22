@@ -663,6 +663,280 @@
    "left": "Nobody went. Carthage bought the rebels' captains one at a time, and has her army back."
   },
   {
+   "id": "ankle",
+   "kind": "history",
+   "title": "The king of Sparta's leg",
+   "at": [
+    1370,
+    740
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "from": 9,
+   "to": 11,
+   "once": true,
+   "text": "A vein has burst in Agesilaus's leg, and it has swollen up to the knee. Their own doctors want to wait. You have a surgeon in Syracuse who doesn't like waiting. Somebody would have to go with him, and do the talking.",
+   "done": "The surgeon opened the vein at the ankle. It bled for a day and a night, and {A} spent both of them explaining to the king's guards that this was how it was done. The king lived. He's in bed for the winter, and he knows whose surgeon it was.",
+   "fail": "{A} couldn't get them to agree to the knife until it was late. The king lived anyway. He tells people that he did it by himself.",
+   "left": "They found somebody else to cut it. He came from Syracuse as well, and he told them that he'd had to pay for his own passage.",
+   "win": [
+    [
+     "name",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "skip": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "source": "Xenophon, Hellenica 5.4.58: a Syracusan surgeon opened the vein"
+  },
+  {
+   "id": "corcyra",
+   "kind": "history",
+   "title": "Ten ships for Corcyra",
+   "at": [
+    1230,
+    560
+   ],
+   "skill": "war",
+   "need": 5,
+   "from": 11,
+   "to": 13,
+   "once": true,
+   "text": "Sparta is trying to take Corcyra from the Athenians, and has asked you for ten ships. An Athenian called Iphicrates is on his way there. He's a cobbler's son, and people have stopped making jokes about it.",
+   "done": "Iphicrates had men on the hill, watching the sea for your ships. {A} saw the smoke, didn't let anybody go ashore for supper, and was gone before the Athenians had their masts down.",
+   "fail": "The crews went ashore to eat. Iphicrates came round the headland with twenty ships while they were at it. He cut the beaks off yours and sold the men back to you, one at a time.",
+   "left": "Sparta lost Corcyra. It has counted who was there.",
+   "win": [
+    [
+     "name",
+     2
+    ],
+    [
+     "silver",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -3
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "skip": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "source": "Xenophon, Hellenica 6.2.4 and 6.2.33 to 6.2.36. In fact the ships were lost; that Iphicrates was a cobbler's son is an old story"
+  },
+  {
+   "id": "fifty",
+   "kind": "history",
+   "title": "Fifty horsemen",
+   "at": [
+    1330,
+    650
+   ],
+   "skill": "war",
+   "need": 5,
+   "from": 13,
+   "to": 13,
+   "once": true,
+   "text": "The Thebans have got as far as Corinth, and nobody will go near them. Sparta would like some Gauls, some Spaniards, and anybody who can ride.",
+   "done": "{A} had fifty horsemen, and they rode up to the whole Theban army and threw things at it. When it chased them they left. When it stopped they got down and had a rest. After some days of this the Thebans went home.",
+   "fail": "The Gauls wanted to be paid before the battle. {A} thought that they should be paid after it. There wasn't one.",
+   "left": "The Thebans burned what they wanted to and went home. Your name came up in Sparta, and somebody changed the subject.",
+   "win": [
+    [
+     "name",
+     3
+    ],
+    [
+     "army",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -2
+    ]
+   ],
+   "skip": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "source": "Xenophon, Hellenica 7.1.20 to 7.1.22"
+  },
+  {
+   "id": "brother",
+   "kind": "invention",
+   "title": "A man who says he's your brother",
+   "at": [
+    820,
+    500
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "from": 2,
+   "to": 10,
+   "once": true,
+   "text": "There's a man going round the hill villages who says that he's your elder brother, and that you had him put to sea in a basket. He has your nose. He's got sixty men.",
+   "done": "{A} asked him, in front of everybody, what your mother used to call you. He guessed. It wasn't a bad guess.",
+   "fail": "{A} went to look at him and came back unsure. He has two hundred men now.",
+   "left": "He has two hundred men now. Some of them have started to call him by your father's name.",
+   "win": [
+    [
+     "people",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "army",
+     -1
+    ]
+   ],
+   "skip": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "army",
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "whale",
+   "kind": "invention",
+   "title": "A whale at Thapsus",
+   "at": [
+    640,
+    740
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "from": 0,
+   "to": 12,
+   "once": true,
+   "text": "A whale has come ashore at Thapsus, dead. Three villages say that it's theirs. There's oil in it for two winters, and somebody has already been hit with an oar.",
+   "done": "{A} gave the head to one village, the tail to another, and the middle to you.",
+   "fail": "{A} was still hearing the witnesses when it burst.",
+   "left": "They fought over it for a week, and it went bad on the fifth day. You can smell it from the citadel when the wind's in the north.",
+   "win": [
+    [
+     "silver",
+     3
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "skip": [
+    [
+     "people",
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "spring",
+   "kind": "invention",
+   "title": "Two villages and one spring",
+   "at": [
+    520,
+    650
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "from": 1,
+   "to": 12,
+   "once": true,
+   "text": "Two villages above Leontini have shared a spring since before there were tyrants. One of them has put a lock on it.",
+   "done": "{A} listened to both sides until dark, and then put a second lock on it, and gave each village the other one's key.",
+   "fail": "{A} found for the village with the lock. It turned out that their headman was somebody's cousin. Everybody seems to have known that except {A}.",
+   "left": "They settled it themselves. There's only one village up there now.",
+   "win": [
+    [
+     "people",
+     1
+    ],
+    [
+     "name",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "skip": [
+    [
+     "people",
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "miners",
+   "kind": "invention",
+   "title": "Silver in the river",
+   "at": [
+    930,
+    520
+   ],
+   "skill": "silver",
+   "need": 4,
+   "from": 3,
+   "to": 11,
+   "once": true,
+   "text": "A shepherd has come down from the hills behind Croton with a lump of silver in his hat. He won't say where he found it. He'd like a house by the sea.",
+   "done": "{A} bought him the house. The silver was where he said it was, and it lasted for almost two years.",
+   "fail": "{A} bought him the house. It has a lovely view. The silver was from a tomb, and that was all of it.",
+   "left": "He sold the place to the people at Taras. They named it after him.",
+   "win": [
+    [
+     "silver",
+     6
+    ]
+   ],
+   "lose": [
+    [
+     "silver",
+     -3
+    ]
+   ],
+   "skip": []
+  },
+  {
    "id": "qraid",
    "kind": "history",
    "title": "{Q} is being raided",

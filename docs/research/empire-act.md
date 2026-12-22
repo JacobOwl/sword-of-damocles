@@ -87,3 +87,13 @@ Plutarch, *Dion* 3 to 11; Cicero, *Tusculan Disputations* 5.57 to 5.63; Lysias 3
 - Strabo 5.1.4 on the horses of the Veneti. Cited from memory.
 - Cicero, *On the Nature of the Gods* 3.83. Cited from memory; Valerius Maximus, above, tells the same story.
 - The "ear of Dionysius" is a later name for a real quarry cave. No ancient writer tells the listening story, as far as we know. It is marked invention.
+
+## Added 22 December (after the playtest)
+
+Opened: Xenophon, *Hellenica*, Loeb translation (Brownson), Perseus file `tlg0032.tlg001.perseus-eng2`; Plutarch, *Timoleon* (Perrin), in the saved sources.
+
+- **Agesilaus's leg, 376 BC** (*Hell.* 5.4.58): "a Syracusan surgeon opened the vein at his ankle. But when once the blood had begun to flow, it ran night and day". That you sent him is invention.
+- **Ten ships for Corcyra, 372 BC** (*Hell.* 6.2.33 to 36): "all the ships from Syracuse were captured, along with their crews. Thereupon Iphicrates cut off the beaks". In the game a good captain can get them away.
+- **Fifty horsemen, 369 BC** (*Hell.* 7.1.20 to 22): "they brought Celts, Iberians, and about fifty horsemen"; "they would dismount from their horses and rest". In the game this comes in 370.
+- **The son at Corinth.** A schoolmaster: Justin 21.5. On Plato (*Timoleon* 15): "Dost thou think, said he, that I have had no help from Plato, when I bear my change of fortune as I do?" The game's line is a paraphrase.
+- That Iphicrates was a shoemaker's son is a common story that I have **not** checked in a source.
