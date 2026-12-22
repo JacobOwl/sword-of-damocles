@@ -5,7 +5,7 @@ from PIL import Image
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../ui/look/art/men')
 # muted ancient dyes; none is the red of danger
 DYE = dict(indigo='#3b4c63', woad='#64777f', olive='#64653f', saffron='#a0763a', murex='#61404f', walnut='#64482f', linen='#ab9a78', sea='#3b5c53')
-CLOTH = dict(leptines='indigo', dexippus='olive', magius='murex', theodorus='sea', philistus='saffron', andron='walnut', arcesilaus='linen', eucles='olive', damon='sea', thearides='indigo', argeius='linen', bodostor='murex',
+CLOTH = dict(aristus='walnut', leptines='indigo', dexippus='olive', magius='murex', theodorus='sea', philistus='saffron', andron='walnut', arcesilaus='linen', eucles='olive', damon='sea', thearides='indigo', argeius='linen', bodostor='murex',
              hipparinus='murex', exaenetus='sea', philoxenus='indigo', archylus='linen', crinippus='woad', antisthenes='olive', timocrates='linen', polyxenus='saffron', zoippus='woad', pharacidas='linen', heloris='olive', telines='murex',
              aristotle='indigo', menes='sea', telesides='walnut', biton='linen', marsyas='saffron')
 out = {}

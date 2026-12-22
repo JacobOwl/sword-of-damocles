@@ -3,19 +3,19 @@ from concurrent.futures import ProcessPoolExecutor
 from cut_heads import *
 from PIL import Image
 # eye-line tweak per head: zoom, dy (fraction)
-T={'argeius':(1.22,-.02,.02),'marsyas':(1.22,-.03,0),'menes':(1.08,0,0),'bodostor':(1.1,0,0),'philoxenus':(1.05,0,0),'damocles':(1.07,0,0),'philistus':(1.22,.0,-.03),'heloris':(1.16,0,0),'leptines':(1.12,.0,.02),'theodorus':(1.18,.06,0),'aristotle':(1.1,0,0),'biton':(1.06,0,0),
+T={'aristus':(1.12,0,0),'argeius':(1.22,-.02,.02),'marsyas':(1.22,-.03,0),'menes':(1.08,0,0),'bodostor':(1.1,0,0),'philoxenus':(1.05,0,0),'damocles':(1.07,0,0),'philistus':(1.22,.0,-.03),'heloris':(1.16,0,0),'leptines':(1.12,.0,.02),'theodorus':(1.18,.06,0),'aristotle':(1.1,0,0),'biton':(1.06,0,0),
 'archylus':(1.1,0,0),'damon':(1.08,0,0),'crinippus':(1.06,0,0),'telines':(1.22,.02,.0),'dexippus':(1.05,0,0),'himilcon':(1.2,0,.03),'magon':(1.1,0,0),'hanno':(1.05,0,0),'thearides':(1.0,0,0)}
-FADE={'argeius':.86,'marsyas':.80,'menes':.80,'bodostor':.80,'philoxenus':.80,'damocles':.84,'philistus':.80,'heloris':.80,'theodorus':.86,'aristotle':.80,'biton':.86,'archylus':.80,'damon':.80,'crinippus':.80,'telines':.77,'dexippus':.76,'magon':.84,'himilcon':.88,'hanno':.86}
+FADE={'aristus':.86,'argeius':.86,'marsyas':.80,'menes':.80,'bodostor':.80,'philoxenus':.80,'damocles':.84,'philistus':.80,'heloris':.80,'theodorus':.86,'aristotle':.80,'biton':.86,'archylus':.80,'damon':.80,'crinippus':.80,'telines':.77,'dexippus':.76,'magon':.84,'himilcon':.88,'hanno':.86}
 # Each man is cut from his own stone, so he can be told apart at the size of a thumbnail. All of these were worked in antiquity.
 # name: colour (RGB), how much of the photo's own colour is kept, lightness, polish
 STONE={'marble':((1.0,.985,.96),.18,1.10,.10),'honey':((1.0,.83,.58),.3,.98,.05),'clay':((1.0,.63,.43),.3,.92,0),'grey':((.76,.84,.95),.15,.84,.14),
-'basalt':((.74,.77,.80),.1,.50,1.0),'red':((.86,.43,.34),.2,.70,.35),'ochre':((1.0,.78,.42),.25,.90,.14),'porphyry':((.72,.47,.57),.15,.64,.5),'chalk':((.98,.93,.80),.25,1.04,0),'serpentine':((.62,.68,.56),.1,.6,.4)}
-MAN={'leptines':'marble','philistus':'grey','damon':'clay','hipparinus':'honey','archylus':'red','timocrates':'basalt','polyxenus':'basalt','heloris':'chalk','thearides':'clay','theodorus':'marble','andron':'grey','aristotle':'ochre','biton':'porphyry',
+'basalt':((.74,.77,.80),.1,.50,1.0),'red':((.86,.43,.34),.2,.70,.35),'ochre':((1.0,.78,.42),.25,.90,.14),'porphyry':((.72,.47,.57),.15,.64,.5),'chalk':((.98,.93,.80),.25,1.04,0),'serpentine':((.62,.70,.56),.1,.76,.4)}
+MAN={'aristus':'serpentine','leptines':'marble','philistus':'grey','damon':'clay','hipparinus':'honey','archylus':'red','timocrates':'basalt','polyxenus':'basalt','heloris':'chalk','thearides':'clay','theodorus':'marble','andron':'grey','aristotle':'ochre','biton':'porphyry',
 'crinippus':'red','telines':'chalk','zoippus':'basalt','dexippus':'marble','arcesilaus':'grey','argeius':'clay','exaenetus':'honey','antisthenes':'red','menes':'ochre','pharacidas':'basalt','marsyas':'porphyry','philoxenus':'honey','magius':'marble','eucles':'grey','bodostor':'clay','telesides':'ochre'}
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../ui/look/art/men')
 def lum(x): return x@np.array([.114,.587,.299],np.float32)
 def light(i,mood='base'):
-    mid,*r=C[i]; c,af,a,fy=cut(load(mid),*r,hard=i in('thearides','himilcon','hanno','bodostor','argeius','menes','marsyas','telesides','aristomache','pharacidas','damocles'))
+    mid,*r=C[i]; c,af,a,fy=cut(load(mid),*r,hard=i in('thearides','himilcon','hanno','bodostor','argeius','menes','marsyas','telesides','aristomache','pharacidas','damocles'),outline=OUTLINE.get(mid))
     if i=='telines': 
         af[int(N*.79):]=0; a[int(N*.79):]=0
     if i in T:
