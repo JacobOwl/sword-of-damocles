@@ -442,5 +442,6 @@
    "by": "Roman, Early Imperial",
    "url": "https://www.metmuseum.org/art/collection/search/239969"
   }
- }
+ },
+ "coins": "Our own designs, carved by scripts/look/make_coins.py after the manner of Syracusan silver of about 405 BC. None copies a real coin. The three legs are a later sign: on Syracuse's coins we have them from Agathocles' time, 317 to 310 BC (docs/research/coins-405-380.md)."
 }

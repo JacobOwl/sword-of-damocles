@@ -808,6 +808,7 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built:** the look for the overhaul in `ui/look/` (heads, map, sword, chains, emblems, scenes, battle backdrops, title, ending) from `scripts/look/`, and sound in `reign/sound/sound.ts`. Thread 66 wires it in.
 - **Decided:** you are the only bronze head, your men are marble or clay, Carthage is limestone; red means danger only; the man who speaks is the biggest thing on screen. Why: Jacob asked for looks first, with Darkest Dungeon and Sovereign Tower as inspiration.
 - **Sources of pictures:** The Met's Open Access (CC0) photos. Every one is credited in `ui/look/art/portraits.json` and `credits.json`; a missing date or accession number means it was not checked.
+- **Built:** 13 struck silver coins for the end of a reign (`ui/look/art/coins/`, `scripts/look/make_coins.py`), our own designs. The three legs of Sicily are about 80 years early for Dionysius (Agathocles, 317 to 310 BC); kept because thread 66 asked for them, and noted in the credits.
 - **Open:** nobody has listened to the sound yet. The battle backdrops wait for the battle scenes. The game has no page showing the picture credits.
 
 ## 2026-12-21 (thread 77, making-games rules)
