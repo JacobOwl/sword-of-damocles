@@ -29,7 +29,7 @@ export interface Mem { t: number; who: string; what: string; o?: string; p?: str
 interface Live { arc: string; beat: string; t: number; r: Roles; lines: string[] }
 interface Book {
   mem: Mem[]; logged: Record<string, number>; prev: Record<string, { status: string; scars: number; titles: number; hostage: boolean; bound: boolean; oath: boolean; owes: number }>;
-  live: Live[]; done: { arc: string; end: string; r: Roles; t: number; lines: string[] }[]; marks: Record<string, { k: string; o?: string; t: number }[]>;
+  live: Live[]; begun?: string[]; done: { arc: string; end: string; r: Roles; t: number; lines: string[] }[]; marks: Record<string, { k: string; o?: string; t: number }[]>;
   drift: string[]; lastStart: number; lastQuiet: number; told: number; why: Record<string, string>; said: string[];
 }
 export const ARCS = arcJ.arcs as unknown as Arc[];
@@ -107,7 +107,7 @@ const condOk = (s: State, c: Cond | undefined, r: Roles, roll: () => number) => 
 /** Casting: A first, then the others against him. If A is chosen for a memory, that memory fills {p} and may name the next man. */
 function castArc(s: State, a: Arc, roll: () => number): Roles | null {
   const b = book(s), t = G.table(s), all = s.order, shuffle = <T>(xs: T[]) => xs.map((x) => [roll(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
-  if (!whenOk(s, a.when) || b.live.some((l) => l.arc === a.id) || b.done.some((d) => d.arc === a.id)) return null;
+  if (!whenOk(s, a.when) || b.live.some((l) => l.arc === a.id) || b.done.some((d) => d.arc === a.id) || b.begun?.includes(a.id)) return null; // a story you've met isn't told twice, even if it was cut short
   const roles = (["A", "B", "C", "K"] as Role[]).filter((k) => a.cast[k]);
   const fillIn = (i: number, r: Roles): Roles | null => {
     if (i === roles.length) return r;
@@ -148,7 +148,8 @@ function settle(s: State, l: Live, roll: () => number): Beat | null {
   return null;
 }
 function toScene(s: State, l: Live, bt: Beat, roll: () => number): Scene {
-  const a = arcOf(l.arc), v = say(vary(s, bt, l.r, roll), l.r), f = (x: string) => say(x, l.r, v), src = bt.source ?? a.source;
+  const a = arcOf(l.arc), b = book(s); if (!(b.begun ??= []).includes(l.arc)) b.begun.push(l.arc);
+  const v = say(vary(s, bt, l.r, roll), l.r), f = (x: string) => say(x, l.r, v), src = bt.source ?? a.source;
   const opts = bt.options!.filter((o) => (!o.you || G.mine(s, o.you)) && condOk(s, o.if, l.r, roll)).map((o) => {
     const t = o.tag ?? (o.you ? YOURS[o.you].name : o.if?.A?.trait ? `${G.short(l.r.A!)}: ${TRAITS[arr(o.if.A.trait).find((x) => G.has(s, l.r.A!, x)) ?? ""]?.name ?? ""}` : o.if?.B?.trait ? `${G.short(l.r.B!)}: ${TRAITS[arr(o.if.B.trait).find((x) => G.has(s, l.r.B!, x)) ?? ""]?.name ?? ""}` : undefined);
     return { label: f(o.label), fx: o.fx, cost: o.cost ?? (-(o.fx.find((x) => x[0] === "silver" && (x[1] as number) < 0)?.[1] as number ?? 0) || undefined), after: f(o.after), tag: t, arc: bt.options!.indexOf(o) } as Scene["options"][number];

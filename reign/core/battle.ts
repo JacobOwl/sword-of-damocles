@@ -111,7 +111,7 @@ function build(s: State, b: Battle, raw: any, stage: Moment["stage"]): Moment {
 function opening(s: State, b: Battle): any {
   const used: string[] = (s.flags.bopen ??= []), all = (D.open as any[]).filter((m) => m.in === b.kind);
   let raw: any;
-  if (b.kind === "town") { const any_ = all.filter((m) => !m.place); raw = all.find((m) => m.place === b.town && !used.includes(m.id)) ?? any_.find((m) => !used.includes(m.id)) ?? pick(s, any_); }
+  if (b.kind === "town") { const any_ = all.filter((m) => !m.place); raw = (s.flags.held?.includes(b.town) ? undefined : all.find((m) => m.place === b.town && !used.includes(m.id))) ?? any_.find((m) => !used.includes(m.id)) ?? pick(s, any_); }
   else if (b.kind === "siege") {
     if (!b.lead) {
       raw = { ...all.find((m) => m.id === "nobody") };

@@ -2036,7 +2036,8 @@
    "title": "Your mother is in love",
    "source": "Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 6",
    "A": {
-    "any": true
+    "any": true,
+    "single": true
    },
    "once": true,
    "prio": 6.0,
