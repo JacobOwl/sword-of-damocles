@@ -23,7 +23,6 @@ export function keep(s: State, sc: Scene, i: number) {
 export function season(s: State, add: (x: Step) => void) {
   const note = (title: string, text: string, delta: string[], good = false) => add({ kind: "saying", title, text, delta, good }), ppl = (n: number) => { s.people = Math.max(0, Math.min(10, s.people + n)); }, t = G.table(s), winter = s.t % 4 === 3;
   if (holds(s, "equality") && s.dread >= 3) { ppl(-1); note("Equality", G.inTurn(s, "eqtalk", ["They've heard you praise it, and they've seen your prisons.", "Somebody asked your herald what the word meant. He was asking politely.", "In the market they call the public scales Dionysius, because they're equal too."]), ["People −1"]); }
-  if (holds(s, "enrichFriends")) s.silver = Math.max(0, s.silver - 1);
   if (holds(s, "menOfSense")) { const w = [...t].sort((a, b) => s.men[b].might - s.men[a].might || a.localeCompare(b))[0]; if (w) G.see(s, w); }
   if (holds(s, "oneBest") && winter) t.filter((x) => s.men[x].might >= 6).forEach((x) => G.feel(s, x, -1, "you say one man should rule"));
   if (holds(s, "greatestState") && !s.landed && !s.flags.marching) s.guard = Math.max(1, s.guard - 1);
