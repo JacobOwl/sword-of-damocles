@@ -15,6 +15,7 @@ export interface Man {
   titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
   log: { t: number; love: number; why: string }[]; hist: number[]; // true feeling, season by season (shown only at the end)
   trueDeath?: "guilty" | "innocent"; tried?: boolean;
+  mood?: string; broke?: number; // how he broke, and when
 }
 export interface Matter { uid: string; id: string; need: number; siege?: boolean }
 export interface Intent { who: string; kind: "seat" | "feast" | "quarrel"; post?: string; other?: string }
@@ -25,7 +26,7 @@ export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }
 export interface Step { kind: string; who?: string; other?: string; title: string; text: string; good?: boolean; delta?: string[]; art?: string }
 export interface Scene {
-  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast";
+  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break";
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
   options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; tag?: string }[];
   title: string; text: string; art?: string; source?: string; history?: boolean; result?: string; resultFx?: string[];

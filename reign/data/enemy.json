@@ -1,0 +1,30 @@
+{
+ "note": "The one who got away. Every reign has one enemy who lives, comes back changed and remembers what you did to him. The idea is the Nemesis system of Middle-earth: Shadow of Mordor. The horsemen who broke into the house, and their flight to Aetna, are history: Diodorus 13.112 to 13.113 and 14.7. The man himself is invented, or is a man you sent away.",
+ "riders": [
+  {"name": "Dicon", "who": "Leader of the horsemen at Aetna", "fits": "He was the first man through your door."},
+  {"name": "Euryleon", "who": "Leader of the horsemen at Aetna", "fits": "It was he who broke down your door, and he took your seal-ring with him."},
+  {"name": "Thrasymedes", "who": "Leader of the horsemen at Aetna", "fits": "He held the horses that night, he says. The others say he held a torch."},
+  {"name": "Cleandridas", "who": "Leader of the horsemen at Aetna", "fits": "His father sat in the council before you. His father's house is your granary now."}
+ ],
+ "moves": [
+  {"id": "n_raid", "kind": "invention", "title": "{E} burns the farms", "at": [700, 330], "skill": "war", "need": 4, "text": "{E} has come down from Aetna with two hundred riders. They burn the barns and leave the farmers alive to tell you who did it.", "win": [["people", 1], ["enemy", -2]], "lose": [["people", -1], ["silver", -2], ["enemy", 1]], "done": "{M} caught him at the river ford and took forty of his horses.", "missed": "Nobody rode out. The smoke could be seen from the citadel for two days."},
+  {"id": "n_bribe", "kind": "invention", "title": "{E} is buying your men", "at": [800, 300], "skill": "secrets", "need": 4, "text": "A pedlar has been at your barracks with a full purse and nothing to sell. The silver is {E}'s. He's asking which of your friends is unhappy.", "win": [["clue"], ["enemy", -1]], "lose": [["turncoat"], ["enemy", 1]], "done": "{M} took the pedlar in his lodging, with the list of names still on him.", "missed": "The pedlar left by the north gate, and his purse was empty."},
+  {"id": "n_letter", "kind": "invention", "title": "{E} writes to the city", "at": [820, 420], "skill": "tongue", "need": 4, "text": "Copies of a letter are nailed up in the market. {E} promises the citizens their old laws, and gives a day for it.", "win": [["people", 1], ["enemy", -1]], "lose": [["people", -2], ["enemy", 1]], "done": "{M} read the letter aloud in the assembly himself, and answered it line by line.", "missed": "The letter stayed up for a month. Boys learned it by heart."},
+  {"id": "n_pay", "kind": "invention", "title": "{E} robs the pay-chest", "at": [735, 360], "skill": "war", "need": 5, "text": "The soldiers' pay goes up the Leontini road on mules. {E} knows the day. Somebody told him.", "win": [["army", 1], ["enemy", -2]], "lose": [["silver", -3], ["army", -1], ["enemy", 1]], "done": "{M} put soldiers in the baskets instead of silver. {E} lost his brother there.", "missed": "The mules came home without the chest."},
+  {"id": "n_carthage", "kind": "invention", "title": "{E} sails to Carthage", "at": [180, 440], "skill": "secrets", "need": 5, "text": "{E} has a ship and a pilot. He was born here, and he knows where the harbour chain is weak. Carthage will pay for that.", "win": [["storm", -1], ["enemy", -1]], "lose": [["storm", 2], ["enemy", 1]], "done": "{M} paid the pilot more, and the pilot put {E} ashore on the wrong beach.", "missed": "He was received by the Hundred and Four, and he drew them a map."}
+ ],
+ "arrive": {
+  "relentless": "You burned the gate and killed the horsemen in the street, but one of them went out over the wall. His name is {E}. He's at Aetna now, and the burn has closed one of his eyes.",
+  "forgiving": "You let the horsemen ride out. They went to Aetna and chose {E} to lead them. He tells everyone that you let them go because you were afraid.",
+  "haunted": "You went to her first, and by the time you came out the horsemen were gone. {E} led them. He's at Aetna, and he has sent back the bolt of your own door.",
+  "exile": "{E} did not go quietly. He has taken a ring of silver from Carthage and a house at Aetna, and he tells his dinner guests what you did to him."
+ },
+ "scars": ["Lost two fingers at the ford", "A burn from cheek to collar", "Walks with a stick since the river", "One ear gone", "Blind in one eye"],
+ "names": ["the Horseman", "the Burned", "the Exile", "the Lame", "the Patient"],
+ "again": [
+  "He sends you {M}'s helmet, cleaned, with his compliments.",
+  "He has sworn before Zeus of the Oath not to cut his hair until you're dead.",
+  "He pays forty mothers of the men you killed. They call him son.",
+  "He keeps a chair empty at his table. He says it's yours, for the day you're brought in."
+ ]
+}

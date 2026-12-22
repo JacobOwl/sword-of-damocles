@@ -9,6 +9,8 @@ import audJ from "../data/audiences.json" with { type: "json" };
 import aud2J from "../data/audiences-2.json" with { type: "json" };
 import traitJ from "../data/traits.json" with { type: "json" };
 import arcJ from "../data/arcs.json" with { type: "json" };
+import enemyJ from "../data/enemy.json" with { type: "json" };
+import moodJ from "../data/moods.json" with { type: "json" };
 import type { ManDef, Fx, Skill, Want } from "./types.ts";
 
 export const MEN = Object.fromEntries(([...menJ.men, ...men2J.men] as any[]).map((m) => [m.id, m])) as Record<string, ManDef>;
@@ -18,10 +20,13 @@ export interface PostDef { id: string; name: string; seat: string; skill: Skill 
 export const POSTS = boardJ.posts as PostDef[];
 export interface TownDef { id: string; name: string; x: number; y: number; holder: string; near?: string[]; need?: number; talk?: number; silver?: number; blocks?: number; note?: string }
 export const TOWNS = Object.fromEntries((boardJ.towns as any[]).map((t) => [t.id, t])) as Record<string, TownDef>;
-export interface MatterDef { id: string; kind: string; title: string; at: [number, number]; skill: Skill; need: number; text: string; win: Fx[]; lose: Fx[]; star?: boolean; once?: boolean; source?: string; when?: any; sent?: { if: { faction?: string; trait?: string; id?: string; you?: boolean; minMight?: number }; fx: Fx[]; say: string }[] }
+export interface MatterDef { id: string; kind: string; title: string; at: [number, number]; skill: Skill; need: number; text: string; done?: string; missed?: string; win: Fx[]; lose: Fx[]; star?: boolean; once?: boolean; source?: string; when?: any; sent?: { if: { faction?: string; trait?: string; id?: string; you?: boolean; minMight?: number }; fx: Fx[]; say: string }[] }
 export const MATTERS = [...mattersJ.matters, ...matters2J.matters] as unknown as MatterDef[];
 export const SIEGE = [...mattersJ.siege, ...matters2J.siege] as unknown as MatterDef[];
-export const matterDef = (id: string) => (MATTERS.find((m) => m.id === id) ?? SIEGE.find((m) => m.id === id))!;
+export const matterDef = (id: string) => (MATTERS.find((m) => m.id === id) ?? SIEGE.find((m) => m.id === id) ?? (enemyJ.moves as unknown as MatterDef[]).find((m) => m.id === id))!;
+/** How a man breaks when his heart is gone: Darkest Dungeon's afflictions, and now and then a virtue. */
+export interface MoodDef { name: string; does: string; title: string; text: string; art: string; fit?: string[]; good?: boolean }
+export const MOODS = moodJ.moods as Record<string, MoodDef>;
 export interface AudDef { id: string; kind: string; art: string; title: string; text: string; source?: string; options: { label: string; fx: Fx[]; cost?: number; after: string }[]; [k: string]: any }
 export const AUDIENCES = [...audJ.audiences, ...aud2J.audiences] as unknown as AudDef[];
 /** The flatterer: what he says to you, by how things stand, and how a man behaves under the sword. */
