@@ -1,0 +1,45 @@
+/* Scenes as a stage: the painting fills the screen, the man stands in it at half its height, his words are on light vellum and your answers on dark bronze.
+   No markup changes. Import after board.css. Layout learned from studying Sovereign Tower (who speaks is the biggest thing on screen) and Darkest Dungeon (one lamp, red only for blood). */
+@keyframes enter{from{opacity:0;transform:translateX(-46px)}}@keyframes answer{from{opacity:0;transform:translateY(16px)}}@keyframes strike{0%{transform:none}8%{transform:translate(-9px,4px)}16%{transform:translate(8px,-3px)}24%{transform:translate(-5px,2px)}32%{transform:none}}
+@media(min-width:981px){
+.screen.scene,.screen.moment{padding:0;overflow:hidden;background:#0a0605;place-items:stretch}
+.scene .card,.moment .card{width:100%!important;max-width:none!important;height:100%;border-radius:0;box-shadow:none!important;background:#0a0605!important;grid-template-columns:57% 43%!important;overflow:hidden;animation:none;position:relative}
+.scene .pic,.moment .pic{min-height:0!important;height:100%;overflow:visible!important;background:none}
+.scene .pic .paint,.moment .pic .paint{width:112%;-webkit-mask-image:linear-gradient(90deg,#000 60%,#0000 97%);mask-image:linear-gradient(90deg,#000 60%,#0000 97%)}
+.scene .pic.painted::after,.moment .pic.painted::after{right:-20%;background:radial-gradient(90% 80% at 42% 42%,#0000 45%,#0a0605b8),linear-gradient(#0a060566,#0000 16%,#0000 70%,#0a0605d9)}
+/* someone is speaking: the room falls back out of focus and he fills the stage */
+.scene .pic:has(.cast) .paint,.moment .pic:has(.cast) .paint{filter:blur(5px) brightness(.58) saturate(.85)}
+.scene .cast,.moment .cast{align-self:end;width:100%;justify-content:center;margin:0!important}
+.scene .cast figure,.moment .cast figure{position:relative;animation:enter .55s var(--ease,ease-out) both}
+.scene .cast .face,.moment .cast .face,.card.one .cast .face{width:min(76vh,50vw)!important;margin:0 0 3.4vh!important}
+.scene .cast.n2 .face{width:min(56vh,31vw)!important}.scene .cast.n2 figure+figure{margin-left:-5vw;animation-delay:.12s}.scene .cast.n3 .face{width:min(44vh,22vw)!important}.scene .cast.n3 figure+figure{margin-left:-3.5vw}
+.scene .cast .face img,.moment .cast .face img{filter:drop-shadow(0 26px 26px #000) drop-shadow(0 0 60px #000c) contrast(1.05)!important}
+.cast figcaption{position:absolute!important;bottom:2.2vh;left:50%;transform:translateX(-50%);font-size:26px!important;padding:9px 26px 8px!important;margin:0!important;white-space:nowrap;background:linear-gradient(#2b2019f5,#120c09fa)!important;border:1px solid #a87b3f!important;box-shadow:0 0 0 3px #0c0806,0 0 0 4px #4a3319,0 10px 26px #000}
+.cast.n2 figcaption,.cast.n3 figcaption{font-size:20px!important;padding:7px 16px!important}
+.scene .words,.moment .words{align-self:center;padding:28px 54px 28px 8px!important;max-width:680px;position:relative;z-index:2;color:#f1e4c8;max-height:100%;overflow:auto}
+.scene .words h2,.moment .words h2{font-size:clamp(34px,3vw,48px)!important;margin:0 0 16px!important;color:#f8e8c4;text-shadow:0 2px 14px #000}
+.scene .kick{color:#d9a75c!important;font-size:17px!important;letter-spacing:.03em}
+.scene .words>p:not(.kick):not(.src),.moment .words>p,.scene .after,.moment .words>.fxs{background:url(./art/parchment.webp) fixed #ecdcb8;color:#22160c;margin:0!important;padding:7px 24px;font-size:20px;line-height:1.45}
+.scene .words>.kick+h2+p,.moment .words>h2+p{padding-top:18px!important;border-radius:5px 5px 0 0}.scene .words>p:has(+.opts),.moment .words>p:has(+button),.moment .words>.fxs{padding-bottom:18px!important;border-radius:0 0 5px 5px}.scene .words>.kick+h2+p:has(+.opts),.moment .words>h2+p:has(+button){border-radius:5px}
+.moment .words>p:not(:has(+p)):not(:has(+.fxs)){padding-bottom:18px!important}
+.scene .after{border-radius:5px;padding:18px 24px!important}.scene .after p{font-size:20px}
+.scene .opts{margin-top:14px!important;gap:9px!important}
+.scene .opt{background:linear-gradient(#2a1d13f2,#150e09f7)!important;color:#f6e6c5!important;border:1px solid #7d5c30!important;border-radius:4px;padding:12px 20px!important;box-shadow:0 6px 18px #0008;animation:answer .4s var(--ease,ease-out) both;transition:transform .16s var(--ease,ease-out),border-color .16s,background .16s}
+.scene .opt:nth-child(2){animation-delay:.07s}.scene .opt:nth-child(3){animation-delay:.14s}.scene .opt:nth-child(4){animation-delay:.21s}
+.scene .opt b{font-size:20px!important;color:#fbeccb}.scene .opt>span:not(.fxs){color:#cdb892!important}.scene .opt small{color:#e9b968!important}
+.scene .opt:hover:not(:disabled){transform:translateX(9px)!important;border-color:#e9b968!important;background:linear-gradient(#4a3019,#22150b)!important}.scene .opt:disabled{opacity:.55}
+.scene .src{color:#a58f6c!important;text-shadow:0 1px 4px #000}
+.scene .next,.moment .next{margin-top:16px}
+/* a blow lands */
+.moment .card.ill .pic::before{content:"";position:absolute;inset:0 -20% 0 0;z-index:1;background:radial-gradient(70% 70% at 40% 45%,#0000 30%,#7a0f08a6);mix-blend-mode:multiply;pointer-events:none}.moment .card.ill .cast,.moment .card.ill .paint{animation:strike .7s .1s both}
+.moment .card.ill .words h2{color:#ff9d84}.moment .cast{z-index:2}
+/* the feast: the whole hall, and you choose from the guests along the front */
+.k-feast .card{display:block!important}.k-feast .couch{position:absolute;inset:0;max-height:none!important;height:100%}.k-feast .stage{position:absolute!important;left:50%;top:41%;transform:translate(-50%,-50%);width:max(100vw,160vh)!important;margin:0!important}
+.k-feast .words{position:absolute!important;bottom:0;transform:none;left:0!important;max-width:none!important;width:100%;padding:70px max(40px,calc(50vw - 520px)) 22px!important;text-align:center;background:linear-gradient(#0000,#0a0605e8 34%)}
+.k-feast .words>p:not(.kick):not(.src){background:none!important;color:#f1e4c8!important;box-shadow:none!important;padding:2px 0!important}.k-feast .faces.big .face{width:112px!important}.k-feast .after{background:none!important;color:#f1e4c8!important;box-shadow:none!important}
+}
+@media(max-width:980px){
+.scene .pic.painted:has(.cast),.moment .pic.painted:has(.cast){height:min(46vh,380px)!important}.scene .pic:has(.cast) .paint{filter:blur(3px) brightness(.62)}
+.scene .cast.n1 .face,.moment .cast .face{width:min(46vh,86vw,340px)!important}.cast figcaption{position:absolute!important;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap}.cast figure{position:relative}.scene .opt{background:linear-gradient(#2a1d13,#150e09)!important;color:#f6e6c5!important;border-color:#7d5c30!important}.scene .opt>span:not(.fxs){color:#cdb892!important}.scene .opt small{color:#e9b968!important}
+}
+@media(min-width:981px){.k-feast .kick{display:none}}
