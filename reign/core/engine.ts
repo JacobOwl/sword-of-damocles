@@ -154,6 +154,7 @@ export function income(s: State): { label: string; n: number }[] {
   out.push(...(act(s)?.income(s) ?? []));
   const up = Math.max(0, Math.floor(s.army / 4) + Math.floor(s.ships / 4) - (mine(s, "paymaster") ? 1 : 0));
   if (up) out.push({ label: "Soldiers and rowers", n: -up });
+  if (Y.holds(s, "enrichFriends") && s.silver > 0) out.push({ label: "Presents for your friends", n: -1 });
   return out;
 }
 
@@ -1091,8 +1092,8 @@ export function won(s: State, id: string, town: string | undefined, loss: number
   else if (id === YOU) s.guard = clamp(s.guard + 1, 1, 15);
   else { grow(s, id, 2); if (s.men[id].titles.length < 3) s.men[id].titles.push(`Taker of ${TOWNS[town].name}`); s.flags.tookTown = id; feel(s, id, s.men[id].want === "glory" ? 2 : 1, `he took ${TOWNS[town].name}`); }
   table(s).filter((x) => x !== id && s.men[x].want === "glory").forEach((x) => { feel(s, x, -1, `${id === YOU ? "you" : short(id)} took ${TOWNS[town].name}, not him`); });
-  const sooner = was === "carthage" && s.t < s.landing; // he isn't coming any sooner once he's here
-  if (was === "carthage") { s.storm = Math.max(4, s.storm - (TOWNS[town].blocks ?? 0)); if (sooner) s.landing = Math.max(s.t + 2, s.landing - 1); }
+  const sooner = was === "carthage" && s.landing - 1 >= s.t + 2; // with a season left, or once he's here, he can't come any sooner
+  if (was === "carthage") { s.storm = Math.max(4, s.storm - (TOWNS[town].blocks ?? 0)); if (sooner) s.landing -= 1; }
   if (was === "tribute") s.storm += 1; // the peace of 405 left them to Carthage: Diodorus 13.114
   // the others see who the soldiers are cheering
   const envious = id !== YOU && s.men[id].might >= 7 ? table(s).filter((x) => x !== id && !isFriend(s, x, id) && (s.men[x].want === "power" || has(s, x, "proud"))) : [];
