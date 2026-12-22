@@ -857,3 +857,22 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done, second pass:** the empty chair shows each man as a head on his own dark plaque with his skills as marks; the great works choice shows a wall going up instead of helmets; the season page shows each job by its medal.
 - **Done, third pass:** the season column was up to 2,150 pixels tall and is now 1,140 to 1,320 on the same four saved games. Danger comes first on a dark band, then everything waiting on you in one list, then what you may buy. Older signs and long descriptions are in the tips.
 - **Done, from Jacob's "when small the people look pretty similar":** each man is recoloured as a different ancient stone (marble, grey marble, clay, red, yellow, porphyry, basalt), small tiles crop to the face, and each man has his own muted dyed cloth behind him. You stay the only bronze. No drawn outlines: "Neon green outline or something would be awful".
+
+
+## 2026-12-22: the men play back (thread 76)
+- Jacob wants other men who react to him and do their own things, not an opinion number. He also asked whether rivals are too ambitious. Size held to: two at a time, three possible goals, about eight moves, a trace for every move, one off switch.
+- Our decisions: a man acts only with what he really has; his moves are paced, never made stronger because the player is winning; the page crosses out suspects for the player.
+- Win rates in 200 scripted reigns each, plans off then on: Tyrant 21 to 27% then 20 to 24%; first level 49 to 50% then 43 to 46%.
+- Open: whether it's fun. No person has played it yet.
+
+## 2026-12-22 (overnight, thread 66: hard when you play it well)
+
+- **Asked (Jacob):** a game that stays challenging "even when I'm optimizing and playing smart", other men who react to him, and Paradox-style tooltips on any term or number. Also: "Don't optimize the fun out of the game", and strong strategies are fine.
+- **Rule we follow:** we don't tune to a win rate. When a trick always works, somebody in the game answers it.
+- **Built:** `scripts/reign-optimizer.ts`, a player that sees only what you see and breeds the weights that win most. Against the build of 1 AM it won 74% on Tyrant, by trimming every man with favours, swearing everybody, and ignoring the people.
+- **Answers:** one embassy a season, and Carthage courts your allies. The man who began a plot lies when a debt is called. A debt can't be called in the season it's made. Making a man decline his honours costs his heart 1 (2 if he's proud). A spared town goes over when Carthage lands if the people are below 5. If the people are at 1 or less when a season ends, they come up the hill, and all four answers cost something.
+- **Built:** tips inside tips (`reign/ui/gloss.ts`), what moved each number last season, a fourth choice for a fallen town, a surrender for each town, men who do their work in their own way, big moments for breaches and lost towns, and stories that rest for two reigns after you've seen them.
+- **Merged:** men with plans (thread 76), seasons and panels (thread 67).
+- **Open:** whether the men with plans make it more fun. They come out if they don't (`plans.on` in `reign/core/rivals.ts`).
+- **Asked (Jacob):** "Consider if raw numbers is the best way to measure every stat". **Decided:** what a ruler can count stays an exact number (silver, walls, ships, army, guard). The people's mood and dread keep their number but show the stage beside it ("People: sullen"), because the stage is what changes the rules. A plot's strength is now an estimate, from "6 to 9" with a fair spymaster to exact with the best one or once you know every man in it. A spymaster who is in the plot reports it low.
+- **Oaths bind both ways:** harm a sworn man who isn't guilty and every other sworn man is free. The best learned player swore everybody, then broke whom it liked.

@@ -43,7 +43,7 @@
     {"id":"history","kind":"history","name":"Philistus' story","source":"Philistus wrote the history of this reign: Diodorus 13.91.4; Plutarch, Dion 11, says he wrote most of it in exile. Only scraps of it survive. These scenes are invented","weight":6,"cast":{"A":{"id":"philistus"}},"when":{"min":2,"max":9},"start":"one",
       "beats":{
         "one": {"art":"letter","title":"Book One","text":"{A} is writing the history of your reign. He reads you the beginning. {v}","v":[{"if":{"when":{"dreadMin":5}},"say":"It says people are afraid of you. It says it halfway through a sentence about the harvest."},{"if":{"when":{"peopleMax":3}},"say":"It says there's no bread. It gives the price."},{"say":"It's good, and it's accurate. It has the night the horsemen broke into your house, and what they did there."}],"options":[
-          {"label":"\"Leave it in. All of it\"","fx":[["love","A",2],["people",-1]],"after":"He looks at you over the scroll as if you'd frightened him. \"People will read this,\" he says.","to":"copies"},
+          {"label":"\"Leave it in. All of it\"","fx":[["love","A",2],["people",-1]],"after":"He puts the scroll down on his knees. \"People will read this,\" he says.","to":"copies"},
           {"label":"\"Write that they loved me\"","fx":[["people",1],["love","A",-1]],"after":"He writes it down. He presses so hard that the pen breaks.","to":"second"},
           {"label":"Dictate the next page yourself","fx":[["dread",-1],["love","A",-2],["might","A",-1]],"after":"It's an excellent page. He reads it back to you. He asks how to spell \"beloved\".","to":"second"}
         ]},
@@ -58,7 +58,7 @@
           {"label":"\"Read me the part where I die\"","fx":[["guard",2],["reveal","A"],["love","A",-1]],"after":"\"I've tried it three ways,\" he says. He reads you all three. In one of them he's found a door you'd forgotten. You brick it up.","to":"last"}
         ]},
         "last": {"wait":3,"art":"palm","title":"How does it end?","text":"{A} is on the last book. He can't finish while you're alive, he says, and he means it kindly. {v} He's brought three endings and wants to know which to keep.","v":[{"if":{"when":{"ended":"pledge:third"}},"say":"There's a long chapter about two men and an axe. You come out of it rather well."},{"if":{"when":{"ended":"son:taken"}},"say":"There's a page about a boy who called you uncle. He hasn't shown it to the father."},{"if":{"when":{"ended":"stone:killed"}},"say":"There's a chapter called The Stone. He's left the names blank."},{"if":{"when":{"ended":"brother:glory"}},"say":"He's written your brother's death three times, and crossed it out three times."},{"if":{"when":{"ended":"chair:buried"}},"say":"One page only says a name, over and over, down to the bottom."},{"say":"It runs to eleven books now, and you're in every one of them."}],"options":[
-          {"label":"\"The one where it was worth it\"","fx":[["lift"]],"after":"He reads it to the whole table. Somebody cries. You never find out if it was at the right part.","end":"worth"},
+          {"label":"\"The one where it was worth it\"","fx":[["lift"]],"after":"He reads it to the whole table. Somebody cries.","end":"worth"},
           {"label":"\"The true one\"","fx":[["trait","A","frank"],["dread",-1],["love","A",2]],"after":"\"You won't like it,\" he says. You don't. You let him keep it.","end":"true"},
           {"label":"\"The one where any of them would have done the same\"","fx":[["guard",1],["dread",1]],"after":"He writes one line and blots it. \"That's the frightening one,\" he says.","end":"same"}
         ]}
@@ -397,7 +397,7 @@
     {"id":"tongue","kind":"invention","name":"The man who told","source":"Invented","weight":8,"cast":{"A":{"mem":"confessed"}},"start":"door",
       "beats":{
         "door": {"art":"dagger","title":"There's a tongue nailed to his door","text":"{A} gave you a name. Now everyone knows he gave it. This morning there was a tongue nailed to his front door. It's only an ox's. The cook says it was quite a good one.","options":[
-          {"label":"Put him on your own door","fx":[["love","A",2],["guard",1],["dread",1]],"after":"He moves in that night with one bag. He's the only man in Syracuse who's safer here than at home.","to":"beside"},
+          {"label":"Put him on your own door","fx":[["love","A",2],["guard",1],["dread",1]],"after":"He moves in that night with one bag. He asks which side of the door he should put it.","to":"beside"},
           {"label":"Serve it at dinner","fx":[["dread",2],["love","A",1]],"after":"With capers. You have it carved at the table, and you watch who doesn't take any.","to":"beside"},
           {"label":"\"I'd move house\"","fx":[["love","A",-2],["silver",1]],"after":"He sells it at a loss. Your steward buys it, and you have the door mended.","to":"beside"}
         ]},
@@ -414,7 +414,7 @@
       }},
     {"id":"niece","kind":"invention","name":"Your niece's letters","source":"Invented. A tyrant's wife who saw all of it: Thebe of Pherae, Plutarch, Pelopidas 28 and 35","weight":9,"cast":{"A":{"bound":true,"mem":"married"}},"start":"pages",
       "beats":{
-        "pages": {"art":"letter","title":"Six pages a month","text":"Your niece writes to you about her husband. That was the arrangement. This month: \"{A} is kind. He talks in his sleep, about boats. I don't think he's what you're looking for. You'd find him dull.\"","options":[
+        "pages": {"art":"letter","title":"Six pages a month","text":"Your niece writes to you about her husband. That was the arrangement. This month: \"{A} is kind. He talks in his sleep, about money. I don't think he's what you're looking for. You'd find him dull.\"","options":[
           {"label":"\"What does he say about me?\"","fx":[["reveal","A"],["dread",1]],"after":"\"He says you look tired,\" she writes back. She's underlined it, and you can't tell which of them that's from.","to":"short"},
           {"label":"\"You needn't write any more\"","fx":[["love","A",2],["guard",-1]],"after":"There's a letter the next month anyway. It's about curtains. You read it twice.","to":"short"},
           {"label":"Send her a necklace, and more ink","fx":[["silver",-1],["clue"],["guard",1]],"after":"She lists everybody who came to the house, and in what order. She thanks you for the ink.","to":"short"}
@@ -468,13 +468,13 @@
         "leg": {"art":"siege","title":"The wrong man went back for him","text":"{B} went down in the ditch with a spear through his leg. It was {A} who went back for him. They haven't had a civil word for each other in years. {A} is furious about it.","options":[
           {"label":"\"Why?\"","fx":[["friend","A","B"],["scar","B","the Lame"],["love","A",1]],"after":"\"I hate him,\" says {A}. \"I've put years into it. I wasn't going to have some stranger finish it in a ditch.\"","end":"hate"},
           {"label":"Crown him for it, in front of {B}","fx":[["friend","A","B"],["might","A",2],["title","A","Who Went Back"]],"after":"{B} has to be carried in to watch. He claps. He says it's only because he can't walk out.","end":"crown"},
-          {"label":"Give them the same gate to hold","fx":[["friend","A","B"],["walls",2],["love","A",-1],["love","B",-1]],"after":"You can hear them shouting at each other from the palace. The gate doesn't move an inch.","end":"gate"}
+          {"label":"Give them the same gate to hold","fx":[["friend","A","B"],["walls",2],["love","A",-1],["love","B",-1]],"after":"You can hear them shouting at each other from the palace. Himilcon's men can hear it too, and go to try another gate.","end":"gate"}
         ]}
       },
       "ends":{
         "hate": {"epi":"He saved {B}'s life, and never forgave him for it.","story":"{A} hated {B}, and went back into the ditch for him."},
         "crown": {"epi":"He was the one who went back. {B} told everyone, bitterly, for years.","story":"{A} went back for {B}, and you crowned him for it."},
-        "gate": {"epi":"He and {B} held one gate together, shouting.","story":"{A} and {B} held one gate together."}
+        "gate": {"epi":"He and {B} held one gate between them, shouting.","story":"{A} and {B} held one gate together."}
       }}
   ],
   "traits": {

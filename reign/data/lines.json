@@ -80,6 +80,22 @@
   "He came to ask for {n} silver and was shown {m}. He sent the workmen home.",
   "The foremen waited two days to be paid and then went to help with the harvest. It was {n} silver, and you had {m}."
  ],
+ "talked": [
+  "He was there four days. They opened the gate for him in the morning, and by evening they'd found that they were cousins.",
+  "The assembly voted for you by eleven hands. The herald counted them twice, because he'd voted against.",
+  "He told them what had happened at Naxos, and then he told them what you were offering. They asked him to say the second part again.",
+  "They'll send you silver, and they'd rather not send you men. He said that would do for now."
+ ],
+ "courtedStay": [
+  "The Carthaginian had brought a purple cloak for each of the magistrates. They've kept the cloaks.",
+  "The two envoys ate at the same table for three days. On the fourth the Carthaginian called for his mules.",
+  "They'd already written the letter to Carthage. They let your man burn it himself."
+ ],
+ "courtedGone": [
+  "A Carthaginian had been staying there since the last new moon. He paid for the festival. Your collector was given his supper and shown the road.",
+  "They write that they'll always be your friends. The letter was brought by a man with a Punic accent.",
+  "They voted on it in the open, in front of your agent, and asked him to go home and tell you exactly how it was done."
+ ],
  "quarrel": [
   "It was about a couch at dinner. They won't plot together now, and they won't help each other.",
   "It was about a horse that one of them had sold to the other. The horse has died. Neither will plot with the other now, or help him.",

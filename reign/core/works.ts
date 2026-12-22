@@ -17,7 +17,7 @@ export const afford = (s: State) => s.silver - G.committed(s) >= PRICE;
 const show = (s: State, sc: any) => { s.scenes = [sc]; s.flags.midplan = true; s.phase = "scene"; };
 export function start(s: State) {
   if (!canStart(s) || !afford(s)) return; s.inputs.push({ k: "workStart" });
-  show(s, { kind: "work", art: "arms", history: true, source: worksJ.works.map((w) => w.source).join("; "), title: "What will they remember you for?",
+  show(s, { kind: "work", art: "walls-2", history: true, source: worksJ.works.map((w) => w.source).join("; "), title: "What will they remember you for?",
     text: "You can build one great thing in a reign. It costs 4 silver a season for three seasons, and one of your men will have charge of it.",
     options: [...worksJ.works.map((w) => ({ label: w.label, fx: [["workOf", w.id]], after: w.text, hint: w.does })), { label: "Not yet", fx: [], after: "The plans went back in the chest." }] });
 }

@@ -220,7 +220,7 @@
   "his": {"title":"{L's} victory","text":"{L} said he hadn't lost all those men to sell the last of it, and burned every ship. The people carried him up to the citadel on their shoulders. They went past your house to do it."}
  },
  "after": {
-  "townWon": ["The gate gave way a little after noon.","They gave up street by street, and the last of them at the temple."],
+  "townWon": ["The gate gave way a little after noon.","They gave up street by street, and the last of them at the temple.","A boy let down a rope from the north wall. Nobody has found out whose boy.","They asked for a truce to bury the dead, and in the middle of it they opened the gate.","The men on the wall threw down their shields, and after that it was only a matter of finding the stairs."],
   "townLost": ["The army went back down the road, and the townspeople sang at it from the wall.","The wounded were put on the carts. There weren't enough carts."],
   "siegeWon": ["The Carthaginians went back over the ditch, and took their ladders with them.","By evening there was no one below the wall but the dead."],
   "siegeLost": ["Then there was shouting in Punic from inside the wall.","They came through one at a time, and nobody was there to stop the first."],
