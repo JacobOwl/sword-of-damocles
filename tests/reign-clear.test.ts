@@ -1,0 +1,33 @@
+// What the page says out loud: the forecast, who is held, and the first year that starts small.
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as G from "../reign/core/engine.ts";
+import * as C from "../reign/core/clear.ts";
+import { agenda } from "../reign/ui/agenda.ts";
+import { YOU } from "../reign/core/data.ts";
+import type { State } from "../reign/core/types.ts";
+
+const settle = (s: State) => { for (let i = 0; i < 60 && s.phase === "scene" && !s.over; i++) s.scenes[0].result !== undefined ? G.next(s) : G.choose(s, Math.max(0, s.scenes[0].options.findIndex((o) => !G.optionBlocked(s, o)))); return s; };
+const first = (seed: number, staged = false) => settle(G.newGame(seed, "learn", false, staged));
+
+test("the forecast is what the season then does, when nothing else happens", () => {
+  let same = 0, all = 0;
+  for (let i = 1; i <= 40; i++) { const s = first(i), f = C.forecast(s), was = s.walls + s.ships + s.army, want = was + f.walls.n + f.ships.n + f.army.n; G.endSeason(s); if (s.over || s.steps.some((x) => x.kind === "slack")) continue; all++; if (s.walls + s.ships + s.army === want) same++; }
+  assert.ok(all > 20 && same / all > 0.9, `${same} of ${all}`);
+});
+test("a man is held only if the worst he could feel is outweighed", () => {
+  const s = first(3), id = G.table(s)[0], m = s.men[id]; s.dread = 0; m.traits = []; m.liar = false; m.wantKnown = false; m.love = -4; assert.equal(C.risk(s, id).k, "would");
+  m.oath = true; m.bound = true; m.owes = 3; assert.equal(C.risk(s, id).k, "held");
+  s.dread = 5; m.oath = m.bound = false; m.owes = 0; assert.equal(C.risk(s, id).k, "could");
+});
+test("a first reign opens small and is whole by its second year", () => {
+  const s = first(5, true); assert.deepEqual(C.openPosts(s).map((p) => p.id).sort(), ["army", "bread", "door", "treasury"]);
+  assert.equal(G.preview(s, G.table(s)[0], "post:walls").ok, false); assert.equal(G.decreeInfo(s, { kind: "kill", who: G.table(s)[0] }).ok, false);
+  for (let t = 0; t < 4 && !s.over; t++) { assert.ok(s.t >= 2 || !s.plot); G.endSeason(s); settle(s); }
+  assert.ok(s.over || (C.openPosts(s).length === 7 && !C.shut(s, "plans")));
+});
+test("no other reign holds anything back", () => { const s = first(5); assert.equal(C.openPosts(s).length, 7); assert.equal(C.news(s).length, 0); });
+test("the season's list never says nothing, and ticks off a job once somebody can do it", () => {
+  for (let i = 1; i < 30; i++) { const s = first(i), xs = agenda(s); assert.ok(xs.length >= 3); for (const x of xs) assert.doesNotMatch(`${x.what} ${x.why}`, /undefined|NaN|\{|  /);
+    const m = s.matters[0], sp = `matter:${m.uid}`, id = [YOU, ...G.table(s)].find((q) => G.preview(s, q, sp).result === "sure"); if (id) { G.place(s, id, sp); assert.ok(agenda(s).find((x) => x.do === `spot|${sp}`)!.done); } }
+});

@@ -1,5 +1,6 @@
 // One great work a reign: three payments, a man in charge who grows by it, and at the end a question of whose name goes on it.
 import * as G from "./engine.ts";
+import { shut } from "./clear.ts";
 import worksJ from "../data/works.json" with { type: "json" };
 import type { State } from "./types.ts";
 
@@ -10,7 +11,7 @@ export const workDef = (id: string) => worksJ.works.find((w) => w.id === id) as 
 export const work = (s: State): Work | null => s.flags.work ?? null;
 export const built = (s: State, id: string) => { const w = work(s); return !!w && w.id === id && w.paid >= STAGES; };
 const free = (s: State) => s.phase === "plan" && !s.trial;
-export const canStart = (s: State) => free(s) && !work(s) && s.t >= 2 && !s.landed;
+export const canStart = (s: State) => !shut(s, "work") && free(s) && !work(s) && s.t >= 2 && !s.landed;
 export const canPay = (s: State) => { const w = work(s); return !!w && free(s) && w.paid < STAGES && w.last < s.t; };
 export const afford = (s: State) => s.silver - G.committed(s) >= PRICE;
 

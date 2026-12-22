@@ -1,5 +1,18 @@
 # Handoff
 
+## 2026-12-22: clarity, after Jacob's first play (thread 66)
+
+**Built.** A list of what the season needs, a forecast beside every number, "Held / Could turn / Ready to turn", and a first reign that starts small. Files: `reign/core/clear.ts`, `reign/ui/agenda.ts`, tests in `tests/reign-clear.test.ts`.
+
+**Changed.** Shorter season report with small news folded away. Seats say their rule in words and show how long a man has had them. Map numbers belong to the man who's going. Any face gives its name. Taking a town has its own screen.
+
+**Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
+
+**Questions for the next design session.**
+1. In the first season, did you know what to do without being told?
+2. Is one new thing a season too slow, or right?
+3. When did you first feel in danger? Which man do you remember?
+
 ## 2026-12-22: the overnight build (thread 66)
 
 **Built.** Tips inside tips and "last season" on every number; Aristus of Sparta (`reign/core/sparta.ts`); the people come up the hill when they hate you enough; four answers for a fallen town; answers for a broken man; a way home from a losing battle; a computer player that learns (`scripts/reign-optimizer.ts`). Thread 67: seasons, side panel, town coins, stone faces. Thread 76: men with plans. Morning: numbers and the city visible during scenes, eleven scenes from ancient writers, real coin photographs, how each man stands with you under his name, the siege sums from year one, why a plot grew.

@@ -899,3 +899,13 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Every scene fits a laptop.** Long ones are set smaller, and "More below" shows if anything is still hidden.
 - **Browser checks:** 80 random games clicked to the end and 3,079 screens from 30 longer games drawn, with no page error and no broken text.
 - **Left alone on purpose:** "generous to everybody" wins about half its games on the first level and about a quarter on Tyrant. That's a strong strategy, not a solved game. Look again after Jacob has played.
+
+**2026-12-22, midday: after Jacob's first play**
+
+- **Verdict:** "in general things are too obtuse. hard to know what to do and why to do it and why things are happening and what things mean". Clarity comes before anything new.
+- **What to do:** `reign/ui/agenda.ts` lists what the season needs, worst first, each with its reason, and ticks itself off. A short copy stays on the map while you look at a man or a seat. The bottom bar names the next thing and takes you there.
+- **Why:** every order says what it would change ("Could turn becomes Held"). A man who works badly on purpose gets his own line in the report. The report also says how each man took the season.
+- **What will happen:** `forecast()` in `reign/core/clear.ts` adds up what you've been told. The change is shown beside each number, with its causes on hover. In about nine seasons in ten it's exact when nothing unforeseen happens. What men hide isn't in it.
+- **Held, Could turn, Ready to turn** replace the mood words under each man. They use only what the player can see. When fear hides what a man feels, the panel says so.
+- **A first reign starts small:** three cards instead of twelve screens before the map, then four seats and one kind of order. Spies, marriage and the oath come in season two, walls, ships and the empty chair in three, trials, hostages and the knife in four, private schemes, the year's goal and great works in five. The other two levels hold nothing back.
+- **Taking a town** has its own screen and says if there was no battle, and why.
