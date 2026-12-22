@@ -1,0 +1,4 @@
+/* Small faces: the head fills the tile, on the cloth that is his. */
+.face:not(.free,.mosaic,.guest,.huge){background:radial-gradient(circle at 34% 24%,color-mix(in srgb,var(--cloth,#6b4a2b),#fff 10%),var(--cloth,#4a3220) 45%,color-mix(in srgb,var(--cloth,#2c1d13),#000 52%))}
+.face:not(.free,.mosaic,.guest,.huge) img{transform:scale(var(--z,1)) translate(var(--x,0),var(--y,0))}
+.who[data-man] .plate{box-shadow:inset 0 3px 0 var(--cloth,#0000)}
