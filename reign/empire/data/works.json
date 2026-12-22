@@ -1,0 +1,9 @@
+{
+ "note": "Great works. Stone outlives you: each one built still stands at the reckoning. Costs and effects are invention.",
+ "works": [
+  {"id":"docks","kind":"history","name":"The great docks","cost":8,"does":"Sheds for two hundred warships. Your ships cost nothing to keep. Ships +2.","fx":[["ships",2]],"source":"Diodorus 15.13.5","after":"A hundred and sixty roofs in a row, each with a warship asleep under it."},
+  {"id":"gymnasia","kind":"history","name":"Gymnasia by the river","cost":7,"does":"Shade, running tracks, somewhere to argue. The people never fall below 4.","fx":[["people",2]],"source":"Diodorus 15.13.5","after":"The young men go there to complain about you. It keeps them fit."},
+  {"id":"temples","kind":"history","name":"Temples on the skyline","cost":9,"does":"Every ship that comes in sees them first. Your name in Greece +2.","fx":[["name",2]],"source":"Diodorus 15.13.5","after":"The goddess has gold eyes. A visitor from Athens cries, then asks what it cost."},
+  {"id":"ear","kind":"invention","name":"The quarry that listens","cost":6,"does":"A cave cut like an ear. One more pair of ears abroad every two years. Dread +1.","fx":[["dread",1]],"source":"A later legend about the real quarry cave at Syracuse. No ancient writer tells it.","after":"You sit at the top, in the dark, and hear a man whisper your name at the bottom."}
+ ]
+}

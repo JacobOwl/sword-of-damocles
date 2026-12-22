@@ -1,0 +1,538 @@
+{
+ "note": "Chances abroad: two a turn. from/to are turns (0 is 396 BC, two years each). at is on the wide map. kind history = the event is real and the source says where; who goes, and every number, is invention.",
+ "jobs": [
+  {
+   "id": "gauls",
+   "kind": "history",
+   "title": "Envoys from the Gauls",
+   "at": [
+    560,
+    210
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "from": 4,
+   "to": 8,
+   "once": true,
+   "text": "Big men in torcs, very polite. They burned Rome last year and would like to know who else needs it.",
+   "win": [
+    [
+     "army",
+     4
+    ],
+    [
+     "name",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "dread",
+     -1
+    ]
+   ],
+   "source": "Justin 20.5.4 to 20.5.6"
+  },
+  {
+   "id": "twentyships",
+   "kind": "history",
+   "title": "Twenty ships for Sparta",
+   "at": [
+    1370,
+    730
+   ],
+   "skill": "war",
+   "need": 4,
+   "from": 3,
+   "to": 6,
+   "once": true,
+   "star": true,
+   "text": "Sparta needs a navy for one summer to finish a war it can't win alone. Send twenty ships and a man who can sail.",
+   "win": [
+    [
+     "name",
+     2
+    ],
+    [
+     "ships",
+     -1
+    ],
+    [
+     "army",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "source": "Xenophon, Hellenica 5.1.26 to 5.1.28"
+  },
+  {
+   "id": "pyrgi",
+   "kind": "history",
+   "title": "A temple by the sea",
+   "at": [
+    296,
+    110
+   ],
+   "skill": "war",
+   "need": 5,
+   "from": 4,
+   "to": 10,
+   "once": true,
+   "star": true,
+   "text": "Pyrgi, the port of Agylla. A rich goddess, a small guard, and a good excuse: there are pirates on that coast. There are always pirates.",
+   "win": [
+    [
+     "silver",
+     10
+    ],
+    [
+     "name",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -2
+    ],
+    [
+     "name",
+     -1
+    ]
+   ],
+   "source": "Diodorus 15.14.3 to 15.14.4"
+  },
+  {
+   "id": "alcetas",
+   "kind": "history",
+   "title": "The king in your guest room",
+   "at": [
+    1244,
+    413
+   ],
+   "skill": "war",
+   "need": 4,
+   "from": 4,
+   "to": 9,
+   "once": true,
+   "text": "Alcetas of the Molossians lost his throne and has been eating at your table since. Two thousand men would put him back.",
+   "win": [
+    [
+     "name",
+     1
+    ],
+    [
+     "silver",
+     3
+    ],
+    [
+     "army",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -2
+    ]
+   ],
+   "source": "Diodorus 15.13.2 to 15.13.3"
+  },
+  {
+   "id": "lucanians",
+   "kind": "history",
+   "title": "Friends in the hills",
+   "at": [
+    719,
+    300
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "from": 1,
+   "to": 9,
+   "once": true,
+   "text": "The Lucanians hate the Greek towns on the coast. A treaty with them, and the league has to watch its back. The rest of Greece won't admire it.",
+   "win": [
+    [
+     "split",
+     6
+    ],
+    [
+     "name",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.100.5"
+  },
+  {
+   "id": "suniatus",
+   "kind": "history",
+   "title": "A letter in Greek",
+   "at": [
+    120,
+    760
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "from": 4,
+   "to": 13,
+   "text": "Someone very high in Carthage hates his own general enough to write to you. He'll want an answer, carefully carried.",
+   "win": [
+    [
+     "carth",
+     -4
+    ]
+   ],
+   "lose": [
+    [
+     "carth",
+     2
+    ]
+   ],
+   "source": "Justin 20.5.11 to 20.5.12"
+  },
+  {
+   "id": "embassy",
+   "kind": "history",
+   "title": "An embassy to Carthage",
+   "at": [
+    150,
+    820
+   ],
+   "skill": "tongue",
+   "need": 5,
+   "from": 3,
+   "to": 13,
+   "star": true,
+   "text": "Somebody has to go and be charming in the city you've spent your life burning. If he's good, they'll wait another two years.",
+   "win": [
+    [
+     "next",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "carth",
+     1
+    ]
+   ],
+   "source": "Plutarch, Dion 5"
+  },
+  {
+   "id": "pharos",
+   "kind": "history",
+   "title": "Parians, looking for an island",
+   "at": [
+    1000,
+    60
+   ],
+   "skill": "war",
+   "need": 4,
+   "from": 4,
+   "to": 9,
+   "once": true,
+   "place": "lissus",
+   "text": "Settlers from Paros landed on an island off Illyria, and ten thousand Illyrians have come to discuss it. They're asking for you by name.",
+   "win": [
+    [
+     "name",
+     2
+    ],
+    [
+     "silver",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "source": "Diodorus 15.13.4, 15.14.2"
+  },
+  {
+   "id": "grainathens",
+   "kind": "invention",
+   "title": "Athens is short of bread",
+   "at": [
+    1440,
+    560
+   ],
+   "skill": "silver",
+   "need": 3,
+   "from": 1,
+   "to": 13,
+   "text": "Grain at Piraeus is three times what it was. A few ships from Sicily, at a fair price, would be remembered.",
+   "win": [
+    [
+     "name",
+     2
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "name",
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "doctors",
+   "kind": "history",
+   "title": "A doctor from Croton",
+   "at": [
+    900,
+    440
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "from": 5,
+   "to": 13,
+   "text": "The best physicians in the world come from Croton, and don't like you. One of them might like your money.",
+   "win": [
+    [
+     "love",
+     "W",
+     1
+    ],
+    [
+     "people",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "Herodotus 3.131, on Croton's doctors"
+  },
+  {
+   "id": "pirates",
+   "kind": "history",
+   "title": "Pirates off the cape",
+   "at": [
+    430,
+    420
+   ],
+   "skill": "war",
+   "need": 3,
+   "from": 0,
+   "to": 13,
+   "text": "Tyrrhenians again. The merchants would like something done, and would like it to be cheap.",
+   "win": [
+    [
+     "silver",
+     3
+    ]
+   ],
+   "lose": [
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "source": "Diodorus 15.14.3"
+  },
+  {
+   "id": "mercs",
+   "kind": "history",
+   "title": "The hiring fair",
+   "at": [
+    1333,
+    740
+   ],
+   "skill": "war",
+   "need": 3,
+   "from": 0,
+   "to": 13,
+   "text": "The wars in Greece have stopped for the winter. Four thousand men with their own shields are looking for somewhere warm.",
+   "win": [
+    [
+     "army",
+     4
+    ],
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.44.1 to 14.44.2, 15.14.4"
+  },
+  {
+   "id": "kinsmen",
+   "kind": "invention",
+   "title": "The families of the dead",
+   "at": [
+    620,
+    820
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "from": 1,
+   "to": 13,
+   "kin": true,
+   "text": "Some houses in Syracuse still keep a place laid for a man you killed. It might be ended, with silver, the right words, and someone they trust to say them.",
+   "win": [
+    [
+     "kin",
+     -1
+    ],
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "exiles",
+   "kind": "history",
+   "title": "Men you threw out",
+   "at": [
+    960,
+    560
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "from": 2,
+   "to": 12,
+   "text": "Your exiles meet in a cookshop in Croton and argue about who'll kill you. One of them owes money. One always does.",
+   "win": [
+    [
+     "trueclue"
+    ],
+    [
+     "guard",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "plot",
+     2
+    ]
+   ],
+   "source": "Diodorus 14.103.4"
+  },
+  {
+   "id": "horses",
+   "kind": "history",
+   "title": "Horses from the Veneti",
+   "at": [
+    900,
+    60
+   ],
+   "skill": "silver",
+   "need": 3,
+   "from": 4,
+   "to": 12,
+   "once": true,
+   "text": "The best racing stock in the world grazes at the top of the Adriatic. The owners don't sell to just anyone. They sell to money.",
+   "win": [
+    [
+     "name",
+     1
+    ],
+    [
+     "stable",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Strabo 5.1.4"
+  },
+  {
+   "id": "plague",
+   "kind": "invention",
+   "title": "Sickness in the lower city",
+   "at": [
+    700,
+    850
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "from": 1,
+   "to": 13,
+   "text": "It came in on a grain ship. People are nailing up doors. Somebody has to walk down there and be seen.",
+   "win": [
+    [
+     "people",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ]
+  },
+  {
+   "id": "hippo",
+   "kind": "history",
+   "title": "Libya is burning",
+   "at": [
+    120,
+    850
+   ],
+   "skill": "secrets",
+   "need": 3,
+   "from": 0,
+   "to": 3,
+   "once": true,
+   "text": "Two hundred thousand of Carthage's own subjects have risen and taken Tunis. They have no generals, no ships and no food. They could use a friend.",
+   "win": [
+    [
+     "next",
+     1
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "carth",
+     1
+    ]
+   ],
+   "source": "Diodorus 14.77.1 to 14.77.5"
+  }
+ ]
+}

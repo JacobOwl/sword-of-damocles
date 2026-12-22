@@ -1,0 +1,65 @@
+{
+ "note": "What a governor writes home, by how things really stand. All invention; the idea that loyal men complain and leaving men flatter is from Xenophon, Hiero 1.15. {P} is the town.",
+ "honest": [
+  "The roof leaks, the garrison drinks and the priests of {P} want paying twice. Your silver is on the next ship. Send me a clerk who can add.",
+  "I don't like it here. You knew that when you sent me. It's all there, count it.",
+  "You're wrong about the harbour tax. I collected it, as you said, and I'll say again that you're wrong.",
+  "They hate me in {P}, which I take as a sign of good work. When do I come home?",
+  "Two of my captains are thieves. I've hanged one. The other is your cousin, so I'm asking first.",
+  "Nothing to report but rain. If you want poetry, send a poet.",
+  "I need forty more men and you'll say no. I'm writing it down so that later I can say I asked.",
+  "My knee is bad, the wine is worse, and your silver is counted and sealed. In that order."
+ ],
+ "stiff": [
+  "The silver is enclosed. The walls are sound. I have nothing further to report.",
+  "I have received your letter and done what it says.",
+  "The accounts for {P} are attached. You will find them correct.",
+  "As ordered. The rest is in the figures.",
+  "Everything here is as you left it. So am I."
+ ],
+ "sweet": [
+  "What a joy your letter was! I read it aloud to my officers, who wept. {P} blesses your name every morning, and so do I.",
+  "There is not a happier town in the world than {P} under your wisdom. Please don't trouble to send anyone to see.",
+  "I tell everyone that I'm only your servant here. I tell them every day. They've started to ask why I say it.",
+  "Greatest of men! I have put up a statue of you in {P}. There's one of me beside it, but smaller. A little smaller.",
+  "I dream of kneeling at your feet again. Sadly the roads, the season and my health won't allow it.",
+  "Send me nothing, I need nothing, I have learned to manage entirely by myself. That is how well you taught me.",
+  "Your enemies in {P} have all become my friends. I thought you'd be pleased."
+ ],
+ "excuse": [
+  "The silver has been delayed by circumstances. You'll have it. There's no need to write again.",
+  "You wouldn't believe the year we've had. I won't bore you with the details. The money is quite safe where it is.",
+  "I judged it wiser to keep the silver here for now. I knew you'd have judged the same.",
+  "Your letter must have been lost on the way, as I can't think you meant what it said.",
+  "The soldiers needed paying, and they do love a man who pays them. I'm sure you understand."
+ ],
+ "luck": [
+  "Short this time. Hail on the ninth of the month, a third of the vines in {P} gone. I've sent the priest's own count with this.",
+  "A Tyrrhenian took the second ship off the cape. I have the names of the drowned. I'll make it up next time.",
+  "Fever in {P}. I remitted the tax in the lower town, because you can't tax the dead. Be angry if you like.",
+  "The granary burned. My fault, I'd left the watch short. What's left is yours.",
+  "The mole gave way in the winter storms and I spent your silver on stone. The receipts weigh more than the coin did."
+ ],
+ "greed": [
+  "A little light, you'll find. The usual expenses.",
+  "All there but for my own costs. A man in my place has to keep a certain sort of table.",
+  "I've rounded it. Down, since you ask."
+ ],
+ "arrived": [
+  "I've unpacked. {P} is smaller than you said.",
+  "They met me at the gate with garlands and locked the treasury behind them. I have the key now.",
+  "Arrived. The bed's hard and the people are harder. I'll manage.",
+  "First night in {P}. I've counted the doors in this house. Eleven. You taught me that."
+ ],
+ "byman": {
+  "leptines": {"honest": ["Brother. I've made friends with the sailors here and an enemy of everyone who owns a chair. Your silver's enclosed. I'd rather have a war.", "I let some prisoners go. You'll hear it from someone else, so hear it from me."], "sweet": ["My lord and brother. I have never called you lord before, have I? It seemed time."]},
+  "philistus": {"honest": ["I've begun a history. You come out of it well, up to now. Accounts enclosed, in triplicate.", "{P} is an ideal place to write and a poor place for anything else. I assume that's why you chose it."], "sweet": ["Such leisure! I've reached the chapter on how great men treat their oldest friends. I'll need more paper."]},
+  "polyxenus": {"honest": ["I've dined with everyone who matters in {P} and lost money to most of them on purpose. Bill enclosed."]},
+  "heloris": {"honest": ["I'm too old for this climate. I said tyranny made a fine winding-sheet. I didn't say to post me to the laundry."], "sweet": ["I held you on my knee, you know. I tell them that here. They're very interested in the story."]},
+  "damon": {"honest": ["The smiths of {P} are paid worse than ours. I raised it. You can take it out of my share, and I know I don't have one."]},
+  "aristotle": {"honest": ["Men fed. Wall sound. Silver sent. Spartans don't write letters."], "sweet": ["The men are happy. They like me. They say they've never been so well paid by anybody."]},
+  "theodorus": {"honest": ["I still think you should give the city back. Meanwhile, here's your money."]},
+  "archylus": {"honest": ["No ladders, no walls to climb, no enemy. I'm getting fat. Your silver's fine. Send a war."]},
+  "hipparinus": {"honest": ["I remember when we were both generals and neither of us had to count olives. The olives are counted."], "sweet": ["Do you remember when we were equals? I was only thinking about it. Your humble servant."]}
+ }
+}

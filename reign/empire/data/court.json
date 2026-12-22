@@ -1,0 +1,153 @@
+{
+ "note": "Scenes at court in the empire act. A and B are found among the men who fit: 'away' is a man holding a town, 'home' a man in Syracuse. kind history = the story is in the source; who plays the part here, and every number, is invention. New effects: name (your name in Greece), able and boy (your son's skill, and his heart), drift (how far a governor has slipped), carth and next (Carthage's strength, and when it comes), split (turns the Italian league stays divided), comehome (he leaves his town).",
+ "scenes": [
+  {"id":"ransom","kind":"history","art":"warship","title":"He made peace without asking","source":"Diodorus 14.102.1 to 14.102.3","A":{"away":true,"best":["war","tongue"],"loveMin":-1},"prio":7,"once":true,
+   "text":"The Lucanians were cutting a Greek army to pieces on the beach, and men were swimming out to {A}'s ships. He pulled a thousand of them out, paid their ransom himself, and made peace for you. All Italy is singing about {A}.",
+   "options":[
+    {"label":"\"He did well. I'd have done it\"","fx":[["name",2],["love","A",2],["might","A",2]],"after":"You'd have done it for a price. Everyone knows that, and nobody says it."},
+    {"label":"Take the fleet away from him","fx":[["love","A",-3],["might","A",-2],["dread",1]],"after":"He hands over the seal in front of his own sailors. Several of them don't cheer."},
+    {"label":"\"A thousand men. Bill them\"","fx":[["silver",4],["name",-2],["love","A",-1]],"after":"The invoices go out in spring. It's an excellent way to be remembered."}]},
+  {"id":"statue","kind":"invention","art":"palm","title":"A statue of the wrong man","A":{"away":true,"mightMin":5},"prio":6,
+   "text":"A merchant back from {P}: \"Lovely town. New harbour. There's a big bronze in the square.\" Of whom? He looks at the floor. \"I took it for you, sir, at first. From behind.\" It's {A}.",
+   "options":[
+    {"label":"Send a sculptor. Same body, your head","fx":[["love","A",-2],["might","A",-2]],"after":"It fits quite well. The neck's a little thick."},
+    {"label":"Send gold leaf for it","fx":[["silver",-1],["love","A",2],["might","A",1]],"after":"He writes back at once, very moved. He'd expected something else."},
+    {"label":"Ask the merchant what else he saw","fx":[["reveal","A"]],"after":"Rather a lot, once he's sitting down."}]},
+  {"id":"homesick","kind":"invention","art":"hearth","title":"He'd like to come home","A":{"away":true,"ringMin":2,"loveMin":1},"prio":6,
+   "text":"{A} has written four pages. The roof, the wind, a fig tree he planted that won't take. On the last page, very small: could he come home?",
+   "options":[
+    {"label":"\"Come home\"","fx":[["love","A",3],["comehome","A"]],"after":"He's on the quay eight days later, fatter, talking before the rope's tied. {P} has nobody in it now."},
+    {"label":"Send his wife and children to him","fx":[["love","A",2],["loose","A"]],"after":"He's happy. You notice, afterwards, that there's nothing of his left in Syracuse to come back to."},
+    {"label":"Send him a fig tree","fx":[["silver",-1],["love","A",-1],["owe","A",1]],"after":"He'll understand. That's the trouble."}]},
+  {"id":"twonames","kind":"invention","art":"letter","title":"Two letters, one hand","A":{"away":true,"driftMin":1},"B":{"home":true,"loveMax":1},"prio":8,
+   "text":"Your harbour master opens post, as harbour masters do. {A}, in {P}, has been writing to {B}, here in the city. It's all about olives. Neither of them owns an olive tree.",
+   "options":[
+    {"label":"Let the letters through, and read them all","fx":[["reveal","A"],["reveal","B"]],"after":"By the third letter you know what an olive is."},
+    {"label":"Answer one yourself, in {B}'s hand","fx":[["enemies"],["love","A",-1]],"after":"\"Dear friend, I've told him everything.\" The olives stop."},
+    {"label":"Ask {B} at dinner how the olives are","fx":[["love","B",-2],["dread",1],["drift","A",-1]],"after":"He puts down his cup. He's a good colour for olives, actually."}]},
+  {"id":"rivalgov","kind":"invention","art":"assembly","title":"They both want {P}","A":{"away":true},"B":{"home":true,"mightMin":3},"prio":5,
+   "text":"{B} has asked for {P}. He has a list of what {A} is doing wrong there. It's a long list, it's accurate, and he's plainly had someone measuring the harbour.",
+   "options":[
+    {"label":"Send {A} the list","fx":[["enemies"],["drift","A",-1],["love","B",-2]],"after":"{A} mends the harbour. He'll remember who measured it."},
+    {"label":"\"Soon,\" you tell {B}","fx":[["love","B",1],["owe","B",1]],"after":"It's a good word. You get years out of it."},
+    {"label":"\"You've been spying on my governor?\"","fx":[["love","B",-2],["might","B",-1],["love","A",1]],"after":"He had thought it would go differently."}]},
+  {"id":"heirask","kind":"invention","art":"hearth","title":"Who comes after?","home1":true,"A":{"home":true,"mightMin":4},"min":5,"prio":6,"once":true,
+   "text":"{A} waits until the others have gone. \"You're not a young man. It isn't treason to say so. We'd all sleep better if there was a name.\" He has clearly thought about which name.",
+   "options":[
+    {"label":"\"My son\"","fx":[["boy",2],["love","A",-1]],"after":"He bows. You watch him begin being nice to a boy he's never spoken to."},
+    {"label":"\"You, perhaps\"","fx":[["love","A",3],["might","A",2],["boy",-1]],"after":"It costs you nothing. It goes round the city by morning, and then it does cost you."},
+    {"label":"\"Did you measure me for the shroud, too?\"","fx":[["love","A",-2],["dread",1]],"after":"Nobody brings it up again. That isn't the same as nobody thinking it."}]},
+  {"id":"sonatcourt","kind":"invention","art":"dice","title":"The boy is seventeen","A":{"hostage":true},"min":2,"prio":9,"once":true,
+   "text":"{A}'s son has lived in your house since he was small. He's seventeen now. He laughs at your jokes, a moment early, as clever people do. He's asked, very nicely, whether he's a guest.",
+   "options":[
+    {"label":"\"You're free. Go to your father\"","fx":[["unhostage","A"],["love","A",4],["owe","A",1]],"after":"He's gone before supper. His father writes one line. You keep it."},
+    {"label":"Marry him to your daughter","fx":[["unhostage","A"],["bound","A"],["love","A",2],["might","A",1]],"after":"He'd have been free, or he'd have been family. You've found a word that means both."},
+    {"label":"\"Of course you're a guest\"","fx":[["dread",1],["love","A",-1]],"after":"The guard on his door is changed for two guards."}]},
+  {"id":"templeraid","kind":"history","art":"temple","title":"A fair wind for thieves","source":"Cicero, On the Nature of the Gods 3.83; Valerius Maximus 1.1, foreign examples 3","place":{"locri":["ally","you"]},"min":1,"prio":6,"once":true,
+   "text":"Persephone's temple at Locri. Your wife's city, your wife's goddess, and a treasury nobody has opened in three hundred years. The captain says the wind's perfect. For going in, and for getting away.",
+   "options":[
+    {"label":"Rob it","fx":[["silver",8],["name",-2],["people",-1]],"after":"A lovely voyage home. \"You see, my friends,\" you say, \"what weather the gods give to temple robbers.\" They laugh. One of them stops early."},
+    {"label":"Leave a gift, and let it be seen","fx":[["silver",-2],["name",2]],"after":"The priestess counts it. She'd expected you to be counting hers."},
+    {"label":"Borrow it. With a receipt","fx":[["silver",4],["name",-1]],"after":"The receipt is in very good Greek. It's nailed up inside, where the gold was."}]},
+  {"id":"lysias","kind":"history","art":"assembly","title":"A speech about you","source":"Lysias 33.5; Diodorus 14.109.3","min":3,"max":9,"nameMax":6,"prio":7,"once":true,
+   "text":"An Athenian, Lysias, has told all Greece at the Games that two men have enslaved the world between them: the King of Persia, and you. He said you have too many ships.",
+   "options":[
+    {"label":"Have it copied and read out here","fx":[["people",1],["dread",1]],"after":"The King of Persia, and us. People repeat it in the market, standing a little straighter."},
+    {"label":"Free the prisoners in the quarries","fx":[["name",2],["people",1],["love","W",1]],"after":"They come up blinking. In Athens they say it was the speech. Let them."},
+    {"label":"Hire him","fx":[["silver",-3],["name",1]],"cost":3,"after":"He says he couldn't possibly. Then he says how much he couldn't possibly."}]},
+  {"id":"platosold","kind":"history","art":"herald","title":"The guest who wouldn't laugh","source":"Plutarch, Dion 5; Diogenes Laertius 3.18 to 3.20","min":3,"max":4,"prio":12,"once":true,
+   "text":"Plato of Athens has been talking at your table about justice. You asked him what he came to Sicily for. \"To look for a good man.\" And hadn't he found one? He let that question sit there.",
+   "options":[
+    {"label":"\"Ship him home. By way of the slave market\"","fx":[["name",-2],["dread",1]],"after":"He fetches twenty minas. A friend buys him back. You'll be in his books now, for as long as there are books."},
+    {"label":"\"Then teach my son\"","fx":[["able",2],["boy",1],["love","W",-1]],"after":"He stays the winter. The boy starts asking what things are for."},
+    {"label":"Send him home with honour, and ask him to be kind","fx":[["silver",-2],["name",2]],"cost":2,"after":"\"At the Academy,\" he says, \"we haven't the leisure to mention you.\""}]},
+  {"id":"philistusexile","kind":"history","art":"grainship","title":"He's writing it all down","source":"Diodorus 15.7.3 to 15.7.4; Plutarch, Dion 11","A":{"id":"philistus"},"min":3,"prio":6,"once":true,
+   "text":"You've read Philistus's history, up to this year. It's good. It's very fair. It includes a conversation you had with him alone, at night, about your brother.",
+   "options":[
+    {"label":"\"Leave it in\"","fx":[["love","A",2],["name",1]],"after":"He looks at you for some time. He crosses out one line anyway, of his own."},
+    {"label":"\"You might like the Adriatic. It's quiet\"","fx":[["love","A",-2],["might","A",-1],["dread",1]],"after":"He takes the manuscript, and the notes for the next volume."},
+    {"label":"Correct his spelling of your brother's name","fx":[["love","A",1],["loveId","leptines",-2]],"after":"So he's in it, then. Under what he said. In your handwriting."}]},
+  {"id":"thurians","kind":"invention","art":"herald","title":"A town asks to be bought","placeFree":["thurii","croton"],"min":1,"prio":5,
+   "text":"Three gentlemen from {Q}, on holiday. They've been admiring your walls. It would be a pity, they feel, if there were a war. It would be a different kind of pity if there weren't, and nobody had thought to offer them anything.",
+   "options":[
+    {"label":"Pay them to open a gate","cost":4,"fx":[["silver",-4],["weak","Q",4]],"after":"They count it twice. One of them has a map with him already."},
+    {"label":"Send their names to their city","fx":[["name",2]],"after":"{Q} holds a trial, and a vote of thanks. To you. They don't know how to word it."},
+    {"label":"Keep them for dinner","fx":[["trueclue"],["dread",1]],"after":"By the fruit, they've told you about everyone they know, and one or two people you know."}]},
+  {"id":"garrisonpay","kind":"history","art":"coins","title":"The pay ship is late","source":"After Diodorus 14.78.1 to 14.78.3","A":{"away":true},"silverMax":6,"prio":7,
+   "text":"The garrison at {P} hasn't been paid. {A} writes that he can borrow it from the townspeople, or pay it himself, or let the men find it. He'd like your ruling. The men would too.",
+   "options":[
+    {"label":"\"Pay it yourself. I'll owe you\"","fx":[["might","A",2],["love","A",1],["drift","A",1]],"after":"He pays. Now ask those men whose soldiers they are."},
+    {"label":"Give them land instead","fx":[["name",-1],["army",2],["drift","A",-1]],"after":"New names on old doors. The army's yours again, and the town never will be."},
+    {"label":"Send the silver, all of it","cost":3,"fx":[["silver",-3],["drift","A",-1],["love","A",1]],"after":"It's late, but it has your face on it."}]},
+  {"id":"dionmoney","kind":"history","art":"coins","title":"Whatever he asks for","source":"Plutarch, Dion 4","A":{"home":true,"loveMin":1},"min":3,"prio":5,"once":true,
+   "text":"You've told the treasurers to give {A} any sum he likes, and to tell you by nightfall what it was. It's been a year. He's asked for eleven drachmas. For books.",
+   "options":[
+    {"label":"Raise him above the others for it","fx":[["love","A",2],["might","A",2],["loveId","leptines",-1]],"after":"The others would like to know what the books were."},
+    {"label":"Give him your son to teach","fx":[["able",2],["boy",1],["might","A",1]],"after":"The boy asks for eleven drachmas."},
+    {"label":"Find out what he's hiding","fx":[["reveal","A"],["love","A",-1]],"after":"Books."}]},
+  {"id":"adriatic","kind":"history","art":"storm","title":"Nobody checks on Lissus","source":"After Diodorus 15.14.2 and Plutarch, Dion 11","A":{"away":true,"at":"lissus"},"prio":8,"once":true,
+   "text":"A captain home from Lissus says {A} has thirty warships there. You gave him ten. They're good ships, the captain says. New. They salute him by raising all their oars at once.",
+   "options":[
+    {"label":"Order twenty of them home","fx":[["ships",3],["love","A",-2],["drift","A",1]],"after":"Nineteen come. The letter with them explains the other one at length."},
+    {"label":"\"Good. Tell him to take Ancona\"","fx":[["name",1],["silver",3],["might","A",2]],"after":"Of course he does. Now he has thirty-four."},
+    {"label":"Send him your own flag for the biggest","fx":[["silver",-1],["love","A",2],["drift","A",-1]],"after":"He flies it. On the biggest. You had someone look."}]},
+  {"id":"spyletter","kind":"history","art":"letter","title":"Suniatus writes again","source":"Justin 20.5.11 to 20.5.13","carth":"suniatus","min":2,"prio":7,"once":true,
+   "text":"His Greek is lovely. He tells you what Hanno will ask the council for, how many ships, and on what day. After this letter, he says, please burn it. If it were found, he'd be finished.",
+   "options":[
+    {"label":"Burn it, and use it","fx":[["carth",-3],["cw","suniatus",1]],"after":"It takes a while to catch. Good paper."},
+    {"label":"Keep it. A man like that should be owned","fx":[["owned"],["carth",-1]],"after":"You write back to say how safe it is. You say exactly where."},
+    {"label":"Lose it, near a Carthaginian","fx":[["cw","suniatus",-9],["cw","hanno",-1],["next",1]],"after":"They pass a law in Carthage: nobody is to learn Greek. The council spends a year on it."}]},
+  {"id":"oldguard","kind":"invention","art":"arms","title":"The men from the first night","min":5,"prio":5,"once":true,
+   "text":"Your first guard. Sixty of them, the night the assembly voted. Eleven are left, and none of them can see the end of his own spear. The captain wants them replaced with Campanians. Younger. Very keen.",
+   "options":[
+    {"label":"Keep the old men","fx":[["guard",-1],["love","W",1],["people",1]],"after":"They sleep on duty. So do you, a little, for once."},
+    {"label":"Hire the Campanians","fx":[["guard",2],["silver",-2],["people",-1]],"cost":2,"after":"They never sleep. They watch you eat."},
+    {"label":"Give the old men farms, near your enemies","fx":[["dread",-1],["trueclue"],["guard",-1]],"after":"They grow beans, and they write. They write very well, for soldiers."}]},
+  {"id":"envoysparta","kind":"history","art":"herald","title":"Sparta sends a present","source":"After Diodorus 14.10.2 to 14.10.3 and 14.70.1 to 14.70.3","min":1,"prio":4,"once":true,
+   "text":"An envoy from Sparta, in a bad cloak. He has come to say that Sparta loves freedom, that Sparta has always stood by you, and that Sparta could use some money.",
+   "options":[
+    {"label":"Give, and ask for soldiers","cost":3,"fx":[["silver",-3],["army",4],["name",1]],"after":"They arrive in red. They don't talk. The people move aside for them without being told."},
+    {"label":"\"And which freedom do you mean?\"","fx":[["name",-1],["people",1]],"after":"He thinks about it honestly. \"Ours,\" he says."},
+    {"label":"Give him your table and nothing else","fx":[["name",1]],"after":"He eats black bread out of his own bag. He does take the spoon."}]},
+  {"id":"moved","kind":"history","art":"gate","title":"The people you moved","source":"After Diodorus 14.106.3 and 14.107.2","anyEmpty":true,"prio":7,"once":true,
+   "text":"The people from {R} have a street here now. They pay no tax for five years, as you promised. They've named it {R}. They face their beds the way the old streets ran.",
+   "options":[
+    {"label":"Go and eat with them","fx":[["people",2],["guard",-1]],"after":"They give you the good chair. A very old woman asks you what you did with the stones."},
+    {"label":"Rename the street","fx":[["people",-1],["dread",1]],"after":"The new sign's up by noon. Nobody can tell you how to get there."},
+    {"label":"Let them go home and build it again","fx":[["silver",-3],["refound"],["name",3]],"cost":3,"after":"They go on foot, the whole street, with their doors on their backs."}]},
+  {"id":"wagons","kind":"history","art":"hearth","title":"The boy makes wagons","source":"Plutarch, Dion 9","turn":3,"boyscene":true,
+   "text":"Your son is seven. Nobody's allowed to teach him anything, on your orders: a clever boy hears people talk. So he makes things. Today it's a little wagon. The wheels turn. He'd like you to see the wheels.",
+   "options":[
+    {"label":"\"Get him a teacher\"","fx":[["able",2],["boy",1]],"after":"He learns to read in a month. You find him reading what's lying on your table.","hint":"He'll be able. Able sons are heard of."},
+    {"label":"Look at the wheels for a long time","fx":[["boy",2]],"after":"They really do turn. He goes to bed with it. So, very nearly, do you.","hint":"He'll love you. He won't know anything."},
+    {"label":"\"Very good. Lock the door after me\"","fx":[["boy",-2],["guard",1]],"after":"He starts on a lampstand.","hint":"Safe. For now, from both sides."}]},
+  {"id":"cadet","kind":"invention","art":"arms","title":"Your son asks for something","turn":7,"boyscene":true,
+   "text":"He's fifteen and he's your height. He wants to go out with the fleet. The men who asked you about the succession are all, today, somewhere they can hear.",
+   "options":[
+    {"label":"Send him, on the oldest ship, under a hard man","fx":[["able",2],["people",1]],"after":"He's sick for nine days. On the tenth he takes the helm. Somebody makes sure to tell you.","hint":"He'll be able, and seen."},
+    {"label":"\"Sit by me instead. Watch how it's done\"","fx":[["able",1],["boy",1],["dread",1]],"after":"He watches a trial, an oath and a dinner. At the dinner, he eats second.","hint":"He'll learn your way of doing it."},
+    {"label":"\"There's a great deal of carpentry to be done here\"","fx":[["boy",-2]],"after":"He says \"yes, father\" in a way you've heard before. You can't think who from. Then you can.","hint":"He stays small. He'll know why."}]},
+  {"id":"prince","kind":"invention","art":"letter","title":"The young man has friends","turn":10,"boyscene":true,
+   "text":"Twenty-one. He gives dinners. They're good dinners, people come, and they stop talking when your steward goes in with the wine. When you were that age you were a clerk, and nobody stopped talking for you.",
+   "options":[
+    {"label":"Give him a city to run","fx":[["able",2],["boy",2],["silver",-2]],"after":"He's bad at it in spring and good at it by winter. He writes to you, with complaints. You're absurdly pleased.","hint":"Able, and yours. If you've raised one worth trusting."},
+    {"label":"Tell him what your father told you","fx":[["boy",1]],"after":"Your father told you nothing. You tell him that. It's a start.","hint":"A small thing. They add up."},
+    {"label":"Arrest the friends","fx":[["boy",-3],["dread",2],["guard",1]],"after":"All of them, at once, in the middle of the fish course. He doesn't get up. He looks at you, and goes on eating.","hint":"The dinners stop."}]}
+ ],
+ "games": {
+  "title": ["The Games at Olympia","Olympia again","The Games","Olympia, once more"],
+  "text": "All Greece is going to Olympia, to watch other people run. They'll look at what you send, and decide what you are.",
+  "source": "Diodorus 14.109; Lysias 33",
+  "teams": {"label":"Send your horses","after_good":"The four bays from the Adriatic win by a length and a half. For one afternoon Greece forgets who owns them. Then the herald says it, and they cheer anyway.","after_bad":"Two of the teams run off the course. Two hit each other. The crowd, which has been waiting, enjoys itself."},
+  "poems": {"label":"Send your poems, with the best voices money can hire","after":["The voices are beautiful. The crowd listens to them for quite a while before it starts to notice the words. Then it pulls your tent down.","They don't tear the tent this time. There's some laughter, and one man, near the back, who doesn't laugh, and writes something down.","Silence, and then a thing you'd stopped expecting. They want to hear the last one again."]},
+  "gift": {"label":"Send gold to the god, and no name on it","after":"Everyone knows by evening. No name was exactly right."},
+  "stay": {"label":"Stay home","after":"You read about it afterwards. It sounds dusty."}
+ },
+ "tragedy": {"title":"A tragedy for Athens","art":"mask","source":"Diodorus 15.74.1 to 15.74.4","text":"The Lenaea, at Athens. Real poets, real judges, and your play: The Ransom of Hector. You've been at it for twenty years. It's quite good now. That is what frightens you.\n\nThe oracle said you'd die when you beat your betters. You've always assumed it meant Carthage.",
+  "win":"A chorus boy brings the news, by the first ship, for the tip. First prize. You ask him to say it again. You have every lamp in the palace lit, and you pour the wine yourself.",
+  "lose":"Third. Out of three. The judges were very civil about it."},
+ "oracle": {"title":"What the god said","art":"omen","source":"Diodorus 15.74.3","text":"The priest has come a long way to tell you, and would now like to be somewhere else. \"You will die,\" he reads, \"when you have beaten your betters.\"\n\nYour table works it out at once, aloud. Betters: that's Carthage. So you must never quite finish off Carthage. It's a convenient sort of god, if you're from Carthage.",
+  "options":[
+   {"label":"\"Then I'll be careful who I beat\"","fx":[["guard",1]],"after":"You think about it more than you'd admit. Who exactly is better than you?"},
+   {"label":"\"I have no betters\"","fx":[["dread",1],["people",1]],"after":"They love that. The priest writes something down."}]}
+}

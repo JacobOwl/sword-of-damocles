@@ -1,0 +1,8 @@
+{
+ "note": "The men who decide in Carthage. Names are from the sources; what they want, and every number, is invention. Suniatus and Hanno were enemies, and Suniatus really did write to Dionysius in Greek (Justin 20.5.11 to 20.5.12). Their dates are moved earlier here.",
+ "men": [
+  {"id":"magon","name":"Magon","who":"The soldiers' king","weight":3,"line":"Fair, patient, good to towns you've burned. That's what makes him dangerous.","does":"If he leads, they come when they said they would.","source":"Diodorus 14.90.3, 15.15.2"},
+  {"id":"hanno","name":"Hanno","who":"The richest man in Africa","weight":2,"line":"Owns more ships than the state. Would like to own the state.","does":"If he leads, they come stronger (+4), and they can be bought.","source":"Justin 20.5.11, 21.4"},
+  {"id":"suniatus","name":"Suniatus","who":"The one who writes to you","weight":1,"line":"Speaks better Greek than your cousins. Hates Hanno more than he loves Carthage.","does":"If he leads, they come late (one more turn), and weaker (−3).","source":"Justin 20.5.11 to 20.5.13"}
+ ]
+}
