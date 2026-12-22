@@ -15,16 +15,16 @@ For `reign/data/audiences-2.json` (thread 68, 2026-12-21). One row per scene.
 | The orphans' houses (`orphans`) | history | Pseudo-Aristotle, Economics 2.2.20 | Saved: `sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt` |
 | One is two (`drachma`) | history | Pseudo-Aristotle, Economics 2.2.20 | Saved: `sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt` |
 | A cloak for all seasons (`goldcloak`) | history | Cicero, On the Nature of the Gods 3.83 | Saved: `religion/cicero-nd-book3-yonge.txt` |
-| They've started laughing (`laughing`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 5 | Summary only: https://www.attalus.org/translate/sayings1.html |
-| The man who found gold (`hiddengold`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 13 | Summary only: https://www.attalus.org/translate/sayings1.html |
+| They've started laughing (`laughing`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 5 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
+| The man who found gold (`hiddengold`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 13 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
 | Short weight (`shortweight`) | invention | none | No source, wholly invented |
-| Run to your mother (`rundownmother`) | invention | Borrowed from Pherae: Jason and his mother, Polyaenus 6.1 | Summary only: https://www.attalus.org/translate/polyaenus6.html |
+| Run to your mother (`rundownmother`) | invention | Borrowed from Pherae: Jason and his mother, Polyaenus 6.1 | Read in full online 2026-12-22: https://www.attalus.org/translate/polyaenus6.html |
 | Gold on the outside (`leadcoins`) | invention | Borrowed from Samos: Polycrates' coins, Herodotus 3.56, who doubts it | Summary only: https://lexundria.com/hdt/3.56/mcly |
-| The cloak thieves (`footpads`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 7 | Summary only: https://www.attalus.org/translate/sayings1.html |
-| The most hated man in Syracuse (`hatedman`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 11 | Summary only: https://www.attalus.org/translate/sayings1.html |
-| Two men talking (`drinkers`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 10 | Summary only: https://www.attalus.org/translate/sayings1.html |
+| The cloak thieves (`footpads`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 7 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
+| The most hated man in Syracuse (`hatedman`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 11 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
+| Two men talking (`drinkers`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 10 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
 | She prays for you (`oldwoman`) | history | Valerius Maximus 6.2, foreign examples 2 | Summary only: https://www.attalus.org/translate/valerius6a.html (that page numbers it 2e.2) |
-| The man who can smell a plot (`plotseer`) | history | Polyaenus 5.2.3; Plutarch, Sayings of Kings, Dionysius the Elder 8 | Saved: `sicily-tyrants/polyaenus-book5.shepherd.txt`; Summary only: https://www.attalus.org/translate/sayings1.html |
+| The man who can smell a plot (`plotseer`) | history | Polyaenus 5.2.3; Plutarch, Sayings of Kings, Dionysius the Elder 8 | Saved: `sicily-tyrants/polyaenus-book5.shepherd.txt`; Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
 | News of your death (`fakedeath`) | history | Polyaenus 5.2.15 | Saved: `sicily-tyrants/polyaenus-book5.shepherd.txt` |
 | The blank tablet (`blanktablet`) | history | Polyaenus 5.2.12 | Saved: `sicily-tyrants/polyaenus-book5.shepherd.txt` |
 | Behind the doors (`harvestarms`) | history | Diodorus 14.10.4 | Saved: `diodorus/english/` |
@@ -36,14 +36,14 @@ For `reign/data/audiences-2.json` (thread 68, 2026-12-21). One row per scene.
 | The dog outside your door (`dogdoor`) | invention | Borrowed from Pherae: Thebe and Alexander, Plutarch, Pelopidas 35 | Summary only: https://fgh.perseids.org/read/greekLit/tlg0007/tlg021/perseus-eng2/35.1-35.5 |
 | Nothing but a cloak (`cloakonly`) | invention | After Gelon of Syracuse, Diodorus 11.26.5 to 11.26.6 | Saved: `diodorus/english/` |
 | You lay down the sword (`laydown`) | invention | Borrowed from a later tyrant of Syracuse: Agathocles, Polyaenus 5.3.7 | Saved: `sicily-tyrants/polyaenus-book5.shepherd.txt` |
-| They won't take your gifts (`nogifts`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 12 | Summary only: https://www.attalus.org/translate/sayings1.html |
-| Your mother is in love (`motherwedding`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 6 | Summary only: https://www.attalus.org/translate/sayings1.html |
+| They won't take your gifts (`nogifts`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 12 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
+| Your mother is in love (`motherwedding`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 6 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
 | You're crying (`theatretears`) | invention | Borrowed from Pherae: Alexander at the theatre, Plutarch, Pelopidas 29 | Summary only: https://fgh.perseids.org/read/greekLit/tlg0007/tlg021/perseus-eng2/29.1-29.6 |
 | Aches and pains (`stonehill`) | invention | Borrowed from Athens: Pisistratus and the farmer, Aristotle, Athenian Constitution 16 | Summary only: https://gutenberg.org/cache/epub/26095/pg26095-images.html |
 | The man who couldn't write (`olivevote`) | invention | Borrowed from Athens: Aristides and the voter, Plutarch, Aristides 7; the olive leaves are Syracuse's, Diodorus 11.87 | Saved: `diodorus/english/`; Summary only: https://lexundria.com/plut_arist/7/prr |
 | The children's game (`streetgame`) | invention | none | No source, wholly invented |
 | Who was bravest? (`bravest`) | invention | Borrowed from Sparta: the two thousand helots, Thucydides 4.80; Dionysius freed slaves for his ships, Diodorus 14.58.1 | Saved: `diodorus/english/`; Summary only: https://fgh.perseids.org/read/greekLit/tlg0003/tlg001/perseus-eng6/4.80.1-4.80.5 |
-| How quickly it died (`oxfalls`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 2 | Summary only: https://www.attalus.org/translate/sayings1.html |
+| How quickly it died (`oxfalls`) | history | Plutarch, Sayings of Kings and Commanders, Dionysius the Elder 2 | Saved: `docs/research/saved-texts/plutarch-sayings-dionysius-the-elder.babbitt.txt` (read in full 2026-12-22) |
 | No swords in the market (`diocles`) | invention | The law of Diocles of Syracuse: Diodorus 13.33.2 to 13.33.3 | Saved: `diodorus/english/` |
 | It's excellent stone (`herotemple`) | history | Diodorus 13.35.2 | Saved: `diodorus/english/` |
 | When you've beaten your betters (`betters`) | history | Diodorus 15.74.1 to 15.74.4 | Saved: `diodorus/english/` |

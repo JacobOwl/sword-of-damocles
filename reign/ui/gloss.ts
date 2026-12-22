@@ -2,8 +2,9 @@
 
 /** First match wins. Capitals matter: "Silver +2" and "silver" are rules, "the silver cup" in a story is never looked at. */
 const WORDS: [RegExp, string][] = [
+  [/\bowe Sparta a favour\b|\bSparta (?:won't|will) come\b/, "term|sparta"], [/\bstarts closer to you\b/, "term|closer"], [/^(?:You are now: )?(?:Silver-tongued|Soldier|Keeper of ledgers|Actor|Plain dealer|Paymaster|Ruthless|Patient|Merciful|Relentless|Forgiving|Haunted)\b/, "term|own"],
   [/\bgreat oath\b/i, "link|oath"], [/\b(?:marriage|marry|married)\b/i, "link|marriage"], [/\bhis son\b/i, "link|hostage"], [/\b(?:debts?|owes you)\b/i, "link|debt"],
-  [/\b(?:links?|chains?)\b/i, "term|links"], [/\bdread\b/i, "dread"], [/\b(?:fear)\b/i, "link|fear"], [/\bmight\b/, "might"], [/\bhearts?\b/i, "term|heart"],
+  [/\b(?:links?|chains?)\b/i, "term|links"], [/\bdread\b/i, "dread"], [/\b(?:fear)\b/i, "link|fear"], [/\b[Mm]ight(?= [+−])|\b[Mm]ight\b(?=[ :,.]|$)/, "might"], [/\bhearts?\b/i, "term|heart"],
   [/\b[Yy]our guard\b|\bGuard\b/, "guard"], [/\bplots?\b/i, "plot"], [/\bclues?\b/i, "term|clue"], [/\bbreach(?:es)?\b/i, "breach"], [/\byour (?:one )?order\b/i, "term|order"],
   [/\bWar\b/, "skill|war"], [/\bTongue\b/, "skill|tongue"], [/\bSecrets\b/, "skill|secrets"], [/\b(?:Silver) (?=\d)/, "skill|silver"],
   [/\b[Ss]ilver\b/, "silver"], [/\b(?:the people|People|people)(?= |$|\.|,)/, "people"], [/\b[Ww]alls\b/, "walls"], [/\b[Ss]hips\b/, "ships"], [/\b[Aa]rmy\b/, "army"],

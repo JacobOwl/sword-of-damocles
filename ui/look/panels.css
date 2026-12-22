@@ -76,3 +76,4 @@
 .offer{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;line-height:1.28;padding:4px 0}.offer+.offer{border-top:1px solid #7a5a2e33;padding-top:9px;margin-top:5px}
 .offer>span{cursor:help}.offer .go{width:auto!important;min-width:112px;margin:0!important;padding:7px 13px!important;font-size:17px!important;min-height:44px}.offer .stages{margin:5px 0}
 .offer em{font-style:normal;color:var(--ink2)}
+@media(max-height:860px) and (min-width:981px){#panel .mh{min-height:138px;padding-top:6px!important}#panel .mh .face.big{width:150px!important;margin:0 0 -22px -14px!important}}
