@@ -2,6 +2,12 @@
 
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
 
+## Rules for making games (thread 77, 2026-12-21)
+- **Built:** `docs/making-games.md` (20 rules with sources). No code changed.
+- **Changed:** `CLAUDE.md` points to it and names the no test.
+- **Broke:** nothing.
+- **Question for Jacob:** are the stopping numbers in rule 20 right (one week to a toy, three playtests)?
+
 ## The prophecy, built (thread 55, 2026-12-19)
 **Built, switch `prophecy`, off by default; a "new" tickbox beside each preset.** Spec 3 of `docs/council/2026-12-19-three-story-specs.md` (the other two specs, the night assault and the brother, are designed and not built; Jacob's order: prophecy, night assault, brother).
 - **Built:** a saying on the Yourself card (from the seed, no die), reminders in three scenes, a friend you can tell, and "The oracle" on the ending page. 7 tests.

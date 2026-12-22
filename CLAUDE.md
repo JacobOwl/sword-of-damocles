@@ -67,6 +67,10 @@ Museum-catalogue look, matching the Phoenician-Punic World site: light parchment
 
 Leder Games (Root, Oath, Arcs), Republic of Rome, John Company, CK3, Dwarf Fortress and Songs of Syx. Asymmetric factions, power held as objects, a persistent world, emergent stories. Not a Reigns-style card game. Supply-chain parallels appeal to him (the army-supply idea is parked for Phase 2).
 
+## Making games: the short rules
+
+`docs/making-games.md` holds the rules we carry from game to game, with sources. Read it before designing anything new. Above all: fix or cut before adding, and run the no test (rule 19) on every new idea, Jacob's included.
+
 ## Where things live
 
 `docs/` decisions and design (`design.md`, `rulebook.md` later, `scope.md`, `later.md`, `decisions.md`, `handoff.md`, `research/`, `playtests/`), `data/` content, `src/core/` simulation, `ui/` browser UI, `tests/`, `scripts/`, `tools/` (the mosaic editor for portrait art; the pictures are in `ui/art/`).
