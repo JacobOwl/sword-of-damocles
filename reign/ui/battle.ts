@@ -54,8 +54,8 @@ export function mountBattle(root: HTMLElement, s: State, sc: Scene) {
     if (l.push) setTimeout(() => { line = b.line; mark.style.left = `${at(b.line)}%`; if (el.isConnected) { el.classList.add("hit"); sfx("clash"); } }, 1100); else line = b.line;
     if (ending || (b.done && b.kind === "siege")) setTimeout(() => el.isConnected && sfx(b.won ? "cheer" : "rout"), 700);
   }
-  const punic = b.kind !== "town" || s.towns[b.town!]?.holder === "carthage", mode = b.kind === "landing" || b.front === "ships" ? "sea" : b.front === "walls" ? "walls" : "land";
-  field(cv, () => ({ mode, punic, line, won: b.won, dead: b.beats.length }), fresh ? b.start : kept, (x) => { kept = x; });
+  const punic = b.kind !== "town" || s.towns[b.town!]?.holder === "carthage", mode = b.kind === "landing" || b.front === "ships" ? "sea" : b.front === "walls" || b.back === "battle-town" ? "walls" : "land";
+  field(cv, () => ({ mode, punic, line, won: b.won, dead: b.beats.length, assault: b.kind === "town" }), fresh ? b.start : kept, (x) => { kept = x; });
   // pointing at a choice shows where it would leave the line
   const show = (e: Event) => { const o = (e.target as HTMLElement).closest<HTMLElement>("[data-to]"), w = el.querySelector<HTMLElement>(".ghost.w")!, x = el.querySelector<HTMLElement>(".ghost.b")!; w.style.opacity = x.style.opacity = "0"; if (!o || e.type === "mouseleave") return; const [p, q] = o.dataset.to!.split("|"), cl = (n: number) => Math.max(-LINE_MAX, Math.min(LINE_MAX, n)); w.style.left = `${at(cl(+p))}%`; w.style.opacity = "1"; if (q !== "") { x.style.left = `${at(cl(+q))}%`; x.style.opacity = "1"; } };
   el.addEventListener("mouseover", show); el.addEventListener("focusin", show); el.addEventListener("mouseleave", show);
