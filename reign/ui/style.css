@@ -200,3 +200,6 @@ main{display:block}#map{container-type:inline-size;display:block;padding-bottom:
 .man .tie.debt{border-color:#d3a13f;color:#ffd98a}.man .tie.marriage{border-color:#c98a72;color:#f7c9b6}.man .tie.foe{border-color:#a43322;color:#ff9b86}
 .note.hold{border-left:3px solid #a43322}
 @media(min-width:981px){.moment .card.ill .pic::before,.scene .pic.painted::after,.moment .pic.painted::after{-webkit-mask-image:linear-gradient(90deg,#000 70%,#0000 98%);mask-image:linear-gradient(90deg,#000 70%,#0000 98%)}}
+.stats,.when,.foe,.might,.odds{font-variant-numeric:lining-nums}
+.town.t-acragas>span{margin-left:66px}
+@media(min-width:981px) and (max-height:920px){.mh{grid-template-columns:128px 1fr;padding-top:4px;padding-bottom:8px}.mh .face{width:118px!important}.mh h2{font-size:25px!important}}

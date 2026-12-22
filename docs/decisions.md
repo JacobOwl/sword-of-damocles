@@ -810,3 +810,12 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Written:** `docs/making-games.md`, 20 rules to carry from this game to the next ones, each with a source or marked as ours. Asked for by Jacob: "you'll have to discover and establish general rules and guidelines we can carry over to the next game." Also a Claude Doc: https://claude.ai/artifact/XKwZQxnqwKv1fLL9gzbD5p.
 - **Added to `CLAUDE.md`:** a short pointer to them, and the no test (rule 19). Jacob, later the same day: "I haven't asked for new features. This is all you I'm just throwing out inspo." So the test is a check on Claude's own additions, and Claude decides what goes in.
 - **Our starting numbers, not Jacob's decisions:** one week to a playable toy, three playtests, then stop or go on.
+
+## 2026-12-21 (the overhaul: a new core game, thread 66)
+
+- **Decided (Jacob):** "The game isn't fun. The UI sucks. The core pillars and gameplay loops aren't defined. We need a total refactoring or overhaul." Then: "When I come home I want a bold new version of our game", "Go crazy", "Cut stuff", "I want a lawful evil vibe. Feel like tywin", "Adamantine bonds". The design calls inside that were delegated to thread 66.
+- **Decided (Jacob):** the Damocles story stays the core and the name. No whole new campaign: depth, not breadth. "Complex and deep and interwoven." Board-game scope, "the first" of many prototypes. The writing must not read like AI; take it from the ancient texts. "I would rather you be a copy cat of other games than make something unfun."
+- **Built:** a new game in `reign/` (rules, content, page), separate from `src/` and `ui/`. One page of design: `docs/reign-design.md`. It has its own link; the Test 6 link and the old game are unchanged.
+- **Checks:** `tests/reign.test.ts`; `node scripts/reign-sim.ts 200 [learn|tyrant|damocles]`. On normal, 200 games each: does nothing 0%, random 0%, same routine 1%, marches every season 1%, attentive 19%. On the first level the attentive player wins 41%. People read more than the bot does, so watch real games before making it easier.
+- **Moved:** the old game's rule "all rules changes are switches" doesn't apply in `reign/`.
+- **Fixed:** a spare face (`camarina-menes`) in `ui/art/town-faces` that failed a test of the old game. The new game uses its own picture of him.

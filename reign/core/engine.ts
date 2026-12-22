@@ -4,6 +4,7 @@ import { MEN, WANTS, SCARS, POSTS, TOWNS, MATTERS, SIEGE, matterDef, AUDIENCES, 
 import * as N from "./enemy.ts";
 import * as Y from "./sayings.ts";
 import * as T from "./ties.ts";
+import linesJ from "../data/lines.json" with { type: "json" };
 import { arcScene, arcChoose, arcsEnd, arcFxText, arcApply, arcBark } from "../arcs/arcs.ts";
 import type { State, Man, Skill, Fx, Mode, Scene, Step, Clue, Goal, Decree, Want, Intent, Faction, Vote, Call, Link } from "./types.ts";
 
@@ -18,6 +19,8 @@ const pick = <T>(s: State, xs: T[]) => xs[Math.floor(rnd(s) * xs.length)];
 const int = (s: State, a: number, b: number) => a + Math.floor(rnd(s) * (b - a + 1));
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 export const YOU_ID = YOU;
+/** The next line of a kind of everyday report. */
+const line = (s: State, k: Exclude<keyof typeof linesJ, "note">) => { const n = ((s.flags.lines ??= {})[k] = (s.flags.lines[k] ?? s.seed % 7) + 1); return linesJ[k][n % linesJ[k].length]; };
 export const sgn = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 export const name = (id: string) => (id === YOU ? "You" : MEN[id].name);
 export const short = (id: string) => (id === YOU ? "You" : MEN[id].name.replace(/ (the|of) .*/, ""));
@@ -452,12 +455,21 @@ function theSword(s: State, add: (x: Step) => void) {
   s.over = { won: false, how: "sword", title: "The sword falls", killers: names, epithet: epithet(s, false), text: `${names.map(name).join(", ").replace(/, ([^,]*)$/, " and $1")} came for you on a ${["mild", "hot", "wet", "bitter"][s.t % 4]} night, ${str} strong against your ${g}.${traitor ? ` ${name(door!)}, who had the door, opened it for them.` : ""}\n\nThat night ${name([...names].sort((p, q) => s.men[q].might - s.men[p].might)[0])} sat down in your place. He had them bring more lamps, and he ate a little. Then he looked up, and saw the sword.` };
   story(s, `You were killed by ${names.map(name).join(" and ")}.`, true);
 }
+/** Why he came for you, in his own words where he has some. */
+export function cause(s: State, id: string): string {
+  const d = s.plot?.drew?.[id], m = s.men[id], n = short(id); if (d) return d.kind === "debt" ? `${n} owed money to ${short(d.by)}, and ${short(d.by)} had asked for it.` : `${n} came because ${short(d.by)} is his kinsman now. He said that he'd had no choice.`;
+  if (m.want === "power") return `${n} said that you'd been a clerk, and that he'd have done it better.`;
+  const hurt: Record<string, number> = {}; for (const x of m.log) if (x.love < 0 && x.why !== "gratitude fades") hurt[x.why] = (hurt[x.why] ?? 0) - x.love;
+  const top = Object.entries(hurt).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([w]) => w);
+  return top.length ? `What ${n} had against you was this: ${top.join(", and ")}.` : `${n} wouldn't say why.`;
+}
 function foiled(s: State, names: string[], _door: string | undefined, text: string) {
+  const reasons = names.map((n) => cause(s, n)).join(" "), one = names.length === 1;
   s.plot = null; s.flags.quiet = s.t + 1;
-  const sc: Scene = { kind: "loyal", title: "The hair holds", text: `${text}\n\nYou have them all now: ${names.map(name).join(", ")}. They're in the courtyard with their hands tied, and there's a crowd at the gate.`, art: "dagger", options: [
-    { label: "Kill them all", fx: names.map((n) => ["kill", n] as Fx), after: "It took the morning. At dinner nobody asked for the salt." },
-    { label: "Exile them", fx: names.map((n) => ["exile", n] as Fx), after: "They were put on a ship. When it was out of bowshot it turned west, for Carthage." },
-    { label: "Pardon them, to their faces", fx: [...names.map((n) => ["love", n, 3] as Fx), ...names.map((n) => ["owe", n, 2] as Fx), ["dread", -2], ["guard", -1], ["people", 1]], after: "They'd made their wills that morning. One of them asked you why, and you said that you'd been a clerk once and had made mistakes." },
+  const sc: Scene = { kind: "loyal", who: names[0], title: "The hair holds", text: `${text}\n\n${one ? `You have him now. It was ${name(names[0])}. He's` : `You have them now: ${names.map(name).join(", ").replace(/, ([^,]*)$/, " and $1")}. They're`} in the courtyard with ${one ? "his" : "their"} hands tied. ${reasons}`, art: "dagger", options: [
+    { label: one ? "Kill him" : "Kill them all", fx: names.map((n) => ["kill", n] as Fx), after: "It took the morning. At dinner nobody asked for the salt." },
+    { label: one ? "Exile him" : "Exile them", fx: names.map((n) => ["exile", n] as Fx), after: "The ship went out at dusk. When it was out of bowshot it turned west, for Carthage." },
+    { label: one ? "Pardon him, to his face" : "Pardon them, to their faces", fx: [...names.map((n) => ["love", n, 3] as Fx), ...names.map((n) => ["owe", n, 2] as Fx), ["dread", -2], ["guard", -1], ["people", 1]], after: one ? "He'd made his will that morning. He asked you why, and you said that you'd been a clerk once and had made mistakes." : "They'd made their wills that morning. One of them asked you why, and you said that you'd been a clerk once and had made mistakes." },
   ] };
   s.scenes.push(sc);
 }
@@ -494,7 +506,7 @@ export function decree(s: State, d: Decree): Step | null {
   const info = decreeInfo(s, d); if (!info.ok) return null;
   s.inputs.push({ k: "decree", d }); s.decreeUsed = true; s.silver -= info.cost;
   const { kind: k, who } = d, m = s.men[who], n = k === "raise" ? "" : name(who);
-  if (k === "honour") { const wt = watcher(s, who); if (wt) feel(s, wt, -1, `you honoured ${short(who)} and not him`); feel(s, who, honourGain(s, who, true), "you honoured him"); m.owes = Math.min(3, m.owes + 1); s.flags[`hon_${who}`] = s.t; grow(s, who, 1); T.favour(s, who); return { kind: k, who, good: true, title: `You honour ${n}`, text: "You gave him a crown, and a feast, and a seat in the front row at the theatre. He said that he didn't deserve it, and he looked round to see who'd come.", delta: info.gives }; }
+  if (k === "honour") { const wt = watcher(s, who); if (wt) feel(s, wt, -1, `you honoured ${short(who)} and not him`); feel(s, who, honourGain(s, who, true), "you honoured him"); m.owes = Math.min(3, m.owes + 1); s.flags[`hon_${who}`] = s.t; grow(s, who, 1); T.favour(s, who); return { kind: k, who, good: true, title: `You honour ${n}`, text: line(s, "honour"), delta: info.gives }; }
   if (k === "bind") { s.flags.brides--; bind(s, who); return { kind: k, who, good: true, title: `${n} joins your house`, text: "They brought the girl to his house by torchlight, singing, with her mother walking behind. His sons will be your kin.", delta: info.gives }; }
   if (k === "hostage") { m.hostage = true; feel(s, who, -2, "you took his son to court"); s.dread = clamp(s.dread + 1, 0, 10); s.flags.harsh = true; story(s, `${n}'s son came to live at your court.`); return { kind: k, who, good: true, title: `${n}'s son comes to court`, text: "He'll have the best tutors in Sicily. There's a guard on his door, for his safety. You've written to his father to say how well he's eating.", delta: info.gives }; }
   if (k === "oath") {
@@ -851,15 +863,15 @@ export function endSeason(s: State) {
     const id = s.posts[p.id]; if (!id || away(s, id)) continue;
     const bad = id !== YOU && (s.plot?.members.includes(id) || s.men[id].love <= -3 || s.men[id].mood === "bitter") ? 1 : 0, y = Math.max(0, postYield(s, id, p.id) - bad);
     const slack = bad ? " Less than you expected." : "";
-    if (p.id === "treasury") { const skim = id !== YOU && s.men[id].want === "silver" && !s.men[id].wantKnown; s.silver += y; s.people = clamp(s.people - 1, 0, 10); if (id !== YOU && s.men[id].want === "silver") feel(s, id, s.men[id].love < 3 ? 1 : 0, "his hands are near the money"); add({ kind: "seat", who: id, title: p.name, text: `Silver in, and curses with it.${slack}`, delta: [`Silver +${y}`, "People −1"], good: true }); if (skim && s.t - s.men[id].since >= 2) s.men[id].wantKnown = true; }
+    if (p.id === "treasury") { const skim = id !== YOU && s.men[id].want === "silver" && !s.men[id].wantKnown; s.silver += y; s.people = clamp(s.people - 1, 0, 10); if (id !== YOU && s.men[id].want === "silver") feel(s, id, s.men[id].love < 3 ? 1 : 0, "his hands are near the money"); add({ kind: "seat", who: id, title: p.name, text: line(s, "treasury") + slack, delta: [`Silver +${y}`, "People −1"], good: true }); if (skim && s.t - s.men[id].since >= 2) s.men[id].wantKnown = true; }
     else if (p.id === "door") { if (has(s, id, "cruel")) { s.people = clamp(s.people - 1, 0, 10); add({ kind: "seat", who: id, title: p.name, text: "They'd sooner walk round by the harbour than pass your gate.", delta: ["People −1"], good: false }); } }
     else if (p.id === "spies") spyWork(s, id, add);
     else {
       const price = p.id === "bread" ? 1 : workCost(s, p.id);
       if (s.silver < price) { add({ kind: "seat", who: id, title: p.name, text: "No silver, no work.", good: false }); continue; }
       s.silver -= price;
-      if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: `Bread at a fair price.${slack}`, delta: [`People +${y}`], good: true }); }
-      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: `${k === "walls" ? "The wall is higher by three courses." : k === "ships" ? "There are new hulls in the water." : "The new men drill until it's dark."}${slack}`, delta: [`${k[0].toUpperCase()}${k.slice(1)} +${y}`], good: true }); }
+      if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: line(s, "bread") + slack, delta: [`People +${y}`], good: true }); }
+      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: line(s, k) + slack, delta: [`${k[0].toUpperCase()}${k.slice(1)} +${y}`], good: true }); }
     }
   }
   // matters
@@ -906,7 +918,7 @@ function spyWork(s: State, id: string, add: (x: Step) => void) {
     if (inIt && sure) story(s, `Your spies caught ${name(w)} with the plotters.`, true);
     return;
   }
-  if (!s.plot) { if (id === YOU) return; add({ kind: "spies", who: id, title: "The spies", text: "They heard nothing. They say that there's nothing to hear.", good: true }); return; }
+  if (!s.plot) { if (id === YOU) return; add({ kind: "spies", who: id, title: "The spies", text: line(s, "spies"), good: true }); return; }
   const n = clueCount(s, id), got: string[] = [];
   for (let i = 0; i < n; i++) { const c = giveClue(s, false, false_); if (c) got.push(c.text); }
   add({ kind: "spies", who: id, title: "The spies", text: got.length ? got.join(" ") : "Nothing you don't already know.", good: got.length > 0 });
@@ -1001,12 +1013,12 @@ function resolveIntent(s: State, i: Intent, add: (x: Step) => void) {
   if (i.kind === "quarrel" && s.men[i.other!]?.status === "table") { if (away(s, i.who) || away(s, i.other!)) add({ kind: "intent", who: i.who, other: i.other, title: "The quarrel cools", text: "One of them was out of the city, and it was forgotten.", good: true }); else { s.rivals.push([i.who, i.other!]); feel(s, i.who, -1, `${short(i.other!)} insulted him and you did nothing`); feel(s, i.other!, -1, `${short(i.who)} insulted him and you did nothing`); add({ kind: "intent", who: i.who, other: i.other, title: `${short(i.who)} and ${short(i.other!)} are enemies now`, text: "It was about a couch at dinner. They won't plot together now, and they won't help each other.", delta: ["Both hearts −1"], good: false }); } }
 }
 function hearts(s: State, add: (x: Step) => void) {
-  const start = s.flags.start ?? {}, winter = s.t % 4 === 3, tab = table(s);
+  const dugIn: string[] = [], start = s.flags.start ?? {}, winter = s.t % 4 === 3, tab = table(s);
   for (const id of tab) {
     const m = s.men[id], p = postOf(s, id), was = Object.keys(start).find((k) => start[k] === id), out = away(s, id);
     // seats
     if (was && p !== was) { const n = m.tenure >= 3 ? -2 : p ? 0 : -1; if (n) feel(s, id, n - (m.want === "respect" ? 1 : 0), `you moved him out of ${POSTS.find((x) => x.id === was)!.name.toLowerCase()}`); m.tenure = p ? 1 : 0; }
-    else if (p) { m.tenure++; if (m.tenure === 3) { grow(s, id, 1); add({ kind: "note", who: id, title: `${short(id)} has dug in`, text: `Three seasons at ${POSTS.find((x) => x.id === p)!.name.toLowerCase()}. He knows the work now, and he's begun to call it his.`, delta: ["Works better (+1)", "Might +1"], good: true }); } else if (m.tenure % 4 === 0 && m.love < 3) feel(s, id, 1, "he's comfortable in his seat"); }
+    else if (p) { m.tenure++; if (m.tenure === 3) { grow(s, id, 1); dugIn.push(id); } else if (m.tenure % 4 === 0 && m.love < 3) feel(s, id, 1, "he's comfortable in his seat"); }
     else m.tenure = 0;
     if (!p && !out && m.since !== s.t && m.hurt <= s.t) feel(s, id, m.want === "safety" ? 0 : has(s, id, "proud") ? -2 : -1, "he had nothing to do");
     // what he wants
@@ -1018,6 +1030,7 @@ function hearts(s: State, add: (x: Step) => void) {
     if (s.t % 2 && m.love > 1 && !m.bound && !has(s, id, "steadfast")) feel(s, id, -1, "gratitude fades");
     if (winter && !p && !out) grow(s, id, -1);
   }
+  if (dugIn.length) { const n = dugIn.map(short), many = n.length > 1; add({ kind: "note", who: many ? undefined : dugIn[0], title: `${n.join(", ").replace(/, ([^,]*)$/, " and $1")} ${many ? "have" : "has"} dug in`, text: many ? "They've held the same seats for three seasons. They know the work now, and each of them has begun to call his seat his own." : `He's had ${POSTS.find((x) => x.id === postOf(s, dugIn[0]))!.name.toLowerCase()} for three seasons. He knows the work now, and he's begun to call it his.`, delta: ["Works better (+1)", many ? "Might +1 each" : "Might +1"], good: true }); }
   for (const id of tab) breaking(s, id, add);
   for (const id of tab) { // a bond snaps when the heart has gone completely
     const m = s.men[id]; if (m.love > -5) continue;

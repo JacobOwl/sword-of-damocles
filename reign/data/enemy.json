@@ -58,8 +58,8 @@
    "kind": "invention",
    "title": "{E} is buying your men",
    "at": [
-    800,
-    300
+    850,
+    262
    ],
    "skill": "secrets",
    "need": 4,
