@@ -31,7 +31,7 @@
    "source": "Simonides, in Xenophon, Hiero 11.13",
    "who": "A poet, quoting Simonides",
    "gain": "Your favours warm hearts by 1 more, and nobody envies the man you honour.",
-   "cost": "You spend 1 silver on gifts every season.",
+   "cost": "You spend 1 silver on gifts every season, and every man you honour grows by 2 might, not 1.",
    "likes": "rich"
   },
   {

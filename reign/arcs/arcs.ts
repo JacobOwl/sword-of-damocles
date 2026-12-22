@@ -95,7 +95,7 @@ function manOk(s: State, id: string, c: ManIf | undefined, r: Roles): boolean {
   if (c.no && b.mem.some((x) => x.who === id && arr(c.no).includes(x.what))) return false;
   if (c.mark) { const k = marked(s, id, c.mark); if (!k || (c.about && k.o !== r[c.about])) return false; }
   for (const k of ["hostage", "oath", "bound", "liar"] as const) if (c[k] !== undefined && c[k] !== !!m[k]) return false;
-  if (c.owes !== undefined && c.owes !== m.owes > 0) return false; if (c.scar !== undefined && c.scar !== m.scars.length > 0) return false;
+  if (c.owes !== undefined && c.owes !== m.owes > 0) return false; if (c.scar !== undefined && c.scar !== m.scars.some((x) => !/Lame|Three-Fingered/.test(x))) return false;
   for (const k of ["war", "tongue", "secrets", "silver"] as const) if (c[k] && G.skillIn(s, id, k) < c[k]!) return false;
   if (c.friendOf && !G.isFriend(s, id, r[c.friendOf]!)) return false; if (c.rivalOf && !G.isRival(s, id, r[c.rivalOf]!)) return false; if (c.notRivalOf && G.isRival(s, id, r[c.notRivalOf]!)) return false; if (c.notFriendOf && G.isFriend(s, id, r[c.notFriendOf]!)) return false;
   if (c.death && m.trueDeath !== c.death) return false;

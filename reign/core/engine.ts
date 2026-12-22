@@ -402,7 +402,7 @@ function stepPlot(s: State, add: (x: Step) => void) {
     if ((s.flags.quiet ?? -1) >= s.t) return;
     // no table stays quiet for ever: after four calm seasons somebody's money finds the man you hold most loosely
     const calm = s.t - Math.max(s.flags.quiet ?? 0, 0) >= 4 && !s.landed ? [...t].filter((id) => !s.men[id].oath && !s.men[id].hostage && hold(s, id) <= 4).sort((a, b) => hold(s, a) - hold(s, b))[0] : undefined;
-    const sour = t.filter((id) => id === calm || !shy(id) && !has(s, id, "coward") && (hold(s, id) <= -1 || (s.men[id].want === "power" && s.men[id].might >= 5 && hold(s, id) <= 2)));
+    const sour = t.filter((id) => id === calm || !shy(id) && !has(s, id, "coward") && (hold(s, id) <= -1 || (s.men[id].want === "power" && s.men[id].might >= 5 && hold(s, id) <= (s.men[id].might >= 8 ? 5 : 2))));
     if (sour.length && s.t >= 1 && (s.flags.quiet ?? -1) < s.t) {
       const lead = sour.reduce((a, b) => (s.men[b].might - s.men[b].love > s.men[a].might - s.men[a].love ? b : a));
       s.plot = { members: [lead], silver: 1 + Math.min(4, year(s)) + (s.flags.seed ?? 0), born: s.t, clues: [], reported: 0, known: [] }; s.plot.reported = plotAll(s); s.flags.seed = 0;
@@ -499,7 +499,7 @@ export function decreeInfo(s: State, d: Decree): { ok: boolean; why?: string; co
   if (k === "odds" && !d.other) return { ok: true, cost, gives: ["They become enemies and can't plot together", "Both hearts −1"] };
   const hon = honourGain(s, who, false), dk = mine(s, "ruthless") ? 1 : 2;
   const gives: Record<string, string[]> = {
-    honour: [`Heart +${hon}`, "Might +1", "He owes you a debt", ...(watcher(s, who) ? [`${short(watcher(s, who))} is watching: heart −1`] : [])], bind: ["Heart +3", "Might +1", "He owes you a debt", "Two links: marriage"], oath: ["Two links: the great oath", ...(Y.holds(s, "goddesses") ? [] : ["Heart −1: he's insulted you asked"]), "A guilty man may refuse, or lie"], hostage: ["Two links: his son", "Heart −2", "Dread +1"], strip: ["Might −3", `Heart −3`],
+    honour: [`Heart +${hon}`, `Might +${Y.holds(s, "enrichFriends") ? 2 : 1}`, "He owes you a debt", ...(watcher(s, who) ? [`${short(watcher(s, who))} is watching: heart −1`] : [])], bind: ["Heart +3", "Might +1", "He owes you a debt", "Two links: marriage"], oath: ["Two links: the great oath", ...(Y.holds(s, "goddesses") ? [] : ["Heart −1: he's insulted you asked"]), "A guilty man may refuse, or lie"], hostage: ["Two links: his son", "Heart −2", "Dread +1"], strip: ["Might −3", `Heart −3`],
     try: ["The table votes. You need more than half", "Convict him and his life is yours, by law", "Lose, and he walks out bigger"],
     example: ["He dies, and his house with him", "Dread +3, people −2", "Any plot breaks. Nobody dares start one for a year", "Once in a reign"],
     kill: [`Dread +${dk}`, ...(m && m.traits.includes("beloved") ? ["People −3: they love him"] : []), "His kin will help the next plot (+1)", "If he's innocent, every heart sinks"], odds: ["They become enemies and can't plot together", "Both hearts −1"], raise: ["A new man, loyal for now"],
@@ -510,7 +510,7 @@ export function decree(s: State, d: Decree): Step | null {
   const info = decreeInfo(s, d); if (!info.ok) return null;
   s.inputs.push({ k: "decree", d }); s.decreeUsed = true; s.silver -= info.cost;
   const { kind: k, who } = d, m = s.men[who], n = k === "raise" ? "" : name(who);
-  if (k === "honour") { const wt = watcher(s, who); if (wt) feel(s, wt, -1, `you honoured ${short(who)} and not him`); feel(s, who, honourGain(s, who, true), "you honoured him"); m.owes = Math.min(3, m.owes + 1); s.flags[`hon_${who}`] = s.t; grow(s, who, 1); T.favour(s, who); return { kind: k, who, good: true, title: `You honour ${n}`, text: line(s, "honour"), delta: info.gives }; }
+  if (k === "honour") { const wt = watcher(s, who); if (wt) feel(s, wt, -1, `you honoured ${short(who)} and not him`); feel(s, who, honourGain(s, who, true), "you honoured him"); m.owes = Math.min(3, m.owes + 1); s.flags[`hon_${who}`] = s.t; grow(s, who, Y.holds(s, "enrichFriends") ? 2 : 1); T.favour(s, who); return { kind: k, who, good: true, title: `You honour ${n}`, text: line(s, "honour"), delta: info.gives }; }
   if (k === "bind") { s.flags.brides--; bind(s, who); return { kind: k, who, good: true, title: `${n} joins your house`, text: "They brought the girl to his house by torchlight, singing, with her mother walking behind. His sons will be your kin.", delta: info.gives }; }
   if (k === "hostage") { m.hostage = true; feel(s, who, -2, "you took his son to court"); s.dread = clamp(s.dread + 1, 0, 10); s.flags.harsh = true; story(s, `${n}'s son came to live at your court.`); return { kind: k, who, good: true, title: `${n}'s son comes to court`, text: "He'll have the best tutors in Sicily. There's a guard on his door, for his safety. You've written to his father to say how well he's eating.", delta: info.gives }; }
   if (k === "oath") {
@@ -737,6 +737,8 @@ function threaten(s: State) {
   s.attacks = [{ on: on[0], force: Math.max(4, Math.round(s.storm * 0.66) + int(s, -1, 2)) }, { on: on[1], force: Math.max(3, Math.round(s.storm * 0.5) + int(s, -1, 2)) }];
 }
 export const defence = (s: State, on: "walls" | "ships" | "army") => { const h = s.posts[on]; const who = h && !away(s, h) ? h : null; return { total: s[on] + (who ? skillIn(s, who, "war") : 0) + ((on === "walls" && W.built(s, "catapults")) || (on === "ships" && W.built(s, "fives")) ? 3 : 0), who }; };
+/** What the man in that chair will add this season before the blow comes. */
+export const readied = (s: State, on: "walls" | "ships" | "army") => { const h = s.posts[on]; return h && !away(s, h) && s.silver - committed(s) >= workCost(s, on) ? Math.min(20 - s[on], postYield(s, h, on)) : 0; };
 /** The year before he lands, which arms couldn't stand his usual blow. */
 export function weakArms(s: State) {
   if (s.landed || s.landing - s.t > 4) return [];
@@ -886,7 +888,7 @@ export function endSeason(s: State) {
     else if (p.id === "spies") spyWork(s, id, add);
     else {
       const price = p.id === "bread" ? 1 : workCost(s, p.id);
-      if (s.silver < price) { add({ kind: "seat", who: id, title: p.name, text: "No silver, no work.", good: false }); continue; }
+      if (s.silver < price) { add({ kind: "seat", who: id, title: p.name, text: `The work cost ${price} silver this season, and you had ${s.silver} left.`, good: false }); continue; }
       s.silver -= price;
       if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: line(s, "bread") + slack, delta: [`People +${y}`], good: true }); }
       else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: line(s, k) + slack, delta: [`${k[0].toUpperCase()}${k.slice(1)} +${y}`], good: true }); }
@@ -1045,6 +1047,12 @@ function hearts(s: State, add: (x: Step) => void) {
     if (m.want === "people") { if (s.people >= 7 && m.love < 4) feel(s, id, 1, "the people are happy"); else if (s.people <= 3) feel(s, id, -1, "the people are suffering"); }
     if (m.want === "power" && m.might >= 5) feel(s, id, -1, "he's big enough to want your chair");
     if (m.want === "silver" && s.silver <= 1) feel(s, id, -1, "the treasury is empty");
+    // you made him great, and now he can see over your head
+    if (m.want !== "power" && m.might >= 8 && s.t >= 4 && !m.hostage && !m.oath && !has(s, id, "modest") && !s.flags.outgrown?.includes(id) && rnd(s) < 0.4) {
+      m.want = "power"; m.wantKnown = true; (s.flags.outgrown ??= []).push(id); feel(s, id, -1, "he thinks he could do it himself");
+      add({ kind: "note", who: id, title: `${short(id)} has been sitting in your chair`, text: line(s, "outgrown").replace(/\{A\}/g, short(id)), delta: ["He wants your chair now", `Might ${m.might}`], good: false });
+      story(s, `${name(id)} had grown great, and he began to want your chair.`, true);
+    }
     if (m.promise !== null && s.t >= m.promise) { if (p || out) feel(s, id, 1, "you kept your promise"); else feel(s, id, -3, "you promised him a seat and lied"); m.promise = null; }
     if (s.t % 2 && m.love > 1 && !m.bound && !has(s, id, "steadfast")) feel(s, id, -1, "gratitude fades");
     if (winter && !p && !out) grow(s, id, -1);

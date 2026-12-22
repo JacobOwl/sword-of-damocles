@@ -89,6 +89,16 @@ export const attentive: Bot = {
     else { const w = [...sour, ...t.filter((x) => seen(x).label === "Unsure")][0]; if (w) G.decree(s, { kind: "honour", who: w }); }
   },
 };
+// Generous to everyone: honours or marries somebody every season, takes the next town, never strikes and never reads a clue.
+export const generous: Bot = {
+  id: "generous", name: "Generous to everybody",
+  scene: (s, r) => { const sc = s.scenes[0]; if (sc.kind === "saying") { const i = sc.options.findIndex((o) => o.tag === "Enrich your friends"); if (i >= 0) return i; } return attentive.scene(s, r); },
+  plan: (s) => {
+    routine(s, true); if (s.phase !== "plan") return;
+    const t = [...G.table(s)].sort((a, b) => s.men[a].love - s.men[b].love), wed = t.find((x) => G.decreeInfo(s, { kind: "bind", who: x }).ok);
+    if (t.length < 6) G.decree(s, { kind: "raise", who: G.candidates(s)[0] }); else if (wed) G.decree(s, { kind: "bind", who: wed }); else for (const who of t) if (G.decree(s, { kind: "honour", who })) break;
+  },
+};
 // The conqueror: soldiers first, a town every season he can, and the best general every time. He honours his general and nobody else.
 export const warpath: Bot = {
   id: "warpath", name: "Marches every season", scene: (s, r) => { const sc = s.scenes[0], ok = okOpts(s); return sc.kind === "fate" ? 2 : sc.kind === "battle" ? (ok.includes(0) ? 0 : 1) : sc.kind === "goal" ? 0 : attentive.scene(s, r); },
@@ -107,7 +117,7 @@ export function suspects(s: State): string[] {
   const t = G.table(s), score = (id: string) => s.plot!.clues.filter((c) => G.fits(s, id, c)).length + (s.plot!.known.includes(id) ? 9 : 0) - (["Loyal", "Devoted"].includes(G.reading(s, id).label) ? 2 : 0) + (["Hates you", "Bitter"].includes(G.reading(s, id).label) ? 2 : 0);
   return [...t].sort((a, b) => score(b) - score(a));
 }
-export const BOTS = [idle, random, autopilot, warpath, attentive];
+export const BOTS = [idle, random, autopilot, warpath, generous, attentive];
 export function play(seed: number, bot: Bot, mode: any = "tyrant"): State {
   const s = G.newGame(seed, mode, false); const st = { rng: seed * 7919 + 13 }; const r = () => G.rnd(st);
   for (let n = 0; n < 900 && !s.over; n++) {
