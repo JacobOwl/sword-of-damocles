@@ -23,7 +23,7 @@ for (const a of ARCS) test(`${a.id} is well formed`, () => {
 });
 test("every memory is read from words the engine really writes", () => {
   const src = readFileSync(new URL("../reign/core/engine.ts", import.meta.url), "utf8");
-  for (const x of ["you honoured him", "you moved him out of", "you promised him a seat and lied", "you kept your promise", "you sent him to lose", "`he took ", "`he won ", ", not him`", "insulted him and you did nothing", "you put him on trial and lost", "he had nothing to do", "the pay was late", "`he failed at", "you stripped his honours", "you accused him of plotting", "you gave him a way out", "he took the blade meant for you", "you gave him a chair", "left the plot and confessed", "You forgave "]) assert.ok(src.includes(x), x);
+  for (const x of ["you honoured him", "you moved him out of", "you promised him a seat and lied", "you kept your promise", "you sent him to lose", "`he took ", "`he won ", ", not him`", "insulted him and you did nothing", "you put him on trial and lost", "he had nothing to do", "the pay was late", "you gave him work that was too much for him, and he failed", "you stripped his honours", "you accused him of plotting", "you gave him a way out", "he took the blade meant for you", "you gave him a chair", "left the plot and confessed", "You forgave "]) assert.ok(src.includes(x), x);
   assert.ok(J.looks.length >= 20);
 });
 test("runs tell different stories, replay exactly, and leave no holes in the text", () => {

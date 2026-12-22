@@ -504,7 +504,7 @@
     {"re":"^you put him on trial and lost","what":"acquitted"},
     {"re":"^he had nothing to do","what":"idle"},
     {"re":"^the pay was late","what":"unpaid"},
-    {"re":"^he failed at","what":"failed"},
+    {"re":"^you gave him work that was too much","what":"failed"},
     {"re":"^you stripped his honours","what":"cut"},
     {"re":"^you accused him of plotting","what":"accused"},
     {"re":"^you gave him a way out","what":"confessed"},

@@ -20,7 +20,9 @@
 
 **Broke.** Nothing known.
 
-**Still weak.** The siege is less rich than the table. Some answers are obvious picks. Written and tested by bots and Claude's own play only; Jacob hasn't played it.
+**Later the same night.** Men remember deeds in plain words, a loyal man may turn on you, a big army makes its general dangerous, and battles are scenes (above).
+
+**Still weak.** Some answers are obvious picks. The oath and favour cards repeat within a reign. Written and tested by bots and Claude's own play only; Jacob hasn't played it.
 
 **Parked, on branches:** an empire after the siege (`claude/project-thread-np3686`), a deeper web of secrets and purses (`claude/project-thread-i80alb`, `docs/web-design.md`).
 

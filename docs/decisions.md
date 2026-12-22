@@ -840,3 +840,11 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Decided:** a battle can be lost even with the numbers slightly on your side, and the commander's skill and his real hold to you move the line. Why: the first count had the careful player winning 99% of town battles, and it didn't matter whom he sent.
 - **Decided:** a man killed by the enemy brings no dread and no feud, so arriving late is a real temptation (Diodorus 14.72.3).
 - **Open:** second versions of the landing and camp openings for a second reign.
+
+## 2026-12-21 (night, thread 66: what men remember, and the general)
+
+- **Built:** a man now remembers the deed, not the scene's title. `reign/data/deeds.json` has one plain phrase for each of the 186 choices that hurt somebody, used on his card, in his own mouth when he breaks, at the trial and at the end. A test fails if a hurtful choice has no phrase.
+- **Built:** the loyal man says why ("The city used to vote"), with four answers. Clues no longer give away what you haven't learned.
+- **Built, from Jacob's "Reigns as a inspo option maybe":** too much of a good thing. A big army adds up to 4 to a plot that its general has joined, and nothing if you command it yourself. We already had the others: the loved are taken for granted, a big guard goes slack, great men want the chair.
+- **Merged:** thread 72's battles. Win rates over 200 games: attentive 46% on the first level and 23% on Tyrant, generous 47% and 25%, fixed routines 1 to 4%.
+- **Open:** these are bots. Jacob hasn't played it yet.

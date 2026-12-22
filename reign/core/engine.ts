@@ -106,8 +106,13 @@ export function guardParts(s: State): { label: string; n: number }[] {
   return out;
 }
 export const guardNow = (s: State) => guardParts(s).reduce((a, p) => a + p.n, 0);
-export const plotAll = (s: State) => (s.plot ? s.plot.members.reduce((a, id) => a + s.men[id].might + (has(s, id, "schemer") ? 2 : 0), 0) + s.plot.silver + s.kin : 0);
-const plotHere = (s: State) => (s.plot ? s.plot.members.filter((id) => !away(s, id)).reduce((a, id) => a + s.men[id].might + (has(s, id, "schemer") ? 2 : 0), 0) + s.plot.silver + s.kin : 0);
+export const armySway = (s: State) => clamp(Math.floor((s.army - 6) / 2), 0, 4);
+/** A big army is its general's before it is yours: what the man who holds it can add to a plot. */
+export const armyMen = (s: State, id: string) => (s.posts.army === id && !away(s, id) && id !== YOU ? armySway(s) : 0);
+/** What one man brings to a plot. */
+export const brings = (s: State, id: string) => s.men[id].might + (has(s, id, "schemer") ? 2 : 0) + armyMen(s, id);
+export const plotAll = (s: State) => (s.plot ? s.plot.members.reduce((a, id) => a + brings(s, id), 0) + s.plot.silver + s.kin : 0);
+const plotHere = (s: State) => (s.plot ? s.plot.members.filter((id) => !away(s, id)).reduce((a, id) => a + brings(s, id), 0) + s.plot.silver + s.kin : 0);
 
 export function income(s: State): { label: string; n: number }[] {
   const out = [{ label: "Harbour dues", n: 2 }];
@@ -949,7 +954,7 @@ export function endSeason(s: State) {
     const ttl = N.fillE(s, def.title), en = def.id.startsWith("n_") ? N.enemy(s)?.face : undefined, told = (x: string, by: string | null) => N.fillE(s, by === YOU ? asYou(x) : x.replace(/\{A\}/g, by ? short(by) : "nobody"), by ?? undefined), lost = def.left ?? def.missed ?? "Nobody went.";
     if (!id) { apply(s, def.lose); N.after(s, def, null, add); add({ kind: "matter", who: en, title: ttl, text: told(lost, null), delta: fxText(s, def.lose), good: false }); continue; }
     const pv = preview(s, id, spot);
-    if (pv.result === "fail") { apply(s, def.lose); if (id !== YOU) { grow(s, id, -1); feel(s, id, -1, `he failed at "${def.title}"`); } else s.guard = Math.max(1, s.guard - 1); N.after(s, def, null, add); add({ kind: "matter", who: id, title: ttl, text: def.missed ? told(def.missed, id) : `${id === YOU ? "You" : short(id)} failed.`, delta: fxText(s, def.lose), good: false }); continue; }
+    if (pv.result === "fail") { apply(s, def.lose); if (id !== YOU) { grow(s, id, -1); feel(s, id, -1, "you gave him work that was too much for him, and he failed"); } else s.guard = Math.max(1, s.guard - 1); N.after(s, def, null, add); add({ kind: "matter", who: id, title: ttl, text: def.missed ? told(def.missed, id) : `${id === YOU ? "You" : short(id)} failed.`, delta: fxText(s, def.lose), good: false }); continue; }
     if (pv.result === "price") { if (s.silver >= 2) s.silver -= 2; else { s.silver = 0; s.people = clamp(s.people - 1, 0, 10); } }
     const sent = sentFor(s, id, def);
     const d = [...fxText(s, def.win), ...(sent ? fxText(s, sent.fx, { M: id }) : [])];
