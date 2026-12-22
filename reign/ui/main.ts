@@ -3,6 +3,7 @@ import "../../ui/look/theme.css";
 import "./style.css";
 import "../../ui/look/board.css";
 import "../../ui/look/stage.css";
+import "../../ui/look/panels.css";
 import terrain from "../../ui/look/art/map.webp";
 import swordArt from "../../ui/look/art/sword.webp";
 import { LINK_ART, drawChain, linksReady, pen, type Bond } from "../../ui/look/look.ts";
@@ -18,6 +19,7 @@ import { MEN, POSTS, TOWNS, TRAITS, WANTS, YOURS, YOU, MOODS, matterDef, dateOf 
 import type { Call, Decree, Mode, Scene, Skill, State, Step } from "../core/types.ts";
 import { emblem } from "../../ui/look/emblems.ts";
 import { embers } from "../../ui/look/fx.ts";
+import { panelHead, seasonArt, turnSeason } from "../../ui/look/seasons.ts";
 import { icon } from "../../ui/components/icons.ts";
 import { mapSvg, paint, W, H } from "./map.ts";
 import { esc, tip } from "./tips.ts";
@@ -264,7 +266,7 @@ function spotPanel(sp0: string) {
   else {
     const t = TOWNS[arg], h = st.towns[arg], can = t.talk && h.holder !== "ally" && h.holder !== "you"; title = t.name; if (!can) ui.way = "war"; sp = `${ui.way}:${arg}`;
     text = { you: h.fate === "sacked" ? "Yours, and burnt. It pays nothing." : h.fate === "moved" ? "Yours, and empty. Its people live in Syracuse." : h.fate === "settled" ? "Yours. Your old soldiers live in the good houses." : "Yours, and grateful, on the whole.", ally: "Your ally. Pays a silver a season.", free: "Free, and hoping you're busy.", tribute: "Pays Carthage to be left alone.", carthage: "Carthaginian. Take it and he comes a season sooner, and weaker.", exiles: t.note ?? "" }[h.holder];
-    if (h.holder === "you") return `${close}<header><h2>${t.name}</h2><p class="lede">${text}</p></header>${t.blocks ? `<p class="note">It stands in ${G.foe(st)}'s way. He'll land ${t.blocks} weaker if you still hold it.</p>` : ""}`;
+    if (h.holder === "you") return `${close}${panelHead(arg)}<header><h2>${t.name}</h2><p class="lede">${text}</p></header>${t.blocks ? `<p class="note">It stands in ${G.foe(st)}'s way. He'll land ${t.blocks} weaker if you still hold it.</p>` : ""}`;
     if (can) extra = `<div class="tabs"><button aria-selected="${ui.way === "war"}" data-do="way|war">March on it</button><button aria-selected="${ui.way === "talk"}" data-do="way|talk">Send an envoy</button></div>`;
     need = ui.way === "war" ? `<p class="need" ${T("army")}>Army and general need <b>${G.townNeed(st, arg)}</b>. You have an army of ${st.army}.</p>` : `<p class="need" ${T("skill|tongue")}>An envoy needs <b>${G.talkNeed(st, arg)}</b>: his Tongue, and ${Math.floor(st.people / 3)} for your good name.</p>`;
     if (!G.canMarch(st, arg)) need += `<p class="note">You can't reach it yet. Hold ${(t.near ?? []).filter((n) => n !== "syracuse").map((n) => TOWNS[n].name).join(" or ")} first.</p>`;
@@ -272,7 +274,7 @@ function spotPanel(sp0: string) {
   const back = st.backing[sp] ?? 0, cur = G.occupant(st, sp), canBack = k0 !== "post";
   const rows = [YOU, ...G.table(st)].map((id) => ({ id, pv: G.preview(st, id, sp) })).filter((x) => x.pv.ok).sort((a, b) => k0 === "post" ? rank(b.id, arg) - rank(a.id, arg) : +(b.id === ui.sel?.by) - +(a.id === ui.sel?.by) || (b.pv.total ?? 0) - (a.pv.total ?? 0));
   const reach = rows.length > 0, word = { sure: "He'll do it", price: "He'll do it, for 2 more silver", close: "Too close to call", fail: "He'll fail", steady: "" };
-  return `${close}<header><h2>${say(title)}</h2><p class="lede">${say(text)}</p></header>${ui.way === "talk" || k0 !== "war" || true ? need : ""}${extra}
+  return `${close}${panelHead(k0 === "matter" ? st.matters.find((x) => x.uid === arg)!.id : k0 === "camp" ? "camp" : arg, k0 === "matter" ? matterDef(st.matters.find((x) => x.uid === arg)!.id).skill : undefined)}<header><h2>${say(title)}</h2><p class="lede">${say(text)}</p></header>${ui.way === "talk" || k0 !== "war" || true ? need : ""}${extra}
 ${canBack && reach ? `<div class="back"><span>Put silver behind it</span>${[0, 1, 2].map((n) => `<button class="mini${back === n ? " on" : ""}" data-do="back$|${sp}|${n}">${n}</button>`).join("")}</div>` : ""}
 <div class="cands">${rows.map(({ id, pv }) => { const j = G.jobOf(st, id), gn = G.gain(id, sp, st), you = isYou(id); return `<button class="cand2${cur === id ? " cur" : ""}${ui.sel?.by === id && !cur ? " by" : ""}" data-do="send|${id}|${sp}">${face(id)}<span class="n"><b>${ui.sel?.by === id && !cur ? `Send ${isYou(id) ? "yourself" : nm(id)}` : nm(id)}</b>${pv.need !== undefined ? `<span class="odds ${pv.result}">${pv.total} of ${pv.need}</span>` : ""}</span><span class="t">${pv.need !== undefined ? `${(you ? word[pv.result].replace("He'll", "You'll") : word[pv.result])}. <small>${pv.parts}</small>${sentNote(id, sp)}` : chips(pv.gives)}${gn ? ` <em>${esc(gn)}</em>` : ""}${j && cur !== id ? `<small> Now: ${say(spotName(j).toLowerCase())}.</small>` : cur === id ? `<small> ${you ? "You're" : "He's"} going. Click to call back.</small>` : ""}</span></button>`; }).join("")}</div>`;
 }
@@ -317,10 +319,11 @@ ${sc.source ? `<p class="src" ${T(`source|${sc.history ? "history" : "invention"
 const grand = (x: Step) => (!x.good && !!x.art && (x.kind === "siege" || x.kind === "town")) || !!x.who && !!MEN[x.who] && (x.kind === "snap" || (x.kind === "plot" && !/keep it in/.test(x.title)));
 /** A season plays back as a few lines. The seats go into one line; everything else gets its own. */
 function stepView(steps: Step[], kind: "steps" | "moment") {
+  const when = Math.max(0, s!.t - (s!.flags.pending || (s!.over && !s!.flags.advance) ? 0 : 1)); // the season just played, not the one that opens
   if (kind === "moment") { const x = steps[0]; return `<div class="screen moment"><div class="card one ${x.good ? "good" : "ill"}">${picBox(x.kind === "example" ? "fire" : x.kind === "snap" ? "storm" : x.kind === "call" ? "letter" : x.art ?? MOMENT_ART[x.kind] ?? "assembly", x.who ? `<div class="cast n1"><figure>${face(x.who)}<figcaption>${esc(nm(x.who))}</figcaption></figure></div>` : "")}<div class="words"><h2>${say(x.title)}</h2>${paras(x.text)}${chips(x.delta)}<button class="go next" data-do="moment">Go on</button></div></div></div>`; }
   const work = steps.filter((x) => x.kind === "seat"), rest = steps.filter((x) => x.kind !== "seat" && !grand(x)), big = (x: Step) => ["war", "plot", "snap", "siege", "town"].includes(x.kind);
   const lines = [...(work.length ? [`<li class="work"><div class="ws">${work.map((x) => `<span class="w1${x.good ? "" : " ill"}" ${T(`text|${esc(x.title)}: ${esc(x.text)}`)}>${x.who ? face(x.who) : ""}<b>${esc(x.title.replace(/^The |^Your /, "").replace(/^./, (c) => c.toUpperCase()))}</b>${chips(x.delta) || `<span class="fx bad">No silver</span>`}</span>`).join("")}</div></li>`] : []), ...rest.map((x) => `<li class="${big(x) ? "big " : ""}${x.good ? "good" : "ill"} k-${x.kind}">${x.who ? face(x.who) : `<i class="ic">${icon({ plot: "plot", war: "war", siege: "walls", town: "land", goal: "assembly", spies: "spies", snap: "rival", tie: "assembly" }[x.kind] ?? "city")}</i>`}<div><b>${say(x.title)}</b><p>${say(x.text)}</p>${chips(x.delta)}</div></li>`)];
-  return `<div class="screen steps"><div class="scroll"><h2>What the season did</h2><ol>${lines.map((l, i) => l.replace("<li", `<li style="--d:${Math.min(i, 10) * 0.28}s"`)).join("")}</ol><button class="go next" data-do="seen">${s!.over ? "And then" : s!.scenes.length ? "Go on" : "The next season"}</button></div></div>`;
+  return `<div class="screen steps report"><div class="scroll">${seasonArt(when)}<p class="kick">${dateOf(when)}</p><h2>What the season did</h2><ol>${lines.map((l, i) => l.replace("<li", `<li style="--d:${Math.min(i, 10) * 0.28}s"`)).join("")}</ol><button class="go next" data-do="seen">${s!.over ? "And then" : s!.scenes.length ? "Go on" : "The next season"}</button></div></div>`;
 }
 function trial() {
   const st = s!, tr = st.trial!, vs = G.votes(st), crowd = G.crowdVote(st), yes = vs.filter((v) => v.shown === "guilty").length + (crowd ? 1 : 0), lean = vs.filter((v) => v.shown === "leaning").length, unk = vs.filter((v) => v.shown === "unknown").length, need = Math.floor((vs.length + 1) / 2) + 1, ev = G.evidence(st, tr.who);
@@ -375,7 +378,7 @@ function draw() {
     if (ui.sel?.k === "man" && ui.sel.id !== YOU && s.men[ui.sel.id]?.status !== "table") ui.sel = null;
     put("top", top()); put("pins", pins()); put("seats", seats()); if (put("men", tableRow())) requestAnimationFrame(chains); hang(); put("endbar", endBar());
     const key = JSON.stringify(ui.sel), y = $("#panel").scrollTop, same = last.selkey === key; if (put("panel", panel())) $("#panel").scrollTop = same ? y : 0; last.selkey = key;
-    paint(app, s);
+    paint(app, s); turnSeason($("#board"), s.t);
     document.body.classList.toggle("sheet", !!ui.sel); document.body.classList.toggle("sieged", s.landed); document.body.classList.toggle("feared", s.dread >= 7);
     app.querySelectorAll<HTMLElement>("[data-n]").forEach((el) => { const k = el.dataset.n!, n = Number(el.textContent); if (nums[k] !== undefined && nums[k] !== n) el.classList.add(n > nums[k] ? "rose" : "fell"); nums[k] = n; });
   } else { app.innerHTML = ""; for (const k in last) delete last[k]; }
