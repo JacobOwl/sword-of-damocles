@@ -80,7 +80,7 @@ export function corner(s: State, who: string) {
 }
 export function enemyChoice(s: State, i: number, sc: Scene) {
   const e = enemy(s); if (!e || e.status !== "caught") return;
-  if (i === 0) { e.status = "dead"; if (e.man) s.men[e.man].status = "dead"; G.story(s, `${enemyFull(e)} was killed in the market.`, true); }
+  if (i === 0) { e.status = "dead"; s.flags.enemyKilled = true; if (e.man) s.men[e.man].status = "dead"; G.story(s, `${enemyFull(e)} was killed in the market.`, true); }
   if (i === 1) { e.deadline = s.t + 4 + Math.floor(G.rnd(s) * 3); e.said = "He's in the quarries."; }
   if (i === 2) {
     e.status = "seated"; const id = e.face; if (s.men[id]) { s.men[id].status = "table"; if (!s.order.includes(id)) s.order.push(id); } else G.recruit(s, id);

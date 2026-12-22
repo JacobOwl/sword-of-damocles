@@ -15,7 +15,7 @@ const DIRTY: Record<string, string> = {
 export function obituary(s: State): string[] {
   const out: string[] = [], men = Object.values(s.men), ids = Object.keys(s.men);
   const years = Math.max(1, Math.round(s.t / 4)), mine = Object.values(s.towns).filter((t) => t.holder === "you" && t.id !== "syracuse"), sacked = mine.filter((t) => t.fate === "sacked").map((t) => TOWNS[t.id].name);
-  out.push(`He had been a clerk. He ruled Syracuse for ${num(years)} year${years > 1 ? "s" : ""}${mine.length ? `, and he held ${num(mine.length)} other town${mine.length > 1 ? "s" : ""}` : ", and never held another town"}.`);
+  out.push(`He had been a clerk. He ruled Syracuse for ${num(years)} year${years > 1 ? "s" : ""}${mine.length ? `, and he held ${num(mine.length)} other town${mine.length > 1 ? "s" : ""}` : (s.flags.held?.length ? `, and he took ${list(s.flags.held.map((t: string) => TOWNS[t].name))} and lost ${s.flags.held.length > 1 ? "them" : "it"} again` : ", and never held another town")}.`);
   const killed = ids.filter((id) => s.men[id].trueDeath), inn = killed.filter((id) => s.men[id].trueDeath === "innocent");
   if (killed.length) out.push(`He put ${list(killed.map(G.name))} to death. ${!inn.length ? (killed.length > 2 ? "They had all been plotting." : killed.length > 1 ? "Both of them had been plotting." : "The man had been plotting.") : inn.length === killed.length ? (inn.length > 2 ? "None of them had done anything." : inn.length > 1 ? "Neither of them had done anything." : "The man had done nothing.") : `${list(inn.map(G.short))} had done nothing.`}`);
   if (s.flags.example) out.push(`The house of ${G.short(s.flags.example)} was pulled down with everyone in it, and he had salt sown where it stood.`);
@@ -25,7 +25,7 @@ export function obituary(s: State): string[] {
   const w = W.work(s); if (w && w.paid >= W.STAGES) out.push(`He built ${W.workDef(w.id).name.toLowerCase()}, and ${w.done === "yours" ? "had his own name cut on it" : w.done === "his" ? `let ${G.short(w.who)} put his name on it` : "put the people's name on it"}.`);
   else if (w) out.push(`He began ${W.workDef(w.id).name.toLowerCase()} and didn't live to finish it.`.replace("didn't live to finish", s.over?.won ? "never finished" : "didn't live to finish"));
   const sons = men.filter((m) => m.hostage).length; if (sons) out.push(`${cap(num(sons))} of his friends had ${sons > 1 ? "sons" : "a son"} living under guard in his house.`);
-  const e = N.enemy(s); if (e && ["dead", "seated", "peace"].includes(e.status)) out.push(e.status === "dead" ? `He outlived ${e.name}.` : e.status === "peace" ? `He made peace with ${e.name}, who had sworn to kill him.` : `He gave ${e.name}, who had sworn to kill him, a chair at his table.`);
+  const e = N.enemy(s); if (e && ["dead", "seated", "peace"].includes(e.status)) out.push(e.status === "dead" ? (s.flags.enemyKilled ? `He had ${e.name} put to death in the market.` : `He outlived ${e.name}.`) : e.status === "peace" ? `He made peace with ${e.name}, who had sworn to kill him.` : `He gave ${e.name}, who had sworn to kill him, a chair at his table.`);
   if (s.people >= 8) out.push("The people wept for him, and were surprised at themselves."); else if (s.people <= 2) out.push("The people had stopped saying his name.");
   return out;
 }

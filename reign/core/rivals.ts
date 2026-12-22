@@ -288,7 +288,7 @@ export function accuse(s: State, id: string) {
   s.scenes = [{ kind: "rival", id: "talk", who: id, A: id, art: "walls", title: fill(D.scenes.talk.title, { A: id }), text: fill(D.scenes.talk.text, { A: id, K: now(s, r) }), options: [
     { label: r.aim === "ruin" ? "\"You may have your quarrel. Do it in the open.\"" : "\"There's room for a second man. Be that.\"", fx: r.aim === "ruin" ? [["enemies", "A", "B"], ["love", "A", 1]] : [["love", "A", 3], ["might", "A", 2], ["owe", "A", 1]], after: "", hint: r.aim === "ruin" ? undefined : `${G.short(id)}: heart +3, might +2, and he owes you. He gives it up. The others will want to know why.` },
     { label: "\"It stops tonight.\"", fx: [["love", "A", -1], ["owe", "A", 1], ["dread", 1]], after: "", deed: "you walked him along the wall and told him where the guards were standing", hint: "He stops, and owes you for his life. It doesn't change what he wants." },
-    { label: "\"Go on with it, and tell me everything.\"", fx: [], after: "", hint: "If enough holds him to you, he's your ear among the others. If not, he'll say yes, and go on." },
+    { label: "\"Go on with it, and tell me everything.\"", fx: [], after: "", hint: "If his heart and what binds him come to 4 or more, he's your ear among the others. If not, he'll say yes, and go on." },
     ...(p ? [{ label: "Take his seat, and say why to nobody", fx: [["unseat", "A"], ["might", "A", -2], ["love", "A", -3]] as Fx[], after: "", deed: "you took his seat and wouldn't tell anybody why" }] : []),
   ].map((o) => ({ ...o, fx: o.fx as Fx[] })), B: r.target } as Scene];
 }
