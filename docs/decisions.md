@@ -804,3 +804,9 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Fixed (found here):** `drawEvents` never drew the events in `data/court.json` (thread 63), so none fired; they and the own-man events now draw on their own only when one is eligible (no extra die otherwise). 30 games with thread 63's switches: 0 fired before, 104 after. Thread 63 told.
 - **Count (120 Test 6 bot games each, not tuned):** night assault: bots tried it 3 times (walled sieges are rare for bots); own men: 78 men reached "his own man", 70 rises to "a power in the city", peace 60, wedding 61, cheer 1, 33 plots from dismissals; Leptines ended the rule in 3 games.
 - **Decided (Jacob, 2026-12-19: "Yee"):** `nightAssault` and `ownMan` join the `test6` preset. Thread 63's own fix for the court draw (PR 164) is kept; the own-man events join that same draw.
+
+## 2026-12-21 (thread 77, making-games rules)
+
+- **Written:** `docs/making-games.md`, 20 rules to carry from this game to the next ones, each with a source or marked as ours. Asked for by Jacob: "you'll have to discover and establish general rules and guidelines we can carry over to the next game." Also a Claude Doc: https://claude.ai/artifact/XKwZQxnqwKv1fLL9gzbD5p.
+- **Added to `CLAUDE.md`:** a short pointer to them, and the no test (rule 19), because Jacob asked us to push back when he asks for too much.
+- **Our starting numbers, not Jacob's decisions:** one week to a playable toy, three playtests, then stop or go on.
