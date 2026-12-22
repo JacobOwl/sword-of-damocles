@@ -149,7 +149,7 @@ function man(id: string) {
 }
 const span = (q: { lo: number; hi: number }) => (q.lo === q.hi ? `${q.lo}` : `${q.lo} to ${q.hi}`);
 function tableRow() {
-  const st = s!, g = G.guardNow(st), p = span(G.plotGuess(st)), t = G.table(st), half = Math.floor(Math.min(7, t.length + 1) / 2), j = st.plan[YOU] ?? G.jobOf(st, YOU);
+  const st = s!, g = G.guardNow(st), p = span(G.plotGuess(st)).replace(" to ", "–"), t = G.table(st), half = Math.floor(Math.min(7, t.length + 1) / 2), j = st.plan[YOU] ?? G.jobOf(st, YOU);
   const you = `<div class="man you${ui.sel?.id === YOU ? " picked" : ""}${st.hurt > st.t ? " hurt" : ""}"><button class="who" data-do="man|you" data-man="you" ${T("you")}>${face(YOU, "free")}<span class="plate lk-edge"><strong>You</strong><small>${j ? say(spotName(j)) : "In the citadel"}</small></span></button><span class="versus"><span ${T("plot")}>Plot <b>${st.plot ? p : "?"}</b></span><span ${T("guard")}>Guard <b>${g}</b></span></span></div>`;
   const chair = t.length < 7 ? `<div class="man chair${ui.sel?.k === "chair" ? " picked" : ""}"><button class="who" data-do="chair" ${T("text|An empty chair. Raise a new man, for 1 silver and your one order this season.")}><i>+</i><span class="plate lk-edge"><strong>Empty chair</strong><small>Raise a man</small></span></button></div>` : "";
   return `${t.slice(0, half).map(man).join("")}${you}${t.slice(half).map(man).join("")}${chair}`;
