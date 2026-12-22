@@ -22,10 +22,11 @@ def pic(p): im=np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)/255;
 glow=lambda cx,cy,rx,ry,p=2.: np.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2)**(p/2))[...,None]
 C=lambda *v:np.array(v,np.float32)
 wall=rgb(250942); h,w=wall.shape[:2]; wall=wall[int(h*.04):int(h*.985),int(w*.05):int(w*.95)]
-couch=cutlight(249232)
+couch=cutlight(249232); _h,_w=couch[1].shape; couch[1][int(_h*.60):,int(_w*.26):int(_w*.74)]=0   # the footstool goes: a laid table stands there
 def thin(m):   # a thin dark thing on a pale ground: darkness itself is the mask
     f=rgb(m); k=1400/max(f.shape[:2]); f=cv2.resize(f,None,fx=k,fy=k,interpolation=cv2.INTER_AREA); L=f.mean(2); bg=cv2.GaussianBlur(cv2.dilate(L,np.ones((61,61))),(0,0),30); a=np.clip((bg-L-.13)/.16,0,1); h,w=a.shape
     a[:, :int(w*.03)]=0; a[:,int(w*.97):]=0; a[:int(h*.02)]=0; a[int(h*.985):]=0; ys,xs=np.where(a>.6); return f[ys.min():ys.max()+1,xs.min():xs.max()+1],a[ys.min():ys.max()+1,xs.min():xs.max()+1]
+import kit; ware=[kit.cutlight(m,900,p,1) for m,p in ((247977,.34),(251091,.24),(255298,.5))]; wood=np.asarray(Image.open(A+'/wood.webp').convert('RGB')).astype(np.float32)/255
 stand=thin(255099); sword=pic(A+'/sword.webp')
 def scene(end=False):
     b=np.zeros((H,W,3),np.float32)
@@ -53,6 +54,14 @@ def scene(end=False):
     else:
         for sx in(300,1300): b+=(np.exp(-((x-sx-np.sin(y/30+sx)*14*np.clip((240-y)/200,0,1))/9)**2)*np.clip((240-y)/40,0,1)*np.clip(y/240,0,1))[...,None]*C(.20,.22,.25)*.35
     cw=800; ch=int(cw*couch[0].shape[0]/couch[0].shape[1]); b=put(b,lit(couch[0],1.28 if not end else .95,(1.12,.90,.62) if not end else (.98,.86,.78)),couch[1],800,862-ch,cw)
+    # the low table laid before it
+    g=1. if not end else .55; ty=838; b[ty:]*=1-.55*np.exp(-(((x-800)/330)**2+((y-966)/26)**2))[ty:][...,None]
+    for lx,dx in((640,-26),(960,26),(800,0)):
+        q=np.clip((y-ty)/130,0,1); w2=13-5*q+9*np.exp(-((q-.94)/.07)**2); cxl=lx+dx*q**2*1.4; f=(np.clip(w2-np.abs(x-cxl),0,1)*(y>ty)*(y<ty+(128 if lx!=800 else 112)))[...,None]; b=b*(1-f)+f*C(.34,.19,.08)*(.35+.65*np.clip(1-((x-cxl+4)/12)**2,0,1))[...,None]*g
+    top=(np.clip(268-np.abs(x-800)+(y-ty)*.5,0,1)*(y>ty-16)*(y<=ty+2))[...,None]; wd=np.tile(wood,(5,6,1))[:H,:W]; b=b*(1-top)+top*(wd*2.3+C(.05,.03,.01))*g; edge=(np.clip(270-np.abs(x-800),0,1)*(y>ty+2)*(y<ty+11))[...,None]; b=b*(1-edge)+edge*C(.40,.22,.09)*g*.8
+    if not end: vs=((ware[2],640,122,0),(ware[1],785,150,0),(ware[0],945,150,1))
+    else: vs=((ware[2],640,122,0),(ware[1],930,150,1))
+    for o,cx,w,f in vs: hh=o[0].shape[0]*w/o[0].shape[1]; b=put(b,lit(o[0],1.5*g,(1.15,.92,.64)),o[1],cx,ty-3-hh,w,bool(f))
     b+=glow(800,862-ch*.86,330,60)*C(.9,.6,.3)*(.10 if not end else .03)
     # the sword on its hair
     sh,top=(400,118) if not end else (500,16); swd=int(sh/3)
