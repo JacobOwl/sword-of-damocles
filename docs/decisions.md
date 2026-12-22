@@ -883,10 +883,17 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Round 7 playtest (thread 71): the men with plans stay.** "It didn't go dull, for the first time in Tyrant." No single routine won. Fixed from it: a man who shows himself is known, his change of mind shows in play, following a man clears him or points at him, a promise that a town will come over holds, no man is named as his own friend, repeats go round a list.
 - **Battles:** what winning and losing are worth is said before you choose. When it's going badly you can bring the army home for one army instead of two or three. Winning by 3 or more pays.
 - **Sparta (new):** one man, Aristus (Diodorus 14.10.2 to 14.10.3), who comes three times. Why: seasons 5 to 7 were the weakest, and a foreign power as one person was in our 0.1 scope. He replaces two map jobs (the liberator, the Spartan in the harbour).
-<<<<<<< HEAD
-=======
 - **Asked (Jacob):** "During events can you see your resources or tab out to them?" You couldn't. **Now:** the numbers stay on screen, with their tips, above every scene, battle, trial and report. "Look at the city" puts the scene down; you can look at the map and the men but not act, and then go back to it. Not in the opening scenes, where there is no table yet.
 - **Eleven scenes from Thucydides, Herodotus, Xenophon, Sophocles and Justin** (`reign/data/audiences-3.json`, sources in `docs/research/audience-scenes-3.md`).
 - **More people get in to see you.** The long stories took nearly every audience: 1.2 ordinary ones a reign, from 25 different scenes in 150 games. Now at least every third season somebody new comes as well: 3.4 a reign, 62 different, and the long stories still finish (2.9 a reign, 3.0 before).
 - **First ten minutes:** the title page says the goal and the danger, and Himilcon's number has his name on it.
->>>>>>> eb11c313e3772dc98c11665485589b2307b9d48b
+
+## 2026-12-22 (thread 74: the empire act)
+
+- **Asked (coordinator, from Jacob's wish to use the week's usage well):** get the empire act working against the newest first act, on its own branch, ready to switch on, and not live. Jacob's reaction to the first act decides whether it goes in.
+- **Decided:** it's a second sitting with the same men and not a new campaign. 14 turns of two years, 396 to 368 BC. You win if Syracuse and four other towns stand after you die.
+- **Decided:** distance is the main rule. The further away a man is, the less holds him, and you only have his letters.
+- **Decided:** one man at a time may mean to be a king, and every step he takes leaves a trace. The first trace never points at fewer than three men.
+- **Decided:** battles, trials, plots and bonds are the first act's own, so there's nothing to learn twice.
+- **Counted:** in 100 won first acts each, the scripted player who reads the letters wins 49%, and the six others 0% to 18%.
+- **Open:** whether it's fun. No person has played it yet.

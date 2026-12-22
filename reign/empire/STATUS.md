@@ -1,10 +1,17 @@
-# Empire act: where it stands
+# Empire act: where it stands (2026-12-22)
 
-Paused 2026-12-21, 6:42 PM Chicago. The rules (`core.ts`) and all content (`data/`) are written, but **nothing has been run or type-checked yet**.
+**Playable, tested, and not in the live game.** Jacob plays the first act first; his reaction decides whether this goes in.
 
-Next, in order:
-1. Loose ends in `core.ts`: `afterPrisoner` is never called (call it from `choose()` for kind `prisoner`), the "pardon" effect is not handled in `apply` or `fxText`, and "execute" there acts on a man already marked "exile".
-2. Type-check, then bots and a sim that start from won act-one games. Then tests.
-3. The screen in `reign/empire/ui/`, its own build script, and browser playthroughs.
-4. Research card, with the sources quoted from memory marked as such. Add great works, Carthage's leaders and neighbours reporting to `docs/empire-design.md`.
-5. Hand thread 66 the button for the won ending and the one line in `draw()`.
+- **Play it:** https://claude.ai/artifact/MYC4XuGVmB7SyUQFKnEa9X, or `node scripts/build-empire.ts` and open `reign/empire/dist/index.html`. Four reigns that really won the siege to start from, or paste a save.
+- **Test it:** `node --test tests/reign-empire.test.ts` (13 tests), `node scripts/empire-sim.ts 100` (seven scripted players on 100 won first acts).
+- **Switch it on:** `git apply reign/empire/switch-on.patch`. It changes only `reign/ui/main.ts`: a "Build the empire" button on the siege's last page, and the first act goes quiet while the empire is up. Tried against thread 66's build 7358059: button, play, reload, resume, end, title page. If the patch no longer applies, the same eight small edits can be made by hand. The page grows from about 8.5 to 9.5 MB. Turning it off again is `git apply -R`.
+- **Design:** `docs/empire-design.md`. **Sources:** `docs/research/empire-act.md`.
+
+| File | What it does |
+|---|---|
+| `core.ts` | A turn: letters, court, sending men, orders, two years |
+| `crowns.ts` | The man who means to be a king: how he starts, his traces, accusing him |
+| `wars.ts` | Wars and battles (the first act's battles), what becomes of a town |
+| `end.ts` | Who would stand if you died tonight, the deathbed, getting up from under the sword |
+| `bots.ts` | Scripted players |
+| `ui/` | The screen. `mountEmpire(state, { save, leave })` returns a function that puts it away |

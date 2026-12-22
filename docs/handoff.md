@@ -1,5 +1,18 @@
 # Handoff
 
+## 2026-12-22: the empire act (thread 74)
+
+**Built.** The last act, playable from a siege you've just won, on its own page and not in the live game. Where it stands and how to switch it on: `reign/empire/STATUS.md`. Sources: `docs/research/empire-act.md`.
+
+**Changed.** Nothing in the first act.
+
+**Broke.** Nothing known.
+
+**Questions for the next design session.**
+1. After the first act, did you want to go on with the same men, or start again?
+2. Did you work out who meant to be a king before he did it?
+3. Did the ending feel like yours, or like arithmetic?
+
 ## 2026-12-22: the overnight build (thread 66)
 
 **Built.** Tips inside tips and "last season" on every number; Aristus of Sparta (`reign/core/sparta.ts`); the people come up the hill when they hate you enough; four answers for a fallen town; answers for a broken man; a way home from a losing battle; a computer player that learns (`scripts/reign-optimizer.ts`). Thread 67: seasons, side panel, town coins, stone faces. Thread 76: men with plans.
