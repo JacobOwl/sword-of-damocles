@@ -42,13 +42,15 @@ const AIM: Record<Aim, string> = { chair: "He wanted your chair.", ruin: "He wan
 // ---------- what you can work out ----------
 /** Who it could still be. Every move he makes clears the men who were away, and the man he worked on. */
 export const suspects = (s: State, r: Rival) => (r.known ? [r.who] : G.table(s).filter((x) => !r.clear.includes(x)));
+/** The last time he changed his mind, and why: you know him now, so you can follow it. */
+const turn = (r: Rival) => { const l = [...r.log].reverse().find((x) => x.turn); return l ? ` ${l.text}` : ""; };
 export interface Row { key: string; who?: string; title: string; text: string; tip: string; suspects: string[]; traces: { t: number; text: string }[] }
 /** What the side panel shows: one row for each plan you've had wind of. */
 export function rows(s: State): Row[] {
   return active(s).filter((r) => r.traces.length && !r.turned).map((r) => {
     const sus = suspects(s, r), title = fill(D.title[r.aim], { B: r.target });
     return { key: `plan${all(s).indexOf(r)}`, who: r.known ? r.who : undefined, title: r.known ? `${G.short(r.who)}: ${r.aim === "chair" ? "he wants your chair" : r.aim === "gate" ? "he's talking to Carthage" : `he wants ${G.short(r.target!)} gone`}` : title, suspects: sus, traces: r.traces.slice(-3),
-      text: r.known ? "You know, and he may not know that you do. Send for him, or watch and wait." : `It could be ${sus.length === 1 ? "one man" : `any of ${sus.length}`}.`,
+      text: r.known ? `${now(s, r)}${turn(r)} Send for him, or watch and wait.` : `It could be ${sus.length === 1 ? "one man" : `any of ${sus.length}`}.`,
       tip: "One man, working at one thing over several seasons. He can't do anything while he's out of the city, so whenever something happens, everybody who was away is cleared. So is the man it was done to. Your spies clear more of them, or follow one man and find out." };
   });
 }
@@ -102,6 +104,13 @@ function watch(s: State, r: Rival, add: (x: Step) => void) {
   if (G.skillIn(s, o, "secrets") * 2 < s.men[r.who].might) return;
   r.known = true; G.story(s, `Your spies followed ${G.name(r.who)}, and found out what he was doing.`, true);
   add({ kind: "rival", who: r.who, title: `What ${G.short(r.who)} does at night`, text: `${now(s, r)} He hasn't noticed that he was followed.`, delta: ["You know what he's after"], good: true });
+}
+/** What following a man tells you about his nights, when it doesn't tell you everything. */
+export function shadow(s: State, id: string, spy: string): string {
+  const live = active(s).filter((r) => !r.known && !r.turned && r.traces.length), r = live.find((x) => x.who === id); if (!live.length) return "";
+  if (r && r.who !== spy && r.pact !== spy && !r.men.some((x) => x.id === spy)) return G.skillIn(s, spy, "secrets") * 2 < s.men[id].might ? " He goes out at night, and your men have lost him every time." : "";
+  if (!r) for (const x of live) if (!x.clear.includes(id)) x.clear.push(id);
+  return " He goes home at night and stays there.";
 }
 /** Where his plan stands, in a sentence. */
 export function now(s: State, r: Rival): string {
@@ -174,7 +183,7 @@ function grow(s: State, r: Rival, add: (x: Step) => void) {
     if (r.struck && s.plot && s.plot.members.length < 4 && !s.plot.members.includes(x)) { s.plot.members.push(x); (s.plot.drew ??= {})[x] = { by: r.who, kind: "promise" }; }
     return trace(s, r, add, fill(D.win[s.men[x].want], { B: x }), [x], [`Somebody has a hold on ${G.short(x)}`]);
   }
-  if (b.k === "seat") { r.ask = b.x; r.sore.seat = s.t + 2; note(s, r, `He decided that he needed ${seatName(b.x)}.`); return trace(s, r, add, fill(D.ask, { P: b.x }), [s.posts[b.x!] ?? undefined]); }
+  if (b.k === "seat") { r.ask = b.x; r.sore.seat = s.t + 2; note(s, r, `He decided that he needed ${seatName(b.x)}.`); return trace(s, r, add, fill(G.inTurn(s, "ask", D.ask), { P: b.x }), [s.posts[b.x!] ?? undefined]); }
   if (b.k === "crowd") { s.people = Math.max(0, s.people - 1); r.sore.crowd = s.t + 2; note(s, r, "He paid men to turn the people against you."); return trace(s, r, add, nth(s, D.crowd, r), [], ["People −1"]); }
   G.grow(s, r.who, 1); r.sore.soldiers = s.t + 1; note(s, r, "He spent money on your soldiers."); trace(s, r, add, nth(s, D.soldiers, r), [], ["Somebody's might +1"]);
 }
@@ -191,7 +200,7 @@ function ruin(s: State, r: Rival, add: (x: Step) => void) {
   r.step++;
   if (r.step === 1) { note(s, r, `He put a story about against ${G.short(B)}.`); return trace(s, r, add, fill(nth(s, D.rumour, r), { B }), [B]); }
   if (r.step === 2) { r.due = "letter"; return; }
-  if (r.step === 3) { G.grow(s, B, -1); G.grow(s, r.who, 1); note(s, r, `The letter had done nothing, so he took the credit for ${G.short(B)}'s work instead.`, true); return trace(s, r, add, fill(nth(s, D.spoil, r), { B }), [B], [`${G.short(B)}: might −1`]); }
+  if (r.step === 3) { G.grow(s, B, -1); G.grow(s, r.who, 1); note(s, r, `The letter had done nothing, so he took the credit for ${G.short(B)}'s work instead.`, true); return trace(s, r, add, `The letter against ${G.short(B)} came to nothing, so he's trying something else. ${fill(nth(s, D.spoil, r), { B })}`, [B], [`${G.short(B)}: might −1`]); }
   if (r.step === 4) { r.due = "letter2"; return; }
   if (s.men[r.who].might >= 4 && G.hold(s, r.who) <= 5 && !active(s).some((x) => x.aim === "chair") && !G.has(s, r.who, "coward")) { r.aim = "chair"; r.born = s.t; r.blocks = 0; r.sore = {}; r.clear = []; r.traces = []; r.known = false; note(s, r, `You wouldn't rid him of ${G.short(B)}. He began to think that the fault was in you.`, true); s.men[r.who].want = "power"; return; }
   if (!G.isRival(s, r.who, B)) s.rivals.push([r.who, B]);
@@ -204,7 +213,7 @@ function gate(s: State, r: Rival, add: (x: Step) => void) {
   r.ready = false;
   const p = ["walls", "ships"].find((q) => s.posts[q] && s.posts[q] !== G.YOU_ID && wins(s, r, s.posts[q]!)) ?? "";
   if (p && r.step >= 2) { const x = s.posts[p]!; r.men.push({ id: x, h: G.hold(s, x), offer: "a house in Carthage" }); note(s, r, `He bought ${G.short(x)}, who had ${seatName(p)}.`); return trace(s, r, add, fill(D.win.safety, { B: x }), [x], [`Somebody has a hold on ${G.short(x)}`]); }
-  if ((r.sore.seat ?? -1) < s.t) { r.step = 2; r.ask = "walls"; r.sore.seat = s.t + 2; note(s, r, "He needed a part of the wall to sell."); trace(s, r, add, fill(D.ask, { P: "walls" }), [s.posts.walls ?? undefined]); } else r.step = 2;
+  if ((r.sore.seat ?? -1) < s.t) { r.step = 2; r.ask = "walls"; r.sore.seat = s.t + 2; note(s, r, "He needed a part of the wall to sell."); trace(s, r, add, fill(G.inTurn(s, "ask", D.ask), { P: "walls" }), [s.posts.walls ?? undefined]); } else r.step = 2;
 }
 /** Two men with plans find each other out, and each is useful to the other. */
 function deal(s: State, add: (x: Step) => void) {
@@ -238,6 +247,7 @@ const roles = (r: Rival) => ({ A: r.who, B: r.target });
 const real = (s: State, id: string) => !!s.plot?.members.includes(id) || active(s).some((r) => r.who === id && r.aim !== "ruin");
 function letter(s: State, r: Rival): Scene {
   const k = r.due!; r.due = undefined; const o = SPIES(s), hand = o && o !== r.who && o !== r.target && o !== G.YOU_ID, B = G.short(r.target!), A = G.short(r.who);
+  r.known = true; // he has walked in and shown you whose enemy he is
   note(s, r, k === "letter" ? `He brought you a letter in ${B}'s name. ${real(s, r.target!) ? "It was a true one." : "He'd had it written."}` : `He brought you a witness against ${B}.`);
   return { kind: "rival", id: k, who: r.who, ...roles(r), art: k === "letter" ? "letter" : "trial", title: fill(D.scenes[k].title, roles(r)), text: fill(D.scenes[k].text, roles(r)), options: [
     { label: `Take ${B}'s seat and honours from him`, fx: [["unseat", "B"], ["might", "B", -2], ["love", "B", -3], ["love", "A", 1]], after: "" },

@@ -348,7 +348,7 @@
       "beats":{
         "carved": {"art":"hilltown","title":"The stone says {B}","text":"There's a stone at the gate of {p}. It says that {B} took the town. {A} doesn't mind, he says. He's told everyone at dinner that he doesn't mind.","options":[
           {"label":"Add {A}'s name, underneath","fx":[["love","A",2],["love","B",-1]],"after":"It's in slightly smaller letters. You'd told the mason to make them the same size. The mason has a cousin in {B}'s company.","to":"chisel"},
-          {"label":"\"Then take a town, and I'll cut you one\"","fx":[["want","A","glory"],["might","A",1],["love","A",1]],"after":"He goes away and looks at maps. He's still looking at them when the lamps go out.","to":"chisel"},
+          {"label":"\"Then take a town, and I'll cut you one\"","fx":[["want","A","glory"],["might","A",1],["love","A",1]],"after":"He asked for the maps of the north coast, and took them home with him.","to":"chisel"},
           {"label":"Let it stand","fx":[["love","A",-1],["love","B",1]],"after":"Of course, says {A}. He says it again when he's leaving.","to":"chisel"}
         ]},
         "chisel": {"wait":2,"art":"walls","title":"Someone's been at it with a chisel","text":"Overnight, the stone at {p} has changed. Now it says that {A} took the town. The lettering's lovely. {B} would like a hammer, ten men, and your permission.","options":[
@@ -369,7 +369,7 @@
         "killed": {"epi":"He killed {B} for a stone, while you looked at your cup.","story":"{A} killed {B} in a duel. You were looking at your cup."},
         "said": {"epi":"He won the duel, and said the other man's name.","story":"{A} won the duel and had to give {B} the stone."}
       }},
-    {"id":"clerk","kind":"invention","name":"The one who's like you","source":"Invented. Dionysius had been a clerk himself: Diodorus 13.96.4. He had the generals who came before him put to death: 13.96.3","weight":7,"cast":{"A":{"mem":"newcomer","loveMin":0}},"when":{"min":2},"start":"cup",
+    {"id":"clerk","kind":"invention","name":"The one who's like you","source":"Invented. Dionysius had been a clerk himself: Diodorus 13.96.4. He had the generals who came before him put to death: 13.96.3","weight":7,"cast":{"A":{"mem":"newcomer","loveMin":0,"notIds":["hipparinus","leptines","philistus","polyxenus","thearides","heloris","aristotle"]}},"when":{"min":2},"start":"cup",
       "beats":{
         "cup": {"wait":0,"art":"feast","title":"He's copying you","text":"{A} is new at your table. He's started holding his cup the way you do. He waits before he answers, the way you do. He was a grain-dealer's son. He doesn't talk about that now.","options":[
           {"label":"Teach him","fx":[["might","A",2],["love","A",2]],"after":"You show him how to read a room. By the end of the evening he's reading you.","to":"advice"},
@@ -421,7 +421,7 @@
         ]},
         "short": {"wait":2,"art":"letter","title":"Two lines","text":"This month's letter is two lines long. {A} is well. The weather's good. Either nothing at all is happening in that house, or your niece has stopped telling you about it.","options":[
           {"label":"Invite yourself to dinner","fx":[["reveal","A"],["love","A",-1]],"after":"They finish each other's sentences. You've taken three cities by treachery, and you know a wall when you see one.","to":"night"},
-          {"label":"\"I'm glad\"","fx":[["love","A",3]],"after":"It's the shortest letter you've ever written. Her maid says that she keeps it in the box with her earrings.","to":"night"},
+          {"label":"\"I'm glad\"","fx":[["love","A",3]],"after":"You sent it with a basket of quinces. Her maid says that she keeps it in the box with her earrings.","to":"night"},
           {"label":"Buy the cook","fx":[["silver",-1],["guard",1]],"after":"The cook says they're happy. The cook says it as if you'd asked about a fever.","to":"night"}
         ]},
         "night": {"wait":2,"route":[{"if":{"A":{"plot":true}},"to":"warn"},{"to":"cradle"}]},
@@ -465,7 +465,7 @@
       }},
     {"id":"ditch","kind":"invention","name":"The wrong man pulled him out","source":"Invented","weight":10,"cast":{"A":{},"B":{"rivalOf":"A"}},"when":{"siege":true},"start":"leg",
       "beats":{
-        "leg": {"art":"siege","title":"The wrong man went back for him","text":"{B} went down in the ditch with a spear through his leg. It was {A} who went back for him. They haven't had a civil word for each other in years. {A} is furious about it.","options":[
+        "leg": {"art":"siege","title":"The wrong man went back for him","text":"{B} went down in the ditch with a spear through his leg. It was {A} who went back for him. The two of them don't speak. {A} is furious about it.","options":[
           {"label":"\"Why?\"","fx":[["friend","A","B"],["scar","B","the Lame"],["love","A",1]],"after":"\"I hate him,\" says {A}. \"I've put years into it. I wasn't going to have some stranger finish it in a ditch.\"","end":"hate"},
           {"label":"Crown him for it, in front of {B}","fx":[["friend","A","B"],["might","A",2],["title","A","Who Went Back"]],"after":"{B} has to be carried in to watch. He claps. He says it's only because he can't walk out.","end":"crown"},
           {"label":"Give them the same gate to hold","fx":[["friend","A","B"],["walls",2],["love","A",-1],["love","B",-1]],"after":"You can hear them shouting at each other from the palace. Himilcon's men can hear it too, and go to try another gate.","end":"gate"}

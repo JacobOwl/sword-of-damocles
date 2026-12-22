@@ -17,8 +17,9 @@ export function obituary(s: State): string[] {
   const years = Math.max(1, Math.round(s.t / 4)), mine = Object.values(s.towns).filter((t) => t.holder === "you" && t.id !== "syracuse"), sacked = mine.filter((t) => t.fate === "sacked").map((t) => TOWNS[t.id].name);
   out.push(`He had been a clerk. He ruled Syracuse for ${num(years)} year${years > 1 ? "s" : ""}${mine.length ? `, and he held ${num(mine.length)} other town${mine.length > 1 ? "s" : ""}` : ", and never held another town"}.`);
   const killed = ids.filter((id) => s.men[id].trueDeath), inn = killed.filter((id) => s.men[id].trueDeath === "innocent");
-  if (killed.length) out.push(`He put ${list(killed.map(G.name))} to death. ${!inn.length ? (killed.length > 1 ? "They had all been plotting." : "The man had been plotting.") : inn.length === killed.length ? (inn.length > 1 ? "None of them had done anything." : "The man had done nothing.") : `${list(inn.map(G.short))} had done nothing.`}`);
-  else if (s.t >= 6) out.push("He never put to death any man who sat at his table.");
+  if (killed.length) out.push(`He put ${list(killed.map(G.name))} to death. ${!inn.length ? (killed.length > 2 ? "They had all been plotting." : killed.length > 1 ? "Both of them had been plotting." : "The man had been plotting.") : inn.length === killed.length ? (inn.length > 2 ? "None of them had done anything." : inn.length > 1 ? "Neither of them had done anything." : "The man had done nothing.") : `${list(inn.map(G.short))} had done nothing.`}`);
+  if (s.flags.example) out.push(`The house of ${G.short(s.flags.example)} was pulled down with everyone in it, and he had salt sown where it stood.`);
+  if (!killed.length && s.t >= 6) out.push("He never put to death any man who sat at his table.");
   const dirty = Object.keys(DIRTY).find((k) => s.flags[`s_${k}`] !== undefined); if (dirty) out.push(DIRTY[dirty]);
   if (sacked.length) out.push(`The people of ${list(sacked)} were sold.`);
   const w = W.work(s); if (w && w.paid >= W.STAGES) out.push(`He built ${W.workDef(w.id).name.toLowerCase()}, and ${w.done === "yours" ? "had his own name cut on it" : w.done === "his" ? `let ${G.short(w.who)} put his name on it` : "put the people's name on it"}.`);

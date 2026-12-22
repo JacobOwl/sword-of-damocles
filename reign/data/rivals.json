@@ -24,7 +24,11 @@
   "Somebody has bought back the arms that your soldiers had pawned, and given them to the men whose they were.",
   "A company of the guard drank a health last night to \"our friend\". They wouldn't tell your officer who that was."
  ],
- "ask": "It's being said in three different houses that {P} ought to be in better hands. Somebody is saying it first.",
+ "ask": [
+  "It's being said in three different houses that {P} ought to be in better hands. Somebody is saying it first.",
+  "Two men who don't know each other have told you this week that you should make a change at {P}. They used the same words.",
+  "Somebody has been asking your clerks how {P} is given out, and how soon it could be given to someone else."
+ ],
  "rumour": [
   "They're saying at the barber's that {B} has a house in Carthage, with a garden. Nobody there has seen it. They'd all heard it from someone.",
   "A sailor swears that {B} dined with a Carthaginian at Motya. He swore it twice, in the same words.",
