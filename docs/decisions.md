@@ -910,4 +910,6 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Counted:** in 100 won first acts each, the scripted player who reads the letters won 49% and the six others 0% to 18% (first version).
 - **A fresh tester won easily by letting every town go free, then waited 24 years.** So a free town now listens to one man at your table. Lose him and you lose the town, and he's the stronger for having it. Freed towns also ask for help, and the good name that they want from you goes up with their number.
 - **Counted again:** reading the letters wins 38%, reading them and freeing every town 26%, oaths and brides 10%, fear 7%, freeing towns without reading 4%, grabbing 3%, staying home or doing nothing 0%.
+- **Second playtest (same tester, two endings, both lost):** fair, and a story worth retelling. Fixed from it: the plot is counted again when a man leaves it; a murdered man is told what stood, what became of his son, and that he'd accused his killer; errands get harder from 384 and have second versions; the army warning comes four years early. Counted after that: 34% for the best scripted player, 22% if it also frees every town, 9% or less for the rest.
+- **Decided:** being murdered is never a win, even with enough towns standing.
 - **Open:** whether it's fun. No person has played it yet, only testers and scripts.

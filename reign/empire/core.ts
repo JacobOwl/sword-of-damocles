@@ -124,7 +124,7 @@ export function befriend(s: State, place: string, id: string) {
 }
 export const patronName = (p: Place) => (p.patron === YOU ? "you" : p.patron && p.patron !== "none" ? G.short(p.patron) : "");
 /** A job as it stands on the map: one that a town has asked for carries the town's name. */
-export function jobDef(j: { id: string; q?: string }): JobDef { const d = JOBS[j.id]; if (!j.q) return d; const q = PLACES[j.q], f = (x: string) => x.replaceAll("{Q}", q.name); return { ...d, title: f(d.title), text: f(d.text), done: f(d.done), fail: f(d.fail), left: f(d.left), at: [q.tag[0] + 70, q.tag[1] - 50] }; }
+export function jobDef(j: { id: string; q?: string; more?: boolean }): JobDef { const d = j.more && JOBS[j.id].again ? { ...JOBS[j.id], ...JOBS[j.id].again } as JobDef : JOBS[j.id]; if (!j.q) return d; const q = PLACES[j.q], f = (x: string) => x.replaceAll("{Q}", q.name); return { ...d, title: f(d.title), text: f(d.text), done: f(d.done), fail: f(d.fail), left: f(d.left), at: [q.tag[0] + 70, q.tag[1] - 50] }; }
 
 // ---------- where a man can go ----------
 export const leagueFree = (s: State) => Object.values(PLACES).filter((d) => d.league && ["free", "rebel"].includes(emp(s).places[d.id].holder)).map((d) => d.id);
@@ -186,15 +186,15 @@ export function send(s: State, id: string, spot: string | null): string | null {
   if (was && spot === `gov:${was}`) return null;
   if (was && e.places[was].since < e.turn && !recall(s, id)) return null;
   const old = G.postOf(s, id); delete s.plan[id]; if (old) s.posts[old] = null;
-  if (!spot) return null;
+  if (!spot) { recount(s); return null; }
   const [k, a] = spot.split(":");
-  if (k === "post") { s.posts[a] = id; return null; }
+  if (k === "post") { s.posts[a] = id; recount(s); return null; }
   const there = Object.keys(s.plan).find((o) => s.plan[o] === spot || (k === "war" && s.plan[o].startsWith("war:")));
   if (k === "war" || k === "talk") for (const o of Object.keys(s.plan)) if (s.plan[o] === `${k === "war" ? "talk" : "war"}:${a}`) delete s.plan[o]; // an envoy and an army don't go to the same town
   if (there) { if (k === "gov" && e.places[a].since < e.turn && !recall(s, there)) return null; delete s.plan[there]; }
   s.plan[id] = spot;
   if (k === "gov") { e.places[a].since = e.turn; e.places[a].drift = 0; s.flags[`left_${id}`] = G.reading(s, id).label.replace(/"/g, ""); }
-  return null;
+  recount(s); return null;
 }
 /** You write to him to come home. True if he does. */
 export function recall(s: State, id: string): boolean {
@@ -232,6 +232,10 @@ export function apply(s: State, fx: Fx[], r: Record<string, string> = {}, why = 
 }
 
 // ---------- the start of two years ----------
+/** Every other time an errand comes round it's told in other words. */
+const twice = (e: Empire, id: string) => { const n = e.used[`n_${id}`] ?? 0; e.used[`n_${id}`] = n + 1; return n % 2 === 1; };
+/** What your spies count now. A man you have only just sent off still counts, unless you knew about him: otherwise you could find a plotter by sending men away and watching the number. */
+export function recount(s: State) { const e = emp(s), p = s.plot; if (!p) return; const gone = p.members.filter((id) => { const q = placeOf(s, id); return q && e.places[q].since === e.turn && !p.known.includes(id) && s.men[id].status === "table"; }); p.reported = plotNow(s) + gone.reduce((a, id) => a + G.brings(s, id), 0); }
 function open(s: State) {
   const e = emp(s); e.pending = ""; e.orders = 2; s.decreeUsed = false; e.hires = 0; s.backing = {}; e.letters = []; e.jobs = [];
   s.flags.start = { ...s.posts }; s.flags.cands = [...s.pool].map((x) => [G.rnd(s), x] as [number, string]).sort((a, b) => a[0] - b[0]).slice(0, 3).map((x) => x[1]);
@@ -239,12 +243,12 @@ function open(s: State) {
   if (e.turn >= LAST) { e.scenes.push(E.deathbed(s, false)); return; }
   mail(s); if (e.crown?.ear && C.crownOf(s)) for (const id of G.table(s)) if (placeOf(s, id)) G.see(s, id);
   const ok = Object.values(JOBS).filter((j) => (j.from ?? 0) <= e.turn && (j.to ?? 99) >= e.turn && !(j.once && e.used[j.id] !== undefined) && !(e.used[j.id] > e.turn - 4) && !j.asks && (!j.place || e.places[j.place].holder === "you") && (!j.kin || s.kin > 0) && !(j.id === "exiles" && !Object.values(s.men).some((m) => m.status === "exile")) && !(j.id === "suniatus" && e.carth.weights.suniatus <= 0) && !(j.id === "gauls" && e.turn < 4));
-  for (let i = 0; i < 2 && ok.length; i++) { const once = ok.filter((j) => j.once), from = once.length && G.rnd(s) < 0.65 ? once : ok, j = pick(s, from); ok.splice(ok.indexOf(j), 1); e.used[j.id] = e.turn; e.jobs.push({ uid: `${j.id}-${e.turn}`, id: j.id, need: j.need }); }
+  for (let i = 0; i < 2 && ok.length; i++) { const once = ok.filter((j) => j.once), from = once.length && G.rnd(s) < 0.65 ? once : ok, j = pick(s, from); ok.splice(ok.indexOf(j), 1); const more = twice(e, j.id); e.used[j.id] = e.turn; e.jobs.push({ uid: `${j.id}-${e.turn}`, id: j.id, need: j.need + (e.turn >= 6 && j.need <= 4 ? 1 : 0), more }); }
   // the more towns you've let go free, the likelier it is that one of them needs you
   const fr = Object.values(e.places).filter((p) => p.holder === "ally" && !p.king && p.since < e.turn);
-  if (fr.length && G.rnd(s) < fr.length * 0.24) { const q = pick(s, fr).id, can = Object.values(JOBS).filter((j) => j.asks?.includes(q) && !(e.used[j.id] > e.turn - 3)); if (can.length) { const j = pick(s, can); e.used[j.id] = e.turn; e.jobs.push({ uid: `${j.id}-${e.turn}`, id: j.id, need: j.need + (e.turn >= 7 ? 1 : 0), q }); } }
+  if (fr.length && G.rnd(s) < fr.length * 0.24) { const q = pick(s, fr).id, can = Object.values(JOBS).filter((j) => j.asks?.includes(q) && !(e.used[j.id] > e.turn - 3)); if (can.length) { const j = pick(s, can); const more = twice(e, j.id); e.used[j.id] = e.turn; e.jobs.push({ uid: `${j.id}-${e.turn}`, id: j.id, need: j.need + (e.turn >= 7 ? 1 : 0), q, more }); } }
   W.setFoe(s);
-  if (!e.carth.here && e.turn >= e.carth.next) { e.carth.here = true; const g = govOf(s, "acragas"); e.scenes.push({ kind: "carthage", art: "camp", title: `${G.foe(s)} has landed`, roles: {}, text: `${G.foe(s)} has come ashore in the west with an army ${carthForce(s)} strong. ${e.places.acragas.holder === "you" ? (g ? `${G.short(g)} has been burning the farms in front of him, from Acragas.` : "Acragas is yours, and there's nobody in it.") : e.places.lilybaeum.holder === "you" ? "He came past Lilybaeum in the dark, and he's between it and you." : "There's nothing of yours between him and the coast road."}\n\nIf nobody meets him in the field this time, he'll take the first town he comes to.`, options: [{ label: "Look at the map", fx: [] }] }); tell(s, "Carthage came back.", true); }
+  if (!e.carth.here && e.turn >= e.carth.next) { e.carth.here = true; const g = govOf(s, "acragas"); e.scenes.push({ kind: "carthage", art: "camp", title: `${G.foe(s)} has landed`, roles: {}, text: `${G.foe(s)} has come ashore in the west with an army ${carthForce(s)} strong. ${e.places.acragas.holder === "you" ? (g ? `${G.short(g)} has been burning the farms in front of him, from Acragas.` : "Acragas is yours, and there's nobody in it.") : e.places.lilybaeum.holder === "you" ? "He came past Lilybaeum in the dark, and he's between it and you." : e.places.acragas.holder === "ally" ? "Acragas has shut its gates and is waiting to see what you do." : "There's nothing of yours between him and the coast road."}\n\nIf nobody meets him in the field this time, he'll take the first town he comes to.`, options: [{ label: "Look at the map", fx: [] }] }); tell(s, "Carthage came back.", true); }
   if (e.turn === 1 && !e.oracle) { const o = COURT.oracle; e.oracle = true; e.scenes.push({ kind: "oracle", title: o.title, art: o.art, text: o.text, source: o.source, history: true, roles: {}, options: o.options }); }
   if (e.turn >= 2 && e.turn % 4 === 2) e.scenes.push(games(s));
   if (e.poems >= 2 && e.turn >= 9 && !e.used.tragedy) { e.used.tragedy = e.turn; const g = COURT.tragedy; e.scenes.push({ kind: "tragedy", title: g.title, art: g.art, source: g.source, history: true, text: g.text, roles: {}, options: [{ label: "Send it to Athens", fx: [], hint: e.poems >= 3 ? "It's good enough to win" : "It might win" }, { label: "Put it in a drawer", fx: [], after: "It's in the drawer with your will. You take it out sometimes and change a word." }] }); }
@@ -273,7 +277,7 @@ function games(s: State): EScene {
   return { kind: "games", art: "palm", title: g.title[n % g.title.length], text: g.text, source: g.source, history: true, roles: {}, options: [
     { label: g.teams.label, cost: 3, fx: [["silver", -3], ["name", good ? 2 : -1]], after: (good ? g.teams.after_good : g.teams.after_bad)[n % 4], hint: good ? "The Greeks like you well enough to cheer" : "The Greeks would be glad to see you lose" },
     { label: g.poems.label, cost: 1, fx: [["silver", -1], ["name", [-2, 0, 2, 1][Math.min(3, e.poems)]]], after: g.poems.after[Math.min(2, e.poems)], hint: e.poems ? "They're better than they were" : "Everyone at your table says that they're good", go: "poem" },
-    { label: g.gift.label, cost: 2, fx: [["silver", -2], ["name", 1]], after: g.gift.after[Math.min(3, e.golds ?? 0)], go: "gold" }, { label: g.stay.label, fx: [], after: g.stay.after }] };
+    { label: g.gift.label, cost: 2, fx: [["silver", -2], ["name", 1]], after: g.gift.after[Math.min(3, e.golds ?? 0)], go: "gold" }, { label: g.stay.label, fx: [], after: g.stay.after[n % g.stay.after.length] }] };
 }
 function court(s: State): EScene | null {
   const e = emp(s), t = G.table(s), cands: { a: any; r: Record<string, string>; w: number }[] = [];
@@ -301,7 +305,7 @@ export const blocked = (s: State, o: Opt) => o.blocked ?? (o.cost && s.silver < 
 /** Battles, verdicts and broken oaths wait in the first act's own queue. They're answered first. */
 export const coreScene = (s: State) => s.scenes[0] ?? null;
 export function choose(s: State, i: number) {
-  const e = emp(s); if (s.scenes.length && !answered(s)) { G.choose(s, i); W.afterFight(s); return; }
+  const e = emp(s); if (s.scenes.length && !answered(s)) { G.choose(s, i); W.afterFight(s); recount(s); return; }
   const sc = e.scenes[0]; if (!sc || sc.result !== undefined) return; const o = sc.options[i]; if (!o || blocked(s, o)) return;
   s.inputs.push({ k: "echoose", i });
   if (sc.kind === "begin" || sc.kind === "carthage") { e.scenes.shift(); return settle(s); }
@@ -346,13 +350,13 @@ export function order(s: State, d: Decree): Step | null {
   const e = emp(s); if (!orderInfo(s, d).ok) return null; const far = placeOf(s, d.who), x = asOne(s, () => G.decree(s, d)); if (!x) return null; e.orders--; s.decreeUsed = false;
   if (far && s.men[d.who].status !== "table") { e.places[far].drift = 0; e.places[far].bare = 0; e.name = clamp(e.name - 1, 0, 10); x.text = "They did it at dinner. It took nine days for the news to reach you."; x.delta = [...(x.delta ?? []), "Good name −1", `${PLACES[far].name} has nobody in it`]; }
   if (far && d.kind === "honour") e.places[far].drift = Math.max(0, e.places[far].drift - 1);
-  if (s.plot) s.plot.reported = Math.min(s.plot.reported, plotNow(s)); // fewer of them now, and everybody can count that
+  recount(s);
   if (d.kind === "example") { e.name = clamp(e.name - 2, 0, 10); s.flags.quiet = s.t + 1; }
   return x;
 }
 export const callInfo = G.callInfo;
 export function call(s: State, id: string, c: "truth" | "walk" | "small"): Step | null {
-  const far = placeOf(s, id), e = emp(s); if (!far || c !== "walk") return G.callIn(s, id, c);
+  const far = placeOf(s, id), e = emp(s); if (!far || c !== "walk") { const x = G.callIn(s, id, c); recount(s); return x; }
   const m = s.men[id]; if (!G.callInfo(s, id, c).ok) return null; m.owes--; s.inputs.push({ k: "ecall", id }); const p = e.places[far], cr = C.crownOf(s), n = G.short(id); m.seen = s.t;
   if (cr?.men.includes(id)) { cr.men = cr.men.filter((x) => x !== id); cr.known = true; p.drift = 0; const q = T.tied(s, id, cr.who); if (q) q.known = true; return { kind: "call", who: id, other: cr.who, title: `${n} remembers what he owes`, text: `He came over himself, in a fishing boat. He'd married his daughter into ${G.short(cr.who)}'s house, he said, and he'd only found out afterwards what it was for.`, delta: [`${G.short(cr.who)} means to be a king`, `${n} is out of it`], good: true }; }
   if (p.drift > 0) { p.drift = 0; G.feel(s, id, 1, "you gave him a way out"); return { kind: "call", who: id, title: `${n} remembers what he owes`, text: "You sent him the account, copied out in your own hand. The next ship brought all the silver, and a little over.", delta: ["He's yours again, for now"], good: true }; }
@@ -370,7 +374,7 @@ export function meddle(s: State, who: string, k: "pay" | "accuse"): Step | null 
 export function pass(s: State) {
   const e = emp(s); if (e.scenes.length || e.over || s.trial || s.scenes.length || e.pending) return; s.inputs.push({ k: "pass", plan: { ...s.plan }, posts: { ...s.posts }, backing: { ...s.backing }, ears: [...e.ears] }); e.steps = [];
   s.silver = Math.max(0, s.silver - spent(s));
-  const c = s.posts.treasury; if (c && !G.away(s, c)) { const y = cityYield(s, c); s.silver += y.silver; if (y.people) s.people = clamp(s.people + 1, 0, 10); step(s, { kind: "seat", who: c, title: "The city", text: y.silver >= 3 ? (y.people ? "The harbour dues are up, and he hears complaints himself, in the mornings." : "The harbour dues are up. He has the figures by heart.") : G.has(s, c, "greedy") ? "He says that trade has been poor. He has a new house." : y.people ? "There isn't much silver in it, but people like him." : "The accounts are late, and there isn't much in them.", delta: [`Silver +${y.silver}`, ...(y.people ? ["People +1"] : [])], good: true }); }
+  const c = s.posts.treasury; if (c && !G.away(s, c)) { const y = cityYield(s, c); s.silver += y.silver; if (y.people) s.people = clamp(s.people + 1, 0, 10); step(s, { kind: "seat", who: c, title: "The city", text: ((xs: string[]) => xs[(e.used.cityline = (e.used.cityline ?? -1) + 1) % xs.length])(COURT.city[y.silver >= 3 ? (y.people ? "loved" : "rich") : G.has(s, c, "greedy") ? "greedy" : y.people ? "liked" : "poor"]), delta: [`Silver +${y.silver}`, ...(y.people ? ["People +1"] : [])], good: true }); }
   if (e.building) { const w = WORKS.find((x) => x.id === e.building)!; e.works.push(w.id); e.building = undefined; apply(s, w.fx); step(s, { kind: "work", title: w.name, text: w.after, delta: [w.does], good: true }); tell(s, `${w.name} ${w.id === "ear" ? "was" : "were"} finished.`, true); }
   // the war first, so that it goes as the map said it would
   const w = Object.keys(s.plan).find((id) => s.plan[id].startsWith("war:")); if (w) W.march(s, w, s.plan[w].slice(4));
@@ -454,7 +458,7 @@ function sword(s: State) {
 }
 /** Your spymaster was one of them, and his count was a lie: say so, or the blow looks like bad luck. */
 function fooled(s: State): string { const q = s.plot ? G.plotGuess(s) : null; return q?.by && s.plot!.members.includes(q.by) && !s.plot!.known.includes(q.by) ? `${G.short(q.by)} had been counting them for you. He'd told you ${q.hi}.` : ""; }
-function foil(s: State, ids: string[]) { const lie = fooled(s); s.plot = null; s.flags.quiet = s.t + 1; const nm = ids.map(G.name).join(", ").replace(/, ([^,]*)$/, " and $1"), one = ids.length === 1; emp(s).scenes.push({ kind: "foiled", art: "dagger", title: "The hair holds", who: ids.slice(0, 3), roles: {}, text: `They got as far as the second door. You have them now: ${nm}.${lie ? ` ${lie}` : ""}\n\n${ids.map((x) => G.cause(s, x)).join(" ")}`, options: [{ label: one ? "Kill him" : "Kill them all", fx: ids.map((x) => ["kill", x] as Fx), after: "It took the morning. At dinner nobody asked for the salt." }, { label: one ? "Exile him" : "Exile them", fx: ids.map((x) => ["exile", x] as Fx), after: "They took a house in Croton, in the street where the others live." }, { label: one ? "Pardon him, to his face" : "Pardon them, to their faces", fx: [...ids.flatMap((x) => [["love", x, 3], ["owe", x, 2]] as Fx[]), ["dread", -2], ["guard", -1], ["name", 1]], after: "It was talked about as far away as Athens. The men themselves didn't talk about it at all." }] }); }
+function foil(s: State, ids: string[]) { const lie = fooled(s); s.plot = null; s.flags.quiet = s.t + 1; const nm = ids.map(G.name).join(", ").replace(/, ([^,]*)$/, " and $1"), one = ids.length === 1; emp(s).scenes.push({ kind: "foiled", art: "dagger", title: "The hair holds", who: ids.slice(0, 3), roles: {}, text: `They got as far as the second door. You have them now: ${nm}.${lie ? ` ${lie}` : ""}\n\n${ids.map((x) => E.why(s, x)).join(" ")}`, options: [{ label: one ? "Kill him" : "Kill them all", fx: ids.map((x) => ["kill", x] as Fx), after: "It took the morning. At dinner nobody asked for the salt." }, { label: one ? "Exile him" : "Exile them", fx: ids.map((x) => ["exile", x] as Fx), after: "They took a house in Croton, in the street where the others live." }, { label: one ? "Pardon him, to his face" : "Pardon them, to their faces", fx: [...ids.flatMap((x) => [["love", x, 3], ["owe", x, 2]] as Fx[]), ["dread", -2], ["guard", -1], ["name", 1]], after: "It was talked about as far away as Athens. The men themselves didn't talk about it at all." }] }); }
 function plotting(s: State) {
   const here = atHome(s), shy = (id: string) => (G.has(s, id, "pious") && s.dread <= 3) || G.has(s, id, "coward"), e = emp(s);
   if (!s.plot) {

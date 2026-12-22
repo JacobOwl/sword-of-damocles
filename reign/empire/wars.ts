@@ -84,5 +84,5 @@ export function fateChoice(s: State, sc: EScene, i: number) {
   const p = e.places[sc.place!], id = sc.roles.A, n = PLACES[p.id].name; sc.result = o.after ?? "";
   if (o.go === "hold") { if (id !== YOU && s.men[id].status === "table" && !G.postOf(s, id)) { s.plan[id] = `gov:${p.id}`; s.flags[`left_${id}`] = G.reading(s, id).label; } else if (id !== YOU && s.men[id].status === "table") { s.posts[G.postOf(s, id)!] = null; s.plan[id] = `gov:${p.id}`; } tell(s, `You garrisoned ${n}.`); }
   if (o.go === "empty") { p.holder = "empty"; tell(s, `You pulled down ${n} and moved its people to Syracuse.`, true); }
-  if (o.go === "free") { befriend(s, p.id, id && (id === YOU || s.men[id]?.status === "table") ? id : YOU); tell(s, `You let ${n} go free. Some people said it was the finest thing you ever did.`, true); }
+  if (o.go === "free") { const told = e.used.freed !== undefined; e.used.freed = e.turn; befriend(s, p.id, id && (id === YOU || s.men[id]?.status === "table") ? id : YOU); tell(s, `You let ${n} go free. ${!told ? " Some people said it was the finest thing you ever did." : ""}`, true); }
 }

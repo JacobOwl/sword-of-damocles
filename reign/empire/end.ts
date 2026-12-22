@@ -76,7 +76,17 @@ export function reckonEnd(s: State, heir: string) {
   e.over = { won, how: "legacy", title, epithet: epithet(s), rows, ...legacy(rows), heir, text: `${line}\n\n${sonAfter(s, heir, !!syr.holds)}${k ? `\n\nPeople still use the ${k > 1 ? "things" : "thing"} you built.` : ""}` };
 }
 export function epithet(s: State) { const e = emp(s), k = s.flags.kills ?? 0; return e.name >= 8 && s.dread <= 3 && !k ? "the Just" : k >= 5 ? "the Butcher" : s.dread >= 7 ? "the Feared" : e.poems >= 3 ? "the Poet" : held(s).length >= 5 ? "the Great" : e.works.length >= 3 ? "the Builder" : Object.values(e.places).filter((p) => p.holder === "empty").length >= 2 ? "who moved cities" : "the Elder"; }
+/** Why a man came for you. Calling him a plotter to his face comes first, because it's the reason you gave him yourself. */
+export function why(s: State, id: string): string { const said = s.men[id].log.some((x) => x.love < 0 && /^you accused him/.test(x.why)); return said ? `You'd called ${G.short(id)} a plotter to his face. After that he was one.` : G.cause(s, id); }
+/** What the last page says about the aim. A murdered man doesn't win, however much is standing. */
+export function verdict(s: State): { head: string; text: string } {
+  const o = emp(s).over!, x = stands(o.rows), towns = `${x.far} of the other towns ${x.far === 1 ? "was" : "were"}`, bed = o.how === "legacy" || o.how === "walked";
+  if (bed) return { head: o.won ? "It was worth it" : "It wasn't enough", text: `Syracuse ${x.city ? "stood" : "fell"}, and ${towns} still standing ten years later. You wanted ${NEED}.` };
+  if (o.how === "sword" && x.won) return { head: "It would have been enough", text: `Syracuse and ${x.far} other towns were still standing ten years later, but the men who killed you had the use of them. You have to die in your own bed.` };
+  return { head: "It wasn't enough", text: `${x.city ? "Syracuse stood, for the men who killed you" : "Syracuse was lost"}, and ${towns} still standing ten years later. You wanted ${NEED}, and to die in your own bed.` };
+}
 export function end(s: State, how: EEnd["how"], title: string, text: string, killers?: string[]) {
   const rows = reckon(s, "boy", true); if (how === "carthage") rows.forEach((r) => { if (r.id === "syracuse") { r.holds = false; r.why = "Carthage was in it"; } });
-  tell(s, how === "sword" ? `You were killed by ${killers!.map(G.name).join(" and ")}.` : "Carthage took Syracuse.", true); emp(s).over = { won: false, how, title, text, epithet: epithet(s), rows, ...legacy(rows), killers, heir: "boy" };
+  const S = COURT.son, b = emp(s).boy, son = how === "carthage" ? S.fallen : b.heart < 0 && b.able >= 3 && emp(s).turn >= 7 ? S.murder_in : b.able >= 3 ? S.murder_able : S.murder;
+  tell(s, how === "sword" ? `You were killed by ${killers!.map(G.name).join(" and ")}.` : "Carthage took Syracuse.", true); emp(s).over = { won: false, how, title, text: `${text}\n\n${son}`, epithet: epithet(s), rows, ...legacy(rows), killers, heir: "boy" };
 }

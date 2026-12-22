@@ -239,7 +239,14 @@
      1
     ]
    ],
-   "left": "Nobody answered the letter, and there hasn't been another. The general got his money."
+   "left": "Nobody answered the letter, and there hasn't been another. The general got his money.",
+   "again": {
+    "text": "There's another letter in Greek. The hand is worse than it was. He says that he's being followed, and that he'll tell you more if you'll write first.",
+    "done": "{A} found him in a bathhouse. He talked for an hour with the water running. The general has been told to explain what he did with the fodder money.",
+    "fail": "Somebody else was waiting in the bathhouse. {A} got out by the furnace door.",
+    "left": "He wrote twice more. The last letter was in somebody else's hand.",
+    "title": "Another letter in Greek"
+   }
   },
   {
    "id": "embassy",
@@ -276,7 +283,13 @@
      1
     ]
    ],
-   "left": "Nobody went. The council took it that you had nothing to say."
+   "left": "Nobody went. The council took it that you had nothing to say.",
+   "again": {
+    "text": "The council at Carthage has some new members, and they haven't heard any of it before. Somebody could go and tell them.",
+    "done": "{A} took them a crown, and spoke for an hour, and praised their drains. They've put off the vote.",
+    "fail": "An old man in the second row remembered the last time. He asked {A} to say the same thing again, slowly.",
+    "left": "They noticed that you'd stopped sending anybody."
+   }
   },
   {
    "id": "pharos",
@@ -357,7 +370,14 @@
      -1
     ]
    ],
-   "left": "Your grain stayed in the barns. Athens bought from the Black Sea, at four times the price, and knows that you had it."
+   "left": "Your grain stayed in the barns. Athens bought from the Black Sea, at four times the price, and knows that you had it.",
+   "again": {
+    "text": "The Black Sea ships are late, and in Athens they're queueing before it's light. They've remembered where Sicily is.",
+    "done": "{A} was in Piraeus with six ships before the queue had finished arguing. There's a stone with your name on it now, near the fish market.",
+    "fail": "The dealers at Piraeus bought it all from {A} on the first day, and sold it for double on the second. The queue thinks that you did it.",
+    "left": "The ships came in the end. In the queue they'd had a good deal of time to talk about you.",
+    "title": "Athens is short again"
+   }
   },
   {
    "id": "doctors",
@@ -398,7 +418,13 @@
      -1
     ]
    ],
-   "left": "Nobody went to fetch him. They've been burying people from the harbour houses since the spring."
+   "left": "Nobody went to fetch him. They've been burying people from the harbour houses since the spring.",
+   "again": {
+    "text": "The harbour houses have a fever again. The doctor who's any good is at Croton, and he's heard what you're like.",
+    "done": "He came when {A} promised him that he could go home again. He wrote down everything he saw, and he's asked if he can publish it.",
+    "fail": "He sent a pupil. The pupil had read a book about it.",
+    "left": "There wasn't a doctor. There was a man with a snake, who did very well out of it."
+   }
   },
   {
    "id": "pirates",
@@ -434,7 +460,14 @@
      -2
     ]
    ],
-   "left": "The merchants waited to hear from you. The pirates took nine boats, and then they took the merchants' own."
+   "left": "The merchants waited to hear from you. The pirates took nine boats, and then they took the merchants' own.",
+   "again": {
+    "text": "There are sails off the cape again. It's the same people, the merchants say, with better ships. They think that they paid for them.",
+    "done": "{A} found where they beach the ships, and burned nine of them on the sand while the crews were at a wedding.",
+    "fail": "It was a trap for whoever you sent. {A} got away, and two of the grain boats didn't.",
+    "left": "They've begun to sell the merchants a letter that gets a boat past the cape. It's cheaper than your harbour dues.",
+    "title": "The pirates are back"
+   }
   },
   {
    "id": "mercs",
@@ -469,7 +502,13 @@
    "done": "{A} walked down the rows at Taenarum and took the men whose straps were mended. They'll sail when they've been paid.",
    "fail": "A Spartan officer had been there the day before with more money. The men who were left weren't worth the passage.",
    "skip": [],
-   "left": "A Persian paymaster took all four thousand of them, for Egypt."
+   "left": "A Persian paymaster took all four thousand of them, for Egypt.",
+   "again": {
+    "text": "There's another peace in Greece. The men at Taenarum are sitting on their shields, because the ground is wet.",
+    "done": "{A} asked them who'd never been paid what he was promised. They all stood up, and {A} took the ones who laughed.",
+    "fail": "They'd heard about somebody who was paid in tin. {A} couldn't get them to believe that it was an old story.",
+    "left": "They went to Egypt. The Persians had sent a man with a tent and hot food."
+   }
   },
   {
    "id": "kinsmen",
@@ -509,7 +548,14 @@
      -1
     ]
    ],
-   "left": "Nobody went to see them. There are more plates laid than there were."
+   "left": "Nobody went to see them. There are more plates laid than there were.",
+   "again": {
+    "text": "There's a woman who stands across the street from your gate every morning, and she's started to bring friends. Somebody could talk to them.",
+    "done": "{A} asked them in, and let them say all of it, and it took until evening. There's nobody across the street now.",
+    "fail": "{A} offered them money in the street. They left it lying there, and people came to look at it.",
+    "left": "There were eleven of them by the summer. The guards have started to know their names.",
+    "title": "The woman across the street"
+   }
   },
   {
    "id": "exiles",
@@ -548,7 +594,14 @@
      2
     ]
    ],
-   "left": "Nobody looked into it. The cook has been paid."
+   "left": "Nobody looked into it. The cook has been paid.",
+   "again": {
+    "text": "The men in Croton have found somebody to pay for their dinners. It would be useful to know who.",
+    "done": "{A} got it from the boy who does the plates. He'd been keeping a list, because nobody had asked him before.",
+    "fail": "The boy who does the plates gave {A} a name. It was the wrong one, and it had been chosen with care.",
+    "left": "They have a house now, and a flag.",
+    "title": "The men in Croton"
+   }
   },
   {
    "id": "horses",
@@ -619,7 +672,14 @@
      -2
     ]
    ],
-   "left": "Nobody went down there. It burned itself out when it had run out of people."
+   "left": "Nobody went down there. It burned itself out when it had run out of people.",
+   "again": {
+    "text": "A ship was left at the mouth of the harbour with nobody alive on it, and somebody has been out to it for the cargo. Now they're ill in the lower city.",
+    "done": "{A} had the ship towed out and burned, and kept the street shut for forty days. The street hated it. Most of them are alive to do so.",
+    "fail": "{A} shut the street, and left the guards to run it. They sold ways out.",
+    "left": "People went out to the ship until there was nothing left on it.",
+    "title": "A ship with nobody on it"
+   }
   },
   {
    "id": "hippo",
@@ -980,7 +1040,14 @@
      "Q"
     ]
    ],
-   "source": "Diodorus 14.101.1 to 14.102.1: the Lucanians and Thurii"
+   "source": "Diodorus 14.101.1 to 14.102.1: the Lucanians and Thurii",
+   "again": {
+    "text": "The Lucanians want a yearly payment from {Q} now, to stay in the hills. {Q} would like to know if you'd come if they said no.",
+    "done": "They said no. {A} was standing behind the wall when the Lucanians came for the answer.",
+    "fail": "{A} was a day late. {Q} is paying.",
+    "left": "You didn't answer, so {Q} is paying. It can't afford two protectors.",
+    "title": "{Q} has been sent a price"
+   }
   },
   {
    "id": "qwill",
@@ -1024,7 +1091,14 @@
      "leave",
      "Q"
     ]
-   ]
+   ],
+   "again": {
+    "text": "The council at {Q} has split over who owns the harbour. There are two councils now, they meet on the same days, and they've both written to you.",
+    "done": "{A} went to both, and told each that you were on its side. Then {A} locked them in together until there was one.",
+    "fail": "{A} dined with one council first. The other one shut the gates.",
+    "left": "They settled it with stones. The council that won hadn't been the one that liked you.",
+    "title": "Two councils at {Q}"
+   }
   },
   {
    "id": "qgrain",
@@ -1072,7 +1146,14 @@
      "leave",
      "Q"
     ]
-   ]
+   ],
+   "again": {
+    "text": "The fishing has failed at {Q}. The boats go out for three days and come back light, and they've begun to eat the donkeys.",
+    "done": "{A} brought oil and barley, and bought a donkey for more than it was worth, in front of everybody.",
+    "fail": "The barley was sold on the quay before it got to the houses. {A} had trusted the harbourmaster.",
+    "left": "The boats went further out, and found Carthage's boats, and came back full. They're very grateful.",
+    "title": "They're eating the donkeys at {Q}"
+   }
   },
   {
    "id": "qgate",
@@ -1115,7 +1196,14 @@
      "leave",
      "Q"
     ]
-   ]
+   ],
+   "again": {
+    "text": "A priest at {Q} has begun to have dreams, and they all say that the town should be friends with somebody else. He never used to dream.",
+    "done": "{A} slept in the temple and had a dream as well. It was about the priest, and it had the name of his banker in it.",
+    "fail": "The priest dreamed about {A} in good time. There was a crowd at the harbour.",
+    "left": "He dreamed that the gates were open. In the morning they were.",
+    "title": "A priest at {Q} has dreams"
+   }
   },
   {
    "id": "qvets",
@@ -1159,7 +1247,14 @@
      "leave",
      "Q"
     ]
-   ]
+   ],
+   "again": {
+    "text": "There are toll gates on the road to {Q}, and the men at them say they work for you. They don't. {Q} has started to believe them.",
+    "done": "{A} paid the toll, and asked for a receipt, and hanged the man who signed it.",
+    "fail": "They showed {A} a letter with your seal on it. It was a good seal, and {A} went away to ask.",
+    "left": "{Q} pays the toll. It has written to somebody else about it.",
+    "title": "Toll gates outside {Q}"
+   }
   }
  ]
 }

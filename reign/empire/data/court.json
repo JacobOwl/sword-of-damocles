@@ -1481,7 +1481,11 @@
   },
   "stay": {
    "label": "Stay home",
-   "after": "It was hot, people said, and there wasn't enough water."
+   "after": [
+    "It was hot, people said, and there wasn't enough water.",
+    "A boxer from Rhodes won, and then his wife did something at the finish, and that was all anybody talked about.",
+    "Nobody mentioned you. You had somebody go and check."
+   ]
   }
  },
  "tragedy": {
@@ -1534,6 +1538,39 @@
   "fallen": "Your son got away with one ship. In Corinth he taught boys their letters. Travellers used to ask him what Plato had taught him. He said, how to put up with this.",
   "passed": "{H} gave your son a farm, and a man to watch it. The boy knew as much about ruling as {H} did, and both of them knew that. He was dead within three years, of a fever.",
   "spared": "{H} let your son keep his workshop. There's a chair of his in the council house. People say that it's the only one there you can sit in for a whole day.",
-  "free": "Your son voted with the others. Afterwards he took a shop by the harbour and made tables. When people found out who he was, they said that they'd thought he'd be bigger."
+  "free": "Your son voted with the others. Afterwards he took a shop by the harbour and made tables. When people found out who he was, they said that they'd thought he'd be bigger.",
+  "murder_in": "Your son had let them in by the garden. They gave him your chair, and a man stood behind it.",
+  "murder_able": "Your son got out over the roof. His mother's people in Locri took him in. None of the men who'd been in your room that night ever slept very well again.",
+  "murder": "They let your son keep his tools, and gave him a room by the harbour. He asked them whom he ought to thank."
+ },
+ "city": {
+  "note": "What the man who runs Syracuse has to show for two years. Invention.",
+  "rich": [
+   "The harbour dues are up. He has the figures by heart.",
+   "He found a warehouse that had been paying nothing since your father's time.",
+   "He sat on the quay himself with a tally stick, and the dues went up by a third."
+  ],
+  "loved": [
+   "The harbour dues are up, and he hears complaints himself, in the mornings.",
+   "He mended the lower fountain, and put somebody else's name on it. People know whose it was.",
+   "The dues are up. He's stopped the men at the gate from charging for the shade."
+  ],
+  "greedy": [
+   "He says that trade has been poor. He has a new house.",
+   "He says that it's been a bad year for tunny. There's a garden with the house now.",
+   "The accounts are very neat. He's had them bound.",
+   "He says that you wouldn't believe what a roof costs.",
+   "His daughter was married in gold. The harbour, he says, is only just paying for itself."
+  ],
+  "poor": [
+   "The accounts are late, and there isn't much in them.",
+   "He's sorry about the silver. He has a cousin looking for it.",
+   "Two ships went to Messana, because nobody at your harbour could find the man with the keys."
+  ],
+  "liked": [
+   "There isn't much silver in it, but people like him.",
+   "He let the potters off their rent, and they sang outside his house. It was a lot of rent.",
+   "He's always in the market. He's hardly ever at his desk."
+  ]
  }
 }

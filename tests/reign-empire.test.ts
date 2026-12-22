@@ -65,3 +65,15 @@ test("what came of an answer is read before the scenes it set going", () => {
   assert.equal(M.answered(s), true); M.next(s);
   assert.equal(M.answered(s), false); assert.equal(s.scenes.length, 1); assert.equal(M.emp(s).scenes.length, 0);
 });
+
+test("the plot is counted again when a man leaves it, and sending a stranger to it away gives nothing up", () => {
+  const s = ready(); const [a, b] = G.table(s);
+  s.plot = { members: [a, b], silver: 3, born: s.t, clues: [], reported: 0, known: [] }; M.recount(s); const full = s.plot.reported; assert.equal(full, M.plotNow(s));
+  s.plot.members = [a]; M.recount(s); assert.ok(s.plot.reported < full); const one = s.plot.reported;
+  const p = M.emp(s).places.messana; p.holder = "you"; p.since = M.emp(s).turn; s.plan[a] = "gov:messana"; M.recount(s); assert.equal(s.plot.reported, one, "an unknown plotter who was sent off still counts");
+  s.plot.known = [a]; M.recount(s); assert.ok(s.plot.reported < one, "a known one doesn't");
+});
+test("a murdered man is told how his towns did, and doesn't win", () => {
+  const s = ready(); const a = G.table(s)[0]; s.men[a].log.push({ t: s.t, love: -2, why: "you accused him of plotting, and he wasn't" } as any);
+  D.end(s, "sword", "The sword falls", "x", [a]); const o = M.emp(s).over!; assert.equal(o.won, false); assert.match(D.verdict(s).text, /own bed/); assert.match(D.why(s, a), /plotter to his face/); assert.match(o.text, /[Yy]our son/);
+});

@@ -57,14 +57,17 @@ After Roman patronage and the city friends of Republic of Rome and John Company;
 |---|---|
 | Does nothing | 0% |
 | Stays home | 0% |
-| Takes everything, reads nothing | 3% |
-| Swears and marries everybody, reads nothing | 10% |
-| Rules by fear | 7% |
-| Frees every town, reads nothing | 4% |
-| Reads the letters and frees every town | 26% |
-| Reads the letters and moves the men | 38% |
+| Takes everything, reads nothing | 1% |
+| Swears and marries everybody, reads nothing | 9% |
+| Rules by fear | 6% |
+| Frees every town, reads nothing | 2% |
+| Reads the letters and frees every town | 22% |
+| Reads the letters and moves the men | 34% |
 
 They show that no single routine wins. They can't show that it's fun.
 
 ## Where it plugs in
 The siege's last page gets a "Build the empire" button beside "Rule on". It takes the same reign, with its men, bonds, scars and grudges, and keeps its own things in `s.flags.empire`. The change to the live page is `reign/empire/switch-on.patch`.
+
+## A murdered man doesn't win
+If you're killed, the last page still says which towns stood, but it isn't a win, however many there are. Otherwise the best plan would be to free four towns early and get stabbed. The aim on the title page is now "die in your own bed".
