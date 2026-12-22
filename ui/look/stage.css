@@ -43,3 +43,18 @@
 .scene .cast.n1 .face,.moment .cast .face{width:min(46vh,86vw,340px)!important}.cast figcaption{position:absolute!important;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap}.cast figure{position:relative}.scene .opt{background:linear-gradient(#2a1d13,#150e09)!important;color:#f6e6c5!important;border-color:#7d5c30!important}.scene .opt>span:not(.fxs){color:#cdb892!important}.scene .opt small{color:#e9b968!important}
 }
 @media(min-width:981px){.k-feast .kick{display:none}}
+/* the end: the couch with whoever is on it now, held still at the left while you read why */
+@media(min-width:981px){
+.screen.endv{padding:0;overflow:hidden;place-items:stretch}
+.endv .scroll{position:absolute;inset:0;width:100%!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;padding:44px 4vw 48px 54vw!important;overflow:auto}
+.endv .couch,.endv .endpic{position:fixed!important;left:0;top:0;width:51vw!important;height:100vh!important;max-height:none!important;margin:0!important;border-radius:0!important;box-shadow:8px 0 40px #000c,3px 0 0 #6b4a24;z-index:1}
+.endv .stage{position:absolute!important;left:50%;top:0;transform:translateX(-50%);width:160vh!important;height:100vh;margin:0!important}
+.endhead h1{font-size:clamp(44px,4vw,64px)!important}
+}
+/* the title: the same red hall as the feast, with one lamp below */
+.screen.title{background:radial-gradient(58% 62% at 27% 62%,#ff9a3c2e,transparent 70%),linear-gradient(90deg,#0a060400 30%,#0a0604e0 58%,#0a0604),linear-gradient(#0a060499,#0a060400 30%,#0a060433 66%,#0a0604 97%),url(art/scenes/hall.webp) calc(31vw - 80vh) 0/160vh 100vh no-repeat,#0a0604}
+.titleart{animation:none}
+.screen.title::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 46% at 27% 74%,#ff8a2a30,transparent 72%);animation:lamp 5.5s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:.55}22%{opacity:.95}37%{opacity:.7}61%{opacity:1}80%{opacity:.62}}
+@media(max-width:980px){.screen.title{background:linear-gradient(#0a060466,#0a060400 20%,#0a060466 36%,#0a0604 52%),url(art/scenes/hall.webp) center top/83vh 52vh no-repeat,#0a0604}}
+@media(prefers-reduced-motion:reduce){.screen.title::before{animation:none}}
