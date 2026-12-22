@@ -240,7 +240,7 @@ function finish(s: State, b: Battle, end: string) {
     add({ kind: "war", who: b.lead ?? undefined, title: `Beaten at ${at}`, text: b.hitText || D.home.say, delta: [b.fled ? "Army −1" : "Army −2"], good: false, art: "arms" }); G.story(s, end === "lie" ? `${who} lost at ${at}. You announced a victory.` : `${who} ${b.lead === YOU ? "were" : "was"} beaten at ${at}.`, true); return;
   }
   if (!b.won) { add({ kind: "war", who: b.lead ?? undefined, title: "The attack on the camp fails", text: b.hitText || D.home.say, delta: [b.fled ? "Army −1" : "Army −3"], good: false, art: "camp" }); G.story(s, `${who} ${b.lead === YOU ? "were" : "was"} beaten at ${at}.`, true); return; }
-  const e = D.camp[end], w = end === "take" ? "the Patient" : G.epithet(s, true, true); if (end === "take") s.flags.talents = true;
+  const e = D.camp[end], w = end === "take" && !s.flags.example && !(s.flags.innocents > 0) ? "the Patient" : G.epithet(s, true, true); if (end === "take") s.flags.talents = true;
   s.over = { won: true, how: "broke", title: fill(s, b, e.title), text: fill(s, b, e.text), epithet: w };
   G.story(s, end === "take" ? `${who} broke the siege. You took three hundred talents and let ${G.foe(s)} sail.` : `${who} broke the siege.`, true);
 }

@@ -11,7 +11,7 @@ type Role = "A" | "B" | "C" | "K";
 type Roles = Partial<Record<Role | "p" | "q", string>>;
 /** What must be true of a man. A trait, a memory, a relation to another role. */
 export interface ManIf {
-  id?: string | string[]; faction?: string | string[]; notFaction?: string; trait?: string | string[]; not?: string | string[]; want?: string; loveMin?: number; loveMax?: number; mightMin?: number; mightMax?: number;
+  id?: string | string[]; notIds?: string[]; faction?: string | string[]; notFaction?: string; trait?: string | string[]; not?: string | string[]; want?: string; loveMin?: number; loveMax?: number; mightMin?: number; mightMax?: number;
   post?: string; idle?: boolean; seated?: boolean; plot?: boolean; known?: boolean; mem?: string | string[]; no?: string | string[]; within?: number; times?: number; mark?: string; hostage?: boolean; oath?: boolean; bound?: boolean; owes?: boolean; scar?: boolean;
   war?: number; tongue?: number; secrets?: number; silver?: number; friendOf?: Role; rivalOf?: Role; notRivalOf?: Role; notFriendOf?: Role; about?: Role; status?: Man["status"]; free?: boolean; liar?: boolean; death?: "guilty" | "innocent"; from?: Role;
 }
@@ -86,7 +86,7 @@ function whenOk(s: State, w: When | undefined): boolean {
 function manOk(s: State, id: string, c: ManIf | undefined, r: Roles): boolean {
   if (!c) return true; const m = s.men[id]; if (!m || m.status !== (c.status ?? "table")) return false;
   const has = (t: string) => m.traits.includes(t), b = book(s);
-  if (c.id && !arr(c.id).includes(id)) return false; if (c.faction && !arr(c.faction).includes(MEN[id].faction)) return false; if (c.notFaction && MEN[id].faction === c.notFaction) return false;
+  if (c.id && !arr(c.id).includes(id)) return false; if (c.notIds?.includes(id)) return false; if (c.faction && !arr(c.faction).includes(MEN[id].faction)) return false; if (c.notFaction && MEN[id].faction === c.notFaction) return false;
   if (c.trait && !arr(c.trait).some(has)) return false; if (c.not && arr(c.not).some(has)) return false; if (c.want && m.want !== c.want) return false;
   if (m.love < (c.loveMin ?? -9) || m.love > (c.loveMax ?? 9) || m.might < (c.mightMin ?? 0) || m.might > (c.mightMax ?? 99)) return false;
   if (c.post && s.posts[c.post] !== id) return false; if (c.idle && G.postOf(s, id)) return false; if (c.seated && !G.postOf(s, id)) return false;
@@ -296,6 +296,7 @@ export function storyOf(s: State, id: string): string[] {
 export const grudgesOf = (s: State, id: string): string[] => s.rivals.filter(([x, y]) => (x === id || y === id) && s.men[x === id ? y : x]?.status === "table").map(([x, y]) => { const o = x === id ? y : x, w = book(s).why[[id, o].sort().join("|")]; return `Hates ${G.short(o)}${w ? `, ${w}` : ""}.`; });
 /** What became of him: one sentence for the end screen, or null if his life with you left no story. */
 export function epilogue(s: State, id: string): string | null {
-  const b = book(s), d = [...b.done].reverse().find((x) => x.r.A === id && arcOf(x.arc).ends[x.end]?.epi) ?? [...b.done].reverse().find((x) => x.r.B === id && arcOf(x.arc).ends[x.end]?.epi.includes("{B}"));
-  return d ? say(arcOf(d.arc).ends[d.end].epi, d.r) : null;
+  const b = book(s), d = [...b.done].reverse().find((x) => x.r.A === id && arcOf(x.arc).ends[x.end]?.epi) ?? [...b.done].reverse().find((x) => x.r.B === id && /^(He and )?\{B\}/.test(arcOf(x.arc).ends[x.end]?.epi ?? ""));
+  if (!d) return null; const epi = arcOf(d.arc).ends[d.end].epi, other = d.r.A !== id;
+  return say(epi, other && epi.startsWith("He and {B}") ? { ...d.r, A: d.r.B, B: d.r.A } : d.r);
 }
