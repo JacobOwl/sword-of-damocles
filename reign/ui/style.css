@@ -193,6 +193,7 @@ main{display:block}#map{container-type:inline-size;display:block;padding-bottom:
 .broke{font-style:normal;font-weight:700;color:#fff!important;background:#7c1b13!important;border-color:#7c1b13!important;padding:1px 7px;border-radius:3px}
 .creed blockquote{font:italic 17.5px/1.35 var(--read);margin:8px 0 5px}.creed small{display:block;font:14px var(--ui);color:var(--ink2);margin-top:2px}
 .k-saying .opt b{font:italic 500 18.5px/1.35 var(--read)}.k-saying .opt em{font-style:normal}.k-enemy .card,.k-break .card{box-shadow:0 26px 90px #000,0 0 0 4px var(--red)}
+@media(min-width:981px) and (max-height:860px){.k-saying .opt b{font-size:17px;line-height:1.28}}
 .cand2.by{background:linear-gradient(#b8382b,#7c1b13);color:#fff}.cand2.by *{color:#fff!important}.cand2.by .odds{background:#0004}
 /* ties between the men */
 .ties ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.ties li{display:flex;gap:9px;align-items:center;font-size:16px;line-height:1.25}.ties li .face{width:34px;flex:none}.ties li>i{width:34px;text-align:center;font:600 22px/1 var(--display,serif)}.ties .mini{margin-left:8px}
