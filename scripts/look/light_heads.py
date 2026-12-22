@@ -49,7 +49,7 @@ def light(i,mood='base'):
         rs=np.random.RandomState(sum(map(ord,i))); no=lambda s: (lambda q:(q-q.mean())/q.std())(cv2.resize(cv2.GaussianBlur(rs.randn(N//4,N//4).astype(np.float32),(0,0),s/4),(N,N),interpolation=cv2.INTER_CUBIC))
         kind=MAN[i]; cl=no(26)[...,None]; alb*=1+cl*np.array([-.05,.0,.03],np.float32)*(1.6 if kind in('ochre','honey','red') else 1)+cl*.03
         if kind=='porphyry': fl=np.clip(no(2.2)-1.75,0,1)[...,None]; alb=alb*(1-fl*.5)+fl*.5*np.array([.62,.60,.66],np.float32)
-        if kind in('grey','red','basalt'): v=np.exp(-(np.abs(no(30)+no(9)*.35)/.05)**2)[...,None]; alb=alb*(1-v*.22)+v*.22*np.array([.72,.74,.78],np.float32)*(.6 if kind!='grey' else 1.2)
+        if kind in('grey','red','basalt'): v=np.exp(-(np.abs(no(30)+no(9)*.35)/.05)**2)[...,None]; q=.22 if kind!='grey' else .09; alb=alb*(1-v*q)+v*q*np.array([.72,.74,.78],np.float32)*(.6 if kind!='grey' else 1.)
     # local contrast for crisp chisel marks
     bl=cv2.GaussianBlur(alb,(0,0),14); alb=np.clip(alb+(alb-bl)*.4+(alb-cv2.GaussianBlur(alb,(0,0),1.6))*.5,0,1.2)
     K=np.array([.74,.90,1.05],np.float32)*1.95    # lamp, BGR

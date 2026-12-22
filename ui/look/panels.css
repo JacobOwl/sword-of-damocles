@@ -77,3 +77,10 @@
 .offer>span{cursor:help}.offer .go{width:auto!important;min-width:112px;margin:0!important;padding:7px 13px!important;font-size:17px!important;min-height:44px}.offer .stages{margin:5px 0}
 .offer em{font-style:normal;color:var(--ink2)}
 @media(max-height:860px) and (min-width:981px){#panel .mh{min-height:138px;padding-top:6px!important}#panel .mh .face.big{width:150px!important;margin:0 0 -22px -14px!important}}
+/* "Look at the city": a bronze plate in the top bar. Red stays for danger. */
+button.peek{color:#f1ddb0;background:linear-gradient(#3b2a19,#1e140c);border:1px solid #a17a3c;border-radius:3px;box-shadow:inset 0 1px 0 #f1d79a3d,0 2px 6px #000a;padding:8px 14px 8px 12px;letter-spacing:.01em;transition:border-color .2s,box-shadow .2s}
+button.peek::before{content:"";display:inline-block;width:19px;height:12px;margin-right:9px;vertical-align:-1px;background:radial-gradient(circle at 50% 50%,#e4b866 0 2.6px,#1e140c 2.7px 4.4px,transparent 4.5px),radial-gradient(ellipse at 50% 50%,#e4b866 0 100%);clip-path:ellipse(50% 46% at 50% 50%);-webkit-mask:none}
+button.peek:hover,button.peek:focus-visible{background:linear-gradient(#4b3620,#281a0f);border-color:#f1d79a;box-shadow:inset 0 1px 0 #f1d79a55,0 0 14px #ffb84c44}
+button.peek.on{background:linear-gradient(#e2bd74,#a87c38);color:#1d1209;border-color:#f6e0ac}
+button.peek.on::before{display:none}
+@media(max-width:980px){button.peek{padding:6px 10px}}
