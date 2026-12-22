@@ -34,6 +34,9 @@
 - **Breaking points** (`data/moods.json`): a man whose heart is gone becomes vengeful, drunk, afraid, sullen or a thief. One in five finds his courage and tells you to your face.
 - **Sayings** (`core/sayings.ts`): real lines from Plato, Herodotus, Xenophon and others. Keep up to three; each changes a rule, with a gain and a price.
 - **Personal stories** (`arcs/`): 18 stories in chapters that remember what you did.
+- **Great works** (`core/works.ts`): one a reign, three payments, a man in charge who grows by it, then whose name goes on it.
+- **Outgrown:** a man you made great may start to want your chair. An oath or his son in your house stops it.
+- **The coin of your reign** (`core/coins.ts`): how it ended on the front, what you did on the back.
 - **Envy:** honour one man and the biggest man who isn't his friend takes it hardest. Generals who win too much are feared by the proud.
 - **Locked answers:** a scene shows the answer you'd have had if the rise had made you a different man.
 

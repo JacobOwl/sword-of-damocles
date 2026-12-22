@@ -417,7 +417,7 @@
    "p": 0.35,
    "say": [
     "\"The fast grey's saddled. For exercise. She likes to be ready.\"",
-    "\"Corinth sends regards. Sparta sends advice. Nobody sends money.\""
+    "\"I've had a letter from Corinth. It's four pages, and there's no money in it.\""
    ]
   },
   {
@@ -485,7 +485,7 @@
     "\"That hat we passed round for you. It was my hat.\"",
     "\"I tell them you're one of us. Come down and be seen, would you?\"",
     "\"I shoe your horses. I know how fast you've been leaving places.\"",
-    "\"Iron tells you before it breaks. So do people. You have to be standing near.\"",
+    "\"The smith says he can hear it when iron is going to break. I've asked him to teach me.\"",
     "\"Nobody on my street wants much. That's what should frighten you.\""
    ]
   },
@@ -572,7 +572,7 @@
    "p": 0.5,
    "say": [
     "\"I had to come in by the side gate. The crowd, you know. Mine.\"",
-    "\"Your guards saluted me. I told them to stop. They'll stop.\""
+    "\"Your guards saluted me. I asked them who had told them to.\""
    ]
   },
   {

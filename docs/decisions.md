@@ -804,6 +804,12 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Fixed (found here):** `drawEvents` never drew the events in `data/court.json` (thread 63), so none fired; they and the own-man events now draw on their own only when one is eligible (no extra die otherwise). 30 games with thread 63's switches: 0 fired before, 104 after. Thread 63 told.
 - **Count (120 Test 6 bot games each, not tuned):** night assault: bots tried it 3 times (walled sieges are rare for bots); own men: 78 men reached "his own man", 70 rises to "a power in the city", peace 60, wedding 61, cheer 1, 33 plots from dismissals; Leptines ended the rule in 3 games.
 - **Decided (Jacob, 2026-12-19: "Yee"):** `nightAssault` and `ownMan` join the `test6` preset. Thread 63's own fix for the court draw (PR 164) is kept; the own-man events join that same draw.
+## 2026-12-21 (thread 67, the new game's look and sound)
+- **Built:** the look for the overhaul in `ui/look/` (heads, map, sword, chains, emblems, scenes, battle backdrops, title, ending) from `scripts/look/`, and sound in `reign/sound/sound.ts`. Thread 66 wires it in.
+- **Decided:** you are the only bronze head, your men are marble or clay, Carthage is limestone; red means danger only; the man who speaks is the biggest thing on screen. Why: Jacob asked for looks first, with Darkest Dungeon and Sovereign Tower as inspiration.
+- **Sources of pictures:** The Met's Open Access (CC0) photos. Every one is credited in `ui/look/art/portraits.json` and `credits.json`; a missing date or accession number means it was not checked.
+- **Built:** 13 struck silver coins for the end of a reign (`ui/look/art/coins/`, `scripts/look/make_coins.py`), our own designs. The three legs of Sicily are about 80 years early for Dionysius (Agathocles, 317 to 310 BC); kept because thread 66 asked for them, and noted in the credits.
+- **Open:** nobody has listened to the sound yet. The battle backdrops wait for the battle scenes. The game has no page showing the picture credits.
 
 ## 2026-12-21 (thread 77, making-games rules)
 
@@ -819,3 +825,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Checks:** `tests/reign.test.ts`; `node scripts/reign-sim.ts 200 [learn|tyrant|damocles]`. On normal, 200 games each: does nothing 0%, random 0%, same routine 1%, marches every season 1%, attentive 19%. On the first level the attentive player wins 41%. People read more than the bot does, so watch real games before making it easier.
 - **Moved:** the old game's rule "all rules changes are switches" doesn't apply in `reign/`.
 - **Fixed:** a spare face (`camarina-menes`) in `ui/art/town-faces` that failed a test of the old game. The new game uses its own picture of him.
+
+## 2026-12-21 (evening, thread 66: coins, great works, and the third playtest)
+
+- **Asked (Jacob):** "Can we work in coins somehow". **Built:** every reign strikes its own coin (`reign/core/coins.ts`): five fronts for how it ended, eight backs for what you did, kept on the title screen. The designs are ours. The three legs on Sicilian coins are later than this game (Agathocles, 317 to 310 BC), so nothing in the game calls them a sign of Dionysius' time. New scenes from pseudo-Aristotle, *Economics* 2.2.20: the women's gold, and a city for sale.
+- **Built:** one great work a reign (`reign/core/works.ts`, from Diodorus 14.7 and 14.41 to 14.42); soldiers for hire; a warning in the last year before the landing; what was written of him, at the end.
+- **Fixed after playtests 2 and 3:** a broken plot buys two quiet seasons. A man you've made great (might 8 or more, with no oath and no hostage) may start to want your chair, because being generous to everybody still won. "Enrich your friends" now makes men grow faster.
+- **Checks (200 games each):** generous to everybody wins 40% on the first level and 18% on Tyrant, about the same as the attentive bot (41% and 16%). A fixed routine wins 1 to 3%.

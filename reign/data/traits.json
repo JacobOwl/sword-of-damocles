@@ -127,7 +127,7 @@
   },
   "actor": {
    "name": "Actor",
-   "does": "Once, you survive a blow you shouldn't."
+   "does": "Once, if they only just get past your guard, you live."
   },
   "plain": {
    "name": "Plain dealer",
@@ -239,7 +239,7 @@
    },
    "say": [
     "\"Have you seen the queue outside my house?\"",
-    "\"They named a horse after me. A good one.\"",
+    "\"There's a horse at Leontini that they've named after me.\"",
     "\"Remind me, how old are you now?\""
    ]
   },
@@ -827,7 +827,7 @@
        -1
       ]
      ],
-     "after": "You gave them houses and the vote, and called them New Citizens. The old citizens weren't pleased. The new ones would die for you."
+     "after": "You gave them houses and the vote, and called them New Citizens. The old citizens wouldn't sit near them in the theatre."
     }
    ]
   }

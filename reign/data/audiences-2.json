@@ -4967,6 +4967,164 @@
      "after": "You fined him, and let the girl's mother set the sum. He's still paying it off."
     }
    ]
+  },
+  {
+   "id": "ornaments",
+   "kind": "history",
+   "art": "temple",
+   "title": "Demeter wants the women's gold",
+   "source": "Pseudo-Aristotle, Economics 2.2.20",
+   "once": true,
+   "maxSilver": 8,
+   "prio": 6.4,
+   "text": "The treasury is nearly empty, and you've had an idea. You could tell the assembly that Demeter came to you in the night, and asked for the women's ornaments to be brought to her temple. Your own wife would go first, where everyone could see her.\n\nYou'd borrow them from the goddess afterwards.",
+   "options": [
+    {
+     "label": "\"She came to me in the night\"",
+     "fx": [
+      [
+       "silver",
+       7
+      ],
+      [
+       "people",
+       -1
+      ],
+      [
+       "loveFaction",
+       "rich",
+       -1
+      ]
+     ],
+     "after": "They queued from the temple to the harbour. An old woman couldn't get her ring off, and a priest helped her with oil. By the end of the month it was all in your treasury, and you'd given the goddess a receipt."
+    },
+    {
+     "label": "Ask for it honestly, as a loan",
+     "fx": [
+      [
+       "silver",
+       3
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "About a third of them brought something. A flute-player gave you both her earrings, and wanted it written down."
+    },
+    {
+     "label": "Leave the goddess out of it",
+     "fx": [
+      [
+       "guard",
+       1
+      ]
+     ],
+     "after": "You sold two horses and the silver dinner plates. Your guests ate off clay that winter, and said that they preferred it."
+    }
+   ]
+  },
+  {
+   "id": "cityforsale",
+   "kind": "history",
+   "art": "assembly",
+   "title": "A city for sale",
+   "source": "Pseudo-Aristotle, Economics 2.2.20",
+   "once": true,
+   "min": 1,
+   "maxSilver": 9,
+   "prio": 6.2,
+   "text": "You need ships, and nobody will vote you the money for ships. Suppose you told the assembly that there were traitors in a certain city who'd open the gates for a price. They'd each have to give two staters.\n\nThere isn't any city.",
+   "options": [
+    {
+     "label": "Take the money, and give it all back in three days",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "mark",
+       "cityforsale"
+      ]
+     ],
+     "after": "You told them that the plot had failed, and every man had his two staters back. They'd never seen a tax returned before. They talked about it for weeks."
+    },
+    {
+     "label": "Take the money, and keep it",
+     "fx": [
+      [
+       "silver",
+       5
+      ],
+      [
+       "people",
+       -2
+      ]
+     ],
+     "after": "After a month they began to ask which city it was."
+    },
+    {
+     "label": "Ask them for ships",
+     "fx": [
+      [
+       "silver",
+       2
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "You asked for a fleet and they voted you a committee. It found a little money."
+    }
+   ]
+  },
+  {
+   "id": "cityforsaleBack",
+   "kind": "history",
+   "art": "warship",
+   "title": "Another city for sale",
+   "source": "Pseudo-Aristotle, Economics 2.2.20: they paid \"in the expectation that they would receive it back\"",
+   "once": true,
+   "marked": "cityforsale",
+   "wait": 3,
+   "prio": 7.5,
+   "text": "You've told the assembly that there's another city, and other traitors. They paid before you'd finished speaking. Some of them gave more than two staters, because they were sure that it would come back.",
+   "options": [
+    {
+     "label": "Keep it, and build the fleet",
+     "fx": [
+      [
+       "silver",
+       4
+      ],
+      [
+       "ships",
+       4
+      ],
+      [
+       "people",
+       -2
+      ]
+     ],
+     "after": "Forty keels were laid that month. People went down to the docks to look at them, and worked out slowly what they were looking at."
+    },
+    {
+     "label": "Give it back again",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "guard",
+       1
+      ]
+     ],
+     "after": "The treasurer went white when you told him. In the market they swore by you, and a man who said that you were a tyrant had fish thrown at him."
+    }
+   ]
   }
  ]
 }
