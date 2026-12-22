@@ -1,4 +1,5 @@
 // Scripted players, to check that no fixed routine wins and that attention does.
+import * as W from "./works.ts";
 import { MEN, POSTS, TOWNS, YOU, matterDef } from "./data.ts";
 import * as G from "./engine.ts";
 import type { State } from "./types.ts";
@@ -63,6 +64,8 @@ export const attentive: Bot = {
   plan: (s) => {
     const t = G.table(s), sus = suspects(s);
     if (G.feastReady(s) && s.plot && s.plot.clues.length >= 2) { G.holdFeast(s); return; }
+    if (W.canPay(s) && s.silver >= 8) { W.pay(s); if ((s.phase as string) !== "plan") return; }
+    if (W.canStart(s) && s.silver >= 10) { W.start(s); return; }
     const seen = (id: string) => G.reading(s, id);
     const sour = t.filter((id) => ["Hates you", "Bitter"].includes(seen(id).label));
     const danger = !!s.plot && s.plot.reported + 2 > G.guardNow(s);
