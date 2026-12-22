@@ -8,7 +8,8 @@ import * as W from "./works.ts";
 import * as R from "./rivals.ts";
 import * as P from "./sparta.ts";
 import fatesJ from "../data/fates.json" with { type: "json" };
-import deedsJ from "../data/deeds.json" with { type: "json" };
+import deeds1J from "../data/deeds.json" with { type: "json" };
+import aud3J from "../data/audiences-3.json" with { type: "json" };
 import linesJ from "../data/lines.json" with { type: "json" };
 import { arcScene, arcChoose, arcsEnd, arcFxText, arcApply, arcBark } from "../arcs/arcs.ts";
 import { assault, battleMove, fightScene, isFight, landing, mirror } from "./battle.ts";
@@ -21,6 +22,7 @@ export function rnd(s: { rng: number }): number { // mulberry32
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
+const deedsJ: Record<string, string> = { ...(deeds1J as Record<string, string>), ...(aud3J.deeds as Record<string, string>) };
 /** Goes round a list, so that a line doesn't come back until the others have been heard. */
 export function inTurn(s: State, key: string, xs: string[]): string { const t: Record<string, number> = (s.flags.turns ??= {}), n = (t[key] = (t[key] ?? s.seed % xs.length) + 1); return xs[n % xs.length]; }
 const pick = <T>(s: State, xs: T[]) => xs[Math.floor(rnd(s) * xs.length)];
@@ -804,7 +806,9 @@ function openSeason(s: State) {
   intents(s);
   Y.offer(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4) s.scenes.push(goalScene(s));
-  const a = R.open(s) ?? P.open(s) ?? arcScene(s) ?? audience(s); if (a) s.scenes.push(a);
+  // The long stories come first. But somebody new gets in to see you at least every third season, on top of them if the day is otherwise free.
+  const quiet = !s.scenes.length, big = R.open(s) ?? P.open(s), arc = big ?? arcScene(s); if (arc) s.scenes.push(arc);
+  if (!arc || (!big && quiet && s.t >= 3 && s.t - (s.flags.lastAud ?? 0) >= 3)) { const a = audience(s); if (a) { s.scenes.push(a); s.flags.lastAud = s.t; } }
   if (!s.scenes.length) s.phase = "plan";
 }
 function land(s: State) {

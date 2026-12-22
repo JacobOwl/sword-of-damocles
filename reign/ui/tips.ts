@@ -24,6 +24,14 @@ const TERM: Record<string, [string, string]> = {
   heart: ["His heart", "How he feels about you, from −5 to 5. Everything you do to him moves it, and he remembers what it was. You see it as a word, and once dread is 4 or more he hides it."],
   clue: ["Clues", "Something somebody saw. Each fits some men and not others, and the plot page counts how many fit each man. They come from your spymaster, from gossips, and from jobs on the map. A clue bought from a man who hates you may be false."],
   order: ["Your order", "One a season, for the whole table: honour a man, bind him, try him, kill him, or fill an empty chair. Calling in a debt doesn't use it."],
+  bind: ["Bind him", "Four ways to tie him to you: a favour, a marriage, an oath, his son. Each adds links, and warms him or doesn't. It takes your one order for the season."],
+  pull: ["Pull", "He owes you, so ask for something: the truth, or that he turn an honour down, or that he leave a plot tonight. Each uses up one debt. It doesn't take your order."],
+  break: ["Break him", "A trial, a quarrel, the loss of his honours, or the knife. The others watch what you do to him. It takes your one order for the season."],
+  brides: ["Marriages", "There are two girls of your family old enough to marry, for the whole reign. Marriage is two links that nothing but his own hatred breaks."],
+  seat: ["Taking his seat", "He goes back to having nothing to do. A man with nothing to do cools towards you each season, and he loses the link that his seat gave him."],
+  sparta: ["Sparta", "Aristus speaks for Sparta. If he does you a favour he'll be back for his payment, and whether you paid it decides what his ships do when Carthage lands."],
+  closer: ["Closer to you", "He starts with a warmer heart, so it takes less to hold him."],
+  own: ["What you are", "You keep this for the whole reign. It changes one rule in your favour. Click your own face at any time to read it again."],
   kin: ["Kin", "The family of a man you had killed. Each family adds 1 to every plot against you, until you make peace with it."],
   vote: ["A vote", "At a trial every man at the table votes, and the people vote once if they like you. You need more than half. A man who owes you will vote as he's told, and some can be bought for 2 silver."],
 };
@@ -33,6 +41,7 @@ const moved = (s: State, label: string) => {
   return rows.length ? p("<b>Last season</b>") + sum(rows.slice(0, 7)) : "";
 };
 
+const date = (t: number) => dateOf(t).replace(/^./, (c) => c.toLowerCase());
 export function tip(s: State | null, key: string): string {
   const [k, a, b] = key.split("|");
   const h = (x: string) => `<h4>${esc(x)}</h4>`;
@@ -62,7 +71,7 @@ export function tip(s: State | null, key: string): string {
     case "chain": return h(`What holds ${G.short(a)}`) + sum(G.links(s, a).map((l) => ({ label: l.name, n: l.n })), "Links") + p("A man starts or joins a plot when his heart and his links together run out. You can see the links. You can only guess the heart.");
     case "post": { const d = POSTS.find((x) => x.id === a)!; const y = s.attacks.find((x) => x.on === a), df = y ? G.defence(s, y.on) : null; return h(d.name) + p(`${d.seat}. ${d.does}`) + p(`Uses ${d.skill === "might" ? "his might" : G.SKILL_NAME[d.skill as Skill]}.`) + (y && df ? p(`<b>${G.foe(s)} comes here with ${y.force}. You have ${df.total}.</b>`) : ""); }
     case "town": { const t = TOWNS[a], st = s.towns[a]; return h(t.name) + p({ you: "Yours.", ally: s.landed ? "Your ally. Pays 1 silver." : `Your ally. Pays 1 silver. When Carthage lands it stays only if the people are at 6 or more. They're at ${s.people} now.`, free: "Free, and nervous.", tribute: "Pays tribute to Carthage.", carthage: "Carthaginian.", exiles: "Held by the horsemen who tried to kill you." }[st.holder]) + (t.need && st.holder !== "you" ? p(`Army and general together need <b>${G.townNeed(s, a)}</b>.${t.talk ? ` An envoy needs <b>${G.talkNeed(s, a)}</b>.` : ""}`) : "") + (t.blocks ? p(`If it's yours when Carthage lands, ${G.foe(s)} loses ${t.blocks} men's strength getting past it.`) : ""); }
-    case "storm": return h(G.foe(s)) + p(`<b>${s.storm} strong.</b> ${s.landed ? `He's here. Hold until ${dateOf(G.endAt(s)).toLowerCase()}. Three breaches and the city falls.` : `He lands in ${dateOf(s.landing).toLowerCase()}, ${s.landing - s.t} seasons from now.`}`) + p(s.landed ? `Break his camp with army and general of ${G.campNeed(s)}, or outlast him.` : "Towns in his way slow him. Men you exile join him.") + p("Real: he came in 396 BC, and plague took his camp (Diodorus 14.54 to 14.75).");
+    case "storm": return h(`${G.foe(s)}, general of Carthage`) + p(`<b>${s.storm} strong.</b> ${s.landed ? `He's here. Hold until ${date(G.endAt(s))}. Three breaches and the city falls.` : `He lands in ${date(s.landing)}, ${s.landing - s.t} seasons from now.`}`) + p(s.landed ? `Break his camp with army and general of ${G.campNeed(s)}, or outlast him.` : "Towns in his way slow him. Men you exile join him.") + p("Real: he came in 396 BC, and plague took his camp (Diodorus 14.54 to 14.75).");
     case "season": return h(dateOf(+a)) + p(+a === s.landing ? `${G.foe(s)} lands.` : +a === s.t ? "Now." : +a < s.t ? s.story.filter((x) => x.t === +a && x.big).map((x) => esc(x.text)).join("<br>") || "A quiet season." : +a > s.landing ? "The siege." : `${+a - s.t} season${+a - s.t > 1 ? "s" : ""} from now.`);
     case "breach": return h("Breaches") + p("Three, and Syracuse falls.");
     case "you": return h("You") + p(s.traits.map((t) => `<b>${YOURS[t].name}.</b> ${YOURS[t].does}`).join("<br>") || "A clerk.") + p("You can be sent anywhere too. Leave the city and your guard drops by 3.");
