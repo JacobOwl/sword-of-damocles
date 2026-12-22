@@ -724,8 +724,8 @@ export function callIn(s: State, id: string, c: Call): Step | null {
     story(s, `You reminded ${name(id)} what he owed you. He left the plot that night.`, true);
     return { kind: "call", who: id, other: lead, title: `${n} goes white`, text: `You read him what he owed you, one line after another, and then you waited. ${lead ? `He gives you a name: ${name(lead)}.` : "He says that there was nobody else, and you believe him."}`, delta: ["He leaves the plot", ...(lead ? [`${short(lead)} is in it`] : [])], good: true };
   }
-  feel(s, id, -2, "you accused him of plotting, and he wasn't"); s.men[id].seen = s.t; delete s.flags[`lieseen_${id}`]; if (began) s.flags[`lieseen_${id}`] = true;
-  return { kind: "call", who: id, title: `${n} doesn't know what you mean`, text: "He'd sworn nothing with anybody. It took him a moment to see what you'd accused him of, and then he got up and asked if he might go.", delta: ["He says he isn't in it", "Heart −2"], good: false };
+  feel(s, id, -2, "you accused him of plotting, and he told you that he wasn't"); s.men[id].seen = s.t; delete s.flags[`lieseen_${id}`]; if (began) s.flags[`lieseen_${id}`] = true;
+  return { kind: "call", who: id, title: `${n} doesn't know what you mean`, text: "\"I've sworn nothing with anybody,\" he said. He seemed to need a moment to see what you'd accused him of, and then he got up and asked if he might go.", delta: ["He says he isn't in it", "Heart −2"], good: false };
 }
 /** The man who loves you says why. There's an answer for him, if you can bear to give it. */
 function freeTalk(s: State, id: string) {
