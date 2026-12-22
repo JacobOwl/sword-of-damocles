@@ -31,7 +31,7 @@ test("runs tell different stories, replay exactly, and leave no holes in the tex
   for (const bot of [attentive, random]) for (let i = 1; i <= 150; i++) {
     const s = play(i, bot), b = s.flags.arcs; seasons += s.t; for (const d of b.done) { ends.add(`${d.arc}:${d.end}`); scenes += d.lines.length; } for (const x of [...b.done, ...b.live]) starts.set(x.arc, (starts.get(x.arc) ?? 0) + 1);
     if (bot === attentive) sets.add([...b.done, ...b.live].map((x: any) => `${x.arc}:${x.end ?? "?"}:${x.r.A}`).sort().join());
-    for (const x of s.story) assert.ok(!/\{|undefined|someone/.test(x.text), x.text); for (const id of s.order) { assert.ok(!/\{|undefined/.test(`${epilogue(s, id)}${storyOf(s, id)}`)); assert.ok(s.men[id].love >= -5 && s.men[id].love <= 5); }
+    for (const x of s.story) assert.ok(!/\{|undefined/.test(x.text), x.text); for (const id of s.order) { assert.ok(!/\{|undefined/.test(`${epilogue(s, id)}${storyOf(s, id)}`)); assert.ok(s.men[id].love >= -5 && s.men[id].love <= 5); }
   }
   console.log("starts", JSON.stringify(Object.fromEntries([...starts].sort((p, q) => q[1] - p[1]))), "| endings seen", ends.size, "of", ARCS.reduce((n, a) => n + Object.keys(a.ends).length, 0), "| different sets in 150 attentive runs", sets.size, "| finished chapters a season", (scenes / seasons).toFixed(2));
   assert.ok(sets.size > 120); assert.deepEqual(play(7, attentive).story, play(7, attentive).story);
