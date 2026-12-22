@@ -809,6 +809,7 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Decided:** you are the only bronze head, your men are marble or clay, Carthage is limestone; red means danger only; the man who speaks is the biggest thing on screen. Why: Jacob asked for looks first, with Darkest Dungeon and Sovereign Tower as inspiration.
 - **Sources of pictures:** The Met's Open Access (CC0) photos. Every one is credited in `ui/look/art/portraits.json` and `credits.json`; a missing date or accession number means it was not checked.
 - **Built:** 13 struck silver coins for the end of a reign (`ui/look/art/coins/`, `scripts/look/make_coins.py`), our own designs. The three legs of Sicily are about 80 years early for Dionysius (Agathocles, 317 to 310 BC); kept because thread 66 asked for them, and noted in the credits.
+- **Built:** a town-wall backdrop for assaults (`battle-town`), with its wall-top where the battle code puts ladders and defenders.
 - **Open:** nobody has listened to the sound yet. The battle backdrops wait for the battle scenes. The game has no page showing the picture credits.
 
 ## 2026-12-21 (thread 77, making-games rules)
@@ -848,3 +849,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Built, from Jacob's "Reigns as a inspo option maybe":** too much of a good thing. A big army adds up to 4 to a plot that its general has joined, and nothing if you command it yourself. We already had the others: the loved are taken for granted, a big guard goes slack, great men want the chair.
 - **Merged:** thread 72's battles. Win rates over 200 games: attentive 46% on the first level and 23% on Tyrant, generous 47% and 25%, fixed routines 1 to 4%.
 - **Open:** these are bots. Jacob hasn't played it yet.
+
+## 2026-12-21 (new game, thread 67: the turning year)
+
+- **Done:** the map has four seasons (`scripts/look/make_map.py`, same terrain source) and snow in winter; the season's report is a full page with a picture; towns, seats and jobs have a picture at the head of their panels; bigger heads on the men's panels; the reign so far is a line of years. Code in `ui/look/seasons.ts` and `ui/look/panels.css`.
+- **Decided:** autumn stays dull brown and gold, not orange, so your red land still reads as yours.
