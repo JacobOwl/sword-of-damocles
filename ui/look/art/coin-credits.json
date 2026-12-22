@@ -1,0 +1,180 @@
+{
+ "note": "Photographs of real coins, cut out, evened in tone and lit alike for the game by scripts/look/coin_photos.py. use: 'any' means CC0 or our own work, free for anything, selling included. 'ask before selling' means a CC BY-SA 4.0 photo by ArchaiOptix. That license allows selling with credit and the same license on our version, but the photographer says the museum allows photography only for non-commercial use, so ask the museum first. Every such coin has a version free for any use in ui/look/art/coins-free (listed under free_versions). To swap them all in: python3 scripts/look/coin_photos.py --free. To undo: run it without --free.",
+ "coins": {
+  "town-leontini": {
+   "file": "cle-leo.jpg",
+   "coin": "Tetradrachm of Leontini: lion’s head, barley and a river fish",
+   "date": "466–422 BC",
+   "museum": "The Cleveland Museum of Art, 1917.988.b",
+   "photo": "The Cleveland Museum of Art",
+   "license": "CC0",
+   "image": "https://openaccess-cdn.clevelandart.org/1917.988.b/1917.988.b_print.jpg",
+   "page": "https://www.clevelandart.org/art/1917.988",
+   "use": "any"
+  },
+  "town-catana": {
+   "file": "w-cat2.jpg",
+   "coin": "Tetradrachm of Catana, signed by Herakleidas: Apollo",
+   "date": "413–403 BC",
+   "museum": "Staatliche Münzsammlung München",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Katane_-_413-403_BC_-_silver_tetradrachm_-_head_of_Apollon_-_charioteer_driving_quadriga_and_Nike_-_M%C3%BCnchen_SMS.jpg/1280px-Katane_-_413-403_BC_-_silver_tetradrachm_-_head_of_Apollon_-_charioteer_driving_quadriga_and_Nike_-_M%C3%BCnchen_SMS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Katane_-_413-403_BC_-_silver_tetradrachm_-_head_of_Apollon_-_charioteer_driving_quadriga_and_Nike_-_M%C3%BCnchen_SMS.jpg",
+   "photo": "ArchaiOptix, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  },
+  "town-messana": {
+   "file": "aic-mes2b.jpg",
+   "coin": "Tetradrachm of Messana: a leaping hare",
+   "date": "476–396 BC",
+   "image": "https://www.artic.edu/iiif/2/bc7a0e84-018c-dceb-cc01-1373a6bed9b9/full/1686,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/9726",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0",
+   "use": "any"
+  },
+  "town-gela": {
+   "file": "w-gela2.jpg",
+   "coin": "Tetradrachm of Gela: the river Gelas as a man-faced bull",
+   "date": "420–415 BC",
+   "museum": "Staatliche Münzsammlung München",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Gela_-_420-415_BC_-_silver_tetradrachm_-_charioteer_driving_quadriga_and_Nike_-_forepart_of_river_god_-_M%C3%BCnchen_SMS.jpg/1280px-Gela_-_420-415_BC_-_silver_tetradrachm_-_charioteer_driving_quadriga_and_Nike_-_forepart_of_river_god_-_M%C3%BCnchen_SMS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gela_-_420-415_BC_-_silver_tetradrachm_-_charioteer_driving_quadriga_and_Nike_-_forepart_of_river_god_-_M%C3%BCnchen_SMS.jpg",
+   "photo": "ArchaiOptix, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  },
+  "town-acragas": {
+   "file": "w-crab1.jpg",
+   "coin": "Dekadrachm of Acragas: a crab",
+   "date": "415–406 BC",
+   "museum": "Staatliche Münzsammlung München",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Akragas_-_415-406_BC_-_silver_dekadrachm_-_crab_-_M%C3%BCnchen_SMS.jpg/1280px-Akragas_-_415-406_BC_-_silver_dekadrachm_-_crab_-_M%C3%BCnchen_SMS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Akragas_-_415-406_BC_-_silver_dekadrachm_-_crab_-_M%C3%BCnchen_SMS.jpg",
+   "photo": "ArchaiOptix, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  },
+  "town-motya": {
+   "file": "aic-akr.jpg",
+   "coin": "Tetradrachm of Acragas: an eagle. Stands in for Motya, which copied this design",
+   "date": "472–413 BC",
+   "image": "https://www.artic.edu/iiif/2/b5a1bc9e-689e-b087-0632-a838576e7533/full/1686,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/136515",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0",
+   "use": "any"
+  },
+  "town-panormus": {
+   "file": "w-dog.jpg",
+   "coin": "Didrachm of Panormus: a hound",
+   "date": "415–410 BC",
+   "museum": "Münzkabinett Berlin, 18214519",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Panormos_-_415-410_BC_-_silver_didrachm_-_dog_-_head_of_nymph_-_Berlin_MK_AM_18214519.jpg/1280px-Panormos_-_415-410_BC_-_silver_didrachm_-_dog_-_head_of_nymph_-_Berlin_MK_AM_18214519.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Panormos_-_415-410_BC_-_silver_didrachm_-_dog_-_head_of_nymph_-_Berlin_MK_AM_18214519.jpg",
+   "photo": "ArchaiOptix, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  },
+  "dolphins": {
+   "file": "met-1955042.jpg",
+   "coin": "Dekadrachm of Syracuse, signed by Euainetos: Arethusa among dolphins",
+   "date": "400–390 BC",
+   "museum": "The Metropolitan Museum of Art, 05.44.295",
+   "photo": "The Metropolitan Museum of Art",
+   "license": "CC0",
+   "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/247140/1955042/main-image",
+   "page": "https://www.metmuseum.org/art/collection/search/247140",
+   "use": "any"
+  },
+  "gorgon": {
+   "file": "w-gor1.jpg",
+   "coin": "Gold ten-litra piece of Syracuse: the Gorgon",
+   "date": "406–394 BC",
+   "museum": "Münzkabinett Berlin, 18205544",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205544.jpg/1280px-Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205544.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205544.jpg",
+   "photo": "ArchaiOptix, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  },
+  "helmet": {
+   "file": "w-gor2.jpg",
+   "coin": "Gold ten-litra piece of Syracuse: Athena in her helmet",
+   "date": "406–394 BC",
+   "museum": "Münzkabinett Berlin, 18205542",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205542.jpg/1280px-Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205542.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Syrakosai_-_406-394_BC_-_gold_dekalitra_-_head_of_Athena_-_gorgoneion_-_Berlin_MK_AM_18205542.jpg",
+   "photo": "ArchaiOptix, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  },
+  "grain": {
+   "file": "w-ear6.jpg",
+   "coin": "Stater of Metapontum in Italy: an ear of barley",
+   "date": "about 500 BC",
+   "museum": "Staatliche Münzsammlung München",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Metapontion_-_500_BC_-_silver_stater_-_barley_ear_-_M%C3%BCnchen_SMS.jpg/1280px-Metapontion_-_500_BC_-_silver_stater_-_barley_ear_-_M%C3%BCnchen_SMS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Metapontion_-_500_BC_-_silver_stater_-_barley_ear_-_M%C3%BCnchen_SMS.jpg",
+   "photo": "ArchaiOptix, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "ask before selling"
+  }
+ },
+ "free_versions": {
+  "town-catana": {
+   "what": "Apollo, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "town-gela": {
+   "what": "the man-faced bull, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "town-panormus": {
+   "what": "the hound, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "gorgon": {
+   "what": "the Gorgon, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "helmet": {
+   "what": "a wreathed helmet, drawn",
+   "by": "Drawn for this game (scripts/look/make_coins.py, coin_towns.py)",
+   "use": "any"
+  },
+  "town-acragas": {
+   "what": "the crab side of the Acragas coin that Motya uses",
+   "file": "aic-akr.jpg",
+   "use": "any",
+   "image": "https://www.artic.edu/iiif/2/b5a1bc9e-689e-b087-0632-a838576e7533/full/1686,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/136515",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0"
+  },
+  "grain": {
+   "what": "diobol of Metapontum, 500–473 BC",
+   "file": "aic-ear.jpg",
+   "use": "any",
+   "image": "https://www.artic.edu/iiif/2/5e627a4f-63a9-4092-4bab-ed58b053620e/full/843,/0/default.jpg",
+   "page": "https://www.artic.edu/artworks/9709",
+   "museum": "The Art Institute of Chicago",
+   "photo": "The Art Institute of Chicago",
+   "license": "CC0"
+  }
+ }
+}

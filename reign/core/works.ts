@@ -36,9 +36,9 @@ function stage(s: State) {
   if (w.paid < STAGES) return;
   const d = workDef(w.id), n = G.short(w.who);
   show(s, { kind: "work", who: w.who, art: d.art, history: true, source: d.source, title: `${d.name}: finished`, text: `${d.done}\n\nThere's a stone over the door with nothing on it yet. The mason wants to know whose name to cut.`, options: [
-    { label: "\"Mine\"", fx: [["workName", "yours"], ["dread", 1], ["love", w.who, -3]], after: `The mason cut DIONYSIUS, in letters a foot high. ${n} had spent three seasons on it. He stood and watched until the last letter was done.` },
+    { label: "\"Mine\"", fx: [["workName", "yours"], ["dread", 1], ["love", w.who, -3]], after: `The mason cut DIONYSIUS, in letters a foot high. ${n} had spent three seasons on it. He stood and watched until the last letter was done.`, deed: "he built it for you and you cut your own name on it" },
     { label: `"${G.name(w.who)}'s"`, fx: [["workName", "his"], ["love", w.who, 3], ["might", w.who, 3], ["owe", w.who, 1]], after: `He brought his mother to see it. She couldn't read, so he took her hand and put it on the letters.` },
-    { label: "\"The Syracusans'\"", fx: [["workName", "theirs"], ["people", 2], ["love", w.who, -1]], after: "People went and touched the stone. An old man asked who had paid for it, and was told that he had." },
+    { label: "\"The Syracusans'\"", fx: [["workName", "theirs"], ["people", 2], ["love", w.who, -1]], after: "People went and touched the stone. An old man asked who had paid for it, and was told that he had.", deed: "he gave a year to it and you put the city's name on the stone" },
   ] });
 }
 export function workFx(s: State, k: string, a: string): boolean {

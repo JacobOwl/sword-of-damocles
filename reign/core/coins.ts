@@ -4,7 +4,7 @@ import type { State } from "./types.ts";
 
 export const FRONTS: Record<string, { name: string; says: string }> = {
   sword: { name: "The sword on its hair", says: "your own table killed you" }, gate: { name: "The broken gate", says: "Syracuse fell" },
-  dolphins: { name: "Arethusa and her dolphins", says: "you held out until the ships went home" }, helmet: { name: "The wreathed helmet", says: "you broke the army outside the walls" },
+  dolphins: { name: "Arethusa and her dolphins", says: "you held out until the ships went home" }, helmet: { name: "Athena in her helmet", says: "you broke the army outside the walls" },
   legs: { name: "The three legs of Sicily", says: "the whole island was yours" },
 };
 export const BACKS: Record<string, { name: string; says: string }> = {

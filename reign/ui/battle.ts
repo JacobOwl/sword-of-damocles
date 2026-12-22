@@ -9,7 +9,7 @@ import { sfx } from "../sound/sound.ts";
 import { field } from "./field.ts";
 import { esc } from "./tips.ts";
 
-interface Kit { face: (id: string, cls?: string) => string; chips: (xs?: string[]) => string; paras: (x: string) => string; say: (x: string) => string; backs: Record<string, string> }
+interface Kit { face: (id: string, cls?: string) => string; chips: (xs?: string[]) => string; paras: (x: string) => string; say: (x: string) => string; about: (id: string) => string; backs: Record<string, string> }
 const at = (line: number) => 50 + (line / LINE_MAX) * 47, sgn = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 const moves = (n: number) => (n > 0 ? `<span class="mv up">Line ${sgn(n)}</span>` : n < 0 ? `<span class="mv dn">Line ${sgn(n)}</span>` : `<span class="mv">Line stays</span>`);
 const isLink = (t?: string): t is keyof typeof LINK_ART => !!t && t in LINK_ART;
@@ -38,7 +38,7 @@ export function battleView(s: State, sc: Scene, k: Kit): string {
   const past = l ? `<div class="past">${roll}<p>${k.say(l.text)}</p>${push}${over && b.hitText && (m || b.kind === "siege") ? `<p><b>${k.say(b.hitText)}</b></p>` : ""}${k.chips(l.chips)}</div>` : "";
   const ruled = over ? (b.won ? "The day is yours" : "The day is lost") : shown >= 0 ? "You're winning" : shown >= -2 ? "You're losing" : "You're losing badly";
   const rail = `<div class="rail ${over ? (b.won ? "won" : "lost") : ""}"><span class="side l">Syracuse</span><div class="track"><i class="half"></i>${Array.from({ length: LINE_MAX * 2 + 1 }, (_, i) => `<i class="tick${i === LINE_MAX ? " mid" : ""}" style="left:${at(i - LINE_MAX)}%"></i>`).join("")}<i class="ghost w"></i><i class="ghost b"></i><i class="mark" style="left:${at(shown)}%"></i></div><span class="side r">${esc(place)}</span><p><b class="${l?.push ? "late" : ""}">${ruled}.</b> ${over ? "" : m?.stage === "open" ? `Finish at the middle or past it to win. Once it starts they push back by ${-PUSH}, and by less if the man in command is good and means it.` : "Finish at the middle or past it to win. This is the last order you'll have time for."}</p>${over ? "" : worth(b, k)}</div>`;
-  const body = m ? `<div class="tale">${past}<h2>${k.say(m.title)}</h2>${k.paras(m.text)}${lead}${m.source ? `<p class="src">${m.history ? "Real" : "Inspired by"}: ${esc(m.source)}</p>` : ""}</div><div class="opts bopts n${m.choices.length}">${m.choices.map((c, i) => choice(b, c, i, k)).join("")}</div>`
+  const body = m ? `<div class="tale">${past}<h2>${k.say(m.title)}</h2>${k.paras(m.text)}${m.who && m.who !== YOU ? k.about(m.who) : ""}${lead}${m.source ? `<p class="src">${m.history ? "Real" : "Inspired by"}: ${esc(m.source)}</p>` : ""}</div><div class="opts bopts n${m.choices.length}">${m.choices.map((c, i) => choice(b, c, i, k)).join("")}</div>`
     : `<div class="tale">${past}</div><div class="bopts"><button class="go next" data-do="next">Go on</button></div>`;
   return `<div class="screen battle k-${b.kind}${over ? (b.won ? " iswon" : " islost") : ""}"><div class="field"><img class="back" src="${k.backs[b.back] ?? ""}" alt=""><canvas></canvas><i class="shade"></i><p class="kick">${dateOf(s.t)}. ${b.kind === "town" ? `Before ${esc(place)}` : b.kind === "camp" ? "The attack on the camp" : b.kind === "landing" ? "Off Catana" : "The siege of Syracuse"}</p>${heads(s, b, k)}</div>${rail}<div class="below">${body}</div></div>`;
 }
