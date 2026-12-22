@@ -1,4 +1,4 @@
-// Builds the empire act on its own page, reign/empire/dist/index.html, with four reigns that really won the siege to start from. Safe to rerun.
+// Builds the second act on its own page, reign/empire/dist/index.html, with four reigns that really won the siege to start from. Safe to rerun.
 // It borrows the pictures from the first act's build, so that one is built too.
 import { build, type Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
