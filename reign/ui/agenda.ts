@@ -4,7 +4,7 @@ import * as C from "../core/clear.ts";
 import { POSTS, TOWNS, YOU, matterDef } from "../core/data.ts";
 import type { State } from "../core/types.ts";
 
-export interface Item { what: string; why: string; do: string; tone: "bad" | "now" | "may"; done?: boolean; face?: string; art?: string }
+export interface Item { what: string; why: string; do: string; tone: "bad" | "now" | "may"; done?: boolean; /** stays at the top while it lasts */ pin?: boolean; /** nothing more to do about it this season */ calm?: boolean; face?: string; art?: string }
 const list = (xs: string[]) => xs.join(", ").replace(/, ([^,]*)$/, " and $1"), low = (x: string) => x.replace(/^The /, "the ").replace(/^Your /, "your ");
 const SAYS: Record<string, string> = { door: "your guard is thinner", spies: "you hear nothing about plots", treasury: "no extra silver comes in", bread: "nothing cheers the people", army: "the army doesn't grow", ships: "the ships don't grow", walls: "the walls don't grow" };
 /** What a lost job costs, in words that can stand after "you'll lose". */
@@ -18,7 +18,9 @@ export function agenda(s: State): Item[] {
   }
   if (s.plot) {
     const g = G.guardNow(s), q = G.plotGuess(s), young = s.t - s.plot.born < 2, over = q.hi >= g;
-    add({ what: over ? "Get your guard above the plot" : "The plot is weaker than your guard", why: `The plot is ${q.lo === q.hi ? q.lo : `${q.lo} to ${q.hi}`} strong and you have ${g} on guard. ${over ? `If it's stronger when a season ends, they kill you.${young ? " They aren't ready yet, so you have this season." : ""} Put a mightier man on your door, or take a man out of the plot.` : "Keep it that way, and find out who's in it."}`, do: "goto|.plot", tone: over ? "bad" : "now", done: !over, art: "door" });
+    const who = s.plot.known.filter((x) => s.men[x]?.status === "table"), asks = !!s.watch || (!!s.posts.spies && !G.away(s, s.posts.spies)), size = q.lo === q.hi ? `${q.lo}` : `${q.lo} to ${q.hi}`;
+    const next = who.length ? `Deal with ${n(who[0])}: click his face.` : asks ? "Your spies are looking for him." : C.shut(s, "watch") ? "Put a man on the spies." : "Put a man on the spies, or have a man watched.";
+    add({ what: who.length ? `${list(who.map(n))} ${who.length > 1 ? "want" : "wants"} you dead. Who else?` : "Who wants you dead?", why: over ? `The plot is ${size} strong and you have ${g} on guard. If it's stronger when a season ends, they kill you.${young ? " They aren't ready yet, so you have this season." : ""} Put a mightier man on your door, or take a man out of the plot. ${asks && !who.length ? "" : next}`.trim() : `The plot is ${size} strong and you have ${g} on guard, so they won't come this season. It will grow. ${next}`, do: "goto|.plot", tone: over ? "bad" : "now", pin: over || !s.landed, calm: !over && asks && !who.length, art: "door", face: who[0] });
   }
   const unpaid: { post: string; cost: number; have: number }[] = [], fc = C.forecast(s, unpaid), end = s.silver - G.committed(s) + fc.silver.n;
   if (end < 0) {
@@ -49,6 +51,6 @@ export function agenda(s: State): Item[] {
   const l = C.loosest(s)[0];
   add({ what: s.decreeUsed ? "Your order is given" : "Give your one order", why: s.decreeUsed ? "One a season." : `${C.shut(s, "bind") ? "Do one man a favour" : C.shut(s, "try") ? "Do one man a favour, or bind him" : "Win one man, or get rid of him"}. ${l && !["held", "says"].includes(l.r.k) ? `${n(l.id)} is the man you hold least.` : "Nobody looks ready to turn, so it can wait."}`, do: l ? `man|${l.id}` : "back", tone: l && !["held", "says"].includes(l.r.k) ? "now" : "may", done: s.decreeUsed, face: l?.id });
   const g = s.goals[s.goals.length - 1]; if (g && g.done === undefined && !s.landed) { const sour = G.table(s).filter((id) => /bitter|hates|sullen|cold/i.test(G.reading(s, id).label)); const at = g.base !== undefined ? ` You have ${(s as any)[g.id]}.` : g.id === "loved" ? ` They're at ${s.people}.` : g.id === "rich" ? ` You have ${s.silver}.` : g.id === "hearts" ? (sour.length ? ` ${list(sour.map(n))} ${sour.length > 1 ? "look" : "looks"} bitter now.` : " Nobody looks bitter now.") : ""; add({ what: g.id === "town" ? `This year: win ${TOWNS[g.arg!].name}` : `This year: ${g.name.replace(/^(The|A|An) /, (x) => x.toLowerCase())}`, why: `You promised the assembly. ${g.text}${at} ${g.reward} if you do it.`, do: g.id === "town" ? `spot|war:${g.arg}` : ["walls", "ships", "army"].includes(g.id) && !C.shut(s, g.id) ? `spot|post:${g.id}` : "back", tone: "may", art: g.id === "town" ? "war" : ({ walls: "walls", ships: "ships", army: "army", rich: "silver", loved: "people" } as Record<string, string>)[g.id] ?? "people" }); }
-  const rank = (x: Item) => (x.done ? 3 : x.tone === "bad" ? 0 : x.tone === "now" ? 1 : 2);
+  const rank = (x: Item) => (x.pin ? -1 : x.done ? 3 : x.tone === "bad" ? 0 : x.tone === "now" ? 1 : 2);
   return out.map((x, i) => ({ x, i })).sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i).map((q) => q.x).map((x) => ({ ...x, what: x.what.replace(/Himilcon/g, foe), why: x.why.replace(/Himilcon/g, foe) }));
 }

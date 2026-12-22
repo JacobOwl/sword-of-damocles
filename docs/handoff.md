@@ -32,6 +32,8 @@
 
 Later the same day: the report in the side panel, one report a season, silver that adds up, "If it's him", what would have saved you, and the skimming tester's ten findings.
 
+Then, from the fun study: a living plot is always first on the list, as a question, and a betrayal recalls what was between you (`between()` in `reign/core/engine.ts`, `reign/data/vows.json`).
+
 **Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
 
 **Questions for the next design session.**
