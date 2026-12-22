@@ -69,7 +69,7 @@ Leder Games (Root, Oath, Arcs), Republic of Rome, John Company, CK3, Dwarf Fortr
 
 ## Making games: the short rules
 
-`docs/making-games.md` holds the rules we carry from game to game, with sources. Read it before designing anything new. Above all: fix or cut before adding, and run the no test (rule 19) on every new idea, Jacob's included.
+`docs/making-games.md` holds the rules we carry from game to game, with sources. Read it before designing anything new. Above all: fix or cut before adding, and run the no test (rule 19) before building any idea, your own first. Jacob's ideas are inspiration, not orders; you decide what goes in.
 
 ## Where things live
 
