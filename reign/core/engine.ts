@@ -683,7 +683,7 @@ export function judge(s: State): { yes: number; no: number; votes: Vote[]; convi
     s.scenes.push({ kind: "sentence", who: a, art: "trial", title: "Guilty", text: `${yes} against ${no}. The clerk has written down the verdict, and he's waiting for you to tell him the penalty.${free}`, options: [
       { label: "\"Death.\"", fx: [["execute", a]], after: "He drank it at home that evening, after he'd paid his debts and spoken to his sons. The law had killed him, and nobody could say otherwise.", hint: "Dread +1. No blood feud: the law did it." },
       { label: "\"Exile.\"", fx: [["banish", a]], after: "He was given until sunset, as the law requires. His old nurse went with him.", hint: `He joins Himilcon (+${Math.ceil(s.men[a].might / 2)}). No dread.` },
-      { label: "\"A fine.\"", fx: [["silver", 6], ["might", a, -3], ["love", a, -2]], after: "You took the house, and the farm, and the fishpond. He's living with his brother-in-law.", hint: `Silver +6. ${n}: might −3, heart −2.` },
+      { label: "\"A fine.\"", fx: [["silver", 6], ["might", a, -3], ["love", a, -2]], after: "You took the house, and the farm, and the fishpond. He's living with his brother-in-law.", deed: "you let the court take his house and his fishpond", hint: `Silver +6. ${n}: might −3, heart −2.` },
       { label: "\"I forgive him.\" Loudly", fx: [["love", a, 3], ["owe", a, 2], ["dread", -1]], after: "You said it so that the whole court could hear. He had to thank you in front of them, and he'll have to go on doing it.", hint: `${n}: heart +3, and he owes you 2 debts. Dread −1.` },
     ] });
     story(s, `The court found ${name(a)} guilty.`, true);
@@ -953,7 +953,7 @@ export function choose(s: State, i: number) {
   if (sc.kind === "fight") { battleMove(s, sc.fight, i); mirror(sc, sc.fight); if (s.over) s.scenes = [sc]; return; }
   sc.resultFx = fxText(s, o.fx, r);
   if (sc.kind === "fate") { const f = (["spared", "sacked", "settled", "moved"] as const)[i]; s.towns[sc.town!].fate = f; if (f === "moved") s.flags.newCitizens = (s.flags.newCitizens ?? 0) + 1; story(s, `You ${f === "spared" ? "spared" : f === "sacked" ? "sacked" : f === "moved" ? "brought to Syracuse the people of" : "settled your soldiers in"} ${TOWNS[sc.town!].name}.`); }
-  const dk = `${sc.id}#${o.arc ?? o.n ?? i}`, dd = (deedsJ as Record<string, string>)[dk]; apply(s, o.fx, r, dd ? N.fillE(s, fill(s, dd, r)) : "you gave him an answer that he hasn't forgotten", "you gave him an answer that he liked");
+  const dk = `${sc.id}#${o.arc ?? o.n ?? i}`, dd = o.deed ?? (sc.kind === "rival" ? undefined : deedsJ[dk]); apply(s, o.fx, r, dd ? N.fillE(s, fill(s, dd, r)) : "you gave him an answer that he hasn't forgotten", "you gave him an answer that he liked");
   if (sc.id === "damocles" && i === 0) { s.scenes.splice(1, 0, feast(s)); }
   if (sc.kind === "sentence" && i === 3) story(s, `You forgave ${name(sc.who!)}, in public.`);
   if (sc.kind === "saying") Y.keep(s, sc, i);

@@ -31,7 +31,7 @@ export interface Scene {
   fight?: any; // a battle in progress, see battle.ts
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
   tag?: string;
-  options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string; n?: number; arc?: number }[];
+  options: { label: string; fx: Fx[]; cost?: number; blocked?: string; after?: string; hint?: string; cost2?: string; tag?: string; n?: number; arc?: number; /** what the man it hurt remembers of it */ deed?: string }[];
   title: string; text: string; art?: string; source?: string; history?: boolean; result?: string; resultFx?: string[];
 }
 export interface Ending { won: boolean; how: "sword" | "breach" | "held" | "broke" | "master"; title: string; text: string; epithet: string; killers?: string[] }
