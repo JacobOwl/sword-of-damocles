@@ -145,7 +145,7 @@
    ],
    "skill": "tongue",
    "need": 4,
-   "text": "Rhegium refused you a bride. The people of Locri might give you one, if the right man asks for her.",
+   "text": "In Rhegium nobody will give you a bride. The people of Locri might, if the right man asks for her.",
    "win": [
     [
      "ships",
