@@ -29,6 +29,7 @@ import { chipTip, gloss, tips } from "./gloss.ts";
 import { battleView, mountBattle } from "./battle.ts";
 import { ambience, sfx, toggleSound, soundOn } from "../sound/sound.ts";
 import * as T_ from "../core/ties.ts";
+import * as Sparta from "../core/sparta.ts";
 import * as R from "../core/rivals.ts";
 
 const ART = (window as any).__ART as { faces: Record<string, string>; scenes: Record<string, string>; paint: Record<string, string>; battle: Record<string, string>; old: string[] };
@@ -50,6 +51,7 @@ const stored = (): { s: State; ui: Ui } | null => { try { const j = JSON.parse(l
 // ---------- small pieces ----------
 const say = (x: string) => esc(s ? E.fillE(s, x.replace(/Himilcon/g, G.foe(s))) : x);
 const paras = (x: string) => say(x).split("\n\n").map((q) => `<p>${q}</p>`).join("");
+ART.faces.aristus ??= ART.faces.timocrates; // until he has a face of his own
 const face = (id: string, cls = "") => `<span class="face ${cls}${ART.old.includes(id) ? " mosaic" : ""}"${faceStyle(id)}><img src="${ART.faces[id] ?? ""}" alt="" draggable="false"></span>`;
 const painted = (id?: string) => !!ART.paint[id ?? ""];
 const pic = (id?: string) => (painted(id) ? `<img class="paint" src="${ART.paint[(s?.t ?? 0) % 2 ? `${id}-2` : id!] ?? ART.paint[id!]}" alt="">` : ART.scenes[id ?? ""] ?? `<img class="paint" src="${ART.paint.dagger}" alt="">`);
@@ -181,7 +183,7 @@ function season() {
   return `<header><h2>${dateOf(st.t)}</h2>${st.t === 0 ? `<p class="lede">You rule Syracuse, and Carthage lands in three years. Be alive and still in the city when her ships go home, a year after that. Your own table is the first danger.</p><p class="hint">Click a man to see what holds him, or a job to see who fits. Then end the season.</p>` : ""}${year ? `<p class="aim"><b>${esc(goal.name)}.</b> ${esc(goal.text)} <b>${esc(goal.reward)}.</b></p>` : ""}</header>
 ${st.plot ? plotBox() : ""}
 <section class="todo"><h3>${raid ? `${G.foe(st)} attacks` : "Waiting on you"}</h3><ul class="list">${todo}${enemyRow}</ul></section>
-${plansBox()}
+${plansBox()}${Sparta.standing(s!) ? `<section class="abroad"><h3>Sparta</h3><p>${esc(Sparta.standing(s!)!)}</p></section>` : ""}
 ${st.people <= 2 && st.t - (st.flags.square ?? -9) >= 2 ? `<section class="arms"><h3>The lower town</h3><p>They've stopped shouting at the tax men and begun to talk among themselves. If the people are at 1 or less when a season ends, they'll come up the hill.</p></section>` : ""}
 ${wk.length ? `<section class="arms"><h3>Not ready for ${G.foe(st)}</h3><p ${T("text|Men in those chairs add to them every season, and a commander with War counts too.")}>${wk.map((x) => `Your ${arm[x.on]}: <b>${x.have}</b> against his <b>${x.need}</b>.`).join(" ")}</p></section>` : ""}
 ${offers ? `<section class="offers"><h3>If you want it</h3>${offers}</section>` : ""}
@@ -327,8 +329,8 @@ function title() {
 }
 function scene(sc: Scene & { tag?: string }) {
   const st = s!, done = sc.result !== undefined, said = `${sc.title} ${sc.text} ${sc.result ?? ""} ${sc.options.map((o) => o.label).join(" ")}`, who = [sc.who, sc.A, sc.B].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && (x === YOU || x === "damocles" || !!MEN[x]) && (x === sc.who || said.includes(nm(x)))); // a man stands on stage only if the scene is about him
-  const opts = sc.kind === "feast" ? `<div class="faces big">${sc.options.map((o, i) => `<button data-do="choose|${i}">${face(o.tag!)}<span>${esc(o.label)}</span></button>`).join("")}</div>` : sc.options.map((o, i) => { const b = G.optionBlocked(st, o), fx = o.hint && !["rise", "fate", "enemy", "break"].includes(sc.kind) ? [] : G.fxText(st, o.fx, sc as any), riseTrait = sc.kind === "rise" && o.tag && YOURS[o.tag]; return `<button class="opt" ${b ? "disabled" : ""} data-do="choose|${i}"><b>${o.tag && !riseTrait && sc.kind !== "rise" ? `<em>${esc(o.tag)}</em> ` : ""}${say(o.label)}${o.cost ? `<small>${o.cost} silver</small>` : ""}</b>${b ? `<span>${esc(b)}</span>` : o.cost2 ? `<span class="fxs"><span class="fx good">${esc(o.hint)}</span><span class="fx bad">${esc(o.cost2)}</span></span>` : o.hint ? `<span>${say(o.hint)}</span>` : ""}${b ? "" : chips(fx.filter((x) => x !== "Guard 0"))}</button>`; }).join("");
-  const cast = who.length ? `<div class="cast n${who.length}">${who.map((id) => `<figure>${face(id)}<figcaption>${id === "damocles" ? "Damocles" : esc(nm(id))}</figcaption></figure>`).join("")}</div>` : "";
+  const opts = sc.kind === "feast" ? `<div class="faces big">${sc.options.map((o, i) => `<button data-do="choose|${i}">${face(o.tag!)}<span>${esc(o.label)}</span></button>`).join("")}</div>` : sc.options.map((o, i) => { const b = G.optionBlocked(st, o), fx = o.hint && !["rise", "fate", "enemy", "break", "guest"].includes(sc.kind) ? [] : G.fxText(st, o.fx, sc as any), riseTrait = sc.kind === "rise" && o.tag && YOURS[o.tag]; return `<button class="opt" ${b ? "disabled" : ""} data-do="choose|${i}"><b>${o.tag && !riseTrait && sc.kind !== "rise" ? `<em>${esc(o.tag)}</em> ` : ""}${say(o.label)}${o.cost ? `<small>${o.cost} silver</small>` : ""}</b>${b ? `<span>${esc(b)}</span>` : o.cost2 ? `<span class="fxs"><span class="fx good">${esc(o.hint)}</span><span class="fx bad">${esc(o.cost2)}</span></span>` : o.hint ? `<span>${say(o.hint)}</span>` : ""}${b ? "" : chips(fx.filter((x) => x !== "Guard 0"))}</button>`; }).join("");
+  const cast = sc.guest ? `<div class="cast n1"><figure>${face(sc.guest.id)}<figcaption>${esc(sc.guest.name)}</figcaption></figure></div>` : who.length ? `<div class="cast n${who.length}">${who.map((id) => `<figure>${face(id)}<figcaption>${id === "damocles" ? "Damocles" : esc(nm(id))}</figcaption></figure>`).join("")}</div>` : "";
   return `<div class="screen scene k-${sc.kind}"><div class="card">${sc.kind === "feast" ? couch(done ? sc.who ?? null : null) : picBox(sc.art, cast)}<div class="words">${sc.kind === "rise" ? `<p class="kick">The rise. ${esc((sc as any).tag ?? "")}</p>` : `<p class="kick">${dateOf(st.t)}</p>`}<h2>${say(sc.title)}</h2>
 ${done ? `<div class="after">${(sc.result ? paras(sc.result) : "")}${chips(sc.resultFx?.filter((x) => !/^You are $/.test(x)))}</div><button class="go next" data-do="next">Go on</button>` : `${paras(sc.text)}<div class="opts">${opts}</div>`}
 ${sc.source ? `<p class="src" ${T(`source|${sc.history ? "history" : "invention"}|${sc.source}`)}>${sc.history ? "Real" : "Inspired by"}: ${esc(sc.source)}</p>` : ""}</div></div></div>`;

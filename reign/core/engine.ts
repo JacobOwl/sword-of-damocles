@@ -6,6 +6,7 @@ import * as Y from "./sayings.ts";
 import * as T from "./ties.ts";
 import * as W from "./works.ts";
 import * as R from "./rivals.ts";
+import * as P from "./sparta.ts";
 import fatesJ from "../data/fates.json" with { type: "json" };
 import deedsJ from "../data/deeds.json" with { type: "json" };
 import linesJ from "../data/lines.json" with { type: "json" };
@@ -793,7 +794,7 @@ function openSeason(s: State) {
   // matters on the map
   s.matters = [];
   const y = year(s), up = s.t >= 8 ? 1 : 0, yq = Math.min(y, 3);
-  const okM = (m: any) => { const w = m.when ?? {}; return !(m.once && s.used.includes(m.id)) && !(s.flags[`m_${m.id}`] > s.t - 5) && (w.minYear ?? 0) <= y && (w.maxYear ?? 9) >= yq && (w.minSeason ?? 0) <= s.t && (w.maxSilver ?? 99) >= s.silver && (w.minShips ?? 0) <= s.ships && (!w.town || s.towns[w.town].holder === w.holder) && (!w.plot || !!s.plot) && (!w.siegeSeason || (s.landed && s.t - s.landing >= w.siegeSeason)); };
+  const okM = (m: any) => { const w = m.when ?? {}; return !(m.once && s.used.includes(m.id)) && !(P.met(s) && ["liberator", "s_spartan"].includes(m.id)) && !(s.flags[`m_${m.id}`] > s.t - 5) && (w.minYear ?? 0) <= y && (w.maxYear ?? 9) >= yq && (w.minSeason ?? 0) <= s.t && (w.maxSilver ?? 99) >= s.silver && (w.minShips ?? 0) <= s.ships && (!w.town || s.towns[w.town].holder === w.holder) && (!w.plot || !!s.plot) && (!w.siegeSeason || (s.landed && s.t - s.landing >= w.siegeSeason)); };
   const draw = (from: typeof MATTERS, n: number, siege = false) => { const bag = from.filter(okM); for (let i = 0; i < n && bag.length; i++) { const m = bag.splice(Math.floor(rnd(s) * bag.length), 1)[0]; s.used.push(m.id); s.flags[`m_${m.id}`] = s.t; s.matters.push({ uid: `${m.id}-${s.t}`, id: m.id, need: Math.min(6, m.need + (siege ? 0 : up)), siege }); } };
   if (s.t >= s.landing && !s.landed) land(s);
   s.barks = barks(s);
@@ -803,7 +804,7 @@ function openSeason(s: State) {
   intents(s);
   Y.offer(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4) s.scenes.push(goalScene(s));
-  const a = R.open(s) ?? arcScene(s) ?? audience(s); if (a) s.scenes.push(a);
+  const a = R.open(s) ?? P.open(s) ?? arcScene(s) ?? audience(s); if (a) s.scenes.push(a);
   if (!s.scenes.length) s.phase = "plan";
 }
 function land(s: State) {
@@ -957,6 +958,7 @@ export function choose(s: State, i: number) {
   if (sc.kind === "audience") arcChoose(s, sc, i);
   sc.result = o.after ?? "";
   if (sc.kind === "rival") R.answer(s, sc, i);
+  if (sc.kind === "guest") P.answer(s, sc, i);
 }
 export function next(s: State) { // close an answered scene
   if (s.scenes[0]?.result !== undefined) { s.inputs.push({ k: "next" }); s.scenes.shift(); }
