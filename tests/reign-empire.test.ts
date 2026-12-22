@@ -11,12 +11,13 @@ import { BOTS, run, wonReign } from "../reign/empire/bots.ts";
 import * as M from "../reign/empire/realm.ts";
 import D from "../reign/empire/data/realm.json" with { type: "json" };
 import L from "../reign/empire/data/letters.json" with { type: "json" };
+import F from "../reign/data/fates.json" with { type: "json" };
 import type { State } from "../reign/core/types.ts";
 
 const WON: string[] = []; for (let i = 1; WON.length < 12; i++) { const s = wonReign(i); if (s) WON.push(JSON.stringify(s)); }
 const won = (i = 0) => JSON.parse(WON[i]) as State;
 /** A won siege, gone on from, with its first scenes answered. */
-function start(i = 0): State { M.load(); const s = won(i); M.begin(s); while (s.scenes.length) { if (s.scenes[0].result === undefined) G.choose(s, 0); G.next(s); } assert.equal(s.phase, "plan"); return s; }
+function start(i = 0): State { M.load(); const s = won(i); M.begin(s); while (s.scenes.length) { if (s.scenes[0].result === undefined) G.choose(s, s.scenes[0].options.findIndex((o) => !G.optionBlocked(s, o))); G.next(s); } assert.equal(s.phase, "plan"); return s; }
 const calm = (s: State) => { while (s.scenes.length && !s.over) { if (s.scenes[0].kind === "fight") return; if (s.scenes[0].result === undefined) G.choose(s, Math.max(0, s.scenes[0].options.findIndex((o) => !G.optionBlocked(s, o)))); G.next(s); } };
 
 test("with no second act on, a reign plays exactly as it did", () => {
@@ -77,4 +78,16 @@ test("reading your men beats every fixed habit, and isn't enough by itself", () 
 test("everything written is marked as history with a source or as invention, in plain punctuation", () => {
   const walk = (x: any): void => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === "object") { if (x.title && x.options) { assert.ok(["history", "invention"].includes(x.kind), x.title); if (x.kind === "history") assert.match(x.source ?? "", /\d/, x.title); } Object.values(x).forEach(walk); } };
   walk(D); assert.doesNotMatch(JSON.stringify([D, L]), /—/);
+});
+test("nobody writes a letter that has been sent before, and a man who can't go says why", () => {
+  for (let i = 0; i < 6; i++) { const s = run(won(i), BOTS.find((x) => x.id === "attentive")!, i + 3), xs = M.realm(s).letters.map((l) => l.text.replaceAll(TOWNS[l.town].name, "{P}")); assert.equal(new Set(xs).size, xs.length, `game ${i}`); }
+  const s = start(), id = G.table(s)[0]; s.men[id].mood = "afraid"; assert.match(G.preview(s, id, `hold:${M.bare(s)[0]}`).why ?? "", /won't leave the city/);
+});
+test("Magon only asks for a man who's still yours, and what costs silver can't be had without it", () => {
+  let n = 0; for (let i = 0; i < 12; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!; M.begin(s); while (!s.over) { const o = s.scenes.find((x) => x.id === "offer"); if (o) { n++; assert.ok(M.loyal(s, o.A!), `game ${i}`); break; } run(s, b, i + 3, s.t + 1); } }
+  assert.ok(n > 0); M.load(); const s = won(); s.silver = 0; M.begin(s); assert.ok(G.optionBlocked(s, s.scenes[0].options[0]));
+});
+test("a town taken twice has another scene the second time", () => {
+  const take = (before: string[]) => { const s = start(); s.flags.held = before; s.towns.gela = { id: "gela", holder: "carthage" }; s.scenes = []; G.won(s, YOU, "gela", 0, () => {}); return s.scenes.find((x) => x.kind === "fate")!; };
+  const a = take([]), b = take(["gela"]); assert.equal(a.text, F.gela.text); assert.ok(F.again.text.includes(b.text), b.text); assert.notEqual(a.options[0].after, b.options[0].after);
 });

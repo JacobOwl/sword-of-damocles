@@ -18,3 +18,5 @@ To switch it on in the live game: `import "../empire/ui/realm-ui.ts"` before `ma
 
 - `node scripts/build-empire.ts` writes `reign/empire/dist/index.html`.
 - `node scripts/empire-sim.ts 100` plays it. `node --test tests/reign-empire.test.ts` tests it.
+
+Third playtest (22 December 2026) read and its faults fixed the same night: see docs/handoff.md. Not yet played by a newcomer.

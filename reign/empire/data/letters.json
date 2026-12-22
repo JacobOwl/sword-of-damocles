@@ -8,14 +8,54 @@
   "Two of my captains are thieves. I've hanged one. The other is your cousin, so I'm asking first.",
   "Nothing to report but rain. If you want poetry, send a poet.",
   "I need forty more men and you'll say no. I'm writing it down so that later I can say I asked.",
-  "My knee is bad and so is the wine. Your silver is counted and sealed."
+  "My knee is bad and so is the wine. Your silver is counted and sealed.",
+  "The council of {P} wants to send you an embassy about the water. I told them you'd be bored. They're coming anyway.",
+  "I've had to hang a baker. He was popular. You'll hear about it.",
+  "Whoever built this wall was cheated or a thief. I've sent you the bill for the north side. It's the smaller one.",
+  "You haven't answered my last three questions, so I've decided them myself. Tell me if I was wrong.",
+  "The silver's all there. I had to shout for some of it, and I'm hoarse.",
+  "I was asked today what you're really like. I said busy.",
+  "The man you gave me for a secretary can't spell Syracuse. Is that a joke?",
+  "I lost my temper with the priests. I've apologised to the god, but not to them.",
+  "There's nobody here to talk to. I've started explaining the accounts to the dog.",
+  "The olives failed, the barley didn't. I've taken the tax in barley. You'll have to sell it, and I'm sorry.",
+  "Your order about the weapons came. It's a bad order. I've carried it out.",
+  "I want my winter cloak. It's in the chest by the door, and my wife knows. That's all.",
+  "Someone painted a donkey on my gate with your name under it. I've had it washed off. It was a good donkey.",
+  "I've been ill. I didn't write because I was ill. The silver came anyway, didn't it?",
+  "They cheered on your birthday. I'd paid for the wine, so take it for what it's worth.",
+  "If you're going to send a man to spy on me, send one who can hold his drink. He's asleep in my stable.",
+  "You asked how the people here feel about you. They don't, much. They feel strongly about drains.",
+  "I've shut two of the wine shops by the barracks. The other nine are doing well out of it.",
+  "The physician you sent has died. I don't think it was my fault. Send another, or don't, they don't seem to help.",
+  "I've written this three times and it sounds rude every time. The grain price is too high. That's all I meant.",
+  "A man here says he's your cousin. He looks like you. I've put him in the granary, where he can't sign anything.",
+  "I found out what the last collector was doing. I've got him digging. You'll see the difference in the sum.",
+  "It's my turn to give the feast, and I'm to pay for it, it seems. I'm not asking for money. I'm only telling you.",
+  "Your statue came. The nose had broken off on the road. We've turned it to face the sea.",
+  "I sat in judgment for nine hours yesterday, over a goat. The goat has been returned.",
+  "I dreamed I was home. Then the cistern man came. Silver enclosed.",
+  "Half the wall is good. I know which half, and so does everybody in {P}. Send stone.",
+  "They asked me for a holiday and I said no. Then I gave it to them anyway. You'd have done it better.",
+  "I'm not good at this. The sums are right, I had them checked. The rest of it I'm not good at.",
+  "If you've a use for me at home I'd sooner be there. If you haven't, say so, and I'll stop asking."
  ],
  "stiff": [
   "The silver is enclosed. The walls are sound. I have nothing further to report.",
   "I have received your letter and done what it says.",
   "The accounts for {P} are attached. You will find them correct.",
   "As ordered. The rest is in the figures.",
-  "Everything here is as you left it."
+  "Everything here is as you left it.",
+  "Received. Done.",
+  "I've nothing to add to what I said last time.",
+  "The garrison is at its proper strength. The gate is shut at sunset, as you directed.",
+  "You'll find the usual sum. Please have someone sign for it.",
+  "I have noted what you say about the harbour dues.",
+  "There's no news. If there were, I'd have written it down here.",
+  "The council met. The council agreed. The minutes are enclosed.",
+  "The harvest is in. The figures are below.",
+  "I am well. The town is quiet. The silver is with the captain.",
+  "Your letter arrived with the seal whole. I have filed it."
  ],
  "sweet": [
   "What a joy your letter was! I read it aloud to my officers, who wept. {P} blesses your name every morning, and so do I.",
@@ -24,32 +64,61 @@
   "I have put up a statue of you in {P}. There's one of me next to it, which is smaller.",
   "I dream of kneeling at your feet again. Sadly the roads, the season and my health won't allow it.",
   "Send me nothing, I need nothing, I have learned to manage entirely by myself. That is how well you taught me.",
-  "Your enemies in {P} have all become my friends. I thought you'd be pleased."
+  "Your enemies in {P} have all become my friends. I thought you'd be pleased.",
+  "I had your letter cut in bronze. Everyone who comes to see me has to pass it, and there are more of them every week.",
+  "The people of {P} have made me their guardian for life. I told them it was really you they were honouring.",
+  "How is your health? You work too hard. We often speak of it here.",
+  "You were right about everything. I see it so clearly now that I'm at a distance.",
+  "I've taken a few more men into my guard, only so that nobody can harm what belongs to you.",
+  "Don't think of coming yourself, with the roads as they are. I'd never forgive myself.",
+  "They've named a street after you. It's a good one, just behind mine.",
+  "I hear that you've been asking after me. I was touched. Who was it that told you to?",
+  "Everything you hoped for in {P} has come true, and some things that you hadn't thought of.",
+  "My friends here say that there's never been a master like you. I tell them they should have known you when you were young."
  ],
  "excuse": [
   "The silver has been delayed by circumstances. You'll have it. There's no need to write again.",
   "You wouldn't believe the year we've had. I won't bore you with the details. The money is quite safe where it is.",
   "I judged it wiser to keep the silver here for now. I knew you'd have judged the same.",
   "Your letter must have been lost on the way, as I can't think you meant what it said.",
-  "The soldiers needed paying, and they do love a man who pays them. I'm sure you understand."
+  "The soldiers needed paying, and they do love a man who pays them. I'm sure you understand.",
+  "The silver was ready, and then it seemed a pity to risk it at sea.",
+  "I've spent it on the wall. You'd have told me to, and it saved you the trouble.",
+  "There's been a misunderstanding about the date. I'm looking into it myself."
  ],
  "luck": [
   "Short this time. Hail on the ninth of the month, a third of the vines in {P} gone. I've sent the priest's own count with this.",
   "A Tyrrhenian took the second ship off the cape. I have the names of the drowned. I'll make it up next time.",
   "Fever in {P}. I remitted the tax in the lower town, because you can't tax the dead. Be angry if you like.",
   "The granary burned. My fault, I'd left the watch short. What's left is yours.",
-  "The mole gave way in the winter storms and I spent your silver on stone. The receipts weigh more than the coin did."
+  "The mole gave way in the winter storms and I spent your silver on stone. The receipts weigh more than the coin did.",
+  "The bridge went, and the mule went with it, and the silver was on the mule. We've had boys diving for two days. I enclose what they found.",
+  "Locusts. I've never seen it before. They ate the garlands off the altar."
  ],
  "greed": [
   "A little light, you'll find. The usual expenses.",
   "All there but for my own costs. A man in my place has to keep a certain sort of table.",
-  "I've rounded it. Down, since you ask."
+  "I've rounded it. Down, since you ask.",
+  "The tax is all there, less what it costs me to collect it. I'm an expensive man to keep warm.",
+  "I've bought a horse. It's under repairs in the accounts.",
+  "Two talents came in and most of two talents are on the ship.",
+  "There was a gift from the wine sellers. I didn't know which of us it was for, so I've kept it.",
+  "I have a cook now. You'll see him under fortifications.",
+  "The sum's a little under. The ship's captain says that silver shrinks at sea."
  ],
  "arrived": [
   "I've unpacked. {P} is smaller than you said.",
   "They met me at the gate with garlands and locked the treasury behind them. I have the key now.",
   "Arrived. The bed's hard and the people are harder. I'll manage.",
-  "First night in {P}. I've counted the doors in this house. Eleven. You taught me that."
+  "First night in {P}. I've counted the doors in this house. Eleven. You taught me that.",
+  "I'm here. They'd been told I was taller.",
+  "The keys to {P} weigh as much as a child. I've put them under the bed.",
+  "I have been given a house, a dog and a list of what's wrong with the wall. The dog's all right.",
+  "I made a speech in the square. Nobody threw anything. I'm told that's good.",
+  "It rained the whole way. I've met the council, and I've forgotten all their names but one, who owes everybody money.",
+  "They asked what they should call me. I said my name would do.",
+  "I sent back the mules. One of them's lame and it isn't my fault.",
+  "They have a feast here for a hero I've never heard of. I'm to carry the basket."
  ],
  "byman": {
   "leptines": {

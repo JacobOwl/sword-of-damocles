@@ -22,6 +22,17 @@
 1. In the mock-up, was there a moment you didn't know what to do next?
 2. Does a button that names the next thing help, or does it play the game for you?
 
+## 2026-12-22, night: the second act after its playtest (thread 74)
+
+**Built.** The faults from the third playtest of the act (report in the project files, `playtests/2026-12-22-empire-act-3/report.md`), on its own page only.
+
+**Changed.** Men who can't go are shown greyed with the reason. Relief rows say "if he's still yours". A town's panel shows what a man's ties are worth, what he needs, and what Magon would send. About 60 new letters, and none is sent twice in a game. Several versions of a visit and of a herald. The letters lesson no longer gives the answer away, and the tone is a weaker clue. Magon only asks to buy a man who is still loyal. Carthage brings 2 more for each town past five. A schemer you send away takes his scheme along, and the report says so.
+Shared with the first act (on this branch, not on main): no goal to win a town that's already an ally; a town taken twice gets another scene and battle; "isn't married, is he?" only for unmarried men; an envoy who is sure isn't told that the gates will open without a battle; a story you've met doesn't start again; the last page names your allies.
+
+**Broke.** Nothing known. 417 tests: 416 passed in the full run, and the one that failed (a repeated letter) passes since we wrote more letters. 150 won first acts: attention to the men 28%, best fixed habit 24%.
+
+**Not done.** Many big scenes still repeat from game to game. Sending a plotter to a town still ends the plot at once, at the price of a man out there who isn't yours.
+
 ## 2026-12-22, evening: the second act, rebuilt on the season screen (thread 74)
 
 **Built.** After a won siege you go on with the same men on the same screen. Each town is a seat you send a man to; then you only have his letters, until Magon comes to his gate. On its own page, not in the live game. Where it stands: `reign/empire/STATUS.md`. Design: `docs/empire-design.md`.

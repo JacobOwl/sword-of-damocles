@@ -3,6 +3,7 @@
 // Two years of peace, then a year in which Magon goes from town to town and asks each of your men for his keys.
 import * as G from "../core/engine.ts";
 import { MEN, TOWNS, YOU, WANTS } from "../core/data.ts";
+import * as P_ from "../core/rivals.ts";
 import { ACTS, type Act, type Need } from "../core/acts.ts";
 import type { Fx, Scene, State, Step } from "../core/types.ts";
 import D from "./data/realm.json" with { type: "json" };
@@ -20,6 +21,8 @@ export interface Realm {
 /** Towns you must still hold when Magon goes home. */
 export const NEED_TOWNS = 5;
 export const PEACE = 8, WAR = 4;
+/** Carthage counts your towns too. Each one past what you need brings more of an army. */
+export const feared = (s: State) => 2 * Math.max(0, counted(s).length - NEED_TOWNS);
 
 export const realm = (s: State) => s.flags.realm as Realm;
 export const on = (s: State) => !!s.flags.realm;
@@ -104,11 +107,14 @@ const bookSays = (s: State, id: string, status: string) => { const b = s.flags.a
 /** He goes. From here on the table doesn't see him, and nor do you. */
 function depart(s: State, id: string, town: string) {
   const m = s.men[id], was = !!s.plot?.members.includes(id);
+  const p = P_.planOf(s, id), told = !!p?.traces.length; if (p) p.over = "sent"; // he takes his scheme with him
   G.vacate(s, id); if (was) G.leavePlot(s, id);
   m.status = "abroad"; m.tenure = 0; m.promise = null; m.seen = -9; bookSays(s, id, "abroad");
-  realm(s).govs[town] = { who: id, since: s.t, crown: was ? 2 : 0 };
+  realm(s).govs[town] = { who: id, since: s.t, crown: was || p?.aim === "gate" ? 2 : p?.aim === "chair" ? 1 : 0 };
   G_LOVE(s, id, m.want === "power" || m.want === "respect" ? 2 : m.want === "safety" ? 0 : 1, `you gave him ${T(town)}`);
   G.story(s, `${G.name(id)} went to hold ${T(town)}.`);
+  if (!p || !told) return "";
+  return p.known ? (p.aim === "gate" ? ` You know that he's been talking to Carthage. Now he has a gate of his own to talk about.` : p.aim === "chair" ? " He wanted your chair. He can't reach it from there, but he may find that he likes the one he's got." : p.target ? ` ${n_(p.target)} watched him go. That quarrel is over, for now.` : "") : ` ${p.aim === "gate" ? "The business with Carthage" : p.aim === "chair" ? "The business about your chair" : "The business at your table"} has gone quiet since he packed. That may tell you something.`;
 }
 function comeHome(s: State, id: string, town: string, why: string) {
   const g = govOf(s, town); if (g) realm(s).past.push({ who: id, town, from: g.since, to: s.t, end: why }); delete realm(s).govs[town];
@@ -120,8 +126,9 @@ const gone = (g: Gov) => g.crown >= 3;
 
 // ---------- letters ----------
 function letter(s: State, town: string, tone: Tone) {
-  const R = realm(s), g = R.govs[town], by = (L.byman as any)[g.who]?.[tone] as string[] | undefined, said = new Set(R.letters.map((x) => x.text));
-  const all = [...(by ?? []), ...((L as any)[tone] as string[])].map((x) => fill(s, x, { P: town })), left = all.filter((x) => !said.has(x)), own = (by ?? []).map((x) => fill(s, x, { P: town })).filter((x) => !said.has(x));
+  const R = realm(s), g = R.govs[town], by = (L.byman as any)[g.who]?.[tone] as string[] | undefined;
+  // nobody sends a letter that you've had before, from him or from anybody else
+  const had = (x: string) => R.letters.some((q) => q.text === fill(s, x, { P: q.town })), mine_ = [...(by ?? []), ...((L as any)[tone] as string[])], all = mine_.map((x) => fill(s, x, { P: town })), left = mine_.filter((x) => !had(x)).map((x) => fill(s, x, { P: town })), own = (by ?? []).filter((x) => !had(x)).map((x) => fill(s, x, { P: town }));
   R.letters.push({ t: s.t, who: g.who, town, tone, text: own.length && G.rnd(s) < 0.6 ? own[0] : pick(s, left.length ? left : all) }); if (R.letters.length > 60) R.letters.shift();
 }
 export const lettersOf = (s: State, town: string) => { const g = govOf(s, town); return g ? realm(s).letters.filter((x) => x.town === town && x.who === g.who && x.t >= g.since) : []; };
@@ -145,7 +152,7 @@ function preview(s: State, id: string, spot: string): G.Preview | null {
   if (k === "recall") return !g || g.who !== id ? no("He isn't there.") : homeCount(s, id) >= 7 ? no("There's no chair free for him. Send somebody out first.") : { ok: true, result: "steady", gives: ["He comes home at the end of the season, if he'll come", `Nobody is left in ${T(town)}`] };
   if (out) return no("He isn't at your table.");
   if (id === YOU ? s.hurt > s.t : s.men[id].hurt > s.t) return no(id === YOU ? "You are wounded this season." : `${n_(id)} is recovering.`);
-  if (id !== YOU && s.men[id].mood === "afraid") return no(`${n_(id)} won't leave the city.`);
+  if (id !== YOU && s.men[id].mood === "afraid") return no(`${n_(id)} is afraid, and won't leave the city.`);
   if (k === "hold") {
     if (id === YOU) return no("You can't live in two places.");
     if (realm(s).last) return no(`${G.foe(s)} is on the road.`);
@@ -167,12 +174,12 @@ function jobs(s: State, add: (x: Step) => void) {
   for (const id of Object.keys(s.plan)) if (s.plan[id].startsWith("war-relief:")) { s.army = Math.max(0, s.army - 1); s.flags.marching = true; }
   for (const id of Object.keys(s.plan)) {
     const [k, town] = s.plan[id].split(":"); if (k !== "look") continue; const g = R.govs[town]; if (!g) continue;
-    if (id === YOU) { const was = g.crown; g.crown = Math.max(0, g.crown - 1); G_LOVE(s, g.who, 2, "you came to see him"); g.met = s.t; const bad = was >= 2 || !loyal(s, g.who), d = bad ? D.visit.bad : was >= 1 || s.men[g.who].love < 2 ? D.visit.mid : D.visit.good, say = bad ? "The garrison looks to him before it looks to you." : was >= 1 ? "He's been thinking about it. He hasn't done anything." : "He's yours."; g.seen = { t: s.t, by: YOU, bad, text: say };
+    if (id === YOU) { const was = g.crown; g.crown = Math.max(0, g.crown - 1); G_LOVE(s, g.who, 2, "you came to see him"); g.met = s.t; const bad = was >= 2 || !loyal(s, g.who), k_ = bad ? "bad" : was >= 1 || s.men[g.who].love < 2 ? "mid" : "good", d = G.inTurn(s, `visit_${k_}`, D.visit[k_] as any[]) as unknown as Raw, say = bad ? "The garrison looks to him before it looks to you." : was >= 1 ? "He's been thinking about it. He hasn't done anything." : "He's yours."; g.seen = { t: s.t, by: YOU, bad, text: say };
       const free = homeCount(s) < 7;
       s.scenes.push(mk(s, "visit", { ...d, kind: "invention", source: D.visit.source, options: [
-        { go: "stay", label: "Thank him, and go home", hint: `${say} Heart +2 for the visit`, after: "It was four days' ride. You slept in your saddle for some of it." },
+        { go: "stay", label: "Thank him, and go home", hint: `${say} Heart +2 for the visit`, after: (D.visit.ride as Record<string, string>)[town] },
         { go: "home", label: "Take him back with you", hint: free ? `He'll come: you have six guards with you and he's at breakfast. Nobody is left in ${T(town)}` : "", ...(free ? {} : { blocked: "There's no chair free for him" }), after: "You told him while his horse was being saddled. He looked back at the town once, from the bridge." },
-        ...(bad ? [{ go: "seize", label: "Have him killed at his own table", hint: `Dread +2. ${T(town)} stays yours, with nobody in it`, after: "Your six were quicker than his eleven. One of the children was still holding her flowers." }] : []),
+        ...(bad ? [{ go: "seize", label: "Have him killed at his own table", hint: `Dread +2. ${T(town)} stays yours, with nobody in it`, after: "Your six were quicker than his men were. The rest of them stood there, and then somebody began to clear the plates." }] : []),
       ] }, { A: g.who, P: town })); continue; }
     const r = look(s, id, town); g.seen = { t: s.t, by: id, text: r.text, bad: r.bad }; add({ kind: "spies", who: g.who, other: id, title: `${n_(id)} has been to ${T(town)}`, text: r.text, delta: r.sure ? [r.bad ? `${n_(g.who)} isn't yours` : `${n_(g.who)} is yours`] : [], good: r.sure && !r.bad });
   }
@@ -196,7 +203,7 @@ function season(s: State, add: (x: Step) => void) {
       if (gone(g)) { g.crown = 4; g.seen = { t: s.t, by: "word", bad: true, text: `He wouldn't let ${n_(id)} in.` }; news({ kind: "town", who: g.who, other: id, title: `${n_(g.who)} won't open the gate`, text: fill(s, D.barred, { A: g.who, P: town, B: id }), delta: [`${n_(g.who)} isn't yours`], good: false }); continue; }
       comeHome(s, g.who, town, "was relieved"); see(s, g.who); news({ kind: "town", who: g.who, title: `${n_(g.who)} is home from ${T(town)}`, text: `He handed the keys to ${n_(id)}, and told him about the drains.`, good: true });
     }
-    depart(s, id, town); news({ kind: "town", who: id, title: `${n_(id)} has gone to ${T(town)}`, text: "His chair is empty. From now on you have his letters.", delta: [...(lastGone(s, id) ? [lastGone(s, id)!] : [])], good: true });
+    const word = depart(s, id, town); news({ kind: "town", who: id, title: `${n_(id)} has gone to ${T(town)}`, text: `His chair is empty. From now on you have his letters.${word}`, delta: [...(lastGone(s, id) ? [lastGone(s, id)!] : [])], good: true });
   }
   if (R.war) fight(s, news); if (s.over) return;
   drift(s, news);
@@ -228,7 +235,7 @@ function drift(s: State, news: (x: Step) => void) {
       if (loyal(s, g.who) && g.crown === 0) { g.seen = { t: s.t, by: "word", bad: false, text: `He sent you ${G.foe(s)}'s letter with the seal unbroken.` }; news({ kind: "town", who: g.who, title: `${n_(g.who)} has sent you a letter`, text: `It's from ${G.foe(s)}, and it's addressed to ${n_(g.who)}. He hasn't opened it.`, delta: [`${n_(g.who)} is yours`], good: true }); }
       else { g.ship = s.t; g.crown += 1; const sp = s.posts.spies; if (sp && !G.away(s, sp) && !(sp !== YOU && s.plot?.members.includes(sp))) news({ kind: "spies", who: g.who, title: `A ship at ${T(town)}`, text: `${sp === YOU ? "You've" : `${n_(sp)} has`} heard that a small ship from Carthage lay at ${T(town)} for three nights. ${n_(g.who)} hasn't mentioned it.`, good: false }); } }
     const c = g.crown, lie = m.liar && c < 3, r = G.rnd(s);
-    const tone: Tone = R.short[town] === "luck" ? "luck" : R.short[town] === "king" ? "excuse" : c >= 1 && !lie ? (r < 0.75 ? "sweet" : "stiff") : m.traits.includes("greedy") && r < 0.25 ? "greed" : m.love <= 0 ? (r < 0.6 ? "stiff" : "honest") : r < 0.85 ? "honest" : "stiff";
+    const tone: Tone = R.short[town] === "luck" ? "luck" : R.short[town] === "king" ? "excuse" : c >= 1 && !lie ? (r < 0.62 ? "sweet" : r < 0.82 ? "stiff" : "honest") : m.traits.includes("greedy") && r < 0.25 ? "greed" : m.love <= 0 ? (r < 0.6 ? "stiff" : "honest") : m.love >= 3 && r < 0.15 ? "sweet" : r < 0.82 ? "honest" : "stiff";
     letter(s, town, tone);
     if (c >= 5 && !R.war) crown(s, town);
   }
@@ -237,7 +244,7 @@ function crown(s: State, town: string) {
   const R = realm(s), g = R.govs[town], id = g.who, d = D.king, x = G.between(s, id).filter((q) => !/given him/.test(q));
   s.men[id].status = "gone"; bookSays(s, id, "gone"); R.kings[town] = id; R.past.push({ who: id, town, from: g.since, to: s.t, end: "made himself its king" }); delete R.govs[town]; lose(s, town, "free");
   G.story(s, `${G.name(id)} made himself king of ${T(town)}.`, true);
-  s.scenes.push(mk(s, "king", { ...d, options: d.options.filter((o) => (o as any).if !== "hostage" || s.men[id].hostage) } as Raw, { A: id, P: town, N: need(s, town), B: `You sent him there yourself. ${x.join(" ")}`.trim() }));
+  s.scenes.push(mk(s, "king", { ...d, text: G.inTurn(s, "king", d.texts), options: d.options.filter((o) => (o as any).if !== "hostage" || s.men[id].hostage) } as Raw, { A: id, P: town, N: need(s, town), B: `You sent him there yourself. ${x.join(" ")}`.trim() }));
 }
 /** A town with nobody of yours in it listens to whoever comes. You're told a season before you lose it. */
 function courting(s: State, news: (x: Step) => void) {
@@ -299,6 +306,7 @@ function finish(s: State) {
 function open(s: State) {
   const R = realm(s), rel = s.t - R.from; if (R.war || s.t >= R.land) s.landing = R.land; else { R.land = s.landing; R.end = R.land + WAR; }
   if (!R.war && s.t >= R.land) {
+    const more = feared(s); s.storm += more; if (more) s.steps.push({ kind: "town", art: "carthage", title: "They've counted your towns", text: `Carthage heard that you had ${counted(s).length} of them, and sent for more men in Libya.`, delta: [`Himilcon +${more}`], good: false });
     R.war = true; for (const t of Object.values(s.towns)) if (t.holder === "ally" && s.people < 6) { s.towns[t.id] = { id: t.id, holder: "carthage" }; s.steps.push({ kind: "town", title: `${T(t.id)} has gone over to ${G.foe(s)}`, text: "They were your allies while it was quiet.", good: false }); }
     for (const t of Object.values(s.towns)) if (t.holder === "you" && t.fate === "spared" && s.people < 5 && !govOf(s, t.id)) { lose(s, t.id, "carthage"); s.steps.push({ kind: "town", title: `${T(t.id)} has gone over to ${G.foe(s)}`, text: "You'd let them keep their spears. Nobody of yours was there to ask about it.", good: false }); }
     G.story(s, `${G.foe(s)} landed, ${s.storm} strong.`, true); s.scenes.push(mk(s, "agyris", D.war[0] as Raw, {}));
@@ -308,7 +316,8 @@ function open(s: State) {
     if (w === WAR - 1) { R.last = true; R.fronts = []; R.lastN = lastForce(s); s.scenes.push(mk(s, "last", { ...D.last, options: abroad(s).length ? D.last.options : [{ go: "alone", label: "Go up to the wall", hint: "There's nobody out there to call" }] } as Raw, { N: lastForce(s), H: atHome(s) })); return; }
     aim(s);
     if (w === 1) s.scenes.push(mk(s, "desert", D.war[1] as Raw, {}));
-    if (w === 2) { const g = Object.entries(R.govs).sort((a, b) => s.men[b[1].who].might - s.men[a[1].who].might)[0]; if (g) s.scenes.push(mk(s, "offer", D.war[2] as Raw, { A: g[1].who, P: g[0] })); }
+    if (w === 2) { // he only asks for a man he couldn't buy: the others he can have for nothing
+      const g = Object.entries(R.govs).filter(([, x]) => x.crown === 0 && loyal(s, x.who)).sort((a, b) => s.men[b[1].who].might - s.men[a[1].who].might)[0]; if (g) s.scenes.push(mk(s, "offer", D.war[2] as Raw, { A: g[1].who, P: g[0] })); }
     return;
   }
   const gov = Object.entries(R.govs), far_ = D.abroad.find((x) => !R.used.includes(x.id) && x.at <= rel && x.at >= rel - 2 && (!x.town || govOf(s, x.town)) && (!(x as any).if || R.used.includes((x as any).if)) && (x.id !== "magon1" || gov.length > 0) && (x.id !== "athens" || true));
@@ -321,7 +330,7 @@ function open(s: State) {
   const due = gov.filter(([, g]) => s.t - g.since >= 2 && s.t - (g.asked ?? -9) >= 4).map(([t, g]) => ({ t, g, m: s.men[g.who] }));
   const c = due.find((x) => x.g.crown >= 2 && !R.used.includes("coin")), low = due.find((x) => x.m.love <= 0 && !R.used.includes(`home:${x.g.who}`)), any = due.find((x) => !R.used.includes(`men:${x.t}`) && s.army >= 5), x = c ?? low ?? any; if (!x) return;
   const d = D.ask.find((q) => q.id === (c ? "coin" : low ? "home" : "men"))!; x.g.asked = s.t; R.used.push(c ? "coin" : low ? `home:${x.g.who}` : `men:${x.t}`);
-  const sc = mk(s, `ask:${d.id}`, d as Raw, { A: x.g.who, P: x.t, N: s.t - x.g.since }); if (d.id === "home" && G.table(s).length >= 7) sc.options[0].blocked = "There's no chair free for him"; s.scenes.push(sc);
+  const sc = mk(s, `ask:${d.id}`, d as Raw, { A: x.g.who, P: x.t, N: s.t - x.g.since, H: x.m.wantKnown && x.m.want === "power" && x.m.might < 8 && x.m.might + 2 >= 8 ? `. That makes him big enough to want more: he'll need ties worth 5 to hold him, not 3` : "" }); if (d.id === "home" && G.table(s).length >= 7) sc.options[0].blocked = "There's no chair free for him"; s.scenes.push(sc);
 }
 
 // ---------- answers ----------
@@ -331,6 +340,7 @@ function choose(s: State, sc: Scene, i: number) {
   if (o.far && A) { if (s.men[A].status === "table") for (const [k, n] of o.far) k === "love" ? G.feel(s, A, n, "what you wrote about him") : k === "might" ? G.grow(s, A, n) : 0; else far(s, A, o.far, "what you wrote to him"); for (const [k, n] of o.far) if (k !== "crown") fx.push(`${n_(A)}: ${k === "love" ? "heart" : k} ${G.sgn(n)}`); }
   if (id === "start:ruins") { s.towns.messana = { id: "messana", holder: "you", fate: go === "soldiers" ? "settled" : "spared" }; R.used.push(go); if (go === "locri") s.flags.brides = (s.flags.brides ?? 0) + 1; if (go === "messenians") R.extra.messana = 2; fx.push("Messana is yours"); G.story(s, "You filled Messana with people again.", true); }
   if (id === "start:pay" && go === "land") { s.towns.leontini = { id: "leontini", holder: "you", fate: "settled" }; fx.push("Leontini is yours"); G.story(s, "You gave Leontini to your soldiers instead of their pay.", true); }
+  if (id.startsWith("start:")) for (const t of held(s)) if (!(s.flags.held ??= []).includes(t)) s.flags.held.push(t);
   if (id === "magon1" && go === "which") { const g = Object.values(R.govs), bad = g.filter((x) => x.crown > 0 || !loyal(s, x.who)), fair = bad.length && G.rnd(s) < 0.6, who = fair ? bad[0].who : [...g].sort((a, b) => s.men[b.who].love - s.men[a.who].love)[0].who; say(`He answered by the next ship. It's one word, in good Greek letters: ${n_(who)}.`); fx.push("He may be lying"); R.used.push(`named:${who}`); }
   if (id === "magon1" && go === "aloud") for (const g of Object.values(R.govs)) if (g.crown > 0) g.crown -= 1;
   if (id === "sparta" && go === "move") delete R.extra.messana;
@@ -381,7 +391,7 @@ function news(s: State) {
   if (R.last) return [{ title: "The last season", text: `${G.foe(s)} is coming to Syracuse with ${lastForce(s)}: ${list(lastParts(s).map((x) => `${x.label.replace(/^Half/, "half")} ${x.n}`))}. You have ${atHome(s) + summoned(s)}. Your walls count, and the War of the man in that seat${summoned(s) ? ", and the men who came home" : ""}. If you hold, he sails.` }];
   if (R.war && s.t === R.land) return [{ title: `${G.foe(s)}'s way of war`, text: `Each season he goes to two of your towns: one by land with most of his army, and one by sea. You see which, and how strong. A town stands on its walls, its man's War and half his might. Your army can march to one of them. The other one has only the man you sent there. If that man isn't yours any more, the walls don't matter.` }];
   if (rel === 0) return [{ title: "Towns are seats", text: "Pick a man and click a town of yours. He leaves your table and goes to live there. The town pays more, and it has somebody to hold the gate. He can't guard you or join a plot at home. But you won't see him, and fear of you doesn't reach that far. Only debts, marriage, an oath or his son will hold him, so tie him before he goes." }];
-  if (rel === 1 && R.letters.length) return [{ title: "Letters", text: "Your men write every season. What they say isn't always true. How they say it may tell you more: a man who's still yours complains to you, and a man who's leaving is charming. If his silver stops, it may be the hail." }];
+  if (rel === 1 && R.letters.length) return [{ title: "Letters", text: "Your men write every season. What they say isn't always true. How they say it may tell you more, once you know how a man writes. If his silver stops, it may be the hail. The only way to be sure is to go and look, or send somebody." }];
   if (rel === 2) return [{ title: "Going to look", text: "Click a town with your man in it. You can send somebody to look at him, go yourself, or call him home. When you go, he's glad of it, and your guard at home is 3 weaker." }];
   return [];
 }
