@@ -890,3 +890,12 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Eleven scenes from Thucydides, Herodotus, Xenophon, Sophocles and Justin** (`reign/data/audiences-3.json`, sources in `docs/research/audience-scenes-3.md`).
 - **More people get in to see you.** The long stories took nearly every audience: 1.2 ordinary ones a reign, from 25 different scenes in 150 games. Now at least every third season somebody new comes as well: 3.4 a reign, 62 different, and the long stories still finish (2.9 a reign, 3.0 before).
 - **First ten minutes:** the title page says the goal and the danger, and Himilcon's number has his name on it.
+
+**2026-12-22, early morning: second round before Jacob plays**
+
+- **A newcomer's reign** (`/mnt/project-files/playtests/2026-12-22-newcomer/`, won in season 12; the tester had seen some notes, so it says nothing about difficulty). Fixed from it: the season report opens with the biggest news; when a plot grows by 3 or more the panel says why, if somebody honest has your spies; plots and one man's private scheme each say what they are; "If Himilcon came today" shows the siege sums from the first year; under every man on stage you read how he stands with you, and in a battle a line of his story as well; colours of an enemy's strength were backwards; towns that open their gates at the landing are named; the end summary knows which towns you held and that you had your enemy killed.
+- **Fewer repeats:** oaths, public apologies, a cruel doorkeeper and the pay-chest have more than one text.
+- **Town coins are photographs of real coins** (credits in `ui/look/art/coin-credits.json`). Each season in "Your reign so far" has a picture.
+- **Every scene fits a laptop.** Long ones are set smaller, and "More below" shows if anything is still hidden.
+- **Browser checks:** 80 random games clicked to the end and 3,079 screens from 30 longer games drawn, with no page error and no broken text.
+- **Left alone on purpose:** "generous to everybody" wins about half its games on the first level and about a quarter on Tyrant. That's a strong strategy, not a solved game. Look again after Jacob has played.

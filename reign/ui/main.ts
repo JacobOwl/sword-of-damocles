@@ -23,7 +23,7 @@ import { emblem } from "../../ui/look/emblems.ts";
 import { clothRules, faceStyle } from "../../ui/look/faces.ts";
 import { bigCoin, townCoin } from "../../ui/look/towncoins.ts";
 import { embers } from "../../ui/look/fx.ts";
-import { panelHead, seasonArt, turnSeason } from "../../ui/look/seasons.ts";
+import { panelHead, seasonArt, seasonBand, turnSeason } from "../../ui/look/seasons.ts";
 import { icon } from "../../ui/components/icons.ts";
 import { mapSvg, paint, W, H } from "./map.ts";
 import { esc, tip } from "./tips.ts";
@@ -385,9 +385,17 @@ function verdictView() {
   const v = ui.verdict!; let n = 0;
   return `<div class="screen trialv"><div class="card wide"><div class="acc">${face(v.who, "huge")}<h2>The pebbles</h2></div><ul class="jury count">${v.votes.map((x) => `<li style="--d:${n++ * 0.45}s" class="${x.guilty ? "guilty" : "against"}">${face(x.id)}<b>${esc(nm(x.id))}</b><strong>${x.guilty ? "Guilty" : "Not guilty"}</strong>${x.guilty !== (x.shown === "guilty" || x.shown === "leaning") && x.shown !== "unknown" ? "<span>Not what you expected.</span>" : ""}</li>`).join("")}<li style="--d:${n * 0.45}s" class="${v.yes - v.votes.filter((x) => x.guilty).length ? "guilty" : "against"}"><i class="ic">${icon("assembly")}</i><b>The crowd</b><strong>${v.yes - v.votes.filter((x) => x.guilty).length ? "Guilty" : "Not guilty"}</strong></li></ul><div class="foot late" style="--d:${(n + 1) * 0.45}s"><p class="tally"><b>${v.yes}</b> guilty, <b>${v.no}</b> not guilty.</p><button class="go" data-do="verdict">Go on</button></div></div></div>`;
 }
+/** The face of the man or the coin of the town that a line of the story names first. */
+function storyMark(line: string) {
+  const at = (n: string) => line.search(new RegExp(`(^|[^\\p{L}])${n.replace(/[^\p{L} ]/gu, "")}(?!\\p{L})`, "u"));
+  const men = Object.keys(ART.faces).filter((id) => id !== "you" && s!.men[id]).map((id) => ({ i: at(nm(id)), h: face(id) }));
+  const foes = ["himilcon", "magon", "hanno"].filter((id) => ART.faces[id]).map((id) => ({ i: at(id[0].toUpperCase() + id.slice(1)), h: face(id) }));
+  const towns = Object.entries(s!.towns).filter(([id]) => id !== "syracuse").map(([id, x]) => ({ i: at(id[0].toUpperCase() + id.slice(1)), h: `<span class="tcm">${townCoin(id, x.holder)}</span>` }));
+  return [...men, ...foes, ...towns].filter((x) => x.i >= 0).sort((a, b) => a.i - b.i)[0]?.h ?? "";
+}
 function logView() {
   const st = s!, by = new Map<number, typeof st.story>(); st.story.forEach((x) => by.set(x.t, [...(by.get(x.t) ?? []), x]));
-  return `<div class="screen steps"><div class="scroll"><button class="x" data-do="log" aria-label="Close">×</button><h2>Your reign so far</h2>${[...by].reverse().map(([t, xs]) => `<h3>${dateOf(t)}</h3><ul class="story">${xs.map((x) => `<li class="${x.big ? "big" : ""}">${say(x.text)}</li>`).join("")}</ul>`).join("")}<div class="foot"><button data-do="copy">Copy my game</button><button data-do="quit">Leave this reign</button></div></div></div>`;
+  return `<div class="screen steps"><div class="scroll"><button class="x" data-do="log" aria-label="Close">×</button><h2>Your reign so far</h2>${[...by].reverse().map(([t, xs]) => `${seasonBand(t, dateOf(t))}<ul class="story">${xs.map((x) => { const m = storyMark(say(x.text)); return `<li class="${x.big ? "big" : ""}${m ? " marked" : ""}">${m}<span>${say(x.text)}</span></li>`; }).join("")}</ul>`).join("")}<div class="foot"><button data-do="copy">Copy my game</button><button data-do="quit">Leave this reign</button></div></div></div>`;
 }
 const HEART = ["#7c1717", "#8d2a22", "#a2483a", "#b77560", "#c9a184", "#d9c9a3", "#c5c594", "#9fb07a", "#7c9a62", "#5a834e", "#3a6b3f"];
 function ending() {

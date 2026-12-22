@@ -17,7 +17,7 @@ export function offer(s: State) {
 }
 export function keep(s: State, sc: Scene, i: number) {
   const id = s.flags.sayOffer?.[i]; if (!id) return; (s.flags.sayings ??= []).push(id); const x = SAYINGS.find((y) => y.id === id)!;
-  G.story(s, `You took a saying to live by: ${x.name.toLowerCase()}.`, true); void sc;
+  G.story(s, `You took a saying to live by: “${x.name}”.`, true); void sc;
 }
 /** What the sayings do at the end of a season. */
 export function season(s: State, add: (x: Step) => void) {

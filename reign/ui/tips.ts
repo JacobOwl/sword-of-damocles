@@ -52,7 +52,7 @@ export function tip(s: State | null, key: string): string {
   if (k === "want") return h(`Wants: ${WANTS[a as "glory"].name.toLowerCase()}`) + p(`<b>Warms him:</b> ${WANTS[a as "glory"].good}`) + p(`<b>Turns him:</b> ${WANTS[a as "glory"].bad}`);
   if (k === "wantq") return h("Nobody knows what he wants") + p("Watch him, or call in a debt for the truth.");
   if (k === "link") return h(({ debt: "A debt", marriage: "Marriage", oath: "The great oath", hostage: "His son", seat: "His seat", fear: "Fear" } as any)[a]) + p(LINK[a as "debt"]);
-  if (k === "source") return h(a === "history" ? "This one is real" : "Invented") + p(a === "history" ? `The story is in ${esc(b)}. Who plays the part here, and every number, is ours.` : "Made up for the game, in keeping with the time.");
+  if (k === "source") return h(a === "history" ? "This one is real" : "Invented") + p(a === "history" ? `The story is in ${esc(b.replace(/\.$/, ""))}. Who plays the part here, and every number, is ours.` : "Made up for the game, in keeping with the time.");
   if (k === "text") return p(esc(a));
   if (k === "term" && TERM[a]) return h(TERM[a][0]) + p(TERM[a][1]);
   if (!s) return "";

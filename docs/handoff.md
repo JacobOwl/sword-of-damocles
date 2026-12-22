@@ -2,13 +2,13 @@
 
 ## 2026-12-22: the overnight build (thread 66)
 
-**Built.** Tips inside tips and "last season" on every number; Aristus of Sparta (`reign/core/sparta.ts`); the people come up the hill when they hate you enough; four answers for a fallen town; answers for a broken man; a way home from a losing battle; a computer player that learns (`scripts/reign-optimizer.ts`). Thread 67: seasons, side panel, town coins, stone faces. Thread 76: men with plans.
+**Built.** Tips inside tips and "last season" on every number; Aristus of Sparta (`reign/core/sparta.ts`); the people come up the hill when they hate you enough; four answers for a fallen town; answers for a broken man; a way home from a losing battle; a computer player that learns (`scripts/reign-optimizer.ts`). Thread 67: seasons, side panel, town coins, stone faces. Thread 76: men with plans. Morning: numbers and the city visible during scenes, eleven scenes from ancient writers, real coin photographs, how each man stands with you under his name, the siege sums from year one, why a plot grew.
 
 **Changed.** The people and dread show a stage beside the number. A plot's strength is an estimate from your spies. Harm an innocent sworn man and the other oaths go.
 
 **Broke.** Nothing known.
 
-**Still weak.** The computer player still wins about two games in three on Tyrant, by swearing men and watching the walls. We left that alone: it isn't one repeated move, and flattening it would cost fun. Nobody new to the game has played this version yet.
+**Still weak.** The computer player still wins about two games in three on Tyrant, by swearing men and watching the walls. We left that alone: it isn't one repeated move, and flattening it would cost fun. No person has played this version yet, only other Claude threads: they can find bugs and holes, not fun. Seasons 5 to 7 were the flattest in the playtests.
 
 **Questions for the next design session.**
 1. When did you first feel in danger, and did you see it coming?
