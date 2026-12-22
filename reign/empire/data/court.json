@@ -1161,11 +1161,11 @@
    "options": [
     {
      "label": "Give, and ask for soldiers",
-     "cost": 3,
+     "cost": 5,
      "fx": [
       [
        "silver",
-       -3
+       -5
       ],
       [
        "army",

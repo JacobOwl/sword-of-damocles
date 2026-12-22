@@ -4,6 +4,7 @@ import type { State } from "../../core/types.ts";
 import { begin, canBegin, emp, age, bc } from "../core.ts";
 import { faceStyle } from "../../../ui/look/faces.ts";
 import wide from "../art/wide.webp";
+import { BOTS, run } from "../bots.ts";
 import { mountEmpire, peek } from "./main.ts";
 
 const STARTS = (window as any).__STARTS as State[], ART = (window as any).__ART as { faces: Record<string, string> }, KEY = "damocles-empire-1", scenes = document.querySelector<HTMLElement>("#scenes")!;
@@ -21,6 +22,6 @@ scenes.addEventListener("click", (ev) => { const b = (ev.target as HTMLElement).
   if (k === "on") return play(load()!);
   if (k === "paste") { try { const s = JSON.parse(scenes.querySelector("textarea")!.value) as State; if (s.flags?.empire) return play(s); if (!canBegin(s)) throw 0; begin(s); return play(s); } catch { scenes.querySelector(".err")!.textContent = "That isn't a reign that has won the siege."; return; } }
   const s = structuredClone(STARTS[+k]); begin(s); play(s); });
-(window as any).__empire = { peek, play, STARTS, begin };
+(window as any).__empire = { peek, play, STARTS, begin, BOTS, run };
 document.documentElement.style.setProperty("--sea", `url(${wide})`);
 const o = load(); o && !emp(o).over ? play(o) : title();

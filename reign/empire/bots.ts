@@ -74,7 +74,7 @@ export function answer(s: State, bot: EBot, r: R): number {
   if (sc.kind === "deathbed") { const h = E.bestHeir(s), i = sc.options.findIndex((o) => o.go === (bot.careful ? h.id : "boy")); return Math.max(0, i); }
   if (sc.kind === "fate" && sc.place) { const i = sc.options.findIndex((o) => o.go === bot.fate(s)); return i; }
   if (sc.kind === "fate") { const i = sc.options.findIndex((o) => o.go === (bot.id === "kind" ? "peace" : bot.careful ? "silver" : "finish")); return ok.includes(i) ? i : ok[0]; }
-  if (sc.kind === "accuse") return s.men[sc.roles.A].love >= 1 && !M.emp(s).past.some((x) => x.end.startsWith("became")) ? 0 : 1;
+  if (sc.kind === "accuse") return s.men[sc.roles.A].love >= 1 && !M.emp(s).past.some((x) => x.end.startsWith("became")) ? 0 : sc.options[1].blocked ? 2 : 1;
   if (sc.kind === "hint") return bot.careful && ok.includes(1) ? 1 : bot.careful ? 2 : 0;
   if (sc.kind === "foiled") return bot.id === "fear" ? 0 : bot.id === "kind" ? 2 : 1;
   if (sc.kind === "tragedy") return bot.careful ? 1 : 0;
@@ -82,9 +82,9 @@ export function answer(s: State, bot: EBot, r: R): number {
 }
 /** A first act that was won, by the scripted player who pays attention. */
 export function wonReign(seed: number): State | null { const s = play(seed, actOne, "tyrant"); return s.over?.won ? s : null; }
-export function run(s: State, bot: EBot, seed = s.seed): State {
+export function run(s: State, bot: EBot, seed = s.seed, until = 99): State {
   const st = { rng: seed * 7919 + 17 }, r = () => G.rnd(st); if (!M.emp(s)) M.begin(s);
-  for (let n = 0; n < 1500 && !M.emp(s).over; n++) { const e = M.emp(s);
+  for (let n = 0; n < 1500 && !M.emp(s).over && M.emp(s).turn < until; n++) { const e = M.emp(s);
     if (s.scenes.length) { if (s.scenes[0].result !== undefined) M.next(s); else M.choose(s, answer(s, bot, r)); }
     else if (e.scenes.length) { if (e.scenes[0].result !== undefined) M.next(s); else M.choose(s, answer(s, bot, r)); }
     else { const key = `${e.turn}`; if (s.flags.eplanned !== key) { s.flags.eplanned = key; bot.plan(s, r); if (s.trial) G.judge(s); } else { bot.plan === idle.plan || routineAgain(s, bot, r); } if (!e.scenes.length && !s.scenes.length) M.pass(s); } }

@@ -24,7 +24,7 @@ function begin(s: State) {
 }
 /** Clears a couple of men who couldn't have done it, and says how you know. */
 function trace(s: State, c: Crown, text: string, not: string[] = []) {
-  const ok = G.table(s).filter((x) => x !== c.who && !c.men.includes(x) && !c.clear.includes(x)), here = !placeOf(s, c.who), side = ok.filter((x) => !!placeOf(s, x) === here), other = side.length && G.rnd(s) < 0.6 ? side : [pick(s, ok)].filter(Boolean), out = [...new Set([...not.filter((x) => ok.includes(x)), ...other])].slice(0, 3);
+  const ok = G.table(s).filter((x) => x !== c.who && !c.men.includes(x) && !c.clear.includes(x)), here = !placeOf(s, c.who), side = ok.filter((x) => !!placeOf(s, x) === here), other = side.length && G.rnd(s) < 0.6 ? side : [pick(s, ok)].filter(Boolean), out = [...new Set([...not.filter((x) => ok.includes(x)), ...other])].slice(0, Math.max(0, Math.min(3, G.table(s).filter((x) => !c.clear.includes(x)).length - (c.traces.length ? 2 : 3)))); // at least three it could be after the first sign, and two after the next
   c.clear.push(...out);
   const why = !out.length ? "" : other === side ? (here ? ` ${listed(out)} ${out.length > 1 ? "were" : "was"} abroad, and couldn't have done it.` : ` ${listed(out)} ${out.length > 1 ? "were" : "was"} here in the city all year.`) : ` It wasn't ${listed(out)}: you've had ${out.length > 1 ? "their" : "his"} accounts read.`;
   c.traces.push({ t: emp(s).turn, text: text + why }); step(s, { kind: "crown", title: "Somebody is busy", text: text + why, good: false });
@@ -103,7 +103,7 @@ export function accuse(s: State, id: string): Step | null {
   c.known = true; s.men[id].seen = s.t; s.men[id].wantKnown = true; const men = c.men.filter((x) => at(s, x)); for (const x of men) { const q = T.tied(s, id, x); if (q) q.known = true; }
   e.scenes.push({ kind: "accuse", art: "hearth", title: `You know, and ${n} knows`, who: [id], roles: { A: id, ...(p ? { P: p } : {}) }, text: `${p ? `You crossed over to ${PLACES[p].name} with two ships and no warning, and found him at dinner.` : "You sent everyone else out of the room."} You told him what he'd been doing, a year at a time: that he ${c.moves.join(", and ")}. ${men.length ? `${listed(men)} ${men.length > 1 ? "were" : "was"} with him in it.` : "He'd been doing it alone."}\n\nHe asks what you're going to do.`, options: [
     { label: "\"You'll stand next to me. Say so to nobody else\"", fx: [["love", id, 3], ["might", id, 2], ["boy", -2]], go: "second", hint: `${n} drops it. He'll expect to come after you, and your son will hear of it` },
-    { label: "\"Come down to the temple with me and swear\"", fx: [], go: "swear", hint: `${n} comes home and takes the great oath. Heart −1. It holds him, unless you break it` },
+    { label: "\"Come down to the temple with me and swear\"", fx: [], go: "swear", blocked: s.men[id].oath ? "He swore it once already" : undefined, hint: `${n} comes home and takes the great oath. Heart −1. It holds him, unless you break it` },
     { label: "\"Go on with it, and tell me who joins you\"", fx: [["owe", id, 1]], go: "ear", hint: `He's your ear among the governors. You learn what every man abroad feels, now and each time the letters come. He'll be bigger by the end (might +1)`, },
     { label: "Take everything he has", fx: [["might", id, -4], ["love", id, -4], ["dread", 1]], go: "break", hint: p ? `${n} loses ${PLACES[p].name} and comes home hating you` : `${n} stays at your table, and hates you` }] });
   return { kind: "crown", who: id, title: `It was ${n}`, text: "", good: true };

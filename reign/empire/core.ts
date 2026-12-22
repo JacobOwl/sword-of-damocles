@@ -176,6 +176,7 @@ export function send(s: State, id: string, spot: string | null): string | null {
   const [k, a] = spot.split(":");
   if (k === "post") { s.posts[a] = id; return null; }
   const there = Object.keys(s.plan).find((o) => s.plan[o] === spot || (k === "war" && s.plan[o].startsWith("war:")));
+  if (k === "war" || k === "talk") for (const o of Object.keys(s.plan)) if (s.plan[o] === `${k === "war" ? "talk" : "war"}:${a}`) delete s.plan[o]; // an envoy and an army don't go to the same town
   if (there) { if (k === "gov" && e.places[a].since < e.turn && !recall(s, there)) return null; delete s.plan[there]; }
   s.plan[id] = spot;
   if (k === "gov") { e.places[a].since = e.turn; e.places[a].drift = 0; s.flags[`left_${id}`] = G.reading(s, id).label.replace(/"/g, ""); }
@@ -258,7 +259,7 @@ function games(s: State): EScene {
 }
 function court(s: State): EScene | null {
   const e = emp(s), t = G.table(s), cands: { a: any; r: Record<string, string>; w: number }[] = [];
-  const fit = (c: any, id: string) => { const p = placeOf(s, id), m = s.men[id]; return !(c.id && c.id !== id) && !(c.away && !p) && !(c.home && p) && !(c.at && p !== c.at) && !(c.ringMin && (!p || PLACES[p].ring < c.ringMin)) && !(c.driftMin && (!p || e.places[p].drift < c.driftMin)) && !(c.loveMin !== undefined && m.love < c.loveMin) && !(c.loveMax !== undefined && m.love > c.loveMax) && !(c.mightMin && m.might < c.mightMin) && !(c.hostage && !m.hostage) && !(c.best && !c.best.includes(best(id))); };
+  const fit = (c: any, id: string) => { const p = placeOf(s, id), m = s.men[id]; return !(c.id && c.id !== id) && !(c.away && !p) && !(c.home && p) && !(c.at && p !== c.at) && !(c.ringMin && (!p || PLACES[p].ring < c.ringMin || e.places[p].since > e.turn - 2)) && !(c.driftMin && (!p || e.places[p].drift < c.driftMin)) && !(c.loveMin !== undefined && m.love < c.loveMin) && !(c.loveMax !== undefined && m.love > c.loveMax) && !(c.mightMin && m.might < c.mightMin) && !(c.hostage && !m.hostage) && !(c.best && !c.best.includes(best(id))); };
   for (const a of COURT.scenes) {
     if (e.used[a.id] !== undefined && (a.once || e.turn - e.used[a.id] < 5)) continue;
     if (a.boyscene) { if (a.turn === e.turn) cands.push({ a, r: {}, w: 99 }); continue; }

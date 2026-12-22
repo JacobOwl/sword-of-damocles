@@ -18,7 +18,7 @@ const data: Plugin = { name: "empire-starts", transformIndexHtml: () => [{ tag: 
 await build({
   root: "reign/empire/ui", base: "./", publicDir: false, configFile: false, logLevel: "warn",
   plugins: [art(), data, viteSingleFile({ removeViteModuleLoader: true })],
-  build: { outDir: "../dist", emptyOutDir: true, assetsInlineLimit: 1e8, reportCompressedSize: false },
+  build: { outDir: "../dist", emptyOutDir: true, assetsInlineLimit: 1e8, reportCompressedSize: false, minify: !process.env.PLAIN },
   server: { fs: { allow: ["../../.."] } },
 });
 console.log(`Built reign/empire/dist/index.html (${Math.round(readFileSync("reign/empire/dist/index.html").length / 1024)} KB).`);
