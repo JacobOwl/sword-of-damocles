@@ -412,6 +412,7 @@ function draw() {
     app.querySelectorAll<HTMLElement>("[data-n]").forEach((el) => { const k = el.dataset.n!, n = Number(el.textContent); if (nums[k] !== undefined && nums[k] !== n) el.classList.add(n > nums[k] ? "rose" : "fell"); nums[k] = n; });
   } else { app.innerHTML = ""; for (const k in last) delete last[k]; }
   const o = overlay(); if (last.over !== o) { last.over = o; over.innerHTML = o; over.querySelector(".screen")?.scrollTo(0, 0); if (s?.scenes[0]?.kind === "fight") mountBattle(over, s, s.scenes[0]); }
+  more();
   document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); { const m = app.querySelector<HTMLElement>("main"); if (m) m.inert = !!o; } bar();
   ambience(!s ? "sea" : s.over ? "" : s.landed ? "siege" : "hall");
   if (s?.over) remember(s);
@@ -421,6 +422,12 @@ function draw() {
 /** The numbers stay on screen above whatever is happening, except on the title page, on the way up and at the end. */
 function bar() { const t = $("#top"), on = !!s && !s.over && s.scenes[0]?.kind !== "rise" && !!t; document.body.classList.toggle("barred", on); over.style.top = on ? `${t.offsetHeight}px` : "0"; }
 addEventListener("resize", bar);
+/** Says so when an answer is hidden below the edge of the screen. */
+function more() {
+  const w = over.querySelector<HTMLElement>(".scene .words"); if (!w || w.querySelector(".more")) return;
+  const m = document.createElement("i"); m.className = "more"; m.textContent = "More below"; w.append(m);
+  const see = () => { m.hidden = w.scrollHeight - w.clientHeight - w.scrollTop < 24; }; w.addEventListener("scroll", see, { passive: true }); requestAnimationFrame(see); setTimeout(see, 500);
+}
 
 // ---------- doing ----------
 const LOOKING = ["peek", "man", "enemy", "chair", "spot", "back", "tab", "way", "log", "sound"];
