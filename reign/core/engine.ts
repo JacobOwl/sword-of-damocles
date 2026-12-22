@@ -961,7 +961,7 @@ export function endSeason(s: State) {
       if (s.silver < price) { add({ kind: "seat", who: id, title: p.name, text: line(s, "unpaid").replace("{n}", String(price)).replace("{m}", String(s.silver)), good: false }); continue; }
       s.silver -= price;
       if (p.id === "bread") { s.people = clamp(s.people + y, 0, 10); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, "bread") + slack, delta: [`People +${y}`], good: true }); }
-      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, k) + slack, delta: [`${k[0].toUpperCase()}${k.slice(1)} +${y}`], good: true }); }
+      else { const k = p.id as "walls" | "ships" | "army"; s[k] = clamp(s[k] + y, 0, 20); add({ kind: "seat", who: id, title: p.name, text: workLine(s, id, k) + slack, delta: y ? [`${k[0].toUpperCase()}${k.slice(1)} +${y}`] : ["Nothing gained"], good: y > 0 }); }
     }
   }
   // matters
@@ -1002,11 +1002,11 @@ function spyWork(s: State, id: string, add: (x: Step) => void) {
   const k = skillIn(s, id, "secrets"), false_ = id !== YOU && !!s.plot?.members.includes(id);
   if (s.watch && s.men[s.watch]?.status === "table" && s.watch !== id) {
     const w = s.watch, m = s.men[w]; T.watched(s, w); m.seen = s.t; m.wantKnown = true;
-    if (false_ && s.plot!.members.includes(w)) { s.flags[`lieseen_${w}`] = true; add({ kind: "spies", who: id, other: w, title: `${short(w)}, watched`, text: `"I've followed him for a month," says ${short(id)}. "He's loyal."`, delta: ["Loyal"], good: true }); return; }
+    if (false_ && s.plot!.members.includes(w)) { s.flags[`lieseen_${w}`] = true; add({ kind: "spies", who: w, other: w, title: `${short(w)}, watched`, text: `"I've followed him for a month," says ${short(id)}. "He's loyal."`, delta: ["Loyal"], good: true }); return; }
     delete s.flags[`lieseen_${w}`];
     const inIt = !!s.plot?.members.includes(w), sure = k * 2 >= m.might;
     if (inIt && sure && !s.plot!.known.includes(w)) s.plot!.known.push(w);
-    add({ kind: "spies", who: id, other: w, title: `${short(w)}, watched`, text: inIt && sure ? "Your spies followed him to a house by the fish market, after dark. The others were there already. He's one of them." : `${band(m.love)}. What he wants: ${WANTS[m.want].name.toLowerCase()}.${s.plot && !inIt && sure ? " He isn't in the plot." : ""}`, delta: [band(m.love)], good: !inIt });
+    add({ kind: "spies", who: w, other: w, title: `${short(w)}, watched`, text: inIt && sure ? "Your spies followed him to a house by the fish market, after dark. The others were there already. He's one of them." : `${band(m.love)}. What he wants: ${WANTS[m.want].name.toLowerCase()}.${s.plot && !inIt && sure ? " He isn't in the plot." : ""}`, delta: [band(m.love)], good: !inIt });
     if (inIt && sure) story(s, `Your spies caught ${name(w)} with the plotters.`, true);
     return;
   }
