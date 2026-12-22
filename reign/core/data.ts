@@ -7,6 +7,7 @@ import mattersJ from "../data/matters.json" with { type: "json" };
 import matters2J from "../data/matters-2.json" with { type: "json" };
 import audJ from "../data/audiences.json" with { type: "json" };
 import aud2J from "../data/audiences-2.json" with { type: "json" };
+import offJ from "../data/offers.json" with { type: "json" };
 import traitJ from "../data/traits.json" with { type: "json" };
 import arcJ from "../data/arcs.json" with { type: "json" };
 import enemyJ from "../data/enemy.json" with { type: "json" };
@@ -28,7 +29,7 @@ export const matterDef = (id: string) => (MATTERS.find((m) => m.id === id) ?? SI
 export interface MoodDef { name: string; does: string; title: string; text: string; art: string; fit?: string[]; good?: boolean }
 export const MOODS = moodJ.moods as Record<string, MoodDef>;
 export interface AudDef { id: string; kind: string; art: string; title: string; text: string; source?: string; options: { label: string; fx: Fx[]; cost?: number; after: string }[]; [k: string]: any }
-export const AUDIENCES = [...audJ.audiences, ...aud2J.audiences] as unknown as AudDef[];
+export const AUDIENCES = [...audJ.audiences, ...aud2J.audiences, ...offJ.audiences] as unknown as AudDef[];
 /** The flatterer: what he says to you, by how things stand, and how a man behaves under the sword. */
 export const DAMOCLES = courtJ as { flattery: { if: any; say: string[] }[]; seat: Record<string, string> };
 export const YOU = "you";

@@ -6,8 +6,8 @@ import type { Fx, Scene, State, Step } from "./types.ts";
 import * as G from "./engine.ts";
 
 export interface Enemy {
-  face: string; man?: string; name: string; who: string; line: string; might: number; status: "out" | "caught" | "dead" | "seated";
-  scars: string[]; title?: string; grudges: { t: number; text: string }[]; beaten: number; boasts: string[]; said?: string; spared?: number; deadline?: number;
+  face: string; man?: string; name: string; who: string; line: string; might: number; status: "out" | "caught" | "dead" | "seated" | "peace";
+  scars: string[]; title?: string; grudges: { t: number; text: string; say?: string }[]; beaten: number; boasts: string[]; said?: string; spared?: number; deadline?: number;
 }
 export const MOVES = enemyJ.moves as unknown as (MatterDef & { done: string; missed: string })[];
 export const enemy = (s: State): Enemy | null => s.flags.enemy ?? null;
@@ -20,21 +20,21 @@ const seed = (s: State) => { const st = { rng: s.seed * 131 + 77 }; for (let i =
 export function meet(s: State) {
   if (enemy(s) || s.t < 1) return;
   const st = seed(s), r = enemyJ.riders[Math.floor(G.rnd(st) * enemyJ.riders.length)];
-  const used = s.pool.filter((x) => MEN[x].faction === "rich" || MEN[x].faction === "guard"), face = used[Math.floor(G.rnd(st) * used.length)] ?? s.pool[0];
+  const used = ["theodorus", "arcesilaus", "argeius", "zoippus", "antisthenes", "dexippus"].filter((x) => s.pool.includes(x)), face = used[Math.floor(G.rnd(st) * used.length)] ?? s.pool[0];
   if (face) s.pool = s.pool.filter((x) => x !== face);
   const k = (["relentless", "forgiving", "haunted"] as const).find((x) => s.traits.includes(x)) ?? "forgiving";
-  const e: Enemy = { face, name: r.name, who: r.who, line: r.fits, might: k === "forgiving" ? 4 : 3, status: "out", scars: k === "relentless" ? ["Blind in one eye"] : [], grudges: [], beaten: 0, boasts: [] };
-  if (k === "relentless") { e.title = "the Burned"; e.grudges.push({ t: 0, text: "You killed his friends in the street." }); } else if (k === "forgiving") e.grudges.push({ t: 0, text: "You let him go, and he's ashamed of it." }); else e.grudges.push({ t: 0, text: "Your wife died in the house he broke into, and he knows you know." });
+  const e: Enemy = { face, name: G.short(face), who: "He leads the horsemen at Aetna", line: r.fits, might: k === "forgiving" ? 4 : 3, status: "out", scars: k === "relentless" ? ["Blind in one eye"] : [], grudges: [], beaten: 0, boasts: [] };
+  if (k === "relentless") { e.title = "the Burned"; e.grudges.push({ t: 0, text: "You killed his friends in the street.", say: "Thirty of my friends died in your street." }); } else if (k === "forgiving") e.grudges.push({ t: 0, text: "You let him go, and he's ashamed of it.", say: "You let me ride out once. I've had to hear about it ever since." }); else e.grudges.push({ t: 0, text: "Your wife died in the house he broke into, and he knows you know.", say: "I'm told you never go into the front room." });
   s.flags.enemy = e;
   G.story(s, `${e.name} raised the exiles at Aetna against you.`, true);
-  s.scenes.push({ kind: "enemy", who: face, art: k === "relentless" ? "fire" : "horse", title: `${e.name}, at Aetna`, history: true, source: "The horsemen and their flight to Aetna: Diodorus 13.112 to 13.113, 14.7 to 14.8. Their leader is invented.", text: `${fillE(s, enemyJ.arrive[k])}\n\n${e.line}`, options: [{ label: "Remember his name", fx: [], after: "", hint: "He makes a move most seasons. It shows on the map. Stop him and he shrinks. Leave him and he grows, and he'll be on the first ship when Carthage lands." }] });
+  s.scenes.push({ kind: "enemy", who: face, art: k === "relentless" ? "fire" : "horse", title: `${e.name}, at Aetna`, history: true, source: "The horsemen and their flight to Aetna: Diodorus 13.112 to 13.113, 14.7 to 14.8. Who leads them is invented.", text: `${fillE(s, enemyJ.arrive[k])}\n\n${e.line}`, options: [{ label: "Remember his name", fx: [], after: "", hint: "He makes a move most seasons. It shows on the map. Stop him and he shrinks. Leave him and he grows, and he'll be on the first ship when Carthage lands." }] });
 }
 /** A man you send away goes to him, or becomes him. */
 export function sentAway(s: State, id: string) {
   const m = s.men[id], e = enemy(s), why = m.log.filter((x) => x.love < 0).slice(-1)[0]?.why;
-  const g = { t: s.t, text: `You sent ${G.short(id)} away${why ? ` (${why})` : ""}.` };
+  const g = { t: s.t, text: `You sent ${G.short(id)} away${why ? ` (${why})` : ""}.`, say: `${G.short(id)} sends you his greeting. He's holding my horse.` };
   if (e && e.status === "out") { e.might = Math.min(12, e.might + Math.ceil(m.might / 2)); e.grudges.push(g); e.said = `${G.short(id)} has joined him, and has told him everything he knows about your table.`; return; }
-  const n: Enemy = { face: id, man: id, name: G.short(id), who: `Once at your own table`, line: "He sat at your table. He knows which door you sleep behind.", might: Math.max(3, m.might), status: "out", scars: [...m.scars], title: "the Exile", grudges: [{ t: s.t, text: `You sent him away${why ? ` (${why})` : ""}.` }], beaten: 0, boasts: [], said: fillE({ ...s, flags: { ...s.flags, enemy: { name: G.short(id) } } } as State, enemyJ.arrive.exile) };
+  const n: Enemy = { face: id, man: id, name: G.short(id), who: `Once at your own table`, line: "He sat at your table. He knows which door you sleep behind.", might: Math.max(3, m.might), status: "out", scars: [...m.scars], title: "the Exile", grudges: [{ t: s.t, text: `You sent him away${why ? ` (${why})` : ""}.`, say: "I had a chair in there. Who's in it?" }], beaten: 0, boasts: [], said: fillE({ ...s, flags: { ...s.flags, enemy: { name: G.short(id) } } } as State, enemyJ.arrive.exile) };
   s.flags.enemy = n; m.status = "exile";
 }
 /** His move this season, put on the map as a job. */
@@ -59,7 +59,7 @@ export function enemyApply(s: State, f: Fx) {
 export function after(s: State, def: { id: string; done?: string; missed?: string }, who: string | null, add: (x: Step) => void) {
   const e = enemy(s); if (!e || !def.id.startsWith("n_")) return;
   if (who) {
-    e.beaten += 1; const by = who === YOU ? "You" : G.short(who); e.grudges.push({ t: s.t, text: `${by} beat him.` });
+    e.beaten += 1; const by = who === YOU ? "You" : G.short(who); e.grudges.push({ t: s.t, text: `${by} beat him.`, say: who === YOU ? "You came out to me yourself, that time. I thought better of you for it." : `You sent ${by} to do it.` });
     if (e.beaten === 1 || e.beaten === 3) { const sc = enemyJ.scars.filter((x) => !e.scars.includes(x)); const x = sc[Math.floor(G.rnd(s) * sc.length)]; if (x) { e.scars.push(x); e.title = /eye/.test(x) ? "the One-eyed" : /burn/i.test(x) ? "the Burned" : /stick/.test(x) ? "the Lame" : /ear/.test(x) ? "the Cropped" : "the Three-fingered"; } }
     if (e.might <= 0 || e.beaten >= 4) return corner(s, who);
     e.said = `He got away again. ${e.scars.length ? `${e.scars[e.scars.length - 1]}.` : ""}`.trim();
@@ -91,14 +91,14 @@ export function enemyChoice(s: State, i: number, sc: Scene) {
 /** The quarries don't hold him for ever. */
 export function escape(s: State) {
   const e = enemy(s); if (!e || e.status !== "caught" || e.deadline === undefined || s.t < e.deadline || s.landed) return;
-  e.status = "out"; e.beaten = 2; e.might = 5; e.deadline = undefined; e.scars.push("Quarry dust in his lungs"); e.title = "of the Quarries"; e.grudges.push({ t: s.t, text: "You sent him to the quarries." }); e.said = "Thirty prisoners went over the wall with him. He'd learned all their names.";
+  e.status = "out"; e.beaten = 2; e.might = 5; e.deadline = undefined; e.scars.push("Quarry dust in his lungs"); e.title = "of the Quarries"; e.grudges.push({ t: s.t, text: "You sent him to the quarries.", say: "I cut some of this wall. The stones by the gate are mine." }); e.said = "Thirty prisoners went over the wall with him. He'd learned all their names.";
   G.story(s, `${e.name} escaped from the quarries.`, true);
   s.scenes.push({ kind: "enemy", who: e.face, art: "hilltown", title: `${e.name} is out`, text: `A guard was found in the cistern this morning. ${e.name} and thirty others went over the wall in the night, and they went north.\n\nHe left a message with the baker. He says the stone was good.`, options: [{ label: "Send for the captain of the quarries", fx: [], after: "" }] });
 }
 /** Aetna: the place where it started. */
 export function atAetna(s: State, who: string): Scene | null {
   const e = enemyOut(s); if (!e || e.man) return null;
-  const me = who === YOU; e.might = Math.max(1, e.might - 2); e.grudges.push({ t: s.t, text: `${me ? "You" : G.short(who)} took Aetna from him.` });
+  const me = who === YOU; e.might = Math.max(1, e.might - 2); e.grudges.push({ t: s.t, text: `${me ? "You" : G.short(who)} took Aetna from him.`, say: "You have my house at Aetna. I had the use of yours." });
   return { kind: "enemy", town: "aetna", who: e.face, art: "sack", title: "Aetna", history: true, source: "Dionysius drove the horsemen out of Aetna: Diodorus 14.14 (his men, 403 BC). The rest is invented.", text: `This is where they rode to after they'd been in your house. The town is taken. In ${e.name}'s hall ${me ? "you find" : `${G.short(who)} finds`} a woman's necklace hung on a nail, and you know it.\n\n${e.name} is on the mountain road with six men, and he's still in sight.`, options: [
     { label: "Ride after him, now, alone if you must", fx: [["enemy", -3], ["guard", 2]], after: "You caught him at the snow line and cut him from the saddle, and he went over the edge of the road. Your men found the horse. They didn't find him.", hint: "You're wounded and can't act next season" },
     { label: "Burn the town and everyone in it", fx: [["dread", 3], ["enemy", -2], ["people", -1]], after: "It was done by evening. The smoke went up beside the mountain's own, and in Syracuse they couldn't tell the two apart.", hint: "Aetna pays nothing after" },
@@ -118,7 +118,7 @@ export const withCarthage = (s: State) => { const e = enemyOut(s); return e ? { 
 export function gate(s: State) {
   const e = enemyOut(s); if (!e || !s.landed || s.t !== s.landing + 1 || s.flags.gate) return; s.flags.gate = true;
   const w = G.table(s).filter((x) => s.men[x].hurt <= s.t).sort((a, b) => G.skillIn(s, b, "war") - G.skillIn(s, a, "war"))[0], n = w ? G.short(w) : "";
-  s.scenes.push({ kind: "enemy", who: e.face, A: w, art: "gate", title: `${enemyFull(e)} is at the gate`, text: `He rides up under the wall without a helmet, so that you'll know him. ${e.scars.length ? `${e.scars[e.scars.length - 1]}. ` : ""}He counts it out for the men on the wall to hear.\n\n${e.grudges.slice(-3).map((g) => `"${g.text.replace(/^You /, "He ").replace(/ him\b/g, " me").replace(/ his\b/g, " my")}"`).join(" ")}\n\nThen he asks if you'll come down.`, options: [
+  s.scenes.push({ kind: "enemy", who: e.face, A: w, art: "gate", title: `${enemyFull(e)} is at the gate`, text: `He rides up under the wall without a helmet, so that you'll know him. He speaks loudly, for the men on the wall to hear.\n\n"${[...new Set(e.grudges.filter((g) => g.say).map((g) => g.say!))].slice(-3).join(" ")}"\n\nThen he asks if you'll come down.`, options: [
     { label: "Go down to him", fx: [], after: "", hint: G.skillIn(s, YOU, "war") * 2 + 2 >= e.might ? "You'll kill him. You're wounded and can't act for a season" : "He's stronger than you. You'll live, and lose. Guard −3" },
     ...(w ? [{ label: `Send ${n}`, fx: [] as Fx[], after: "", hint: G.skillIn(s, w, "war") * 2 >= e.might ? `${n} kills him. Might +3` : `${n} dies there` }] : []),
     { label: "Shoot him from the wall", fx: [["storm", -1], ["people", -2], ["dread", 1]], after: "Eleven bolts. He had come under a herald's staff, and everyone on the wall had seen it." },

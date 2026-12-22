@@ -9,12 +9,12 @@
    "source": "Cicero, Tusculan Disputations 5.61",
    "once": true,
    "force": 3,
-   "text": "Damocles has been at your wine. \"The gold, the ships, seven great men who jump when you cough. Was anyone ever happier? I'd give my life for one evening of it.\"\n\nThe table goes a little quiet.",
+   "text": "Damocles has been praising you since the fish. He names the gold, the ships, the army, and says that no man was ever happier. He'd give his life, he says, for one evening of it.",
    "options": [
     {
      "label": "\"Then somebody shall have one\"",
      "fx": [],
-     "after": "You call for the golden couch, and a sword, and a hair from a horse's tail."
+     "after": "You sent for a gold couch, a sword, and one hair from a horse's tail."
     },
     {
      "label": "Laugh. Keep the idea for later",
@@ -24,7 +24,7 @@
        1
       ]
      ],
-     "after": "You look at the ceiling for a while. There's a good strong beam. (Click the sword over your head when you want the feast.)"
+     "after": "The table laughed, and the talk turned to horses. You noticed that there was a strong beam over your couch. (Click the sword above your head when you want the feast.)"
     },
     {
      "label": "\"Then who here envies me most?\"",
@@ -33,7 +33,7 @@
        "revealWorst"
       ]
      ],
-     "after": "He's drunk enough to answer. He looks, for one moment, at {W}."
+     "after": "He was drunk enough to answer, and he looked at {W}."
     }
    ]
   },
@@ -46,7 +46,7 @@
     "flag": "tookTown"
    },
    "prio": 9,
-   "text": "The crowd has carried {A} from the gate to the agora. They are calling his name. Nobody is calling yours.",
+   "text": "The crowd has carried {A} on their shoulders from the gate to the market. They're shouting his name, and an old man is asking you to move aside so that he can see.",
    "options": [
     {
      "label": "Give him his parade",
@@ -66,7 +66,7 @@
        1
       ]
      ],
-     "after": "He's drunk on it by sundown. He thanks you, eventually."
+     "after": "He rode through the city twice, and gave his crown to the temple in his own name."
     },
     {
      "label": "Ride beside him",
@@ -81,7 +81,7 @@
        1
       ]
      ],
-     "after": "Two men in one chariot. The cheers get confused, as you hoped."
+     "after": "You had your chariot brought and stood in it beside him. Half the crowd thought the parade was yours."
     },
     {
      "label": "Send him straight to the barracks",
@@ -97,7 +97,7 @@
        -1
       ]
      ],
-     "after": "He salutes. He holds the salute a little too long."
+     "after": "He saluted and took his men to barracks. They had wanted wine, and they knew who had stopped it."
     },
     {
      "label": "\"He says it was the men, not him\"",
@@ -113,7 +113,7 @@
        1
       ]
      ],
-     "after": "It's true, too. He's under a table somewhere, hiding from the garlands."
+     "after": "\"The men did it,\" he told the crowd, and went home by the back streets. The men heard of it, and drank to you both."
     },
     {
      "label": "\"I'd have taken it with half the men\"",
@@ -129,7 +129,7 @@
        -2
       ]
      ],
-     "after": "The veterans laugh, because they've seen you do it."
+     "after": "The older soldiers laughed, because they'd seen you do it. {A} didn't laugh."
     }
    ]
   },
@@ -143,7 +143,7 @@
     "mightMin": 3
    },
    "prio": 4,
-   "text": "\"I've bled for this city, and I sit on a bench like a petitioner. Give me something to hold.\"",
+   "text": "{A} comes to you before the others are up. \"I've bled for this city, and I sit on a bench like a man with a petition. Give me something to command.\"",
    "options": [
     {
      "label": "\"Soon. You have my word.\"",
@@ -153,7 +153,7 @@
        "A"
       ]
      ],
-     "after": "He'll wait. He's counting: if he has no seat when next season ends, he'll take it as a lie."
+     "after": "You gave him your hand on it. He'll wait until the end of next season, and he's told his brothers the date."
     },
     {
      "label": "Pay him to be patient",
@@ -169,7 +169,7 @@
        1
       ]
      ],
-     "after": "He weighs the purse in his hand. It's not a seat, but it's heavy."
+     "after": "He took the purse and thanked you, and asked again when the seat would be free."
     },
     {
      "label": "\"There are twenty men who'd like your bench.\"",
@@ -184,7 +184,7 @@
        1
       ]
      ],
-     "after": "He bows. The others at the table look at their cups."
+     "after": "He bowed and went out. The others had heard it through the door."
     },
     {
      "label": "\"Have another cup.\"",
@@ -196,7 +196,7 @@
        1
       ]
      ],
-     "after": "He forgets what he came for. He's touched that you listened."
+     "after": "By the third cup he'd forgotten what he came for. He told the guard you were a good listener."
     }
    ]
   },
@@ -215,7 +215,7 @@
    },
    "prio": 8,
    "min": 4,
-   "text": "{B} has married his daughter to {A}. Your brother and your cleverest friend, one family now. You heard it from the cook.",
+   "text": "{B} has given his daughter to {A}, and they've kept it from you for a month. Your cook told you. He'd been asked to make the cake.",
    "options": [
     {
      "label": "Bless the marriage",
@@ -236,7 +236,7 @@
        "B"
       ]
      ],
-     "after": "They embrace you. They stand very close together when they do it."
+     "after": "You sent a gold cup and drank from it with them. They were relieved, and they sat together all evening."
     },
     {
      "label": "Banish {A}",
@@ -251,7 +251,7 @@
        -2
       ]
      ],
-     "after": "He packs his papers first. He has taken a great many papers."
+     "after": "He was given until sunset. He spent the time packing papers, and {B} carried the boxes down to the ship with him."
     },
     {
      "label": "Say nothing. Let them wonder what you know",
@@ -279,7 +279,7 @@
        "B"
       ]
      ],
-     "after": "Frightened men explain themselves. By evening you know both of them better."
+     "after": "You said nothing about it at dinner. By midnight both of them had come to you separately to explain."
     }
    ]
   },
@@ -294,7 +294,7 @@
    },
    "prio": 5,
    "min": 2,
-   "text": "{A} told a friend he dreamed of cutting your throat. The friend told you. By day, you think, nobody dreams what he hasn't considered.",
+   "text": "{A} dreamed that he cut your throat, and was fool enough to tell a friend. The friend has told you. A man doesn't dream at night, you think, of what he hasn't thought of by day.",
    "options": [
     {
      "label": "Kill him for it",
@@ -304,7 +304,7 @@
        "A"
       ]
      ],
-     "after": "It's what the story says you did. It'll be told for two thousand years."
+     "after": "He was killed that evening. The friend who had told you left the city, and gave no reason."
     },
     {
      "label": "Tell him you know, and laugh",
@@ -319,7 +319,7 @@
        "A"
       ]
      ],
-     "after": "He goes white, then red, then he laughs too. You watch his hands."
+     "after": "You told him his own dream at dinner, before he could. He laughed after a moment, and his cup shook."
     },
     {
      "label": "Have him watched",
@@ -334,7 +334,7 @@
        -1
       ]
      ],
-     "after": "He notices the man in the doorway. Of course he does."
+     "after": "Your man stood across from his door for a month. {A} sent him out a stool."
     },
     {
      "label": "\"I have the same dream about you\"",
@@ -355,7 +355,7 @@
        -1
       ]
      ],
-     "after": "He laughs. Then he works out that you didn't."
+     "after": "He laughed at first. He was seen walking home the long way round, by the lighted streets."
     }
    ]
   },
@@ -367,7 +367,7 @@
    "source": "The walnut shells: Cicero, Tusculan Disputations 5.58",
    "once": true,
    "prio": 3,
-   "text": "Your barber boasts in the taverns that he holds a razor to the tyrant's throat every morning.",
+   "text": "Your barber has been telling the tavern that he holds a razor to the tyrant's throat every morning.",
    "options": [
     {
      "label": "Singe your own beard with hot walnut shells",
@@ -381,7 +381,7 @@
        -1
       ]
      ],
-     "after": "It smells terrible. Nobody with a blade comes near you again."
+     "after": "Your daughters singe your beard now, with hot walnut shells. The barber lost his living, and he tells that in the tavern too."
     },
     {
      "label": "Crucify him",
@@ -391,7 +391,7 @@
        2
       ]
      ],
-     "after": "The taverns go very quiet about you. That isn't the same as loving you."
+     "after": "He was nailed up outside the tavern where he said it. Nobody has shaved you since but your own daughters."
     },
     {
      "label": "Keep him, and tip him double",
@@ -410,7 +410,7 @@
        -1
       ]
      ],
-     "after": "The joke changes. Now you're the punchline who pays."
+     "after": "You paid him double and told him the joke was a good one. He's stopped telling it."
     }
    ]
   },
@@ -425,7 +425,7 @@
     "id": "leptines"
    },
    "prio": 5,
-   "text": "To draw you a map in the dust, {A} borrowed your guard's spear. For a moment your brother stood over you, armed, inside your walls.",
+   "text": "Your brother is explaining a town to you, and to draw the ground he takes a spear from the guard and scratches in the dust. For that moment {A} is standing over you, armed.",
    "options": [
     {
      "label": "Execute the guard who handed it over",
@@ -444,7 +444,7 @@
        -2
       ]
      ],
-     "after": "Your brother stares at you as if you were somebody else."
+     "after": "The guard was put to death that day. {A} asked you twice what the man had done."
     },
     {
      "label": "Finish the map together",
@@ -459,7 +459,7 @@
        -1
       ]
      ],
-     "after": "It's a good map. He doesn't know what he almost was."
+     "after": "You bent down and drew the river in yourself. He gave the spear back when he'd finished with it."
     }
    ]
   },
@@ -474,7 +474,7 @@
     "loveMax": 1
    },
    "prio": 6,
-   "text": "{A} has a horse saddled at the north gate. Theste, your sister, says if he runs she'd rather be called an exile's wife than a tyrant's sister.",
+   "text": "{A} has a horse saddled at the north gate. You ask your sister Theste why she didn't tell you her husband meant to run. \"Do you think me so mean a wife?\" she says. \"I'd rather be called the wife of the exile than the sister of the tyrant.\"",
    "options": [
     {
      "label": "Go to his house. Unarmed",
@@ -489,7 +489,7 @@
        -1
       ]
      ],
-     "after": "You talk until the lamps go out. In the morning the horse is back in its stable."
+     "after": "You went to his house without your guard and talked until the lamps were out. In the morning he sent the horse back to its stable."
     },
     {
      "label": "Let him run",
@@ -503,7 +503,7 @@
        1
       ]
      ],
-     "after": "Theste does not wave. She doesn't speak to you for a year."
+     "after": "He was over the river by dark. The women of the city took Theste's side, and she went on living in Syracuse as if you weren't there."
     },
     {
      "label": "Double the watch on his door",
@@ -522,7 +522,7 @@
        "A"
       ]
      ],
-     "after": "He waves at them from the window. Every morning. Politely."
+     "after": "He found four men at his door in the morning, and he hasn't gone out since."
     },
     {
      "label": "\"He's packed again? He's always packed.\"",
@@ -534,7 +534,7 @@
        2
       ]
      ],
-     "after": "You send him a better saddle, as a joke. He keeps it. He stays."
+     "after": "You sent him a better saddle. He laughed when he saw it, and he stayed."
     }
    ]
   },
@@ -548,7 +548,7 @@
    "min": 4,
    "max": 10,
    "prio": 7,
-   "text": "Doris of Locri brings warships. Aristomache of Syracuse brings her father {H}. The city needs an heir. Nobody has ever married both.",
+   "text": "Doris of Locri comes with warships. Aristomache of Syracuse comes with her father, {H}. The city wants an heir. No Greek has ever married both.",
    "options": [
     {
      "label": "Marry both on one day",
@@ -576,7 +576,7 @@
        1
       ]
      ],
-     "after": "Nobody can say which marriage came first. You make sure of that."
+     "after": "You married them on one day and dined with both. Nobody has been allowed to say which marriage came first."
     },
     {
      "label": "Doris, and the ships",
@@ -591,7 +591,7 @@
        -2
       ]
      ],
-     "after": "She arrives on the first great five-oared ship you built. The old families count the insult."
+     "after": "She sailed in on the first five-oared ship ever built. The old families of Syracuse stood on the quay with their arms folded."
     },
     {
      "label": "Aristomache, and the city",
@@ -606,7 +606,7 @@
        4
       ]
      ],
-     "after": "Four white horses pull her through the crowd. Locri sends its regrets, and no ships."
+     "after": "Four white horses brought her to your door. Locri sent word that it had found another use for the ships."
     }
    ]
   },
@@ -617,7 +617,7 @@
    "title": "One of them has to go",
    "rivals": true,
    "prio": 7,
-   "text": "{A} won't sit at a table with {B}. {B} says the same, louder. Each wants you to say who matters.",
+   "text": "{A} won't sit at a table with {B}, and {B} has said the same to anyone who'll listen. Each has asked you, privately, to send the other away.",
    "options": [
     {
      "label": "Take {A}'s side",
@@ -638,7 +638,7 @@
        1
       ]
      ],
-     "after": "{B} moves his chair to the far end. He makes it scrape."
+     "after": "You moved {B} to the lower couch. He ate nothing, and left when the lamps were lit."
     },
     {
      "label": "Take {B}'s side",
@@ -659,7 +659,7 @@
        1
       ]
      ],
-     "after": "{A} says he understands. He uses the word \"understand\" four times."
+     "after": "You moved {A} to the lower couch. He said that he understood, and he left before the wine."
     },
     {
      "label": "Let them hate each other",
@@ -675,7 +675,7 @@
        -1
       ]
      ],
-     "after": "They'll never plot together, at least. You sleep well on it."
+     "after": "You told them both that you had no opinion. They stopped speaking, to each other and to you."
     },
     {
      "label": "Eat with both. Say nothing until they do",
@@ -692,7 +692,7 @@
        1
       ]
      ],
-     "after": "It takes four hours. They end up agreeing about you, unfortunately, but they do end up agreeing."
+     "after": "You kept them at dinner for four hours and let them talk. In the end they found that they both disliked your verses."
     }
    ]
   },
@@ -705,7 +705,7 @@
     "mightMin": 6
    },
    "prio": 8,
-   "text": "There are more petitioners at {A}'s door than at yours. Some mornings the queue goes round the corner.",
+   "text": "There are more petitioners in the morning at {A}'s door than at yours. The line goes round the corner, and men in it have stopped looking away when you pass.",
    "options": [
     {
      "label": "Praise him in public, and move him down a rank",
@@ -721,7 +721,7 @@
        -2
       ]
      ],
-     "after": "The speech was beautiful. He heard every word of it."
+     "after": "You praised him before the assembly for an hour, and at the end of it he had a smaller command."
     },
     {
      "label": "Give him your niece",
@@ -731,7 +731,7 @@
        "A"
       ]
      ],
-     "after": "He's family. That's safer, or it isn't."
+     "after": "Your niece went to his house with a good dowry. The petitioners brought her presents too."
     },
     {
      "label": "Join the queue",
@@ -750,7 +750,7 @@
        1
       ]
      ],
-     "after": "You stand in line with a petition. The street falls silent, then roars with laughter. He doesn't."
+     "after": "You stood in the line yourself with a petition in your hand. The street roared, and {A} had to come out and let you in."
     },
     {
      "label": "Send him one jar of wine, unsealed",
@@ -766,7 +766,7 @@
        -3
       ]
      ],
-     "after": "He never drinks it. He never finds out it was only wine. The queue gets shorter."
+     "after": "You sent him one jar of wine with the seal broken. He didn't drink it. The people at his door heard about the jar, and went home."
     }
    ]
   },
@@ -777,7 +777,7 @@
    "title": "Bread, bread",
    "maxPeople": 3,
    "prio": 9,
-   "text": "Women are beating pots under the citadel. It started as ten of them. It isn't ten now.",
+   "text": "Women are beating pots under the citadel wall because there's no bread at a price they can pay. There were ten of them at dawn. Now they fill the square.",
    "options": [
     {
      "label": "Open the granary",
@@ -792,7 +792,7 @@
        3
       ]
      ],
-     "after": "They bless your name until it's gone."
+     "after": "The granary doors stood open for two days. An old woman kissed the hand of your guard, and he didn't know what to do."
     },
     {
      "label": "Clear the square",
@@ -806,7 +806,7 @@
        -1
       ]
      ],
-     "after": "The square is clear. Someone has to wash it."
+     "after": "The horsemen cleared the square before noon. Eleven were trampled, and one was a baker's wife whom everybody knew."
     },
     {
      "label": "Blame {A}",
@@ -827,7 +827,7 @@
        -1
       ]
      ],
-     "after": "They break his windows instead of yours. He watches from the roof."
+     "after": "You told them who had charge of the grain. They went to {A}'s house and broke his doors, and he had to hide on the roof."
     },
     {
      "label": "Go down and talk to them",
@@ -842,7 +842,7 @@
        -1
       ]
      ],
-     "after": "You tell them the truth, more or less, for an hour. The pots go quiet."
+     "after": "You went down without the guard and told them how much grain there was, and when the ships were due. They let you walk back up."
     },
     {
      "label": "Read out who is hoarding",
@@ -858,77 +858,13 @@
        -1
       ]
      ],
-     "after": "You have it to the last sack. So does the crowd, now."
+     "after": "You read out the names from the harbour ledgers, with the number of sacks. They were rich men's names, and the bread was cheaper by evening."
     }
    ],
    "A": {
     "any": true,
     "notFaction": "citizens"
    }
-  },
-  {
-   "id": "theodorusspeech",
-   "kind": "history",
-   "art": "riot",
-   "title": "\"Lay down your office\"",
-   "source": "Diodorus 14.65 to 14.70",
-   "once": true,
-   "siege": true,
-   "A": {
-    "id": "theodorus"
-   },
-   "prio": 10,
-   "text": "With Carthage at the walls, {A} stands up in the assembly. \"If he will lay down his power, let him leave with his goods. If not, let us use the arms in our hands.\"",
-   "options": [
-    {
-     "label": "Ask the Spartan admiral to answer",
-     "fx": [
-      [
-       "people",
-       -1
-      ],
-      [
-       "might",
-       "A",
-       -3
-      ]
-     ],
-     "after": "He was sent, says Pharacidas, to fight Carthaginians. The crowd groans. {A} sits down slowly."
-    },
-    {
-     "label": "Arrest him on the steps",
-     "fx": [
-      [
-       "kill",
-       "A"
-      ],
-      [
-       "people",
-       -2
-      ]
-     ],
-     "after": "He's still talking when they reach him."
-    },
-    {
-     "label": "Promise to resign when Carthage is gone",
-     "fx": [
-      [
-       "people",
-       3
-      ],
-      [
-       "love",
-       "A",
-       2
-      ],
-      [
-       "guard",
-       -1
-      ]
-     ],
-     "after": "They cheer. You'll have to win now, and then you'll have to lie."
-    }
-   ]
   },
   {
    "id": "winding",
@@ -942,7 +878,7 @@
    "A": {
     "any": true
    },
-   "text": "The friends meet by one lamp. Someone says: take the fastest horse. {A} says a tyrant should leave his palace only when he's dragged out by the leg.",
+   "text": "It's a bad night, and the friends have come together by one lamp. Someone says to take the fastest horse and go. {A} says that a tyrant should leave his palace only when he's dragged out by the leg.",
    "options": [
     {
      "label": "\"Then I'll be dragged.\"",
@@ -957,7 +893,7 @@
        1
       ]
      ],
-     "after": "Tyranny is a fair winding-sheet. You decide to wear it."
+     "after": "You said they'd have to drag you. {A} embraced you, and nobody mentioned the horse again."
     },
     {
      "label": "Keep the horse saddled anyway",
@@ -976,7 +912,7 @@
        -1
       ]
      ],
-     "after": "You sell the good plate, quietly. Everyone hears."
+     "after": "The horse stood saddled for nine days. You sold some plate for the journey, and the man who bought it talked."
     }
    ]
   },
@@ -989,7 +925,7 @@
    "once": true,
    "plagued": true,
    "prio": 10,
-   "text": "Plague is eating his camp. Himilcon offers you everything in his war chest to let the citizens of Carthage slip away by night. The city must never know.",
+   "text": "There's plague in his camp. By night Himilcon sends you an offer: everything in his war-chest, if you'll let the citizens of Carthage sail home and say nothing. He'll leave his hired men behind.",
    "options": [
     {
      "label": "Take the silver. Look away",
@@ -1007,7 +943,7 @@
        -1
       ]
      ],
-     "after": "Forty ships leave in the dark. You keep the enemy alive: a city with nothing to fear has no need of you."
+     "after": "Forty ships went out past the harbour mouth in the dark, and your guard-boats were told to look the other way. The men he left behind woke up without a general."
     },
     {
      "label": "Refuse, and tell the assembly",
@@ -1021,7 +957,7 @@
        1
       ]
      ],
-     "after": "They'd follow you into the sea for that. Some of them are about to."
+     "after": "You read the letter out in the assembly. They cheered for so long that the enemy must have heard it across the water."
     }
    ]
   },
@@ -1033,7 +969,7 @@
    "once": true,
    "prio": 3,
    "plot": true,
-   "text": "The priest reads the liver twice. \"The danger isn't from the sea,\" he says, and refuses to say more in company.",
+   "text": "The priest looks at the liver and then asks for a second animal. \"The danger isn't from the sea,\" he says. He doesn't want to say more in front of so many.",
    "options": [
     {
      "label": "Clear the room",
@@ -1045,7 +981,7 @@
        "clue"
       ]
      ],
-     "after": "He talks fast, and won't meet your eye."
+     "after": "When they'd gone he told you what he'd been hearing in the temple, and from whom. It had nothing to do with the liver."
     },
     {
      "label": "\"Then it's from the sea. Announce that.\"",
@@ -1059,7 +995,7 @@
        1
       ]
      ],
-     "after": "A useful lie. The recruiters are grateful."
+     "after": "It was announced that the gods warned of a danger from the sea. Two hundred men enlisted by the evening."
     }
    ]
   },
@@ -1073,7 +1009,7 @@
    "A": {
     "any": true
    },
-   "text": "You read your tragedy aloud. Silence. Then {A}, carefully: \"The ending is very... complete.\"",
+   "text": "You've read your new tragedy to the table, all of it. There's a silence, and then {A} says that the ending was very complete.",
    "options": [
     {
      "label": "Laugh",
@@ -1088,7 +1024,7 @@
        1
       ]
      ],
-     "after": "The relief in the room is so loud it's almost applause."
+     "after": "You laughed first, and then they all did. The wine went round, and nobody asked for the second play."
     },
     {
      "label": "Send him to the quarries for a week",
@@ -1103,7 +1039,7 @@
        -3
       ]
      ],
-     "after": "A poet you sent there once came back, heard one line, and asked to be taken away again."
+     "after": "He was taken to the quarries. When you sent for him a week later to hear it again, he listened for a while and then asked to be taken back."
     },
     {
      "label": "Read it again. Slower",
@@ -1118,7 +1054,7 @@
        "A"
       ]
      ],
-     "after": "Nobody can hide his face for two hours. You learn something about {A}."
+     "after": "You began again from the beginning. By the second messenger's speech {A} had put his hand over his eyes."
     },
     {
      "label": "\"It's terrible!\" shouts {A}, happily",
@@ -1138,7 +1074,7 @@
        1
       ]
      ],
-     "after": "It is terrible. You laugh until you cry, or the other way round."
+     "after": "\"It's terrible!\" he shouted, and he fell on your neck. You'd suspected it for some time."
     }
    ]
   },
@@ -1153,7 +1089,7 @@
    },
    "prio": 6,
    "min": 3,
-   "text": "Someone asked {A} to open the strongroom while you were out of the city. He's telling you now. It happened a month ago.",
+   "text": "A stranger offered {A} money to open the strongroom while you were away. He refused. He's telling you now, and it happened a month ago.",
    "options": [
     {
      "label": "Thank him for his honesty",
@@ -1167,7 +1103,7 @@
        "clue"
       ]
      ],
-     "after": "He gives you what he remembers. It's more than nothing."
+     "after": "He told you everything he could remember about the man, down to his boots."
     },
     {
      "label": "A month is a long time to think. Kill him",
@@ -1177,7 +1113,7 @@
        "A"
       ]
      ],
-     "after": "The next man will be quicker to tell you. Or slower."
+     "after": "He was dead before dark. The steward who served with him has asked to be moved to the farms."
     },
     {
      "label": "Take the seat from him",
@@ -1192,7 +1128,7 @@
        -2
       ]
      ],
-     "after": "He hands over the keys one at a time."
+     "after": "He unhooked the keys from his belt and put them on your table, and asked who was to have them."
     }
    ]
   },
@@ -1206,7 +1142,7 @@
     "want": "silver"
    },
    "prio": 7,
-   "text": "There's a new marble porch on {A}'s house. There's a hole in your accounts exactly the size of a marble porch.",
+   "text": "{A} has built a marble porch. The treasury is short by about the price of a marble porch.",
    "options": [
     {
      "label": "Admire the porch",
@@ -1221,7 +1157,7 @@
        -2
       ]
      ],
-     "after": "He pours you the good wine. You paid for it."
+     "after": "He gave you dinner under it. You praised the columns, and he told you what each of them had cost."
     },
     {
      "label": "Take the porch. And the house",
@@ -1241,7 +1177,7 @@
        -1
       ]
      ],
-     "after": "Your men carry the columns through the street, so nobody misses the point."
+     "after": "Your men took the porch down and carried it through the market, column by column, to the temple of Zeus."
     },
     {
      "label": "\"Show him the second set of books.\"",
@@ -1262,7 +1198,7 @@
        -1
       ]
      ],
-     "after": "He looks at your handwriting for a long time. \"You were a clerk,\" he says. \"I'd forgotten.\""
+     "after": "You laid your own copy of the accounts beside his. \"You were a clerk,\" he said, after a time. \"I'd forgotten it.\" He paid back half."
     }
    ]
   },
@@ -1276,7 +1212,7 @@
     "mightMin": 3
    },
    "prio": 5,
-   "text": "The assembly wants to vote {A} a crown. It's only leaves. It's never only leaves.",
+   "text": "The assembly wants to vote {A} a crown of leaves. Nobody remembers who proposed it.",
    "options": [
     {
      "label": "Crown him yourself",
@@ -1296,7 +1232,7 @@
        1
       ]
      ],
-     "after": "Your hands, his head. A good picture, while it lasts."
+     "after": "You put it on his head yourself. He wore it to dinner, and he's hung it over his door."
     },
     {
      "label": "Crown everyone who fought",
@@ -1316,7 +1252,7 @@
        -1
       ]
      ],
-     "after": "Four thousand crowns. You've made leaves worthless."
+     "after": "You had four thousand crowns made, and gave one to every man who'd fought. {A} got his with the rest."
     },
     {
      "label": "Forbid it",
@@ -1331,7 +1267,7 @@
        -2
       ]
      ],
-     "after": "They throw the leaves in the air instead. They come down on both of you."
+     "after": "The herald said that the vote was out of order. They shouted him down, and some of them threw stones at your litter."
     },
     {
      "label": "\"He's one of you. So was I.\"",
@@ -1347,7 +1283,7 @@
        1
       ]
      ],
-     "after": "It's the only speech you ever give that nobody checks afterwards for a second meaning."
+     "after": "You told them that he was one of them, as you'd been, and that they'd chosen well. It was a short speech, and they believed it."
     }
    ]
   },
@@ -1361,7 +1297,7 @@
     "faction": "guard"
    },
    "prio": 9,
-   "text": "{A} is polite about it. His men are standing behind him, and they aren't.",
+   "text": "The soldiers' pay is eight days late. {A} mentions it politely. There are thirty of his men in the courtyard behind him.",
    "options": [
     {
      "label": "Sell your own table silver",
@@ -1380,7 +1316,7 @@
        -1
       ]
      ],
-     "after": "You eat off wood. The soldiers hear about it, and like it."
+     "after": "The plate went to the mint that night. You've eaten from wood since, and the soldiers like to be told so."
     },
     {
      "label": "Promise them the houses of the rich",
@@ -1400,7 +1336,7 @@
        -2
       ]
      ],
-     "after": "They start choosing which ones."
+     "after": "You told them there were good houses in the city with too few people in them. They began that evening to walk about and look at doors."
     },
     {
      "label": "\"Next month.\"",
@@ -1415,7 +1351,7 @@
        -2
       ]
      ],
-     "after": "Two companies are gone by morning. They took the tents."
+     "after": "Two companies marched out before dawn, and took the tents."
     },
     {
      "label": "Pay them from your own strongbox. You kept one back",
@@ -1431,7 +1367,7 @@
        1
       ]
      ],
-     "after": "Of course you kept one back."
+     "after": "You'd kept a chest under your bed for this. {A} counted it in front of the men."
     }
    ]
   },
@@ -1442,7 +1378,7 @@
    "title": "A letter from abroad",
    "exiles": true,
    "prio": 6,
-   "text": "{X} writes from exile. He's cold, and sorry, and he knows Carthage's plans for the spring.",
+   "text": "{X} writes from abroad. He says that the bread is bad there, and that he was wrong, and that he knows what Carthage means to do in the spring.",
    "options": [
     {
      "label": "Call him home",
@@ -1455,7 +1391,7 @@
        -2
       ]
      ],
-     "after": "He kisses the ground at the harbour. You look at who's watching him do it."
+     "after": "He knelt on the quay and kissed the stones. His old friends came to see it, and you had their names taken."
     },
     {
      "label": "Take his news and leave him there",
@@ -1469,7 +1405,7 @@
        1
       ]
      ],
-     "after": "The next letter doesn't come."
+     "after": "You used what he'd told you, and sent no answer. He didn't write again."
     }
    ]
   },
@@ -1480,7 +1416,7 @@
    "title": "A very large funeral",
    "recentKill": true,
    "prio": 9,
-   "text": "They're burying {K} today. The whole street is walking behind him. It's a long street.",
+   "text": "They're burying {K} today. His whole street is walking behind the bier, and people have come in from the farms.",
    "options": [
     {
      "label": "Walk behind him too",
@@ -1498,7 +1434,7 @@
        -1
       ]
      ],
-     "after": "Nobody touches you. Nobody speaks to you either."
+     "after": "You walked behind it with your head uncovered. They made room for you, and nobody spoke."
     },
     {
      "label": "Take names",
@@ -1511,7 +1447,7 @@
        "clue"
       ]
      ],
-     "after": "It's a list of everyone brave enough. You could use men like that."
+     "after": "Your clerk stood at the corner with a tablet. Some of the mourners spelled their names for him."
     },
     {
      "label": "Give his sons a pension",
@@ -1526,7 +1462,7 @@
        -1
       ]
      ],
-     "after": "His widow sends it back. His sons keep it."
+     "after": "The widow sent the money back. The eldest son came the next day, alone, and took it."
     },
     {
      "label": "\"I did it. I'd do it again.\"",
@@ -1541,7 +1477,7 @@
        2
       ]
      ],
-     "after": "You say it standing on the grave. No one ever forgets it. That was the idea."
+     "after": "You went up to the grave and told them that you'd killed him, and why, and that you'd do it again. They went home quietly."
     }
    ]
   },
@@ -1552,7 +1488,7 @@
    "title": "Someone hungry",
    "table": "room",
    "prio": 4,
-   "text": "{N} has waited three days at your gate. \"The men at your table are full,\" he says. \"I'm not.\"",
+   "text": "{N} has waited at your gate for three days, in the rain. The guard asks what you want done with him. \"The men at your table are full,\" he says. \"I'm hungry.\"",
    "options": [
     {
      "label": "Give him a chair",
@@ -1561,7 +1497,7 @@
        "recruit"
       ]
      ],
-     "after": "He sits down before you finish the sentence."
+     "after": "You had him brought in and gave him a chair. He'd eaten everything in front of him before anyone spoke to him."
     },
     {
      "label": "Not yet",
@@ -1571,7 +1507,7 @@
        1
       ]
      ],
-     "after": "He leaves a gift anyway. He's learned how this place works."
+     "after": "You sent him away. He left you a present with the guard, a good knife, and asked when he should come back."
     }
    ]
   },
@@ -1586,7 +1522,7 @@
     "any": true
    },
    "prio": 3,
-   "text": "You take off your cloak to play ball and hand your sword to a boy. \"There,\" laughs {A}, \"now you trust someone with your life.\" The boy smiles.",
+   "text": "You take off your cloak to play ball, and hand your sword to a boy who's fond of you. \"There, now,\" says {A}, \"you've trusted someone with your life.\" And the boy smiles.",
    "options": [
     {
      "label": "Laugh",
@@ -1605,7 +1541,7 @@
        -1
       ]
      ],
-     "after": "It was only a joke. You play badly after that."
+     "after": "You laughed and played on, but you dropped the next three throws, and the boy was sent home early."
     },
     {
      "label": "Have them both killed",
@@ -1619,7 +1555,7 @@
        1
       ]
      ],
-     "after": "One for showing how it could be done, one for smiling. You grieve for the boy longest."
+     "after": "You had {A} killed for showing how it could be done, and the boy for smiling at it. You'd loved the boy. You didn't leave your room for some days."
     },
     {
      "label": "Take the sword back, and play with it on",
@@ -1634,7 +1570,7 @@
        -1
       ]
      ],
-     "after": "It bangs against your leg all afternoon. You win, though. You always win."
+     "after": "You strapped it on again and played in it. It bruised your leg. The others let you win."
     },
     {
      "label": "\"He was an actor once. So was I.\"",
@@ -1649,7 +1585,7 @@
        1
       ]
      ],
-     "after": "You fall down dead. A whole breath of silence. Then you wink, and they're so relieved they'd forgive you anything."
+     "after": "You clutched your side and fell. When you got up again they were all so white that you gave each of them a present."
     }
    ]
   },
@@ -1662,7 +1598,7 @@
     "dug": true
    },
    "prio": 6,
-   "text": "{A} has started saying \"my men\" and \"my gate\". He's held that seat so long the doorkeepers ask him before they ask you.",
+   "text": "{A} has begun to say \"my men\" and \"my gate\". He's held the {P} so long that the clerks ask him before they ask you.",
    "options": [
     {
      "label": "Let him have the word",
@@ -1678,7 +1614,7 @@
        1
       ]
      ],
-     "after": "It's only a word."
+     "after": "You let it pass. He's had his name cut over the door."
     },
     {
      "label": "Correct him, in front of them",
@@ -1693,7 +1629,7 @@
        1
       ]
      ],
-     "after": "\"Your gate,\" he says. \"Of course.\""
+     "after": "\"Whose gate?\" you asked, with the others there. \"Yours,\" he said. He said it again in the evening, though nobody had asked."
     },
     {
      "label": "Split the seat's pay with his clerks",
@@ -1709,7 +1645,7 @@
        -2
       ]
      ],
-     "after": "By autumn the clerks belong to you. He hasn't noticed yet."
+     "after": "You doubled the pay of his clerks and had them paid from your own hand. They bring you the letters first now."
     },
     {
      "label": "\"Whose gate?\" asks your wife's ghost",
@@ -1729,7 +1665,7 @@
        "A"
       ]
      ],
-     "after": "You didn't mean to say that aloud. He's looking at the empty air beside you."
+     "after": "You heard yourself ask your wife whose gate it was. He looked at the place where you were looking. Then he told you what he thought of you, quite gently."
     }
    ]
   },
@@ -1743,7 +1679,7 @@
    },
    "plot": true,
    "prio": 6,
-   "text": "{A}'s report says one thing. The fishwife at the Achradina gate, who has never lied to you about fish, says another.",
+   "text": "{A}'s report says that all's quiet. The fishwife at the Achradina gate, who's been right before, says that it isn't.",
    "options": [
     {
      "label": "Trust {A}",
@@ -1754,7 +1690,7 @@
        1
       ]
      ],
-     "after": "You burn the fishwife's note. You remember what it said, though."
+     "after": "You put her note in the fire, and told {A} that you had. He thanked you."
     },
     {
      "label": "Test him",
@@ -1769,7 +1705,7 @@
        -1
       ]
      ],
-     "after": "You tell him something false, and wait to hear it back from somebody else."
+     "after": "You told {A} something false, in confidence, and waited for it. It came back to you in nine days, by way of a flute-girl."
     },
     {
      "label": "Pay the fishwife",
@@ -1783,7 +1719,7 @@
        "trueclue"
       ]
      ],
-     "after": "She counts it twice. Then she tells you."
+     "after": "She counted the money twice, and then she told you."
     },
     {
      "label": "Forgive him before he asks",
@@ -1795,7 +1731,7 @@
        3
       ]
      ],
-     "after": "He opens his mouth, and shuts it. Whatever he was going to say, he's changed his mind."
+     "after": "You told him that whatever it was, it was forgiven. He opened his mouth to answer, and then he wept."
     }
    ]
   },
@@ -1810,7 +1746,7 @@
     "post": "walls"
    },
    "prio": 5,
-   "text": "It's noon on Epipolae and the gangs are flagging. {A} says they'd work for one thing: to see you carry a stone.",
+   "text": "It's noon on the heights, and the gangs building the wall have sat down. {A} says that they'd get up for one thing, and that's to see you carry a stone.",
    "options": [
     {
      "label": "Strip and carry stones",
@@ -1828,7 +1764,7 @@
        -1
       ]
      ],
-     "after": "Your hands bleed. Anyone could have walked up to you, and thousands did, to help."
+     "after": "You took off your cloak and carried stones with them until dark. Anyone could have come up to you, and many did, and helped."
     },
     {
      "label": "Offer a prize to the fastest gang",
@@ -1843,7 +1779,7 @@
        2
       ]
      ],
-     "after": "They race each other into the dark."
+     "after": "You offered a silver cup to each gang that finished its stretch first. They worked by torchlight."
     },
     {
      "label": "Send whips",
@@ -1861,7 +1797,7 @@
        1
       ]
      ],
-     "after": "The wall goes up. So does the number of people who know your face."
+     "after": "The overseers were given whips. The wall went up on time."
     }
    ]
   },
@@ -1878,7 +1814,7 @@
    "A": {
     "best": "war"
    },
-   "text": "{A} wants to strike first. \"They've had plague at home. In a year they'll be strong again, and you'll be older.\"",
+   "text": "{A} wants to sail against Carthage now. \"They've had plague in the city,\" he says. \"A year from now they'll be well again, and you'll be a year older.\"",
    "options": [
     {
      "label": "Send the herald: war now",
@@ -1901,7 +1837,7 @@
        1
       ]
      ],
-     "after": "Carthage reads your letter aloud in the senate. They'll come sooner, with whatever they have."
+     "after": "Your herald read the letter aloud in their senate: free the Greek cities, or have war. They hired every man they could find, and there weren't enough."
     },
     {
      "label": "Buy time with gifts",
@@ -1916,7 +1852,7 @@
        1
       ]
      ],
-     "after": "The envoys smile, and eat, and measure your walls with their eyes."
+     "after": "You sent them horses and a gold cup. Their envoys stayed for a month, and walked round the walls every morning."
     },
     {
      "label": "Neither. Keep building",
@@ -1927,7 +1863,7 @@
        -1
       ]
      ],
-     "after": "{A} rolls up his map. Loudly, for a map."
+     "after": "{A} rolled up his map and asked whether he might go to his farm."
     },
     {
      "label": "\"I'll lead it myself. Every town we have\"",
@@ -1946,7 +1882,7 @@
        2
       ]
      ],
-     "after": "The map table shakes under your fist. The future just got nearer."
+     "after": "You struck the table and said that you'd lead it yourself, and before summer. They were still cheering when the smiths were woken."
     }
    ]
   },
@@ -1960,7 +1896,7 @@
    },
    "prio": 3,
    "once": true,
-   "text": "{A} owes money to men with Carthaginian names. He'd like you to hear it from him.",
+   "text": "{A} owes money to some merchants with Carthaginian names. He's come to tell you before they do.",
    "options": [
     {
      "label": "Pay it",
@@ -1976,7 +1912,7 @@
        3
       ]
      ],
-     "after": "He cries. Then he asks for a little extra."
+     "after": "You paid it. He wept, and then he mentioned that there was a second debt, a smaller one."
     },
     {
      "label": "Let him sweat",
@@ -1991,7 +1927,7 @@
        -1
       ]
      ],
-     "after": "Someone else will offer to pay, then. You wonder what they'll want for it."
+     "after": "You told him that a man should pay what he owes. He's been seen since at the merchants' house, and he comes out cheerful."
     }
    ]
   },
@@ -2008,7 +1944,7 @@
    "prio": 5,
    "once": true,
    "min": 4,
-   "text": "{A}'s men are getting old for this. They'd take the fields of Leontini and never ask you for silver again.",
+   "text": "{A}'s men are growing old. They'd take the farms of Leontini, he says, in place of their pay, and never ask you for silver again.",
    "options": [
     {
      "label": "Give them the town",
@@ -2031,7 +1967,7 @@
        "leontini"
       ]
      ],
-     "after": "Ten thousand old killers learn to farm. The Leontines walk to Syracuse with what they can carry."
+     "after": "Ten thousand soldiers were given land there. The people of Leontini walked to Syracuse with what they could carry on their backs."
     },
     {
      "label": "Refuse",
@@ -2042,7 +1978,7 @@
        -2
       ]
      ],
-     "after": "He looks out of your window, to the north, where the wheat is."
+     "after": "You said that the farms had owners. {A} said that so had many places he'd taken for you."
     }
    ]
   },
@@ -2055,7 +1991,7 @@
    "once": true,
    "dreadMin": 5,
    "prio": 4,
-   "text": "You've stopped sleeping. The builders suggest a ditch round the bed, and a little plank bridge you can pull up after you.",
+   "text": "You haven't slept for eleven nights. The builder proposes a ditch round your bed, with a plank across it that you can pull in after you.",
    "options": [
     {
      "label": "Dig it",
@@ -2070,7 +2006,7 @@
        2
       ]
      ],
-     "after": "It works. You lie there, listening to the water, on your island in your island."
+     "after": "It was dug in a week. Every night you cross, and draw in the plank, and listen to the water."
     },
     {
      "label": "Sleep in the barracks",
@@ -2090,7 +2026,7 @@
        -1
       ]
      ],
-     "after": "The soldiers snore. It's the safest sound in Syracuse."
+     "after": "You had a cot put among the soldiers. They snore, and one of them talks. Your wives have heard where you sleep."
     },
     {
      "label": "Sleep with the door open",
@@ -2104,7 +2040,7 @@
        -1
       ]
      ],
-     "after": "Morning comes. Imagine that."
+     "after": "You slept with the door open. In the morning the guard told you that your brother's dog had come in, and gone out again."
     }
    ]
   },
@@ -2116,7 +2052,7 @@
    "once": true,
    "prio": 3,
    "dreadMin": 3,
-   "text": "Aristippus, who loves comfort and says so, bows to your feet. Someone sneers. \"It's not my fault,\" he says, \"that his ears are in his feet.\"",
+   "text": "Aristippus of Cyrene wants a favour for a friend, and he's thrown himself at your feet to get it. Somebody laughs at him. \"It isn't my fault,\" he says from the floor. \"The man has his ears in his feet.\"",
    "options": [
     {
      "label": "Keep him at court",
@@ -2131,7 +2067,7 @@
        -2
       ]
      ],
-     "after": "He tells you the truth, at dinner prices. It's the only truth on the menu."
+     "after": "You gave him the favour and a place at dinner. He eats well, and he's told you two true things already."
     },
     {
      "label": "\"Whose ears do you have?\"",
@@ -2140,7 +2076,7 @@
        "revealWorst"
       ]
      ],
-     "after": "He hears everything, it turns out. He nods, very slightly, toward {W}."
+     "after": "You asked him whose ears he'd borrow, if he wanted to hear what was said of you. He thought about it, and he nodded towards {W}."
     }
    ],
    "source": "The joke about the feet: Diogenes Laertius 2.79, the visit's date is unknown"
@@ -2155,7 +2091,7 @@
     "mightMin": 4
    },
    "prio": 6,
-   "text": "The soldiers have a new marching song. It has six verses about {A}. You're in the fourth, briefly.",
+   "text": "The soldiers have a marching song with six verses about {A}. You come into the fourth.",
    "options": [
     {
      "label": "Learn it. Sing it with them",
@@ -2170,7 +2106,7 @@
        1
       ]
      ],
-     "after": "You add a seventh verse. It's about you."
+     "after": "You learned it and marched with them to the river, singing. They've put you in the second verse."
     },
     {
      "label": "Promote him out of the army",
@@ -2190,7 +2126,7 @@
        -2
       ]
      ],
-     "after": "The new song is slower, and about a man who went away."
+     "after": "You gave him an honour that has to be exercised in the city. The song has got slower."
     },
     {
      "label": "Leave it",
@@ -2201,7 +2137,7 @@
        1
       ]
      ],
-     "after": "By spring there are nine verses."
+     "after": "They'd made nine verses of it by the spring."
     }
    ]
   },
@@ -2214,7 +2150,7 @@
     "trait": "drunkard"
    },
    "prio": 7,
-   "text": "{A} is standing on the table. He's telling everyone what they really think of each other. He's going round in order.",
+   "text": "{A} is standing on the table and telling every man there what the others think of him. He's going round in order, and he's three places from you.",
    "options": [
     {
      "label": "Let him finish",
@@ -2232,7 +2168,7 @@
        1
       ]
      ],
-     "after": "He gets all the way round to you, looks at you kindly, and falls off."
+     "after": "He got as far as you, and stopped, and said that he'd always liked you. Then he fell. You'd learned a good deal by then."
     },
     {
      "label": "Get him down before he reaches you",
@@ -2247,7 +2183,7 @@
        1
       ]
      ],
-     "after": "Everyone wanted to hear yours. You can tell."
+     "after": "The guards lifted him down when he was one place from you. The others were disappointed, and they didn't hide it well."
     }
    ]
   },
@@ -2260,7 +2196,7 @@
     "trait": "lucky"
    },
    "prio": 4,
-   "text": "{A} has won eleven throws running. The guards are rubbing his shoulder for luck. He offers you one throw, for anything you like.",
+   "text": "{A} has won eleven throws running, and the guards are touching his shoulder for luck. He offers you one throw, for anything you like.",
    "options": [
     {
      "label": "Throw for silver",
@@ -2275,7 +2211,7 @@
        -1
       ]
      ],
-     "after": "You win. It's the first time he's lost all year, and he looks at you as if you'd done something to him."
+     "after": "You threw, and you won. He'd never lost before. He asked to see the dice."
     },
     {
      "label": "Throw for his secrets",
@@ -2288,7 +2224,7 @@
        "clue"
       ]
      ],
-     "after": "He loses with a shrug and pays up honestly. It's a longer list than you wanted."
+     "after": "He lost, and he paid. He told you a thing about himself, and then a thing about somebody else."
     },
     {
      "label": "\"Keep your luck. I may need it.\"",
@@ -2299,7 +2235,7 @@
        2
       ]
      ],
-     "after": "He gives you one of the dice. You carry it for years."
+     "after": "You told him to keep his luck, because you might need it. He gave you one of the dice, and you've kept it."
     }
    ]
   },
@@ -2312,7 +2248,7 @@
     "trait": "cruel"
    },
    "prio": 6,
-   "text": "Neighbours have complained about the noise from {A}'s cellar. He says he's saving your life in there.",
+   "text": "The neighbours have complained of the noise from {A}'s cellar. He says that he's saving your life down there.",
    "options": [
     {
      "label": "\"Carry on.\"",
@@ -2329,7 +2265,7 @@
        -1
       ]
      ],
-     "after": "He brings you a name before breakfast. He's humming."
+     "after": "You told him to go on. He brought you a name at breakfast, and the man it belonged to was already dead."
     },
     {
      "label": "Go down and see",
@@ -2348,7 +2284,7 @@
        1
       ]
      ],
-     "after": "You let them all out. One of them kisses your hand. One of them doesn't look at you at all."
+     "after": "You went down and had them all let out. One of them kissed your hand. {A} asked how he was expected to do his work."
     }
    ]
   },
@@ -2361,7 +2297,7 @@
     "trait": "pious"
    },
    "prio": 5,
-   "text": "{A} says the thunder on a clear night was for you. He isn't threatening. He's frightened for you, which is worse.",
+   "text": "There was thunder last night in a clear sky. {A} says that the goddess wants back what you took from her temple. He's afraid for you, and he hasn't slept.",
    "options": [
     {
      "label": "Give the temple its gold back",
@@ -2381,7 +2317,7 @@
        2
       ]
      ],
-     "after": "You sleep that night. It might be coincidence."
+     "after": "You sent it all back, with a white ox. {A} went with it himself, barefoot."
     },
     {
      "label": "\"Then she can queue.\"",
@@ -2396,7 +2332,7 @@
        1
       ]
      ],
-     "after": "Thunder, right on time. Even you laugh. {A} doesn't."
+     "after": "You said that the goddess could stand in line with the others. It thundered again that night, and {A} stayed until morning in her temple."
     }
    ]
   },
@@ -2409,7 +2345,7 @@
     "trait": "beloved"
    },
    "prio": 5,
-   "text": "When {A} walks through the market, people touch his cloak. When you do, they move back to make room.",
+   "text": "When {A} walks through the market people touch his cloak. When you walk through it they step back.",
    "options": [
     {
      "label": "Walk with him",
@@ -2424,7 +2360,7 @@
        1
       ]
      ],
-     "after": "By the end somebody touches yours. By mistake, but still."
+     "after": "You went with him. They came up to him as they always do, and some of them, being so close, spoke to you as well."
     },
     {
      "label": "Ask him how he does it",
@@ -2439,7 +2375,7 @@
        -1
       ]
      ],
-     "after": "\"I ask them things,\" he says. \"And then I don't leave.\""
+     "after": "\"I ask them how they are,\" he said, \"and then I wait to be told.\""
     }
    ]
   },
@@ -2457,7 +2393,7 @@
    "prio": 4,
    "min": 3,
    "friends": true,
-   "text": "{A} and {B} have started dining together, four nights in seven. They stop talking when the servants come in. The servants told you that.",
+   "text": "{A} and {B} now dine together four nights in seven. They stop talking when the servants come in. It was the servants who told you.",
    "options": [
     {
      "label": "Invite yourself",
@@ -2478,7 +2414,7 @@
        "B"
       ]
      ],
-     "after": "It's a good evening. They tell you the story about the goat. You still don't know what they talk about."
+     "after": "You invited yourself. They told you a long story about a goat, and were good company."
     },
     {
      "label": "Send one of them away on business",
@@ -2493,7 +2429,7 @@
        "A"
       ]
      ],
-     "after": "Alone, {A} is easier to read."
+     "after": "You sent {B} to look at some timber. Without him {A} talked freely, and mostly about you."
     },
     {
      "label": "Tell each what the other said",
@@ -2514,7 +2450,7 @@
        -1
       ]
      ],
-     "after": "Neither of them said it. By spring that doesn't matter."
+     "after": "You told each of them what the other had said about him. Neither had said it. By spring they'd both said worse."
     }
    ]
   }

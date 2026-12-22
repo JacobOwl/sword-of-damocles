@@ -15,7 +15,7 @@
     "siege": true
    },
    "say": [
-    "\"I don't envy you, sir. I want to be clear about that. I have never envied anyone less.\""
+    "\"I wouldn't be you tonight for all the gold in Persia, sir. I used to say the opposite.\""
    ]
   },
   {
@@ -25,7 +25,7 @@
    "say": [
     "\"I sit by the door now, sir. I find I like a low ceiling with nothing on it.\"",
     "\"I've taken up fishing.\"",
-    "\"You're looking well. I mean that as a colleague.\"",
+    "\"I had a cake yesterday, sir. At home. I looked up first.\"",
     "\"I still dream about it. It's always just about to.\""
    ]
   },
@@ -45,7 +45,7 @@
    },
    "say": [
     "\"They've a new song in the taverns, sir. Very respectful. Nobody joins in.\"",
-    "\"I couldn't help noticing how beautifully nobody interrupted you.\""
+    "\"You spoke for an hour, sir, and nobody coughed. I nearly died of it.\""
    ]
   },
   {
@@ -54,7 +54,7 @@
    },
    "say": [
     "\"You were so calm, sir. I was watching your hands. I'm always watching your hands.\"",
-    "\"An empty chair does open up a room.\""
+    "\"I'd gladly take his chair, sir, if it's in the way.\""
    ]
   },
   {
@@ -82,7 +82,7 @@
    },
    "say": [
     "\"Half of Sicily, sir! I lose count, and I've been counting out loud, near you, on purpose.\"",
-    "\"When you walk in, sir, the maps look nervous.\""
+    "\"All those towns, sir! My brother-in-law has one farm, and he never stops talking about it.\""
    ]
   },
   {
@@ -92,7 +92,7 @@
    "say": [
     "\"What it must be, sir, to have a whole room go quiet when you come in.\"",
     "\"They do whatever you say. Imagine it! I do imagine it. I imagine it a good deal.\"",
-    "\"Is it soft, sir? The chair. It looks soft.\""
+    "\"I gave my wife your exact words, sir. She sent me to sleep in the yard.\""
    ]
   },
   {
@@ -110,19 +110,19 @@
     "\"The gold, the ships, the seven of them jumping when you cough. Was any man ever happier?\"",
     "\"If I could have one day of it, sir. One. I'd never ask for anything again.\"",
     "\"I had the fish, sir. I thought: this is his fish. He has this every day.\"",
-    "\"Some are born lucky, sir. And then there's you, who took it. Even better!\"",
+    "\"I counted the lamps while you were eating, sir. Forty! We have the one.\"",
     "\"I tried your walk this morning, down the colonnade. It's harder than it looks.\""
    ]
   }
  ],
  "seat": {
-  "damocles": "He lies back on the gold and sighs. He praises the oil. He praises the boys. He reaches for a cake, and looks up.\n\nHe doesn't touch the cake. The garlands slide off his head. \"May I go, please?\" he says. \"I don't want to be lucky any more.\"\n\nThe whole table laughs. {W} laughs last.",
-  "plotter": "{A} sits. He looks up at the sword, and then at you, and you see him understand that you know. You didn't, until then.\n\nHe talks for an hour without being asked anything. He keeps very still while he does it. The name he gives you is {B}.",
-  "lonePlotter": "{A} sits. He looks up at the sword, and then at you, and you see him understand that you know. You didn't, until then.\n\nHe tells you all of it, very quietly, so as not to shake the hair. There was nobody else. There would have been.",
-  "power": "{A} has wanted that seat for years. He settles into it like a man coming home. He runs his hand along the gold. Then the lamps move, and he sees the blade.\n\nHe stays until the end, since everyone's watching. Afterwards he finds you alone. \"Every night?\" he says. You nod. He never looks at the chair again.",
-  "loyal": "{A} looks up at it, and then across at you. He eats his dinner. He asks for more of the lamb. When it's over he's soaked with sweat to the waist.\n\n\"So that's what it's like,\" he says. \"You should have told me.\"",
-  "brave": "{A} looks up, and laughs until he has to put down his cup. He makes a toast to it. He names it. The guards tell the story in every barracks by morning, and it isn't about you.",
-  "bitter": "{A} doesn't look up. He looks at you, the whole evening, without blinking much. He'd noticed it as he came in, he says later. He'd wondered which of you it was for.",
-  "unsure": "{A} sits very straight. He says the food is excellent. A drop of wax falls on his hand and he screams, and nobody laughs, and he'll hear that silence for the rest of his life."
+  "damocles": "He lay down on the gold and sighed. He praised the perfume, and the boys, and the cakes. He was reaching for a cake when he looked up.\n\nHe didn't touch it. After that he saw nothing of the silver or the boys. The garland slid off his head. \"Please let me go,\" he said. \"I don't want to be happy any more.\"\n\nEveryone laughed, and {W} laughed last.",
+  "plotter": "{A} lay down and looked up at the sword, and then he looked at you. He believed that you knew. You hadn't known.\n\nHe talked for an hour, and nobody had asked him anything. He kept his head quite still. The name he gave you was {B}.",
+  "lonePlotter": "{A} lay down and looked up at the sword, and then he looked at you. He believed that you knew. You hadn't known.\n\nHe told you all of it in a very low voice, so as not to shake the hair. He'd meant to do it at the vintage, by himself.",
+  "power": "{A} has wanted that place for years. He lay down in it easily, and ran his hand along the gold. Then somebody moved a lamp, and he saw the blade.\n\nHe stayed until the end, because everyone was watching him. Afterwards he came to you alone. \"Is it like that every night?\" he asked. You told him that it was.",
+  "loyal": "{A} looked up at it, and then across at you. He ate his dinner and asked for more of the lamb. When he got up his tunic was wet through to the waist.\n\n\"You should have told me,\" he said.",
+  "brave": "{A} looked up at it and laughed until he had to put down his cup. He drank its health, and gave it a name. By morning they were telling it in all the barracks.",
+  "bitter": "{A} didn't look up at it at all. He looked at you, all evening. He said later that he'd noticed it as he came in, and that he'd wondered which of the two of you it was meant for.",
+  "unsure": "{A} sat very straight, and said that the food was excellent. A drop of wax fell on his hand and he screamed. Nobody laughed. He went home without his cloak."
  }
 }
