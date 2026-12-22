@@ -31,7 +31,7 @@ function heads(s: State, b: Battle, k: Kit): string {
 }
 export function battleView(s: State, sc: Scene, k: Kit): string {
   const b = sc.fight as Battle, m = b.moment, l = b.beats[b.beats.length - 1], place = where(b, G.foe(s)), over = b.won !== null, shown = b.line;
-  const lead = b.lead && b.lead !== YOU && b.kind === "town" && !b.beats.length ? `<p class="note">You rode out to see it done. ${esc(G.short(b.lead))} gives the orders in the field, and sends to you for the large ones.</p>` : "";
+  const lead = b.lead && b.lead !== YOU && b.kind === "town" && !b.beats.length ? `<p class="note">${G.away(s, YOU) || s.hurt > s.t ? "" : "You rode out to see it done. "}${esc(G.short(b.lead))} gives the orders in the field, and sends to you for the large ones.</p>` : "";
   const roll = l?.roll ? `<span class="roll ${l.roll.ok ? "ok" : "bad"}" title="He needed ${l.roll.needed} or less"><i>${l.roll.got}</i>${l.roll.ok ? "It worked" : "It failed"}. Needed ${l.roll.needed} or less.</span>` : "";
   const push = l?.push ? `<p class="push">${l.push.why.map((w) => `${k.say(w.text)} <span class="mv ${w.n > 0 ? "up" : "dn"}">${sgn(w.n)}</span> `).join("")}The enemy pushed back. <span class="mv dn">Line ${sgn(l.push.n)}</span></p>` : "";
   const past = l ? `<div class="past">${roll}<p>${k.say(l.text)}</p>${push}${over && b.hitText && (m || b.kind === "siege") ? `<p><b>${k.say(b.hitText)}</b></p>` : ""}${k.chips(l.chips)}</div>` : "";

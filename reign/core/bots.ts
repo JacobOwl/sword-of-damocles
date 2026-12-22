@@ -17,7 +17,7 @@ export const random: Bot = {
 };
 export const idle: Bot = { id: "idle", name: "Does nothing", scene: (s) => okOpts(s)[0], plan: () => {} };
 export function allSpots(s: State): string[] {
-  return [...POSTS.map((p) => `post:${p.id}`), ...s.matters.map((m) => `matter:${m.uid}`), ...(s.landed ? ["camp"] : Object.values(TOWNS).filter((t) => t.need && !["you"].includes(s.towns[t.id].holder)).flatMap((t) => [`war:${t.id}`, ...(t.talk && s.towns[t.id].holder !== "ally" ? [`talk:${t.id}`] : [])]))];
+  return [...POSTS.map((p) => `post:${p.id}`), ...s.matters.map((m) => `matter:${m.uid}`), ...(s.landed ? ["camp"] : Object.values(TOWNS).filter((t) => t.need && !["you"].includes(s.towns[t.id].holder)).flatMap((t) => [`war:${t.id}`, ...(t.talk && (s.towns[t.id].holder !== "ally" || s.flags.courted?.town === t.id) ? [`talk:${t.id}`] : [])]))];
 }
 // The autopilot: the same priorities every season, best man for each job, never reads anybody's heart.
 export const autopilot: Bot = {
