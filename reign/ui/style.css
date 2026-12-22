@@ -300,3 +300,6 @@ u.term:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 .plate .bs{color:#e9c877!important;font-weight:600}.idle .plate .bs{color:#ffd98a!important}
 /* a plot that has ended */
 .over{background:#4e6a30!important;color:#fff;padding:12px 18px!important}.over h3{color:#fff!important;margin:0 0 3px}.over p{margin:0;color:#fff}
+/* what was between you and the man who did it */
+.kept{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;margin:10px 0;padding:9px 12px;border-left:4px solid #a8281a;background:#a8281a14}.kept .face{width:54px!important;height:54px}.kept p{margin:0}
+.why .undo{margin-top:12px}

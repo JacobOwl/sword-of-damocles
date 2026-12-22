@@ -934,3 +934,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Study written, nothing built.** https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. Its proposals wait for Jacob.
 - **Main finding (ours, not yet Jacob's):** rules should be certain and men uncertain. With scripted players on the first level, a plot able to kill exists in about one season in eight before Carthage lands, only about 6% of a careful ruler's killers had a personal grudge, and two games in three were already decided before the landing.
 - **Stages (proposal):** acts of one game, with the same men, table and actions; nothing taken away at the join; one new pressure an act; each act has its own ending. The empire act would need to move onto the main screen.
+
+**2026-12-22, afternoon: two changes from the fun study (thread 66)**
+
+- **A living plot is the first thing on the season's list,** as a question: "Who wants you dead?" It used to count as done, and drop to the bottom, whenever your guard was stronger. It still says how strong the plot is, whether it can come this season and what to do next. Once you have spies looking, it no longer counts as a thing left to do.
+- **A betrayal recalls what was between you:** something he once told you, what you gave him, his oath and his seat. It shows when he's found out, when he fails, and at the end of the reign. His real reason stays beside it. The lines he can be held to are in `reign/data/vows.json`; when a man says one, it goes to the top of "Overheard".
+- **Measured:** in 120 scripted first reigns, 61 ended by the sword, and 44 of those quoted a killer back.
+- **Not done, waits for Jacob:** clues that leave more suspects, and taking away "You live". A reign begun on the last version still loads.

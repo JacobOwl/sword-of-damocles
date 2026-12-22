@@ -1,6 +1,6 @@
 // The reign game, headless and deterministic: one seeded stream, no clock, no page.
 // One season: scenes (goal, audience) -> plan (send each man to one job) -> endSeason (jobs, war, siege, hearts, the sword).
-import { MEN, WANTS, SCARS, POSTS, TOWNS, MATTERS, SIEGE, matterDef, AUDIENCES, YOU, YOUR_SKILLS, TRAITS, BORN, YOURS, BARKS, PROLOGUE, DAMOCLES, MOODS, dateOf } from "./data.ts";
+import { MEN, WANTS, SCARS, POSTS, TOWNS, MATTERS, SIEGE, matterDef, AUDIENCES, YOU, YOUR_SKILLS, TRAITS, BORN, YOURS, BARKS, VOWS, PROLOGUE, DAMOCLES, MOODS, dateOf } from "./data.ts";
 import * as N from "./enemy.ts";
 import * as Y from "./sayings.ts";
 import * as T from "./ties.ts";
@@ -547,10 +547,21 @@ export function cause(s: State, id: string): string {
   const top = Object.entries(hurt).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([w]) => w);
   return top.length ? `What ${n} had against you was this: ${top.join(", and ")}.` : `${n} wouldn't say why.`;
 }
+/** What was between you and him before he turned: his own words, what you gave him, and the seat he had. The reason he turned is cause(). */
+export function between(s: State, id: string): string[] {
+  const m = s.men[id], out: string[] = [], v = s.flags.vows?.[id] as { t: number; text: string } | undefined, p = postOf(s, id), fav = m.log.filter((x) => x.why === "you honoured him").length;
+  if (v && v.t < s.t) out.push(`In ${dateOf(v.t).replace(/^./, (c) => c.toLowerCase()).replace(" BC", "")} he told you: ${v.text}`);
+  const had = [...(m.bound ? ["married him into your house"] : []), ...(fav ? [`done him ${fav === 1 ? "a favour" : `${["two", "three", "four", "five"][fav - 2] ?? "many"} favours`}`] : [])];
+  if (had.length) out.push(`You'd ${had.join(" and ")}.`);
+  if (m.oath) out.push("He'd sworn the great oath to you.");
+  if (p) out.push(`You'd given him ${POSTS.find((x) => x.id === p)!.name.replace(/^The /, "the ").replace(/^Your /, "your ")}${m.tenure > 1 ? `, ${m.tenure} seasons before` : ""}.`);
+  if (m.hostage) out.push("You had his son.");
+  return out;
+}
 function foiled(s: State, names: string[], _door: string | undefined, text: string) {
   const reasons = names.map((n) => cause(s, n)).join(" ").replace(/( He said that he'd had no choice\.)(.*)/s, (_, a, b) => a + b.replaceAll(a, " He said the same.")), one = names.length === 1;
   s.plot = null; s.flags.quiet = s.t + 2;
-  const sc: Scene = { kind: "loyal", who: names[0], title: "The hair holds", text: `${text}\n\n${one ? `You have him now. It was ${name(names[0])}. He's` : `You have them now: ${names.map(name).join(", ").replace(/, ([^,]*)$/, " and $1")}. They're`} in the courtyard with ${one ? "his" : "their"} hands tied. ${reasons}`, art: "dagger", options: [
+  const sc: Scene = { kind: "loyal", who: names[0], title: "The hair holds", text: `${text}\n\n${one ? `You have him now. It was ${name(names[0])}. He's` : `You have them now: ${names.map(name).join(", ").replace(/, ([^,]*)$/, " and $1")}. They're`} in the courtyard with ${one ? "his" : "their"} hands tied. ${reasons}${(() => { const x = between(s, names[0]); return x.length ? `\n\n${one ? "" : `You look at ${short(names[0])}. `}${x.join(" ")}` : ""; })()}`, art: "dagger", options: [
     { label: one ? "Kill him" : "Kill them all", fx: names.map((n) => ["kill", n] as Fx), after: "It took the morning. At dinner nobody asked for the salt." },
     { label: one ? "Exile him" : "Exile them", fx: names.map((n) => ["exile", n] as Fx), after: "The ship went out at dusk. When it was out of bowshot it turned west, for Carthage." },
     { label: one ? "Pardon him, to his face" : "Pardon them, to their faces", fx: [...names.map((n) => ["love", n, 3] as Fx), ...names.map((n) => ["owe", n, 2] as Fx), ["dread", -2], ["guard", -1], ["people", 1]], after: one ? "He'd made his will that morning. He asked you why, and you said that you'd been a clerk once and had made mistakes." : "They'd made their wills that morning. One of them asked you why, and you said that you'd been a clerk once and had made mistakes." },
@@ -947,6 +958,8 @@ function barks(s: State): Record<string, string> {
     for (const b of from) { if (b.p !== undefined && rnd(st) > b.p) continue; const left = b.say.filter((x) => !said.includes(x) && !heard.includes(x)); if (!left.length) continue; out[id] = left[Math.floor(rnd(st) * left.length)]; said.push(out[id]); heard.push(out[id]); break; }
   }
   for (const id of table(s)) { const x = arcBark(s, id); if (x) out[id] = x; } // what he remembers comes first
+  const vows: Record<string, { t: number; text: string }> = (s.flags.vows ??= {}), at = (x: string) => VOWS.indexOf(x);
+  for (const id in out) if (at(out[id]) >= 0 && (!vows[id] || at(out[id]) < at(vows[id].text))) vows[id] = { t: s.t, text: out[id] };
   return out;
 }
 const fill = (s: State, x: string, r: Roles) => x.replace(/\{([ABHXKNWP])\}/g, (_m, k) => (k === "P" ? (POSTS.find((p) => p.id === postOf(s, r.A!))?.name.replace(/^(the|your) /i, "") ?? "seat") : r[k] ? short(r[k]!) : "someone"));

@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as G from "../reign/core/engine.ts";
 import * as C from "../reign/core/clear.ts";
+import { BARKS, VOWS } from "../reign/core/data.ts";
 import { agenda } from "../reign/ui/agenda.ts";
 import { YOU } from "../reign/core/data.ts";
 import type { State } from "../reign/core/types.ts";
@@ -39,3 +40,14 @@ test("the report shows where the silver went, not only where it came from", () =
   const told = s.steps.flatMap((x) => x.delta ?? []).map((d) => /^Silver ([+−])(\d+)$/.exec(d)).filter(Boolean).reduce((a, m) => a + (m![1] === "+" ? 1 : -1) * +m![2], 0);
   assert.equal(told, s.silver - s.flags.before.silver);
 });
+
+test("a living plot is always the first thing on the list, and never ticked off", () => {
+  const s = G.newGame(5, "learn", false, true); s.scenes = []; s.phase = "plan"; const a = G.table(s)[0];
+  for (const guard of [1, 15]) { s.guard = guard; s.plot = { members: [a], silver: 0, born: 0, clues: [], reported: 0, known: [] }; const first = agenda(s)[0]; assert.match(first.what, /\?$/); assert.ok(!first.done); assert.equal(first.tone, guard === 1 ? "bad" : "now"); }
+});
+test("what was between you is recalled, and only what happened", () => {
+  const s = G.newGame(5, "learn", false, true), a = G.table(s).find((x) => !G.postOf(s, x))!; assert.deepEqual(G.between(s, a), []);
+  s.flags.vows = { [a]: { t: 0, text: VOWS[0] } }; s.t = 3; s.men[a].oath = true; s.posts.door = a; s.men[a].tenure = 3;
+  const x = G.between(s, a).join(" "); assert.ok(x.includes(VOWS[0])); assert.match(x, /great oath/); assert.match(x, /your door, 3 seasons before/);
+});
+test("every promise is a line somebody can say", () => { const all = BARKS.flatMap((b) => b.say); for (const v of VOWS) assert.ok(all.includes(v), v); });
