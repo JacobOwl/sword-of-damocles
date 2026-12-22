@@ -58,7 +58,7 @@ export const jobOf = (s: State, id: string) => s.plan[id] ?? (postOf(s, id) ? `p
 export const dug = (s: State, id: string) => id !== YOU && s.men[id].tenure >= 3;
 export const story = (s: State, text: string, big = false, at?: string) => { s.story.push({ t: s.t, text, big, ...(at ? { at } : {}) }); };
 const bestSkill = (id: string): Skill => (["war", "silver", "tongue", "secrets"] as Skill[]).reduce((a, b) => (skillOf(id, b) > skillOf(id, a) ? b : a));
-export const SKILL_NAME: Record<Skill, string> = { war: "War", silver: "Money", tongue: "Tongue", secrets: "Secrets" };
+export const SKILL_NAME: Record<Skill, string> = { war: "War", silver: "Money", tongue: "Speech", secrets: "Spying" };
 export const FACTION_NAME: Record<Faction, string> = { family: "Your family", rich: "The rich families", citizens: "The citizens", guard: "The mercenaries" };
 
 export function feel(s: State, id: string, n: number, why: string) {
@@ -220,7 +220,7 @@ export function preview(s: State, id: string, spot: string): Preview {
     if (!canMarch(s, arg)) return { ok: false, why: "You need a town next to it first.", result: "fail", gives: [] };
     if (s.landed) return { ok: false, why: "Himilcon is between you and it.", result: "fail", gives: [] };
     const k = skillIn(s, id, "tongue"), p = Math.floor(s.people / 3), total = k + p + back, need = talkNeed(s, arg);
-    return { ok: true, total, need, result: total >= need ? "sure" : "fail", parts: `Tongue ${k} + your good name ${p}${back ? ` + ${back} silver` : ""}`, gives: total >= need ? [`${TOWNS[arg].name} becomes an ally`, "Silver +1 a season"] : ["Silver −1"] };
+    return { ok: true, total, need, result: total >= need ? "sure" : "fail", parts: `Speech ${k} + your good name ${p}${back ? ` + ${back} silver` : ""}`, gives: total >= need ? [`${TOWNS[arg].name} becomes an ally`, "Silver +1 a season"] : ["Silver −1"] };
   }
   return { ok: false, result: "fail", gives: [] };
 }

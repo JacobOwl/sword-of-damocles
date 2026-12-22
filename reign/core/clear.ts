@@ -42,7 +42,7 @@ export const loosest = (s: State) => { const o = { in: 0, would: 1, could: 2, sa
 
 // ---------- what a seat pays, and what it costs to move a man ----------
 export function rule(post: string): string {
-  return ({ door: "All his might is added to your guard.", spies: "One clue a season about a plot, or two if his Secrets are 4 or 5.", treasury: "1 silver a season, and 1 more for every 2 points of Money he has. The people pay for it: −1.", bread: "The people rise by 1 a season, or by 2 if his Tongue is 4 or 5.", army: "1 more army a season, or 2 if his War is 4 or 5.", ships: "1 more ships a season, or 2 if his Money is 4 or 5.", walls: "1 more walls a season, or 2 if his Tongue is 4 or 5." } as Record<string, string>)[post];
+  return ({ door: "All his might is added to your guard.", spies: "One clue a season about a plot, or two if his Spying is 4 or 5.", treasury: "1 silver a season, and 1 more for every 2 points of Money he has. The people pay for it: −1.", bread: "The people rise by 1 a season, or by 2 if his Speech is 4 or 5.", army: "1 more army a season, or 2 if his War is 4 or 5.", ships: "1 more ships a season, or 2 if his Money is 4 or 5.", walls: "1 more walls a season, or 2 if his Speech is 4 or 5." } as Record<string, string>)[post];
 }
 /** What it does to him to be moved out of the seat he's in, as far as you know him. */
 export const moveCost = (s: State, id: string, to: string | null) => { const m = s.men[id]; if (!m || !s.flags.start || !Object.values(s.flags.start).includes(id)) return 0; const n = m.tenure >= 3 ? 2 : to ? 0 : 1; return n && m.wantKnown && m.want === "respect" ? n + 1 : n; };
