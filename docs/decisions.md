@@ -974,3 +974,4 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - Carthage brings 2 more for each town you hold past five when it lands. Why: the tester's careful ruler had six towns after a season and was never pressed. Being big now has a price, and it's written on the screen.
 - Magon's offer to buy a man is only made for one who is still loyal. Why: buying the traitor was no choice.
 - Letters are a weaker clue: some loyal men flatter and some leaving men complain. Why: the tester stopped reading once the rule was known.
+- **Six more faults, found by thread 74's playtest:** an ally is no longer offered as the year's goal; a town taken a second time has its own scene; nobody asks if a man who married into your house is single; an envoy isn't told that they'll open the gates; a story cut short doesn't start again; the last page names your allies.

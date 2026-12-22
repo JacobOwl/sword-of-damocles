@@ -893,7 +893,7 @@ function intents(s: State) {
   if (out.length < 2 && rnd(s) < 0.45) { const a = t[0], b = t.slice(1).find((x) => !isFriend(s, a, x) && !isRival(s, a, x)); if (a && b) out.push({ who: a, kind: "quarrel", other: b }); }
   s.intents = out.slice(0, s.t < 4 ? 1 : 2);
 }
-function goalScene(s: State): Scene {
+export function goalScene(s: State): Scene {
   const by = s.t + 3, opts: Goal[] = [];
   const next = Object.values(TOWNS).filter((t) => t.need && !["you", "ally"].includes(s.towns[t.id].holder) && canMarch(s, t.id)).sort((a, b) => a.need! - b.need!);
   const g = (id: string, nm: string, text: string, reward: string, extra: Partial<Goal> = {}) => opts.push({ id, name: nm, text, reward, by, ...extra });
