@@ -839,4 +839,4 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Done:** battles are one full-screen scene with at most three choices, replacing the single "in the balance" choice. See `docs/reign-battles.md`.
 - **Decided:** a battle can be lost even with the numbers slightly on your side, and the commander's skill and his real hold to you move the line. Why: the first count had the careful player winning 99% of town battles, and it didn't matter whom he sent.
 - **Decided:** a man killed by the enemy brings no dread and no feud, so arriving late is a real temptation (Diodorus 14.72.3).
-- **Open:** second versions of the landing and camp openings for a second reign.
+- **Done the same night:** three more openings each for the landing and the camp, so a second reign rarely repeats them.

@@ -27,5 +27,5 @@ The same battle, one short of enough men, good choices (won):
 The attentive player fights about 3 battles a reign and wins about three in four. Before the change he won 99% of town battles.
 
 ## Still weak
-- A second reign meets the same landing and camp openings again. They need a second version each.
+- The landing and the camp have four openings each, drawn at random, so two reigns in a row can still meet the same one about a quarter of the time.
 - The bots march only when their numbers are even or better, so long odds are tested by `battle-odds.ts` alone.
