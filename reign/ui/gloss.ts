@@ -6,7 +6,7 @@ const WORDS: [RegExp, string][] = [
   [/\bgreat oath\b/i, "link|oath"], [/\bmarriage\b|\b[Mm]arry him\b/, "link|marriage"], [/\bhis son\b/i, "link|hostage"], [/\b(?:debts?|owes you)\b/i, "link|debt"],
   [/\b(?:links?|chains?)\b/i, "term|links"], [/\bdread\b/i, "dread"], [/\b(?:fear)\b/i, "link|fear"], [/\b[Mm]ight(?=:? [+−\d])|\bMight\b|\b(?:his|by|your|and|of|more|with) might\b/, "might"], [/\bhearts?\b/i, "term|heart"],
   [/\b[Yy]our guard\b|\bGuard\b/, "guard"], [/\bplots?\b/i, "plot"], [/\bclues?\b/i, "term|clue"], [/\bbreach(?:es)?\b/i, "breach"], [/\byour (?:one )?order\b/i, "term|order"],
-  [/\bWar\b/, "skill|war"], [/\bTongue\b/, "skill|tongue"], [/\bSecrets\b/, "skill|secrets"], [/\b(?:Silver) (?=\d)/, "skill|silver"],
+  [/\bWar\b/, "skill|war"], [/\bTongue\b/, "skill|tongue"], [/\bSecrets\b/, "skill|secrets"], [/\bMoney\b/, "skill|silver"],
   [/\b[Ss]ilver\b/, "silver"], [/\b(?:the people|People|people)(?= |$|\.|,)/, "people"], [/\b[Ww]alls\b/, "walls"], [/\b[Ss]hips\b/, "ships"], [/\b[Aa]rmy\b/, "army"],
   [/\b(?:Himilcon|Magon|Hanno)\b/, "storm"], [/\bkin\b/, "term|kin"], [/\bvotes?\b/, "term|vote"],
 ];

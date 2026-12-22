@@ -909,6 +909,13 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Held, Could turn, Ready to turn** replace the mood words under each man. They use only what the player can see. When fear hides what a man feels, the panel says so.
 - **A first reign starts small:** three cards instead of twelve screens before the map, then four seats and one kind of order. Spies, marriage and the oath come in season two, walls, ships and the empty chair in three, trials, hostages and the knife in four, private schemes, the year's goal and great works in five. The other two levels hold nothing back.
 - **Taking a town** has its own screen and says if there was no battle, and why.
+- **The season's report is no longer a page.** It settles row by row in the side panel, beside the map, while the numbers at the top climb. What you couldn't have expected sits in a dark box on top. On a phone it's still a page. (Thread 81's study.)
+- **One season, one report.** After a march there used to be two or three, with different numbers. The report now waits until every battle and town is settled.
+- **Silver adds up:** each seat shows what its work cost, and "Dues and pay" shows the rest.
+- **"If it's him":** when there's a plot, one line for each man who fits, saying what happens tonight if he's in it.
+- **The end of a reign says what would have saved you.** On the first level you can play that season again. The two harder levels don't offer it.
+- **From a second tester who only skimmed** (`/mnt/project-files/playtests/2026-12-22-skimmer/`): the list says what a job pays, which jobs bring silver, which seats can't be paid and which arm is weakest against Carthage; "Held, but bitter"; a line when a plot is over; a warning on any choice that makes men hide what they feel; lasting costs as chips; the red button only for a man who can do the job.
+- **Words:** the skills are now War, Money, Speech and Spying.
 
 **2026-12-22, afternoon: a clearer screen (thread 81)**
 

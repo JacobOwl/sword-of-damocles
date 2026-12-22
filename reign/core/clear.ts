@@ -5,20 +5,19 @@ import type { State, Decree } from "./types.ts";
 
 // ---------- a first year that starts small ----------
 /** In a first reign some things are kept back until the season given here. Seats go by their id. */
-const OPENS: Record<string, number> = { spies: 1, watch: 1, bind: 1, oath: 1, walls: 2, ships: 2, raise: 2, plot: 2, try: 3, odds: 3, strip: 3, kill: 3, example: 3, hostage: 3, feast: 3, plans: 4, goal: 4, work: 4, hire: 4 };
+const OPENS: Record<string, number> = { spies: 1, watch: 1, walls: 2, ships: 2, raise: 2, plot: 2, bind: 3, oath: 3, try: 4, odds: 4, strip: 4, kill: 4, example: 4, hostage: 4, goal: 4, sayings: 4, feast: 5, plans: 5, work: 5, hire: 5 };
 export const shut = (s: State, key: string) => !!s.flags.staged && s.t < (OPENS[key] ?? 0);
 export const openPosts = (s: State) => POSTS.filter((p) => !shut(s, p.id));
 /** What the panel says is new, the season it opens. */
 export function news(s: State): { title: string; text: string }[] {
   if (!s.flags.staged || s.landed) return [];
   if (s.t === 1) return [
-    { title: "The spies", text: "A man you don't hold well enough may plot to kill you. Whoever is on the spies brings you clues about who it is. He can also follow one man and tell you what that man feels." },
-    { title: "Marriage and the oath", text: "Two stronger ways to hold a man. Click any man to see them. You still have one order a season." }];
+    { title: "The spies", text: "A man you don't hold well enough may plot to kill you. Whoever is on the spies brings you clues about who it is. He can also follow one man and tell you what that man feels." }];
   if (s.t === 2) return [
-    { title: "The walls and the ships", text: `Carthage lands in ${s.landing - s.t} seasons. She'll attack your walls, your harbour or your army, and you won't know which, so all three have to be ready.` },
-    { title: "An empty chair", text: "You have more seats than men now. Click the empty chair to raise a new man, who'll owe you for it." }];
-  if (s.t === 3) return [{ title: "Getting rid of a man", text: "For a man you can't win back: a trial, his honours taken away, or the knife. You may also take his son as a hostage. Everybody else will be watching how you do it." }];
-  if (s.t === 4) return [{ title: "Men with schemes of their own", text: "From now on, one of them may be working at something without telling you. You'll see signs of it here before you know who it is." }];
+    { title: "The walls and the ships", text: `Carthage lands in ${s.landing - s.t} seasons. She'll attack your walls, your harbour or your army, and you won't know which, so all three have to be ready. You're short of men now: click the empty chair to raise a new one.` }];
+  if (s.t === 3) return [{ title: "Marriage and the oath", text: "Two stronger ways to hold a man. Click any man to see them." }];
+  if (s.t === 4) return [{ title: "Getting rid of a man", text: "For a man you can't win back: a trial, his honours taken away, or the knife. You may also take his son as a hostage. Everybody else will be watching how you do it." }];
+  if (s.t === 5) return [{ title: "Men with schemes of their own", text: "From now on, one of them may be working at something without telling you. You'll see signs of it here before you know who it is." }];
   return [];
 }
 
@@ -43,7 +42,7 @@ export const loosest = (s: State) => { const o = { in: 0, would: 1, could: 2, sa
 
 // ---------- what a seat pays, and what it costs to move a man ----------
 export function rule(post: string): string {
-  return ({ door: "All his might is added to your guard.", spies: "One clue a season about a plot, or two if his Secrets are 4 or 5.", treasury: "1 silver a season, and 1 more for every 2 points of Silver he has. The people pay for it: −1.", bread: "The people rise by 1 a season, or by 2 if his Tongue is 4 or 5.", army: "1 more army a season, or 2 if his War is 4 or 5.", ships: "1 more ships a season, or 2 if his Silver is 4 or 5.", walls: "1 more walls a season, or 2 if his Tongue is 4 or 5." } as Record<string, string>)[post];
+  return ({ door: "All his might is added to your guard.", spies: "One clue a season about a plot, or two if his Spying is 4 or 5.", treasury: "1 silver a season, and 1 more for every 2 points of Money he has. The people pay for it: −1.", bread: "The people rise by 1 a season, or by 2 if his Speech is 4 or 5.", army: "1 more army a season, or 2 if his War is 4 or 5.", ships: "1 more ships a season, or 2 if his Money is 4 or 5.", walls: "1 more walls a season, or 2 if his Speech is 4 or 5." } as Record<string, string>)[post];
 }
 /** What it does to him to be moved out of the seat he's in, as far as you know him. */
 export const moveCost = (s: State, id: string, to: string | null) => { const m = s.men[id]; if (!m || !s.flags.start || !Object.values(s.flags.start).includes(id)) return 0; const n = m.tenure >= 3 ? 2 : to ? 0 : 1; return n && m.wantKnown && m.want === "respect" ? n + 1 : n; };
@@ -52,7 +51,7 @@ export const moveCost = (s: State, id: string, to: string | null) => { const m =
 export const COUNTED = ["silver", "people", "dread", "walls", "ships", "army", "guard"] as const;
 export type Counted = (typeof COUNTED)[number];
 /** Adds up everything you've been told: the seats, the jobs, the dues, the pay. What men hide from you isn't in it. */
-export function forecast(s: State): Record<Counted, { n: number; why: { label: string; n: number }[] }> {
+export function forecast(s: State, unpaid: { post: string; cost: number; have: number }[] = []): Record<Counted, { n: number; why: { label: string; n: number }[] }> {
   const out = Object.fromEntries(COUNTED.map((k) => [k, { n: 0, why: [] as { label: string; n: number }[] }])) as unknown as Record<Counted, { n: number; why: { label: string; n: number }[] }>;
   const add = (k: Counted, n: number, label: string) => { if (!n) return; out[k].n += n; const w = out[k].why.find((x) => x.label === label); if (w) w.n += n; else out[k].why.push({ label, n }); };
   const read = (xs: string[], label: string) => { for (const x of xs) { const m = /^(Silver|People|Dread|Walls|Ships|Army|Guard) ([+−])(\d+)$/.exec(x); if (m) add(m[1].toLowerCase() as Counted, (m[2] === "+" ? 1 : -1) * +m[3], label); } };
@@ -60,7 +59,7 @@ export function forecast(s: State): Record<Counted, { n: number; why: { label: s
   for (const p of POSTS) {
     const id = s.posts[p.id]; if (!id || G.away(s, id) || shut(s, p.id)) continue;
     const gives = G.preview(s, id, `post:${p.id}`).gives.filter((x) => !/^Guard/.test(x)), silver = gives.map((x) => /^Silver ([+−])(\d+)$/.exec(x)).filter(Boolean).reduce((a, m) => a + (m![1] === "+" ? 1 : -1) * +m![2], 0);
-    if (silver < 0 && purse < -silver) continue; // no silver, no work
+    if (silver < 0 && purse < -silver) { unpaid.push({ post: p.id, cost: -silver, have: Math.max(0, purse) }); continue; } // no silver, no work
     purse += silver; read(gives, p.name);
   }
   for (const m of s.matters) {

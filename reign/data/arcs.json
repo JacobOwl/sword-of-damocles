@@ -420,7 +420,7 @@
           {"label":"Send her a necklace, and more ink","fx":[["silver",-1],["clue"],["guard",1]],"after":"She lists everybody who came to the house, and in what order. She thanks you for the ink.","to":"short"}
         ]},
         "short": {"wait":2,"art":"letter","title":"Two lines","text":"This month's letter is two lines long. {A} is well. The weather's good. Either nothing at all is happening in that house, or your niece has stopped telling you about it.","options":[
-          {"label":"Invite yourself to dinner","fx":[["reveal","A"],["love","A",-1]],"after":"They finish each other's sentences. You've taken three cities by treachery, and you know a wall when you see one.","to":"night"},
+          {"label":"Invite yourself to dinner","fx":[["reveal","A"],["love","A",-1]],"after":"They finish each other's sentences. You've stood in front of enough walls to know one when you see it.","to":"night"},
           {"label":"\"I'm glad\"","fx":[["love","A",3]],"after":"You sent it with a basket of quinces. Her maid says that she keeps it in the box with her earrings.","to":"night"},
           {"label":"Buy the cook","fx":[["silver",-1],["guard",1]],"after":"The cook says they're happy. The cook says it as if you'd asked about a fever.","to":"night"}
         ]},
