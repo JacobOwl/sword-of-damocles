@@ -1,0 +1,151 @@
+{
+ "note": "What a season's ordinary work looked like. All invention. The engine walks through each list so that no line comes twice in a year.",
+ "treasury": [
+  "The tax was collected. A man in the potters' street paid it all in the smallest coins there are, and made them count it.",
+  "The collectors went round with an escort this time.",
+  "Silver came in from the harbour dues, and a petition came in with it.",
+  "The rich paid late and the poor paid in kind. There are four hundred hens at the treasury.",
+  "They paid. Nobody said good morning to the collector.",
+  "The tax on the fishing boats was new, and the fishermen came to look at your window.",
+  "A widow brought her tax in a dead man's helmet, and asked for the helmet back.",
+  "The men who farm the tax bid higher this year. Nobody has asked them why.",
+  "Somebody has been paying in coins from Selinus. There isn't a Selinus any more, but the silver's good."
+ ],
+ "bread": [
+  "Bread was sold at a fair price, and there was enough of it.",
+  "The grain was weighed out in the open, where everybody could see the scales.",
+  "An old woman walked in from Plemmyrion to see whether it was true about the price.",
+  "The bakers worked through the night before the festival, and the city smelled of it.",
+  "There was bread left over in the evening, and they gave it away.",
+  "The first ships from Italy came in low in the water, and people went down to the quay to look at them.",
+  "A baker was caught with a stone in his scale. The women dealt with him before the magistrate got there.",
+  "Barley was cheap, and the pigs of Syracuse have had a good autumn."
+ ],
+ "walls": [
+  "The wall is higher by three courses.",
+  "They brought the stone down from the heights on sledges, sixty oxen to each.",
+  "One of the towers has a roof on it now, and swallows in the roof.",
+  "The masons finished the stretch above the quarry road, and scratched their names on it.",
+  "They found an Athenian helmet in the ditch, with the man in it. They built over him.",
+  "Two gangs raced each other along the north side for a jar of wine, and the wall is up to a man's chest there.",
+  "They say that sixty thousand men built the north side in twenty days. There are fewer on it now, and they talk more.",
+  "A mason fell from the scaffolding into a cart of sand. He was back at work after lunch.",
+  "The gate has been hung. It takes four men to close it, and they've been closing it all week for the pleasure of it."
+ ],
+ "ships": [
+  "There are new hulls in the water.",
+  "The fir came down from Aetna, and the pitch came from Italy. The yards stink of it.",
+  "They launched one at night by torchlight, and she floated level.",
+  "Three keels were laid down in one day. The boys climb about in them after dark.",
+  "The new rowers went twice round the harbour, and were sick.",
+  "An old Corinthian came to look at the fives. He walked round one of them for an hour and didn't say anything.",
+  "The oak for the keels was dragged down from the hills by oxen, and two of the oxen died of it.",
+  "They found that one of the new ships turned to the left whatever you did. She's been given to the harbour watch.",
+  "The rope-makers have taken over the long street behind the market, and nobody can get a cart down it."
+ ],
+ "army": [
+  "The new men drill until it's dark.",
+  "Four hundred Campanians came off a ship and asked who paid them.",
+  "They've learned to turn to the left together. They're learning to turn to the right.",
+  "Some Spartans came, and laughed at the drill, and then stayed to correct it.",
+  "New shields were given out, with nothing painted on them yet.",
+  "They marched to Leontini and back in a day, in full armour, and sang for the first half of it.",
+  "A company from Locri has joined, and wants to be paid in the money of Locri.",
+  "The slingers practised on the crows, and there are fewer crows.",
+  "Two veterans have been showing the new men how to sleep in armour."
+ ],
+ "spies": [
+  "They heard nothing. They say that there's nothing to hear.",
+  "They followed a man for three weeks. He was visiting his sister.",
+  "They sat in the wine shops all season, and they've sent you the bill.",
+  "The slaves at two houses were questioned. They complained about the food.",
+  "Somebody was cursing you by the fountain. He said that he'd meant his landlord."
+ ],
+ "honour": [
+  "You gave him a crown, and a feast, and a seat in the front row at the theatre. He said that he didn't deserve it, and he looked round to see who'd come.",
+  "You had the herald read out what he'd done for the city. It took some time, and he corrected the herald once.",
+  "You walked with him through the market with your hand on his shoulder. Two men who owed him money crossed over to say good morning.",
+  "His mother was brought to the palace and given the best couch. She told everybody what he'd been like as a boy.",
+  "You sent him a horse from your own stable. He rode it past the houses of all the others on his way home."
+ ],
+ "outgrown": [
+  "You came back early from the harbour and found {A} in your chair, with his hands on the arms. He got up slowly. He said that he'd wondered what the light was like from there.",
+  "A petitioner bowed to {A} this morning by mistake. {A} told him that it didn't matter, and heard the petition.",
+  "{A} gave a dinner, and there were more people at it than there were at yours. He'd put himself on the middle couch.",
+  "Somebody asked {A} in the market when he would be general. He could have said never. He said that it wasn't for him to say."
+ ],
+ "unpaid": [
+  "The men downed tools. The work cost {n} silver, and you had {m}.",
+  "Nothing was done. It would have cost {n} silver, and there were {m} in the chest.",
+  "He came to ask for {n} silver and was shown {m}. He sent the workmen home.",
+  "The foremen waited two days to be paid and then went to help with the harvest. It was {n} silver, and you had {m}."
+ ],
+ "talked": [
+  "He was there four days. They opened the gate for him in the morning, and by evening they'd found that they were cousins.",
+  "The assembly voted for you by eleven hands. The herald counted them twice, because he'd voted against.",
+  "He told them what had happened at Naxos, and then he told them what you were offering. They asked him to say the second part again.",
+  "They'll send you silver, and they'd rather not send you men. He said that would do for now."
+ ],
+ "courtedStay": [
+  "The Carthaginian had brought a purple cloak for each of the magistrates. They've kept the cloaks.",
+  "The two envoys ate at the same table for three days. On the fourth the Carthaginian called for his mules.",
+  "They'd already written the letter to Carthage. They let your man burn it himself."
+ ],
+ "courtedGone": [
+  "A Carthaginian had been staying there since the last new moon. He paid for the festival. Your collector was given his supper and shown the road.",
+  "They write that they'll always be your friends. The letter was brought by a man with a Punic accent.",
+  "They voted on it in the open, in front of your agent, and asked him to go home and tell you exactly how it was done."
+ ],
+ "quarrel": [
+  "It was about a couch at dinner. They won't plot together now, and they won't help each other.",
+  "It was about a horse that one of them had sold to the other. The horse has died. Neither will plot with the other now, or help him.",
+  "One of them laughed during the other's speech. They won't plot together now, and they won't help each other.",
+  "It was something their fathers did. They'd both forgotten it until one of them remembered. They won't plot together or help each other."
+ ],
+ "feast": [
+  "He gave them wine and an ox to each company. They sang his name in the streets until it was light.",
+  "He remembered the names of their children. It cost him less than the oxen, and they talk about it more.",
+  "He had tables put out along the whole length of the barracks. He ate standing up, going from one to the next.",
+  "It was his birthday, he said. It was his birthday in the spring as well."
+ ],
+ "his": {
+  "treasury:greedy": "{A} brought you the accounts himself. The totals were right. He had a new ring on.",
+  "treasury:pious": "{A} set aside a tenth for Athena before he counted the rest. He told you afterwards.",
+  "treasury:cruel": "{A} had the doors taken off the houses of people who paid late. They've all paid.",
+  "treasury:charming": "{A} went round to the rich in person and dined at every house. They paid, and they thanked him for coming.",
+  "treasury:drunkard": "{A} did the accounts at night with a jar beside him. The clerks did them again in the morning.",
+  "treasury:proud": "{A} doesn't count money. He stands behind the man who counts it.",
+  "treasury:modest": "{A} found forty drachmas too many in the chest. He's been to every house in the street to ask whose they are.",
+  "treasury:schemer": "{A} knows now what every rich man in Syracuse owes, and to whom. He hasn't said why he wrote it down.",
+  "bread:beloved": "{A} stood at the scales himself on market days. People bought bread who had bread at home.",
+  "bread:greedy": "{A} kept the price down. He also has a cousin who's begun to deal in grain.",
+  "bread:cruel": "{A} nailed a baker's scales to the baker's door. The baker's hand had been in them, people say, but it hadn't.",
+  "bread:pious": "{A} had the first loaves taken up to Demeter. There was a crowd of children behind the basket.",
+  "bread:gossip": "{A} sells bread and asks questions. He knew about three weddings and a death before the families did.",
+  "bread:drunkard": "{A} was asleep on the grain sacks when the ships were counted. The count was right, or nobody could show that it wasn't.",
+  "bread:charming": "{A} talked the captains from Italy into selling at last year's price. They still think well of him.",
+  "walls:builder": "{A} was up on the scaffolding before the masons. He's moved the north tower four feet, and he was right to.",
+  "walls:cruel": "The wall went up quickly. {A} had told the gangs that the slowest one would go to the quarries.",
+  "walls:proud": "{A} has had his name cut on a stone at the corner tower, at a height where one can read it from a horse.",
+  "walls:pious": "{A} stopped the work for a day because of a snake. The masons think that he's right about snakes.",
+  "walls:brave": "{A} walked along the top of the wall where there wasn't any top yet, to show the masons that it could be done.",
+  "walls:coward": "{A} has built his stretch two feet thicker than the plan. He says that it was the mason's idea.",
+  "walls:drunkard": "{A} laid the first stone of a tower with great ceremony, and the masons moved it when he'd gone.",
+  "walls:beloved": "{A} carried stone with the gangs for a morning, and men who'd gone home came back to be seen carrying it with him.",
+  "ships:builder": "{A} has drawn a new kind of ram in the sand, and the shipwrights have been standing round it for two days.",
+  "ships:brave": "{A} took one of the new ships out in a north wind to find out what she'd do. The rowers have found out what he'd do.",
+  "ships:pious": "{A} won't launch on the days when Poseidon has been unlucky for his family. There turn out to be nine of them in a month.",
+  "ships:greedy": "{A} says that a lot of timber gets lost at sea. This was before it had been put into ships.",
+  "ships:cruel": "{A} chained the rowers for the trials. They were free men, and they've mentioned it to everybody.",
+  "ships:drunkard": "{A} launched a ship with a very good wine, most of which was found not to have touched the ship.",
+  "ships:charming": "{A} has got forty rowers out of Locri by telling them about the women of Syracuse.",
+  "army:brave": "{A} drills with the men and takes the front rank. He has a black eye, and won't say who gave it to him. The man has been promoted.",
+  "army:cruel": "{A} had a man flogged for a dirty shield. You can see your face in every shield in the army.",
+  "army:beloved": "The men have asked whether {A} is staying. They didn't ask you. They asked the paymaster.",
+  "army:drunkard": "{A} dined with the Campanians. In the morning nobody could be found to blow the trumpet.",
+  "army:proud": "{A} reviewed the companies in a purple cloak. Somebody asked if it was you.",
+  "army:coward": "{A} has taught them an excellent retreat. The officers think that it's the best they've ever seen.",
+  "army:greedy": "The army is larger by two hundred men than it was. Fifty of them, on the pay-list, have the same name.",
+  "army:modest": "{A} sleeps in the lines with the soldiers. It took the new men a week to find out who he was."
+ }
+}

@@ -1,0 +1,776 @@
+{
+ "note": "Dirty offers (after Sovereign Tower, where knights bring you ugly ideas unasked) and what comes of them later (after Suzerain). A man who did it for you holds it over you: fx 'holds'. All invention.",
+ "audiences": [
+  {
+   "id": "stairs",
+   "kind": "invention",
+   "art": "dagger",
+   "title": "The stairs at {B}'s house",
+   "text": "{A} has stayed behind after the others. He says that {B} has grown very great, and that it would be a pity to have a trial. \"There's a stair at his house with a loose stone in it,\" he says. \"He goes down it every night, to see to his dogs.\"\n\nHe isn't asking you for anything.",
+   "A": {
+    "not": "beloved"
+   },
+   "once": true,
+   "prio": 7,
+   "source": "Invention. Tyrants' quiet killings are a common charge in Aristotle, Politics 5",
+   "options": [
+    {
+     "label": "\"Somebody should see to that stone\"",
+     "fx": [
+      [
+       "accident",
+       "B"
+      ],
+      [
+       "holds",
+       "A",
+       "stairs"
+      ]
+     ],
+     "after": "{B} was found in the morning with the dogs round him. You paid for the funeral, and {A} spoke at it."
+    },
+    {
+     "label": "\"I didn't hear that\"",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "might",
+       "B",
+       1
+      ]
+     ],
+     "after": "He said that he'd only been worried about the stairs. {B} is in good health, and has more callers than ever."
+    },
+    {
+     "label": "Tell {B} to have it mended",
+     "fx": [
+      [
+       "love",
+       "B",
+       2
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "enemies"
+      ]
+     ],
+     "after": "{B} thanked you, and asked who'd noticed it. You told him."
+    }
+   ],
+   "B": {
+    "mightMin": 6
+   }
+  },
+  {
+   "id": "stairsBack",
+   "kind": "invention",
+   "art": "letter",
+   "title": "{A} remembers the stairs",
+   "text": "{A} has come about his son, who'd like to be given a command. The boy is sixteen. You say that he's rather young.\n\n\"The mason came to see me,\" says {A}. \"The one who did the stairs. He's getting old, and he talks. I've told him that you and I would look after him.\"",
+   "A": {
+    "holds": "stairs"
+   },
+   "marked": "stairs",
+   "wait": 3,
+   "once": true,
+   "prio": 14,
+   "source": "What you agreed to earlier in this reign",
+   "options": [
+    {
+     "label": "Give the boy his command",
+     "fx": [
+      [
+       "might",
+       "A",
+       2
+      ],
+      [
+       "army",
+       -2
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "The boy lost forty men in his first week, and wrote home about it very proudly."
+    },
+    {
+     "label": "Pay for the mason's old age. And {A}'s",
+     "fx": [
+      [
+       "silver",
+       -4
+      ]
+     ],
+     "after": "The mason has bought a vineyard. {A} says that he's never seen a man so contented.",
+     "cost": 4
+    },
+    {
+     "label": "\"Tell whom you like\"",
+     "fx": [
+      [
+       "people",
+       -3
+      ],
+      [
+       "loveAll",
+       -1
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "He told them. At dinner the others went down your stairs one at a time, holding on to the wall."
+    },
+    {
+     "label": "The mason should be careful. So should {A}",
+     "fx": [
+      [
+       "kill",
+       "A"
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "The mason fell from a scaffold on the same day."
+    }
+   ]
+  },
+  {
+   "id": "corn",
+   "kind": "invention",
+   "art": "harvest",
+   "title": "A dear winter",
+   "text": "{A} has been through the granary books. There's grain in your storehouse for a year. The harvest was poor everywhere else. If the doors were kept shut until the new moon, he says, the price would double, and nobody need know that there had been any grain.",
+   "A": {
+    "best": "silver"
+   },
+   "once": true,
+   "prio": 7,
+   "source": "Invention, on the grain-hoarding tricks in the Aristotelian Oeconomica, book 2",
+   "options": [
+    {
+     "label": "Keep the doors shut",
+     "fx": [
+      [
+       "silver",
+       9
+      ],
+      [
+       "people",
+       -1
+      ],
+      [
+       "holds",
+       "A",
+       "corn"
+      ]
+     ],
+     "after": "The price doubled, and then it doubled again. You sold it at the top. {A} had written it all down, in case you wanted to see it."
+    },
+    {
+     "label": "Open them",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "silver",
+       -1
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "Bread was cheaper in Syracuse than in any city in Sicily. {A} worked out for you what it had cost."
+    },
+    {
+     "label": "Open them, and say it was {A}'s idea to shut them",
+     "fx": [
+      [
+       "people",
+       3
+      ],
+      [
+       "love",
+       "A",
+       -3
+      ]
+     ],
+     "after": "They broke his windows. He's asked you what he'd done, apart from what you asked him to."
+    }
+   ]
+  },
+  {
+   "id": "cornBack",
+   "kind": "invention",
+   "art": "riot",
+   "title": "A list of names",
+   "text": "A baker's widow has gone round the lower town and made a list. There are two hundred and six people on it who died in the dear winter. She wants to read it in the assembly.\n\n{A} has the granary book, with your seal on every page. He's keeping it safe for you. He thinks that he'd keep it better in a larger house.",
+   "A": {
+    "holds": "corn"
+   },
+   "marked": "corn",
+   "wait": 3,
+   "once": true,
+   "prio": 14,
+   "source": "What you agreed to earlier in this reign",
+   "options": [
+    {
+     "label": "Give him the house",
+     "fx": [
+      [
+       "silver",
+       -3
+      ],
+      [
+       "might",
+       "A",
+       2
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "The widow read out her list. Nobody could prove anything, and {A} spoke very well about the weather.",
+     "cost": 3
+    },
+    {
+     "label": "Read the list out yourself, and say that you did it",
+     "fx": [
+      [
+       "people",
+       -2
+      ],
+      [
+       "guard",
+       -2
+      ],
+      [
+       "dread",
+       -2
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "You read all two hundred and six. It took a long time. When you'd finished nobody threw anything, and nobody shouted for you either."
+    },
+    {
+     "label": "Put {A} on the list",
+     "fx": [
+      [
+       "execute",
+       "A"
+      ],
+      [
+       "people",
+       2
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "He was condemned for hoarding on the evidence of his own book. He pointed at your seal, and the clerk said that it wasn't clear."
+    },
+    {
+     "label": "Burn the book tonight, and his house round it",
+     "fx": [
+      [
+       "dread",
+       2
+      ],
+      [
+       "love",
+       "A",
+       -3
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "It burned until morning. He stood in the street in his nightshirt, and he watched you watching."
+    }
+   ]
+  },
+  {
+   "id": "letter",
+   "kind": "invention",
+   "art": "letter",
+   "title": "A letter from Himilcon",
+   "text": "{A} has brought you a letter in Himilcon's hand, thanking four of the richest men in Syracuse for their help. It has Himilcon's seal on it. The wax is still a little soft.\n\n\"I could find it tomorrow,\" says {A}, \"in front of witnesses.\"",
+   "A": {
+    "best": "secrets"
+   },
+   "once": true,
+   "prio": 7,
+   "source": "Invention. Dionysius's charges against the rich and the generals: Diodorus 13.91 to 13.96",
+   "options": [
+    {
+     "label": "\"Then find it\"",
+     "fx": [
+      [
+       "silver",
+       8
+      ],
+      [
+       "guard",
+       2
+      ],
+      [
+       "loveFaction",
+       "rich",
+       -2
+      ],
+      [
+       "holds",
+       "A",
+       "letter"
+      ]
+     ],
+     "after": "It was found, and read, and the four of them were condemned before supper. Their estates came to more than you'd thought."
+    },
+    {
+     "label": "Put it in the fire",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "It burned slowly, because of the wax. {A} said that he'd made it only as a specimen."
+    },
+    {
+     "label": "Have it found in {A}'s own house",
+     "fx": [
+      [
+       "might",
+       "A",
+       -3
+      ],
+      [
+       "love",
+       "A",
+       -3
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "He was very surprised. You let him explain it to the court for an hour, and then you forgave him."
+    }
+   ]
+  },
+  {
+   "id": "letterBack",
+   "kind": "invention",
+   "art": "trial",
+   "title": "The same handwriting",
+   "text": "A friend of one of the four dead men has been comparing letters. He's found that Himilcon makes his alphas just as {A} does. He's told {A} first, because he's frightened.\n\n{A} would like to marry into your house. He thinks that it would calm everyone.",
+   "A": {
+    "holds": "letter"
+   },
+   "marked": "letter",
+   "wait": 3,
+   "once": true,
+   "prio": 14,
+   "source": "What you agreed to earlier in this reign",
+   "options": [
+    {
+     "label": "Let there be a wedding",
+     "fx": [
+      [
+       "bind",
+       "A"
+      ],
+      [
+       "loveFaction",
+       "rich",
+       -1
+      ]
+     ],
+     "after": "The friend was invited, and he was given a good couch. He's left off comparing letters."
+    },
+    {
+     "label": "Buy the friend",
+     "fx": [
+      [
+       "silver",
+       -4
+      ]
+     ],
+     "after": "He took it. He's gone to live at Athens, where they pay men for that kind of thing too.",
+     "cost": 4
+    },
+    {
+     "label": "Clear the four, and give the estates back",
+     "fx": [
+      [
+       "silver",
+       -6
+      ],
+      [
+       "loveFaction",
+       "rich",
+       3
+      ],
+      [
+       "guard",
+       -2
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "Their names were read out as innocent men. Their sons came for the keys, and they didn't thank you."
+    },
+    {
+     "label": "\"He forged it. I was deceived\"",
+     "fx": [
+      [
+       "execute",
+       "A"
+      ],
+      [
+       "people",
+       1
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "{A} died saying that you'd asked him for it. People said that he would say that."
+    }
+   ]
+  },
+  {
+   "id": "spring",
+   "kind": "invention",
+   "art": "omen",
+   "title": "The spring at Dascon",
+   "text": "Carthage will camp where the Athenians camped, by the marsh. There's only one good spring there. {A} has spoken to a woman who gathers roots. She'd put something in the water that would sleep in the mud for a year.\n\nThe farmers at Dascon drink from it as well.",
+   "A": {},
+   "once": true,
+   "prio": 7,
+   "source": "Invention, on the marsh and the plague: Diodorus 14.70",
+   "options": [
+    {
+     "label": "Let her do it",
+     "fx": [
+      [
+       "storm",
+       -5
+      ],
+      [
+       "holds",
+       "A",
+       "spring"
+      ]
+     ],
+     "after": "She did it by night, and came back with mud to her knees. {A} paid her, and she counted it."
+    },
+    {
+     "label": "No. The nymph Cyane lives there",
+     "fx": [
+      [
+       "people",
+       1
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "{A} said that the nymph hadn't stopped the Athenians from drinking there."
+    },
+    {
+     "label": "Move the farmers first, and then do it",
+     "fx": [
+      [
+       "silver",
+       -3
+      ],
+      [
+       "storm",
+       -4
+      ],
+      [
+       "people",
+       -1
+      ],
+      [
+       "holds",
+       "A",
+       "spring"
+      ]
+     ],
+     "after": "They were moved in a day, and weren't told why. One old man went back for his goat."
+    }
+   ],
+   "min": 2,
+   "max": 9
+  },
+  {
+   "id": "springBack",
+   "kind": "invention",
+   "art": "sickness",
+   "title": "The children at Dascon",
+   "text": "There are eleven children dead at Dascon. The doctor says that it's a fever. The root-woman has told {A} that it isn't.\n\nHe's sent her away. He tells you so kindly, and he says that he'd like you to think well of him when you're choosing your next general.",
+   "A": {
+    "holds": "spring"
+   },
+   "marked": "spring",
+   "wait": 3,
+   "once": true,
+   "prio": 14,
+   "source": "What you agreed to earlier in this reign",
+   "options": [
+    {
+     "label": "He'll have an army",
+     "fx": [
+      [
+       "might",
+       "A",
+       3
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "He thanked you. You sent a doctor to Dascon, and bread, and told them that it was for the festival."
+    },
+    {
+     "label": "Go to Dascon",
+     "fx": [
+      [
+       "guard",
+       -2
+      ],
+      [
+       "people",
+       2
+      ],
+      [
+       "dread",
+       -1
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "You sat with them for a night. In the morning you told the fathers what had been put in the water, and by whom. They didn't touch you. You'd half expected them to."
+    },
+    {
+     "label": "The root-woman poisoned it. Hang her",
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "She was brought back and hanged by the spring. She said your name, but there was a good deal of noise."
+    },
+    {
+     "label": "Send {A} to drink there",
+     "fx": [
+      [
+       "kill",
+       "A"
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "You asked him to show the people that the water was good. He looked at the cup for a long time."
+    }
+   ]
+  },
+  {
+   "id": "boy",
+   "kind": "invention",
+   "art": "horse",
+   "title": "{E}'s son",
+   "text": "{A} has found out where {E} keeps his son. The boy's eight years old. He's at school in Gela under another name, and he walks home alone.\n\n\"I could have him here by the festival,\" says {A}. \"We'd be kind to him.\"",
+   "A": {},
+   "once": true,
+   "prio": 7,
+   "source": "Invention. Dionysius did hold hostages: Diodorus 14.61.6",
+   "options": [
+    {
+     "label": "Bring him here",
+     "fx": [
+      [
+       "enemy",
+       -4
+      ],
+      [
+       "dread",
+       1
+      ],
+      [
+       "holds",
+       "A",
+       "boy"
+      ]
+     ],
+     "after": "He came in a covered cart. He asked whether you were the king. You gave him a room over the sea, and a pony. {E} has stopped raiding."
+    },
+    {
+     "label": "Leave him at school",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "enemy",
+       -1
+      ]
+     ],
+     "after": "You wrote to {E}, and told him that the boy should change his road home. He didn't answer. He burned no farms that month."
+    },
+    {
+     "label": "Pay the boy's teacher to write to you",
+     "fx": [
+      [
+       "silver",
+       -1
+      ],
+      [
+       "clue"
+      ],
+      [
+       "enemy",
+       -1
+      ]
+     ],
+     "after": "He writes every month. The boy talks about his father's friends, and some of them are yours.",
+     "cost": 1
+    }
+   ],
+   "enemy": true
+  },
+  {
+   "id": "boyBack",
+   "kind": "invention",
+   "art": "isle",
+   "title": "The boy asks a question",
+   "text": "{E}'s son has been with you for some time. He's learned to ride, and he beats you at draughts. Today he asked you whether his father was dead.\n\n{A} says that he's getting older, and that a boy who's fond of you now won't be at fifteen. He'd see to it. He's seen to things for you before.",
+   "A": {
+    "holds": "boy"
+   },
+   "marked": "boy",
+   "wait": 3,
+   "once": true,
+   "prio": 14,
+   "source": "What you agreed to earlier in this reign",
+   "options": [
+    {
+     "label": "Send the boy home to his father",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "guard",
+       -1
+      ],
+      [
+       "enemyPeace"
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "dropHold",
+       "A"
+      ]
+     ],
+     "after": "You put him on the pony with a letter. {E} came down to the ford to meet him. He looked across at you for some time, and then he raised his hand."
+    },
+    {
+     "label": "\"He stays. He's mine now\"",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "loveFaction",
+       "family",
+       -1
+      ],
+      [
+       "enemy",
+       2
+      ]
+     ],
+     "after": "You told the boy that his father had sold him. He believed you, and he's stopped asking."
+    },
+    {
+     "label": "Let {A} see to it",
+     "fx": [
+      [
+       "dread",
+       3
+      ],
+      [
+       "people",
+       -3
+      ],
+      [
+       "guard",
+       3
+      ],
+      [
+       "enemy",
+       5
+      ]
+     ],
+     "after": "You didn't ask how. The pony's been given to your nephew. {E} has cut off his hair, and he's had it sent to you."
+    }
+   ]
+  }
+ ]
+}

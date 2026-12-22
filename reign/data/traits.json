@@ -1,103 +1,835 @@
 {
-  "note": "Traits change a rule and how a man talks. All invention.",
-  "traits": {
-    "brave": {"name":"Brave","does":"Can lead any charge and live.","fit":["leptines","archylus"]},
-    "greedy": {"name":"Greedy","does":"At the treasury he keeps 1 silver. Honours please him more (+1).","fit":["aristotle"]},
-    "proud": {"name":"Proud","does":"Hates having nothing to do twice as much. Loves honours (+1).","fit":["hipparinus","theodorus"]},
-    "modest": {"name":"Modest","does":"His might grows slowly, and he never feasts the soldiers.","fit":["biton","thearides"]},
-    "steadfast": {"name":"Steadfast","does":"His gratitude never fades.","fit":["heloris"]},
-    "grudging": {"name":"Bears grudges","does":"Every hurt of 2 or more hurts him 1 more.","fit":["zoippus"]},
-    "cruel": {"name":"Cruel","does":"At your door he scares people: guard +2, but the people sink by 1.","fit":[]},
-    "beloved": {"name":"Beloved","does":"Kill him and the people sink by 3 more.","fit":["damon"]},
-    "drunkard": {"name":"Drunkard","does":"Can't hide what he feels. You can always read him.","fit":[]},
-    "pious": {"name":"Pious","does":"Won't join a plot while your dread is 3 or less.","fit":["telines"]},
-    "schemer": {"name":"Schemer","does":"Finds one more clue as spymaster. Adds 2 to any plot he joins.","fit":["philistus","andron"]},
-    "coward": {"name":"Coward","does":"Never starts a plot. Only half his might counts at your door.","fit":["polyxenus"]},
-    "builder": {"name":"Builder","does":"Walls and ships rise 1 faster under him.","fit":["crinippus"]},
-    "charming": {"name":"Charming","does":"Counts as Tongue +1 on any job.","fit":["polyxenus"]},
-    "gossip": {"name":"Gossip","does":"Sometimes brings you a clue unasked, unless he's in the plot.","fit":["timocrates"]},
-    "lucky": {"name":"Lucky","does":"Walks away once from certain death.","fit":[]}
+ "note": "Traits change a rule and how a man talks. All invention.",
+ "traits": {
+  "brave": {
+   "name": "Brave",
+   "does": "Can lead any charge and live.",
+   "fit": [
+    "leptines",
+    "archylus"
+   ]
   },
-  "yours": {
-    "orator": {"name":"Silver-tongued","does":"Your Tongue is 5."},
-    "soldier": {"name":"Soldier","does":"Your War is 4."},
-    "ledger": {"name":"Keeper of ledgers","does":"Your Secrets is 4."},
-    "actor": {"name":"Actor","does":"Once, you survive a blow you shouldn't."},
-    "plain": {"name":"Plain dealer","does":"The people never fall below 2."},
-    "paymaster": {"name":"Paymaster","does":"Soldiers cost you 1 silver less a season."},
-    "ruthless": {"name":"Ruthless","does":"Killing raises dread by 1, not 2."},
-    "patient": {"name":"Patient","does":"Exiles don't raise dread."},
-    "merciful": {"name":"Merciful","does":"Only men who truly dislike you join plots."},
-    "haunted": {"name":"Haunted","does":"You sleep lightly: guard +1, always."},
-    "forgiving": {"name":"Forgiving","does":"Your honours warm hearts by 1 more."},
-    "relentless": {"name":"Relentless","does":"When you lead an army it counts as 1 more."}
+  "greedy": {
+   "name": "Greedy",
+   "does": "At the treasury he keeps 1 silver. Honours please him more (+1).",
+   "fit": [
+    "aristotle"
+   ]
   },
-  "barks": [
-    {"if":{"hurt":true},"say":["\"It only aches when it rains. Or when it doesn't.\"","\"The surgeon says I was lucky. The surgeon has both eyes.\""]},
-    {"if":{"plotter":true,"dreadMax":6},"p":0.4,"say":["\"Do you still sleep in the room over the sea?\"","\"You look tired. You should send the guards home early.\"","\"No, no. Nothing. We were talking about horses.\"","\"I raised a cup to you last night. We all did.\"","\"Is it true you taste your own wine first now?\""]},
-    {"if":{"dreadMin":7},"say":["\"How well you look today.\"","\"I was just saying how well you look.\"","\"What a wise decision. Whichever it was.\"","\"We're all so happy.\"","\"Nobody has said anything. Nobody ever says anything.\""]},
-    {"if":{"idle":true,"trait":"proud"},"say":["\"From this chair I have an excellent view of other men working.\"","\"My grandfather had a street. I have a cushion.\""]},
-    {"if":{"idle":true,"trait":"drunkard"},"say":["\"Nothing to do again! Pour.\"","\"I'm very, very useful. Ask anyone. Ask this cup.\""]},
-    {"if":{"idle":true,"trait":"coward"},"say":["\"I'm quite happy here. Near the door.\""]},
-    {"if":{"idle":true},"say":["\"Shall I just... sit?\"","\"I could count the olives again.\"","\"My wife asked what I do all day. I said I serve the state.\"","\"You'll call me if you need me, then.\""]},
-    {"if":{"mightMin":7},"say":["\"Have you seen the queue outside my house?\"","\"They named a horse after me. A good one.\"","\"Remind me, how old are you now?\""]},
-    {"if":{"title":true},"p":0.35,"say":["\"They still sing about it. I don't ask them to.\"","\"When I took that gate... have I told you this one?\""]},
-    {"if":{"scar":true},"p":0.35,"say":["\"Children stare. I let them. They should know what it costs.\"","\"You owe me a face.\""]},
-    {"if":{"trait":"drunkard","loveMax":-1},"say":["\"D'you know what I think of you? Sit down. I'll tell you.\"","\"You were nobody! A clerk! ...Good wine, though.\""]},
-    {"if":{"trait":"drunkard","loveMin":2},"say":["\"I love this man. Look at him. A clerk! Look at him now.\""]},
-    {"if":{"trait":"greedy"},"p":0.5,"say":["\"Friendship is priceless. Everything else, I have a list.\"","\"Is that cup gold? Just asking.\""]},
-    {"if":{"trait":"gossip"},"p":0.5,"say":["\"You didn't hear this from me. You never do.\"","\"Everyone knows. Well, now everyone does.\""]},
-    {"if":{"trait":"cruel"},"p":0.5,"say":["\"The last man cried before I'd even asked him anything.\"","\"You worry about them loving you. I've never seen the use of it.\""]},
-    {"if":{"trait":"pious"},"p":0.5,"say":["\"The goddess sees the ledger too, you know.\"","\"I prayed for you. It took a while.\""]},
-    {"if":{"trait":"modest"},"p":0.5,"say":["\"The men did it. I only stood there.\"","\"Please don't mention me.\""]},
-    {"if":{"trait":"proud"},"p":0.5,"say":["\"I'd have done it faster.\"","\"You may tell them it was my idea. They'll know anyway.\""]},
-    {"if":{"trait":"brave"},"p":0.5,"say":["\"Is there a wall? Point me at a wall.\"","\"I've never understood what doors are for.\""]},
-    {"if":{"trait":"coward"},"p":0.5,"say":["\"Is that a trireme? Oh. A cloud.\"","\"I've packed. It's nothing personal. I'm always packed.\""]},
-    {"if":{"trait":"builder"},"p":0.5,"say":["\"Give me stone and I'll give you a year of sleep.\"","\"People lie. A plumb line doesn't.\""]},
-    {"if":{"trait":"charming"},"p":0.5,"say":["\"I told each of them he was the clever one.\""]},
-    {"if":{"trait":"schemer"},"p":0.5,"say":["\"I write it all down. Not to use. Just to have.\"","\"Three people know that. Two, by tomorrow.\""]},
-    {"if":{"trait":"grudging"},"p":0.5,"say":["\"The third of last month. At dinner. You know what you said.\""]},
-    {"if":{"trait":"steadfast"},"p":0.5,"say":["\"You were kind to me once. I haven't lost it.\""]},
-    {"if":{"trait":"lucky"},"p":0.5,"say":["\"The arrow hit the coin in my purse. Your face on it, too.\""]},
-    {"if":{"trait":"beloved"},"p":0.5,"say":["\"It takes me an hour to cross the market. They all have something to tell me.\""]},
-    {"if":{"loveMax":-3},"say":["\"As you wish.\"","He looks at your hands, not your face.","\"I remember everything you've done for me.\""]},
-    {"if":{"loveMax":-1},"say":["\"I'm sure you had your reasons.\"","\"No, it's nothing. Go on.\"","\"You used to ask what I thought.\""]},
-    {"if":{"siege":true},"p":0.5,"say":["\"You can smell their camp when the wind turns.\"","\"If they get in, don't let them take me. I mean it.\"","\"Did we have a childhood? I only remember walls.\""]},
-    {"if":{"want":"glory"},"p":0.5,"say":["\"Achilles had one war. I've had three, and no songs.\""]},
-    {"if":{"want":"safety"},"p":0.5,"say":["\"Quiet week. I like a quiet week.\"","\"Could we, perhaps, kill nobody this month?\""]},
-    {"if":{"want":"people"},"p":0.5,"say":["\"Bread's up again. You should walk down there. Not in that cloak.\""]},
-    {"if":{"want":"power"},"p":0.4,"say":["\"Heavy, is it? The chair. It looks heavy.\"","\"I only ask what you'd want done. If something happened.\""]},
-    {"if":{"want":"silver"},"p":0.5,"say":["\"I've been doing sums. Do you want to hear the sums?\""]},
-    {"if":{"want":"respect"},"p":0.5,"say":["\"You walked past me on the steps yesterday. I expect you were busy.\""]},
-    {"if":{"loveMin":4},"say":["\"Say it, and it's done.\"","\"I'd follow you off the wall. Please don't make me.\""]},
-    {"if":{"loveMin":2},"say":["\"We've had worse years.\"","\"Eat something. You look like a statue of yourself.\"","\"Remember when we had one cloak between us?\""]},
-    {"if":{},"say":["\"What's the news from the harbour?\"","\"It'll be hot tomorrow.\"","\"Your move, I think.\"","\"They're saying things about Carthage again.\""]}
-  ],
-  "prologue": [
-    {"id":"speech","history":true,"art":"assembly","year":"Syracuse, 406 BC","title":"You are nobody","source":"Diodorus 13.91.3 to 13.91.4","text":"You're a clerk. Carthage has burned Acragas, and in the assembly not one man dares to speak. The generals look at their sandals.\n\nYou stand up.",
-     "options":[
-      {"label":"\"They sold us! Why wait for a trial?\"","trait":"orator","fx":[["people",1]],"after":"The roar comes up through your feet. So this is what it feels like."},
-      {"label":"\"I was on that wall. Where were you?\"","trait":"soldier","fx":[["army",1]],"after":"The old soldiers at the back start beating their shields."},
-      {"label":"\"I kept the ledgers. Shall I read them out?\"","trait":"ledger","fx":[["silver",2]],"after":"You read three names. You didn't have to read the fourth. He was already leaving."}]},
-    {"id":"fine","history":true,"art":"coins","year":"The same afternoon","title":"The magistrates fine you","source":"Diodorus 13.91.4","text":"It's more money than you'll see in your life. Someone behind you says: pay it, and let him talk. I'll pay it all day long.\n\nWho was it?",
-     "options":[
-      {"label":"Philistus, rich and clever","who":"philistus","fx":[],"after":"He'll write the history of all this, he says. He's already smiling at how it starts."},
-      {"label":"Hipparinus, a general, and older than you","who":"hipparinus","fx":[["silver",3]],"after":"\"You and I, side by side,\" he says. He means side by side for now."},
-      {"label":"The crowd. They passed round a hat","who":"damon","fx":[["people",2],["silver",-1]],"after":"A smith brings it up to you, heavy with bronze. \"Don't forget what it's made of,\" he says."}]},
-    {"id":"wound","history":true,"art":"camp","year":"Leontini, 405 BC","title":"You need a bodyguard","source":"Diodorus 13.95.4 to 13.95.6","text":"They've made you general. A general can be unmade. You need six hundred men who answer only to you, and the people must be the ones to offer them.",
-     "options":[
-      {"label":"Scream in the night. Claim you were attacked","trait":"actor","fx":[["guard",1],["dread",1]],"after":"You light fires on the citadel and shake until dawn. By noon you have your six hundred. You were very good."},
-      {"label":"Ask for them, in daylight","trait":"plain","fx":[["people",1]],"after":"A long silence, and then a yes. Some of them will always remember that you asked."},
-      {"label":"Hire them yourself","trait":"paymaster","fx":[["silver",-2],["army",2]],"after":"Men from six countries. They don't care what you are. It's restful."}]},
-    {"id":"rivals","history":true,"art":"dagger","year":"The winter","title":"Two men could stop you","source":"Diodorus 13.96.3","text":"Daphnaeus and Demarchus. Better born, better soldiers, and right about you. The assembly would do whatever you asked with them.",
-     "options":[
-      {"label":"Have them killed","trait":"ruthless","fx":[["dread",2],["silver",3],["kin",-1],["kinUp"]],"after":"It's done by dark. What surprises you is how quiet the city is, and how soon you get used to it."},
-      {"label":"Put them on a ship","trait":"patient","fx":[["storm",2]],"after":"They stand in the stern looking at the city until it's too small to see. Then at you."},
-      {"label":"Let them live. Let everyone see it","trait":"merciful","fx":[["people",1],["guard",-1]],"after":"They bow. You'll never know if it was wise. You'll only know if it wasn't."}]},
-    {"id":"night","history":true,"art":"fire","year":"The night of the riders","title":"They have your house","source":"Diodorus 13.112.3 to 13.113.3","text":"The horsemen, the rich men's sons, rode home ahead of you and broke down your door. Your wife is dead. You've ridden fifty miles in a night. In front of you is the Achradina gate, shut, and you've had reeds piled against it.",
-     "options":[
-      {"label":"Burn it. Kill every one of them","trait":"relentless","fx":[["dread",1],["army",1]],"after":"They made a stand in the market-place. It didn't take long. You walked home through it."},
-      {"label":"Burn it. Let them run","trait":"forgiving","fx":[["people",1]],"after":"They fled to a fort on Aetna. On clear evenings you can almost see their fires."},
-      {"label":"Go to her first","trait":"haunted","fx":[["guard",0]],"after":"By the time you came out again it was morning, and your men had finished it. You've never slept a whole night since."}]}
-  ]
+  "proud": {
+   "name": "Proud",
+   "does": "Hates having nothing to do twice as much. Loves honours (+1).",
+   "fit": [
+    "hipparinus",
+    "theodorus"
+   ]
+  },
+  "modest": {
+   "name": "Modest",
+   "does": "His might grows slowly, and he never feasts the soldiers.",
+   "fit": [
+    "biton",
+    "thearides"
+   ]
+  },
+  "steadfast": {
+   "name": "Steadfast",
+   "does": "His gratitude never fades.",
+   "fit": [
+    "heloris"
+   ]
+  },
+  "grudging": {
+   "name": "Bears grudges",
+   "does": "Every hurt of 2 or more hurts him 1 more.",
+   "fit": [
+    "zoippus"
+   ]
+  },
+  "cruel": {
+   "name": "Cruel",
+   "does": "At your door he scares people: guard +2, but the people sink by 1.",
+   "fit": []
+  },
+  "beloved": {
+   "name": "Beloved",
+   "does": "Kill him and the people sink by 3 more.",
+   "fit": [
+    "damon"
+   ]
+  },
+  "drunkard": {
+   "name": "Drunkard",
+   "does": "Can't hide what he feels. You can always read him.",
+   "fit": []
+  },
+  "pious": {
+   "name": "Pious",
+   "does": "Won't join a plot while your dread is 3 or less.",
+   "fit": [
+    "telines"
+   ]
+  },
+  "schemer": {
+   "name": "Schemer",
+   "does": "Finds one more clue as spymaster. Adds 2 to any plot he joins.",
+   "fit": [
+    "philistus",
+    "andron"
+   ]
+  },
+  "coward": {
+   "name": "Coward",
+   "does": "Never starts a plot. Only half his might counts at your door.",
+   "fit": [
+    "polyxenus"
+   ]
+  },
+  "builder": {
+   "name": "Builder",
+   "does": "Walls and ships rise 1 faster under him.",
+   "fit": [
+    "crinippus"
+   ]
+  },
+  "charming": {
+   "name": "Charming",
+   "does": "Counts as Tongue +1 on any job.",
+   "fit": [
+    "polyxenus"
+   ]
+  },
+  "gossip": {
+   "name": "Gossip",
+   "does": "Sometimes brings you a clue unasked, unless he's in the plot.",
+   "fit": [
+    "timocrates"
+   ]
+  },
+  "lucky": {
+   "name": "Lucky",
+   "does": "Walks away once from certain death.",
+   "fit": []
+  }
+ },
+ "yours": {
+  "orator": {
+   "name": "Silver-tongued",
+   "does": "Your Tongue is 5."
+  },
+  "soldier": {
+   "name": "Soldier",
+   "does": "Your War is 4."
+  },
+  "ledger": {
+   "name": "Keeper of ledgers",
+   "does": "Your Secrets is 4."
+  },
+  "actor": {
+   "name": "Actor",
+   "does": "Once, if they only just get past your guard, you live."
+  },
+  "plain": {
+   "name": "Plain dealer",
+   "does": "The people never fall below 2."
+  },
+  "paymaster": {
+   "name": "Paymaster",
+   "does": "Soldiers cost you 1 silver less a season."
+  },
+  "ruthless": {
+   "name": "Ruthless",
+   "does": "Killing raises dread by 1, not 2."
+  },
+  "patient": {
+   "name": "Patient",
+   "does": "Exiles don't raise dread."
+  },
+  "merciful": {
+   "name": "Merciful",
+   "does": "Only men who truly dislike you join plots."
+  },
+  "haunted": {
+   "name": "Haunted",
+   "does": "You sleep lightly: guard +1, always."
+  },
+  "forgiving": {
+   "name": "Forgiving",
+   "does": "Your honours warm hearts by 1 more."
+  },
+  "relentless": {
+   "name": "Relentless",
+   "does": "When you lead an army it counts as 1 more."
+  }
+ },
+ "barks": [
+  {
+   "if": {
+    "hurt": true
+   },
+   "say": [
+    "\"The surgeon says I was lucky. The surgeon has both eyes.\""
+   ]
+  },
+  {
+   "if": {
+    "plotter": true,
+    "dreadMax": 6
+   },
+   "p": 0.4,
+   "say": [
+    "\"Do you still sleep in the room over the sea?\"",
+    "\"You look tired. You should send the guards home early.\"",
+    "\"No, no. Nothing. We were talking about horses.\"",
+    "\"I raised a cup to you last night. We all did.\"",
+    "\"Is it true you taste your own wine first now?\""
+   ]
+  },
+  {
+   "if": {
+    "dreadMin": 7
+   },
+   "say": [
+    "\"How well you look today.\"",
+    "\"I was just saying how well you look.\"",
+    "\"We're all so happy.\""
+   ]
+  },
+  {
+   "if": {
+    "idle": true,
+    "trait": "proud"
+   },
+   "say": [
+    "\"From this chair I have an excellent view of other men working.\""
+   ]
+  },
+  {
+   "if": {
+    "idle": true,
+    "trait": "drunkard"
+   },
+   "say": [
+    "\"Nothing to do again! Pour.\"",
+    "\"I'm very, very useful. Ask anyone. Ask this cup.\""
+   ]
+  },
+  {
+   "if": {
+    "idle": true,
+    "trait": "coward"
+   },
+   "say": [
+    "\"I'm quite happy here. Near the door.\""
+   ]
+  },
+  {
+   "if": {
+    "idle": true
+   },
+   "say": [
+    "\"I could count the olives again.\"",
+    "\"My wife asked what I do all day. I said I serve the state.\"",
+    "\"You'll call me if you need me, then.\""
+   ]
+  },
+  {
+   "if": {
+    "mightMin": 7
+   },
+   "say": [
+    "\"Have you seen the queue outside my house?\"",
+    "\"There's a horse at Leontini that they've named after me.\"",
+    "\"Remind me, how old are you now?\""
+   ]
+  },
+  {
+   "if": {
+    "title": true
+   },
+   "p": 0.35,
+   "say": [
+    "\"They still sing about it. I don't ask them to.\"",
+    "\"When I took that gate... have I told you this one?\""
+   ]
+  },
+  {
+   "if": {
+    "scar": true
+   },
+   "p": 0.35,
+   "say": [
+    "\"Children stare. I let them. They should know what it costs.\"",
+    "\"You owe me a face.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "drunkard",
+    "loveMax": -1
+   },
+   "say": [
+    "\"D'you know what I think of you? Sit down. I'll tell you.\"",
+    "\"You were nobody! A clerk! ...Good wine, though.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "drunkard",
+    "loveMin": 2
+   },
+   "say": [
+    "\"I love this man. Look at him. A clerk! Look at him now.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "greedy"
+   },
+   "p": 0.5,
+   "say": [
+    "\"Is that cup gold? Just asking.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "gossip"
+   },
+   "p": 0.5,
+   "say": [
+    "\"You didn't hear this from me. You never do.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "cruel"
+   },
+   "p": 0.5,
+   "say": [
+    "\"The last man cried before I'd even asked him anything.\"",
+    "\"You worry about them loving you. I've never seen the use of it.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "pious"
+   },
+   "p": 0.5,
+   "say": [
+    "\"The goddess sees the ledger too, you know.\"",
+    "\"I prayed for you. It took a while.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "modest"
+   },
+   "p": 0.5,
+   "say": [
+    "\"The men did it. I only stood there.\"",
+    "\"Please don't mention me.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "proud"
+   },
+   "p": 0.5,
+   "say": [
+    "\"I'd have done it faster.\"",
+    "\"You may tell them it was my idea. They'll know anyway.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "brave"
+   },
+   "p": 0.5,
+   "say": [
+    "\"Is there a wall? Point me at a wall.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "coward"
+   },
+   "p": 0.5,
+   "say": [
+    "\"Is that a trireme? Oh. A cloud.\"",
+    "\"I've packed. It's nothing personal. I'm always packed.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "builder"
+   },
+   "p": 0.5,
+   "say": [
+    "\"Give me stone and I'll give you a year of sleep.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "charming"
+   },
+   "p": 0.5,
+   "say": [
+    "\"I told each of them he was the clever one.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "grudging"
+   },
+   "p": 0.5,
+   "say": [
+    "\"The third of last month. At dinner. You know what you said.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "steadfast"
+   },
+   "p": 0.5,
+   "say": [
+    "\"You were kind to me once. I haven't lost it.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "lucky"
+   },
+   "p": 0.5,
+   "say": [
+    "\"The arrow hit the coin in my purse. Your face on it, too.\""
+   ]
+  },
+  {
+   "if": {
+    "trait": "beloved"
+   },
+   "p": 0.5,
+   "say": [
+    "\"It takes me an hour to cross the market. They all have something to tell me.\""
+   ]
+  },
+  {
+   "if": {
+    "loveMax": -3
+   },
+   "say": [
+    "\"As you wish.\"",
+    "He looks at your hands, not your face.",
+    "\"I remember everything you've done for me.\""
+   ]
+  },
+  {
+   "if": {
+    "loveMax": -1
+   },
+   "say": [
+    "\"I'm sure you had your reasons.\"",
+    "\"No, it's nothing. Go on.\"",
+    "\"You used to ask what I thought.\""
+   ]
+  },
+  {
+   "if": {
+    "siege": true
+   },
+   "p": 0.5,
+   "say": [
+    "\"You can smell their camp when the wind turns.\"",
+    "\"If they get in, don't let them take me. I mean it.\""
+   ]
+  },
+  {
+   "if": {
+    "want": "glory"
+   },
+   "p": 0.5,
+   "say": [
+    "\"Achilles had one war. I've had three, and no songs.\""
+   ]
+  },
+  {
+   "if": {
+    "want": "safety"
+   },
+   "p": 0.5,
+   "say": [
+    "\"Quiet week. I like a quiet week.\"",
+    "\"Could we, perhaps, kill nobody this month?\""
+   ]
+  },
+  {
+   "if": {
+    "want": "people"
+   },
+   "p": 0.5,
+   "say": [
+    "\"Bread's up again. You should walk down there. Not in that cloak.\""
+   ]
+  },
+  {
+   "if": {
+    "want": "power"
+   },
+   "p": 0.4,
+   "say": [
+    "\"I only ask what you'd want done. If something happened.\""
+   ]
+  },
+  {
+   "if": {
+    "want": "silver"
+   },
+   "p": 0.5,
+   "say": [
+    "\"I've been doing sums. Do you want to hear the sums?\""
+   ]
+  },
+  {
+   "if": {
+    "want": "respect"
+   },
+   "p": 0.5,
+   "say": [
+    "\"You walked past me on the steps yesterday. I expect you were busy.\""
+   ]
+  },
+  {
+   "if": {
+    "loveMin": 4
+   },
+   "say": [
+    "\"Say it, and it's done.\"",
+    "\"I'd follow you off the wall. Please don't make me.\""
+   ]
+  },
+  {
+   "if": {
+    "loveMin": 2
+   },
+   "say": [
+    "\"We've had worse years.\"",
+    "\"Remember when we had one cloak between us?\""
+   ]
+  },
+  {
+   "if": {},
+   "say": [
+    "\"What's the news from the harbour?\"",
+    "\"It'll be hot tomorrow.\"",
+    "\"Your move, I think.\"",
+    "\"They're saying things about Carthage again.\""
+   ]
+  }
+ ],
+ "prologue": [
+  {
+   "id": "speech",
+   "history": true,
+   "art": "assembly-2",
+   "year": "Syracuse, 406 BC",
+   "title": "A clerk stands up",
+   "source": "Diodorus 13.91.3 to 13.91.4",
+   "text": "Carthage has taken Acragas. The refugees have been on the road for days, and they're in the streets with their children. The assembly has met to ask who's to blame. The generals are sitting in front, and nobody dares to speak.\n\nYou're a clerk in a public office. You stand up.",
+   "options": [
+    {
+     "label": "\"They sold us! Why wait for a trial?\"",
+     "trait": "orator",
+     "fx": [
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "You told them that the generals had been bribed, and that they shouldn't wait for the law but should punish them now. They shouted for you to go on."
+    },
+    {
+     "label": "\"I was on that wall. Where were you?\"",
+     "trait": "soldier",
+     "fx": [
+      [
+       "army",
+       1
+      ]
+     ],
+     "after": "You'd been wounded at Acragas, and you showed them where. The old soldiers at the back began to beat on their shields."
+    },
+    {
+     "label": "\"I kept the ledgers. Shall I read them out?\"",
+     "trait": "ledger",
+     "fx": [
+      [
+       "silver",
+       2
+      ]
+     ],
+     "after": "You read out three names, and the sums beside them. A fourth man got up and left before you came to him."
+    }
+   ]
+  },
+  {
+   "id": "fine",
+   "history": true,
+   "art": "coins",
+   "year": "The same afternoon",
+   "title": "The magistrates fine you",
+   "source": "Diodorus 13.91.4",
+   "text": "The magistrates have fined you for causing an uproar. It's more than you earn in ten years. Then someone calls out that he'll pay it, and that he'll go on paying it all day, if they keep fining you.\n\nWho is he?",
+   "options": [
+    {
+     "label": "Philistus, rich and clever",
+     "who": "philistus",
+     "fx": [
+      [
+       "guard",
+       1
+      ]
+     ],
+     "after": "Philistus paid it, and he paid again. He means to write a history, he told you, and he wanted it to begin well."
+    },
+    {
+     "label": "Hipparinus, a general, and older than you",
+     "who": "hipparinus",
+     "fx": [
+      [
+       "silver",
+       3
+      ]
+     ],
+     "after": "\"You and I will be generals together,\" said Hipparinus. He has debts, and he's a good deal older than you."
+    },
+    {
+     "label": "The crowd. They passed round a hat",
+     "who": "damon",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "silver",
+       -1
+      ]
+     ],
+     "after": "They passed a hat round. A smith called Damon brought it up to you, and it was full of bronze. \"There's a day's bread from every one of them,\" he said."
+    }
+   ]
+  },
+  {
+   "id": "wound",
+   "history": true,
+   "art": "camp",
+   "year": "Leontini, 405 BC",
+   "title": "You need a bodyguard",
+   "source": "Diodorus 13.95.4 to 13.95.6",
+   "text": "They've dismissed the generals and elected you. A general can be dismissed. Peisistratus of Athens once wounded himself, and showed the people the blood, and they voted him a guard. With his guard he took the city.\n\nYou're at Leontini with the army tonight, and you want six hundred men who'll answer to nobody else.",
+   "options": [
+    {
+     "label": "Scream in the night. Claim you were attacked",
+     "trait": "actor",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "In the middle of the night you began to shout. You had fires lit, and you said that they'd tried to murder you. In the morning the army voted you six hundred men, and you chose a thousand."
+    },
+    {
+     "label": "Ask for them, in daylight",
+     "trait": "plain",
+     "fx": [
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "You asked for them in the morning, and you told them why. They were silent for a long time. Then they voted for it."
+    },
+    {
+     "label": "Hire them yourself",
+     "trait": "paymaster",
+     "fx": [
+      [
+       "silver",
+       -2
+      ],
+      [
+       "army",
+       2
+      ]
+     ],
+     "after": "You hired them from six countries with borrowed money. They don't speak each other's languages, and they all know yours for \"pay\"."
+    }
+   ]
+  },
+  {
+   "id": "rivals",
+   "history": true,
+   "art": "dagger",
+   "year": "The winter",
+   "title": "Two men could stop you",
+   "source": "Diodorus 13.96.3",
+   "text": "Daphnaeus and Demarchus were generals before you. They come from better families, and they've commanded more men. They've said openly what you mean to do. The assembly will vote for whatever you ask.",
+   "options": [
+    {
+     "label": "Have them killed",
+     "trait": "ruthless",
+     "fx": [
+      [
+       "dread",
+       2
+      ],
+      [
+       "silver",
+       3
+      ],
+      [
+       "kin",
+       -1
+      ],
+      [
+       "kinUp"
+      ]
+     ],
+     "after": "You called the assembly, and they were condemned and killed on one afternoon. You'd expected that the city would be in an uproar. People were buying fish."
+    },
+    {
+     "label": "Put them on a ship",
+     "trait": "patient",
+     "fx": [
+      [
+       "storm",
+       2
+      ]
+     ],
+     "after": "You put them on a ship. It sailed east, and in the night it turned round and went to Carthage."
+    },
+    {
+     "label": "Let them live. Let everyone see it",
+     "trait": "merciful",
+     "fx": [
+      [
+       "people",
+       1
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "You let them go home. They bowed to you as they went out, and you saw them talking in the street."
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "history": true,
+   "art": "fire",
+   "year": "The night of the riders",
+   "title": "They have your house",
+   "source": "Diodorus 13.112.3 to 13.113.3",
+   "text": "You lost Gela to Carthage. The horsemen, who are the rich men's sons, rode home ahead of the army. They broke down your door, and they did such things to your wife that she died.\n\nYou've ridden fifty miles since noon. It's midnight, and the Achradina gate is shut. You've had reeds piled against it.",
+   "options": [
+    {
+     "label": "Burn it. Kill every one of them",
+     "trait": "relentless",
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "army",
+       1
+      ]
+     ],
+     "after": "The gate burned. You found the horsemen in the market-place with their backs to one another, and you killed them there, all but one or two."
+    },
+    {
+     "label": "Burn it. Let them run",
+     "trait": "forgiving",
+     "fx": [
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "The gate burned. You left the north road open, and most of them got out by it. They've taken a fort on Aetna."
+    },
+    {
+     "label": "Go to her first",
+     "trait": "haunted",
+     "fx": [
+      [
+       "guard",
+       0
+      ]
+     ],
+     "after": "You let the others go after them. When you came out of the house it was morning, and your men had stopped fighting."
+    }
+   ]
+  },
+  {
+   "id": "island",
+   "history": true,
+   "art": "walls",
+   "year": "The Island, 404 BC",
+   "title": "You take the citadel",
+   "source": "Diodorus 14.7.1 to 14.7.5",
+   "text": "The oldest part of the city is an island in the harbour. The docks are under it, and one narrow road leads to it from the land. You've built a wall across the road, with towers. Then you told everyone who lived on the island to leave.\n\nThe houses are empty now. Who's to have them?",
+   "options": [
+    {
+     "label": "My friends",
+     "fx": [
+      [
+       "silver",
+       2
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "Your friends moved in, and paid you well for it. They live close to you now, and they can see your windows."
+    },
+    {
+     "label": "The mercenaries",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "The soldiers cook in the courtyards and dry their shirts on the altars. Nobody can come near you without passing them."
+    },
+    {
+     "label": "Freed slaves. Make them citizens",
+     "fx": [
+      [
+       "people",
+       1
+      ],
+      [
+       "silver",
+       -1
+      ]
+     ],
+     "after": "You gave them houses and the vote, and called them New Citizens. The old citizens wouldn't sit near them in the theatre."
+    }
+   ]
+  }
+ ]
 }

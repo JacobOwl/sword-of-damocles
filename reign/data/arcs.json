@@ -1,0 +1,603 @@
+{
+  "note": "The men's own stories. kind history = the situation is in the source; who it happens to, the words and every number are invention. How it works: docs/reign-stories.md.",
+  "arcs": [
+    {"id":"brother","kind":"history","name":"Leptines' story","source":"Leptines pulls the enemy's men out of the sea and stands surety for them, and loses his command for it: Diodorus 14.102.2 to 14.102.3. The welcome at Thurii: 15.7.4. His death in the line: 15.17.1. All of it happened later than this","weight":6,"cast":{"A":{"id":"leptines"}},"when":{"max":9},"start":"drown",
+      "beats":{
+        "drown": {"art":"warship","title":"He's pulled them out of the sea","text":"A ship went down off the point. {A} spent all day hauling men out of the water. They were the enemy's men. Then he gave his own word for their ransom, and the harbour cheered him till dark.","options":[
+          {"label":"Pay what he promised","fx":[["silver",-3],["love","A",2],["might","A",1],["people",1]],"after":"He hugs you in front of the rowers. You can smell the sea on him.","to":"fleet"},
+          {"label":"\"It was your word. You pay it\"","fx":[["love","A",-2],["might","A",1]],"after":"He sells his horses. The rowers take up a collection for him. It comes to more than the horses did.","to":"fleet"},
+          {"label":"Sell the prisoners anyway","fx":[["silver",4],["dread",1],["love","A",-3]],"after":"He'd given his word, and you gave them a price. He doesn't shout. He goes home and he doesn't come to dinner.","to":"fleet"}
+        ]},
+        "fleet": {"wait":2,"art":"warship","title":"They call it {A}'s fleet","text":"Not yours. The rowers started it. He's embarrassed by it, and he's told several people so. There are other men who could command the ships, and nobody has ever cheered for any of them.","options":[
+          {"label":"Give the ships to a man nobody cheers","fx":[["unseat","A"],["love","A",-2],["might","A",-2]],"after":"He hands back the ring at breakfast. Then he asks if you want the rest of the eggs.","to":"passed"},
+          {"label":"Let them cheer","fx":[["might","A",2],["ships",2],["love","A",1]],"after":"The rowers row faster for him. You time it.","to":"glory"},
+          {"label":"Marry him to your daughter","fx":[["bind","A"]],"after":"He was your brother, and now he's your son-in-law. The man who draws the family tree has asked for a second sheet.","to":"glory","if":{"A":{"bound":false}}}
+        ]},
+        "passed": {"wait":2,"art":"letter","title":"A bed in Thurii","text":"The towns across the strait love him. He saved their sons once. Thurii has offered him a house, a vote, and no brother.","options":[
+          {"label":"Write and ask him to stay","fx":[["love","A",4],["might","A",1]],"after":"You write it four times. The one you send says the eggs are better here. He unpacks.","end":"stayed"},
+          {"label":"Let him go","fx":[["leave","A"],["people",-1]],"after":"The whole harbour rows out with him as far as the point. You watch from the tower, where they can't see you wave.","end":"thurii"},
+          {"label":"Take the oars out of his ship","fx":[["love","A",-3],["dread",1],["might","A",-1]],"after":"They're being mended. All of them. He nods, and goes back up the hill with his bags.","end":"oars"}
+        ]},
+        "glory": {"wait":2,"route":[{"if":{"when":{"siege":true}},"to":"wing"},{"to":"cloak"}]},
+        "cloak": {"art":"feast","title":"One cloak between two","text":"It's late, and he's drunk, and kind. \"Remember when we only had the one cloak? You always let me have it.\" It was you who took it, every night that winter.","options":[
+          {"label":"\"It was my pleasure\"","fx":[["trait","A","yours"],["love","A",1]],"after":"He falls asleep on your couch. You find something to put over him.","end":"cloak"},
+          {"label":"\"I took it. Every time\"","fx":[["love","A",-1],["trait","A","frank"]],"after":"He thinks about it for a while. \"Oh,\" he says. \"Well. They were cold winters.\" He'll never lie to you now.","end":"truth"},
+          {"label":"Ask him who's been talking","fx":[["love","A",-1],["clue"],["guard",1]],"after":"He tells you, because you're his brother. Then he sees why you got him drunk, and he goes home.","end":"asked"}
+        ]},
+        "wing": {"art":"siege","title":"The bad end of the line","text":"Tomorrow Himilcon will come at one place, and it's the worst ground you've got. {A} wants it. \"Give me that end,\" he says. \"You know what I'm like. I won't notice.\"","options":[
+          {"label":"\"It's yours\"","fx":[["storm",-6],["die","A"],["people",-1]],"after":"He holds it till dark. They count the men around him and give up at thirty. Somebody has already put a cloak over him.","end":"glory"},
+          {"label":"\"No. I've only got one of you\"","fx":[["love","A",2],["walls",-2],["army",-1]],"after":"The ground is lost by noon. He's furious with you for a week, and he's alive for all of it.","end":"kept"},
+          {"label":"Send a man you can spare","fx":[["storm",-2],["army",-3]],"after":"It takes three hundred of them to do what he'd have done. You learn some of their names, afterwards.","end":"kept"}
+        ]}
+      },
+      "ends":{
+        "stayed": {"epi":"He stayed, for the eggs.","story":"You asked your brother to stay, and he stayed."},
+        "thurii": {"epi":"He lived in Thurii, where they loved him. He kept a room ready for you.","story":"Leptines went to live in Thurii, among the men he'd pulled out of the sea."},
+        "oars": {"epi":"He never asked for the oars back.","story":"You took the oars out of your brother's ship."},
+        "cloak": {"epi":"He told everyone about the cloak. He always told it wrong, and you always let him.","story":"Leptines thanked you for a cloak you never gave him."},
+        "truth": {"epi":"He was the only man in Syracuse who told you the truth for nothing.","story":"You told your brother the truth about the cloak."},
+        "asked": {"epi":"He never drank in your house again.","story":"You got your brother drunk, and asked him for names."},
+        "glory": {"epi":"He died at the bad end of the line. They stopped counting at thirty.","story":"Leptines asked for the worst of the line, and died holding it."},
+        "kept": {"epi":"You kept him out of the line. It cost you the line.","story":"You wouldn't let your brother have the worst of the line."}
+      }},
+    {"id":"history","kind":"history","name":"Philistus' story","source":"Philistus wrote the history of this reign: Diodorus 13.91.4; Plutarch, Dion 11, says he wrote most of it in exile. Only scraps of it survive. These scenes are invented","weight":6,"cast":{"A":{"id":"philistus"}},"when":{"min":2,"max":9},"start":"one",
+      "beats":{
+        "one": {"art":"letter","title":"Book One","text":"{A} is writing the history of your reign. He reads you the beginning. {v}","v":[{"if":{"when":{"dreadMin":5}},"say":"It says people are afraid of you. It says it halfway through a sentence about the harvest."},{"if":{"when":{"peopleMax":3}},"say":"It says there's no bread. It gives the price."},{"say":"It's good, and it's accurate. It has the night the horsemen broke into your house, and what they did there."}],"options":[
+          {"label":"\"Leave it in. All of it\"","fx":[["love","A",2],["people",-1]],"after":"He puts the scroll down on his knees. \"People will read this,\" he says.","to":"copies"},
+          {"label":"\"Write that they loved me\"","fx":[["people",1],["love","A",-1]],"after":"He writes it down. He presses so hard that the pen breaks.","to":"second"},
+          {"label":"Dictate the next page yourself","fx":[["dread",-1],["love","A",-2],["might","A",-1]],"after":"It's an excellent page. He reads it back to you. He asks how to spell \"beloved\".","to":"second"}
+        ]},
+        "copies": {"wait":3,"art":"grainship","title":"They're reading it in Athens","text":"Book Two has got abroad. In Athens, strangers know what you said to your wife on the worst night of your life. They also think you're the most interesting man alive. {A} asks if he should go on.","options":[
+          {"label":"\"Go on\"","fx":[["guard",1],["might","A",1],["love","A",1]],"after":"A man who's going to be read about is harder to kill in the dark. {A} orders more ink.","to":"last"},
+          {"label":"\"Go on, but show me first\"","fx":[["love","A",-1],["silver",2]],"after":"The booksellers of Corinth pay well for a corrected edition. {A} calls it something else.","to":"last"},
+          {"label":"Burn it, and buy back the copies","fx":[["silver",-2],["dread",1],["love","A",-3]],"after":"It burns very well. He watches all of it. You can see him learning it by heart.","end":"burned"}
+        ]},
+        "second": {"wait":3,"art":"mask","title":"There are two books","text":"Your men have found another history under {A}'s floor. The one he reads you says they loved you. This one doesn't. It's much better written.","options":[
+          {"label":"Put it back, with a coin to mark the place","fx":[["reveal","A"],["owe","A",2]],"after":"He'll find the coin tonight. He'll know that you've read it, and that you've said nothing.","to":"last"},
+          {"label":"Burn it in front of him","fx":[["dread",1],["love","A",-3],["might","A",-1]],"after":"It burns very well. He watches all of it. You can see him learning it by heart.","end":"burned"},
+          {"label":"\"Read me the part where I die\"","fx":[["guard",2],["reveal","A"],["love","A",-1]],"after":"\"I've tried it three ways,\" he says. He reads you all three. In one of them he's found a door you'd forgotten. You brick it up.","to":"last"}
+        ]},
+        "last": {"wait":3,"art":"palm","title":"How does it end?","text":"{A} is on the last book. He can't finish while you're alive, he says, and he means it kindly. {v} He's brought three endings and wants to know which to keep.","v":[{"if":{"when":{"ended":"pledge:third"}},"say":"There's a long chapter about two men and an axe. You come out of it rather well."},{"if":{"when":{"ended":"son:taken"}},"say":"There's a page about a boy who called you uncle. He hasn't shown it to the father."},{"if":{"when":{"ended":"stone:killed"}},"say":"There's a chapter called The Stone. He's left the names blank."},{"if":{"when":{"ended":"brother:glory"}},"say":"He's written your brother's death three times, and crossed it out three times."},{"if":{"when":{"ended":"chair:buried"}},"say":"One page only says a name, over and over, down to the bottom."},{"say":"It runs to eleven books now, and you're in every one of them."}],"options":[
+          {"label":"\"The one where it was worth it\"","fx":[["lift"]],"after":"He reads it to the whole table. Somebody cries.","end":"worth"},
+          {"label":"\"The true one\"","fx":[["trait","A","frank"],["dread",-1],["love","A",2]],"after":"\"You won't like it,\" he says. You don't. You let him keep it.","end":"true"},
+          {"label":"\"The one where any of them would have done the same\"","fx":[["guard",1],["dread",1]],"after":"He writes one line and blots it. \"That's the frightening one,\" he says.","end":"same"}
+        ]}
+      },
+      "ends":{
+        "burned": {"epi":"His book burned. What anyone knows of you, they know from people who hated you.","story":"You burned Philistus' history of your reign."},
+        "worth": {"epi":"He gave your story a good ending. Only scraps of the book survive, and that isn't one of them.","story":"Philistus finished his history. It says that it was worth it."},
+        "true": {"epi":"He wrote it down as it was. Only scraps of the book survive. Everything you've just played is a guess at the rest.","story":"Philistus finished his history, and it was true."},
+        "same": {"epi":"His last line about you: \"Any of them would have done the same.\"","story":"Philistus finished his history. The last line frightened people."}
+      }},
+    {"id":"names","kind":"invention","name":"The names in the wall","source":"The wall is real: sixty thousand workers and six thousand yoke of oxen, Diodorus 14.18.4 to 14.18.5. The names are invented","weight":5,"cast":{"A":{"id":"damon"}},"when":{"max":9},"start":"wet",
+      "beats":{
+        "wet": {"art":"walls","title":"Eleven men fell off your wall","text":"A scaffold went at dawn. {A} has scratched the dead men's names into the wet mortar, where everybody can see them. It's going to be a very long wall. He seems to have thought of that.","options":[
+          {"label":"Let the names stay","fx":[["love","A",2],["people",1],["walls",-1]],"after":"Work stops for a day while people come to look. {A} didn't ask you to allow it. He notices that you did.","to":"many"},
+          {"label":"Plaster over them","fx":[["walls",1],["love","A",-2]],"after":"It took one man a morning. {A} didn't come to work.","to":"rain"},
+          {"label":"Add one more: the man who built the scaffold","fx":[["dread",1],["love","A",1],["walls",1]],"after":"There's an inquiry. It takes an hour. The contractor's name goes up last, in neater letters. Nobody else's scaffold falls.","to":"many"}
+        ]},
+        "many": {"wait":3,"art":"walls","title":"The space at the end","text":"There are a hundred and forty names now. Widows come and touch them. Children learn their letters there. {A} has left a gap at the end of the row, and people have started asking him who it's for.","options":[
+          {"label":"\"For me. Leave it\"","fx":[["people",2],["guard",-1],["love","A",1]],"after":"He looks at you to see if it's a joke. Then he goes and measures the gap.","to":"last"},
+          {"label":"\"For you, if you like\"","fx":[["dread",2],["might","A",-2],["love","A",-2]],"after":"He fills it in himself that night. It says NOBODY YET.","to":"last"},
+          {"label":"\"For whoever finishes the wall\"","fx":[["walls",2],["silver",-1]],"after":"By the end of the month there are fights over who gets to carry stone.","to":"last"}
+        ]},
+        "rain": {"wait":2,"art":"storm","title":"It rained","text":"The plaster's come off. The names are still there underneath. There are more than there were. {A} says he can't think how that happened.","options":[
+          {"label":"Leave them, this time","fx":[["love","A",2],["people",1]],"after":"Nobody says anything. In the morning there are flowers.","to":"last"},
+          {"label":"\"You plaster it, {A}. Yourself\"","fx":[["dread",1],["love","A",-3],["might","A",-2]],"after":"He does it slowly, in front of everyone, and he reads each name aloud before he covers it.","to":"last"},
+          {"label":"Pay the widows","fx":[["silver",-3],["people",2],["kin",-1]],"after":"They come on the first of the month and sit along the bottom of the wall until the clerk is ready.","to":"last"}
+        ]},
+        "last": {"wait":1,"when":{"when":{"siege":true}},"by":5,"else":"built","art":"siege","title":"They won't come down","text":"The stretch with the names on it is the weakest in the whole wall. Himilcon has noticed. So have the masons. They're up there with hammers and their sons, and {A} says he can't get them to come down.","options":[
+          {"label":"Send up spears","fx":[["walls",3],["silver",-2],["people",-1]],"after":"They hold it for nine days. The list gets longer.","end":"held"},
+          {"label":"Go up and stand with them","fx":[["walls",2],["people",2],["guard",-1],["love","A",3]],"after":"Someone gives you a hammer. You used to be a clerk, you say. \"We know,\" says {A}. \"You're holding it wrong.\"","end":"stood"},
+          {"label":"Pull back to the next street","fx":[["walls",-2],["army",3],["love","A",-3]],"after":"It's the right decision. You can hear which stones are falling, because the women are saying the names.","end":"fell"}
+        ]}
+      },
+      "ends":{
+        "built": {"epi":"He filled the gap at the end of the wall with his own name. It was the only one that didn't belong to a dead man yet.","story":"The wall was finished, with the names in it."},
+        "held": {"epi":"His masons held the wall with hammers. He cut the new names himself.","story":"The masons held the stretch of wall with the names on it."},
+        "stood": {"epi":"He told people that you once held the wall with him, and that you held the hammer wrong.","story":"You stood on the wall with the masons, holding a hammer."},
+        "fell": {"epi":"He went back for the stones, afterwards. He got most of them.","story":"You let the wall with the names on it fall."}
+      }},
+    {"id":"maker","kind":"history","name":"Hipparinus' story","source":"A rich man who had spent his fortune, and \"put forward Dionysius at Syracuse\": Aristotle, Politics 5, 1306a. His son Dion later took the city from your son: Plutarch, Dion. The scenes are invented","weight":6,"cast":{"A":{"id":"hipparinus"}},"when":{"min":1,"max":10},"start":"bill",
+      "beats":{
+        "bill": {"art":"coins","title":"He's sent you a bill","text":"Statues, horses, a great many dinners: {A} has spent everything he had. So he's worked out what it cost to make you general, and sent you the total. It's itemised. Your cloak is on it.","options":[
+          {"label":"Pay it","fx":[["silver",-4],["love","A",3]],"after":"He's touched. He spends it on a statue of the two of you. You're the shorter one.","to":"boy"},
+          {"label":"Buy up everything he owes, quietly","fx":[["silver",-3],["owe","A",3],["love","A",-1]],"after":"By evening every man he owes is you. You don't mention it. You let him find out from the baker.","to":"boy"},
+          {"label":"Send him one back","fx":[["love","A",-2],["dread",1],["might","A",-1]],"after":"One city, slightly used. One war. One chair, with a view of the sea. He laughs until he gets to the total.","to":"boy"}
+        ]},
+        "boy": {"wait":2,"art":"feast","title":"The boy on the stairs","text":"{A} has brought his youngest to dinner. The boy hasn't said a word. He's watched where you sit, who pours for you, and who tastes it first. \"That's Dion,\" says {A}. \"He's no trouble.\"","options":[
+          {"label":"\"He should be educated here\"","fx":[["son","A"],["love","A",1]],"after":"He learns everything you put in front of him. He asks very good questions. One of them is about you.","to":"made"},
+          {"label":"\"What are you looking at, boy?\"","fx":[["clue"],["guard",1],["love","A",1]],"after":"\"That man isn't drinking,\" says the boy. You look. He's right.","to":"made"},
+          {"label":"Give him a wooden sword","fx":[["love","A",2]],"after":"He thanks you. He tests the balance. He doesn't play with it.","to":"made"}
+        ]},
+        "made": {"wait":2,"art":"feast","title":"\"Remember who made you\"","text":"He's said it again, in front of the whole table. He made you. He always says it fondly. Tonight nobody laughs, because they're waiting to see what you do with your face.","options":[
+          {"label":"\"And I've kept you ever since\"","fx":[["dread",1],["love","A",-3],["trait","A","humbled"]],"after":"It's very quiet. The boy on the stairs puts down his bread. {A} never says it again.","end":"kept"},
+          {"label":"Get up and thank him","fx":[["people",1],["love","A",3],["might","A",2],["trait","A","proud"]],"after":"You do it properly, with both hands. He weeps. He'll be unbearable for years.","end":"thanked"},
+          {"label":"Read out what he owes you","fx":[["love","A",-2],["might","A",-3],["dread",1]],"after":"It takes some time. The baker is in it. When you've finished you roll it up and give it to the boy to keep.","end":"ledger","if":{"A":{"owes":true}}},
+          {"label":"Marry his daughter","fx":[["bind","A"]],"after":"\"So now you've made me twice,\" you tell him. He has to think about that.","end":"family","if":{"A":{"bound":false}}}
+        ]}
+      },
+      "ends":{
+        "kept": {"epi":"His boy saw you shut his father up. Forty years on, the boy took the city from your son.","story":"Hipparinus stopped telling people that he'd made you."},
+        "thanked": {"epi":"He told them he'd made you until the day he died. His boy Dion heard it every night, and drew his own conclusions.","story":"You thanked Hipparinus, on your feet, for making you."},
+        "ledger": {"epi":"His boy Dion kept the list of what his father owed. He was a very patient boy.","story":"You read out what Hipparinus owed, and gave the list to his son."},
+        "family": {"epi":"His daughter's children were yours. His son Dion was the one to watch.","story":"You married Hipparinus' daughter."}
+      }},
+    {"id":"paybook","kind":"history","name":"Aristotle the Spartan's story","source":"Dionysius arrested him, said he was sending him home to be tried, and gave his ten thousand men Leontini instead of their pay: Diodorus 14.78.1 to 14.78.3. That was about 396","weight":6,"cast":{"A":{"id":"aristotle"}},"when":{"min":1,"max":10},"start":"book",
+      "beats":{
+        "book": {"art":"coins","title":"He's brought the paybook","text":"{A} puts it on your table, open at the page. His men are owed four months. They've asked him what he'd do in their place. He tells you, politely, that he hasn't answered them yet.","options":[
+          {"label":"Pay them, through him","fx":[["silver",-4],["love","A",2],["army",1]],"after":"He counts it twice, in front of you. He isn't being rude. It's what he does with money.","to":"vote"},
+          {"label":"Pay them yourself, man by man","fx":[["silver",-4],["might","A",-2],["love","A",-1]],"after":"It takes two days, and your thumb goes black. Now they know whose silver it is. So does he.","to":"vote"},
+          {"label":"\"What would you do?\"","fx":[["reveal","A"],["dread",-1]],"after":"\"I'd pay,\" he says. \"Or I'd have me killed. I'd do one of them soon.\" He shuts the book, but he leaves it with you.","to":"vote"}
+        ]},
+        "vote": {"wait":2,"art":"camp","title":"They've elected him","text":"The companies have held a vote. They aren't allowed to. {A} speaks for all of them now. He tells you he didn't ask for it. He's told his men the same thing, in the same words.","options":[
+          {"label":"Give his men a town instead of wages","fx":[["army",-2],["silver",3],["might","A",-3]],"after":"Ten thousand soldiers become ten thousand farmers with very good spears. They ask {A} about drains. He hasn't got an answer.","end":"land"},
+          {"label":"Send him home to Sparta, for trial","fx":[["leave","A"],["dread",1],["army",-1],["guard",1]],"after":"You haven't accused him of anything. That's for his own people to do. It's quite correct, and he's still trying to find the hole in it when the ship leaves.","end":"sparta"},
+          {"label":"Make him rich. Only him","fx":[["silver",-3],["love","A",3],["might","A",-3],["trait","A","greedy"]],"after":"Three carts go up the hill to his house in broad daylight. His men stand in the road and count them.","end":"carts"},
+          {"label":"Ask his men to vote again, with the doors locked","fx":[["dread",2],["might","A",-2],["guard",1],["love","A",-2]],"after":"They're very quick about it. It turns out they've no spokesman. It turns out they never had one.","end":"again"}
+        ]}
+      },
+      "ends":{
+        "land": {"epi":"His army took up farming. He kept the paybook. There was nothing left to write in it.","story":"You paid ten thousand soldiers in farmland."},
+        "sparta": {"epi":"He went home to be tried for something. Nobody there could tell him what.","story":"You sent Aristotle home to Sparta to stand trial."},
+        "carts": {"epi":"He died rich, and with nobody behind him.","story":"You made Aristotle rich in front of his unpaid men."},
+        "again": {"epi":"His men never held a vote again.","story":"The soldiers voted again, with the doors locked."}
+      }},
+    {"id":"speech","kind":"history","name":"Theodorus' story","source":"Theodorus of the cavalry told the assembly to make Dionysius lay down his office, and a Spartan admiral answered him: Diodorus 14.64.5 to 14.70.2, about 396. The drafts are invented","weight":6,"cast":{"A":{"id":"theodorus"}},"when":{"min":1,"max":10},"start":"draft",
+      "beats":{
+        "draft": {"art":"letter","title":"You have a copy","text":"{A} is writing a speech about liberty. He's been at it for a month. You've read every draft, because you pay the boy who sharpens his pens. It's getting good.","options":[
+          {"label":"Correct his grammar, and put it back","fx":[["dread",1],["love","A",-1],["guard",1]],"after":"It's on his desk in the morning, with the third line mended. He doesn't sleep for a week.","to":"stage"},
+          {"label":"Let him finish it","fx":[["reveal","A"],["might","A",1]],"after":"A man writing a speech isn't sharpening anything else. And you find you want to know how it ends.","to":"stage"},
+          {"label":"Send him your copy of the law on treason","fx":[["might","A",-1],["love","A",-2],["dread",1]],"after":"It's a gift. It's bound in purple. You've marked the page, in case it's useful for the speech.","to":"stage"}
+        ]},
+        "stage": {"wait":2,"art":"assembly","title":"The day of the speech","text":"The assembly's full. {A} walks out with the scroll under his arm. Then he sees you, in the front row. You came early, to be sure of a good seat.","options":[
+          {"label":"Applaud before he's opened his mouth","fx":[["people",1],["might","A",-3],["trait","A","humbled"]],"after":"You're on your feet, so everyone has to be. It goes on and on. When it stops he looks at his scroll, and says that he wishes you a long life.","end":"clapped"},
+          {"label":"Listen to all of it","fx":[["people",2],["dread",-2],["might","A",2],["love","A",2]],"after":"\"Lay down your office,\" he says, and there's no sound at all. You nod, as if it's an interesting point. You ask to see the text.","end":"heard"},
+          {"label":"Ask the Spartan admiral to reply","fx":[["guard",2],["people",-2],["love","A",-2]],"after":"Everyone turns to the Spartans. Sparta frees people. The admiral gets up. Sparta, he says, sent him here to help Dionysius. Then he sits down.","end":"answered"},
+          {"label":"Arrest him on the last word","fx":[["banish","A"],["dread",1]],"after":"You let him get right to the end. He bowed to the assembly, and then he saw the guards.","end":"last"}
+        ]}
+      },
+      "ends":{
+        "clapped": {"epi":"He never gave the speech. He had it by heart for the rest of his life.","story":"Theodorus came to denounce you, and you gave him a standing ovation."},
+        "heard": {"epi":"He said it to your face, and lived. Nobody could agree what it proved.","story":"You sat and listened while Theodorus told Syracuse to throw you out."},
+        "answered": {"epi":"He spoke for liberty. Then Sparta spoke.","story":"Theodorus asked for liberty, and Sparta said no."},
+        "last": {"epi":"He got to the end of his speech. You'd made sure of that.","story":"You let Theodorus finish his speech, and then you arrested him."}
+      }},
+    {"id":"horse","kind":"history","name":"Polyxenus' story","source":"He once told Dionysius to take his fastest horse and run: Diodorus 14.8.5. Later he ran himself, and his wife Theste, your sister, answered you like this: Plutarch, Dion 21. The horse at the gate is invented","weight":6,"cast":{"A":{"id":"polyxenus"}},"when":{"min":1,"max":10},"start":"saddled",
+      "beats":{
+        "saddled": {"art":"horse","title":"Always saddled","text":"{A} keeps a horse saddled at the north gate, day and night. He's done it for years. It's the fastest horse in Sicily. He says it's there in case you need it.","options":[
+          {"label":"Buy it from him","fx":[["silver",-2],["love","A",-1],["guard",1]],"after":"He names a price at once. You'd expected an argument. By the morning there's another horse.","to":"ride"},
+          {"label":"Pay the groom","fx":[["silver",-1],["reveal","A"]],"after":"You'll hear when it's fed twice. A man who's staying feeds his horse once.","to":"ride"},
+          {"label":"\"Leave it there. It's good to know where you'll be\"","fx":[["dread",1],["love","A",-1]],"after":"He laughs, a little late. He has the horse moved to another gate. You have the gate moved.","to":"ride"}
+        ]},
+        "ride": {"wait":2,"route":[{"if":{"A":{"loveMax":0}},"to":"gone"},{"if":{"when":{"dreadMin":6}},"to":"gone"},{"to":"sold"}]},
+        "gone": {"art":"horse","title":"The horse is gone","text":"The stall's empty and the north gate's open. {A} is on the coast road. Your sister Theste, his wife, is standing in your courtyard. She hasn't run. She doesn't look sorry either.","options":[
+          {"label":"\"You knew\"","fx":[["leave","A"],["people",2],["dread",-1]],"after":"\"If I'd known, I'd have gone with him,\" she says. \"I'd sooner be called an exile's wife than a tyrant's sister.\" Nobody breathes. She goes back up to her own rooms. She takes the stairs slowly.","end":"theste"},
+          {"label":"Send riders","fx":[["dread",1],["love","A",-2],["trait","A","humbled"]],"after":"They bring him back on a slower horse. You have the fast one brought up to the house, where he'll see it every day.","end":"caught"},
+          {"label":"Send his other boots after him, with a note","fx":[["dread",-1],["love","A",4],["ill","A",2]],"after":"\"You forgot these.\" He's back by the next season. Nobody ever mentions it. He's wearing the boots.","end":"boots"}
+        ]},
+        "sold": {"art":"horse","title":"He's sold the horse","text":"The stall's empty, and {A} is standing beside it. \"I was getting fat,\" he says. \"It's a long way to run, for a fat man.\" He's gone red. You both look at the stall for longer than you need to.","options":[
+          {"label":"Buy him a slower one","fx":[["silver",-1],["love","A",2],["trait","A","yours"]],"after":"It's old and very comfortable. He rides it to dinner, forty paces.","end":"sold"},
+          {"label":"\"Good. I'd have caught you\"","fx":[["love","A",1],["guard",1]],"after":"\"I know,\" he says. \"I timed it.\"","end":"timed"},
+          {"label":"Ask who bought it","fx":[["clue"],["love","A",-1]],"after":"He tells you before he's thought about it. Then you're both thinking about it.","end":"buyer"}
+        ]}
+      },
+      "ends":{
+        "theste": {"epi":"He got away. Your sister stayed, and told you what she thought of you. They gave her a queen's funeral.","story":"Polyxenus ran. Your sister told you she'd rather be an exile's wife than a tyrant's sister."},
+        "caught": {"epi":"You kept the horse where he could see it.","story":"Polyxenus ran, and you had him brought back on a slower horse."},
+        "boots": {"epi":"He came back for his boots, and stayed.","story":"Polyxenus ran, and you sent his boots after him."},
+        "sold": {"epi":"He sold the fast horse. In the end he died in bed, forty paces from your door.","story":"Polyxenus sold the horse he'd kept for running away."},
+        "timed": {"epi":"He could have run. He'd timed it.","story":"Polyxenus sold the horse he'd kept for running away."},
+        "buyer": {"epi":"He sold his horse, and you asked who to.","story":"Polyxenus sold his horse to somebody interesting."}
+      }},
+    {"id":"shroud","kind":"history","name":"Heloris' story","source":"\"Tyranny is a fair winding-sheet,\" said Heloris, \"or as some say, his adopted father\": Diodorus 14.8.5. Dionysius banished him, and he led the Italian Greeks against you \"because of his hatred\": 14.103.5","weight":6,"cast":{"A":{"id":"heloris"}},"when":{"min":1,"max":10},"start":"cloth",
+      "beats":{
+        "cloth": {"art":"wedding","title":"He's brought you a present","text":"{A} brought you up, or says he did. He's had your shroud made. It's purple, and it's beautiful work. \"A tyranny's a fine thing to be buried in,\" he says. \"I thought you'd like to see it.\"","options":[
+          {"label":"Wear it to dinner","fx":[["dread",1],["love","A",1],["guard",1]],"after":"You wear it as a cloak. Nobody knows whether to laugh. {A} does, and then the rest of them do.","to":"rhegium"},
+          {"label":"Fold it up, and ask him to keep it for you","fx":[["love","A",3]],"after":"He takes it back in both arms, the way you'd carry a child in from a cart. He doesn't make a joke.","to":"rhegium"},
+          {"label":"Send it back in his size","fx":[["love","A",-2],["dread",1],["might","A",-1]],"after":"It takes the weavers a week. They ask no questions. He tells people it's a very good fit.","to":"rhegium"}
+        ]},
+        "rhegium": {"wait":2,"art":"letter","title":"A letter from Rhegium","text":"Rhegium wants a general who knows how you think. They've written to {A}. He's shown you the letter. He won't say what he'll answer. He asks what you'd do, if you'd brought yourself up.","options":[
+          {"label":"Banish him, before he can answer","fx":[["leave","A"],["storm",3],["guard",1]],"after":"It's quite legal. At the gate he fixes your collar. A year later he's across the strait with an army, and he knows which foot you lead with.","end":"banished"},
+          {"label":"\"Say yes. Then write to me\"","fx":[["storm",-4],["silver",2],["ill","A",2]],"after":"He's the worst general Rhegium ever hired. He's away for half a year losing slowly. He sends you a letter every week, about drains.","end":"double"},
+          {"label":"\"I'd have drowned me\"","fx":[["love","A",3],["might","A",1]],"after":"\"I thought about it,\" he says. \"You were very small. You looked at me as if you were working something out.\"","end":"stayed"}
+        ]}
+      },
+      "ends":{
+        "banished": {"epi":"He died at the head of an army raised against you, on a river in Italy. They say he had the shroud with him.","story":"You banished the man who brought you up."},
+        "double": {"epi":"In Rhegium they still can't believe how badly he lost.","story":"Heloris took command of your enemies, and lost for you."},
+        "stayed": {"epi":"He kept your shroud in a chest by his bed, folded, for when you needed it.","story":"Heloris stayed. He kept your shroud for you."}
+      }},
+    {"id":"son","kind":"invention","name":"{A}'s son","source":"Dionysius held the sons of the Campanians as hostages, and it kept their fathers loyal: Diodorus 14.61.6. This boy is invented","weight":9,"cast":{"A":{"hostage":true,"mem":"son"}},"start":"letters",
+      "beats":{
+        "letters": {"art":"letter","title":"The boy's letters","text":"{A}'s son writes home every week. You read the letters first, of course. He misses his dog. Underneath, very small, he's drawn a map of your corridors.","options":[
+          {"label":"Send it on, without the map","fx":[["guard",1]],"after":"It's a good map. You have two doors moved.","to":"uncle"},
+          {"label":"Send it on, map and all","fx":[["love","A",2],["guard",-1]],"after":"{A} will know that you saw it, and that you sealed it up again. He'll be thinking about that all winter.","to":"uncle"},
+          {"label":"Send for the dog","fx":[["silver",-1],["love","A",2]],"after":"It eats a rug that belonged to King Gelon. The boy laughs for the first time since he came.","to":"uncle"}
+        ]},
+        "uncle": {"wait":2,"art":"feast","title":"He called you uncle","text":"{A}'s boy has grown a head taller. He rides with your guards and argues with them about tactics. Last night he called you uncle, by accident, and went red. His father hasn't seen him since the day you sent for him.","options":[
+          {"label":"\"Uncle will do\"","fx":[["guard",1],["love","A",-2]],"after":"He sits up straighter for the rest of dinner. Somebody will tell {A} about it. Somebody always does.","to":"chair"},
+          {"label":"Let him visit his father","fx":[["love","A",1]],"after":"Two guards, one week. You find you've gone up to the tower to watch him ride out.","to":"visit"},
+          {"label":"Teach him to read a ledger","fx":[["silver",2],["love","A",-1]],"after":"He finds a mistake on the first page. The man who made it has been with you for nine years.","to":"chair"}
+        ]},
+        "visit": {"wait":1,"route":[{"if":{"A":{"loveMin":0}},"to":"back"},{"to":"barred"}]},
+        "back": {"art":"gate","title":"He came back","text":"{A}'s boy rode out with two guards. He's ridden in again a day early, ahead of both of them. \"My father cried,\" he says. \"He held my face. Is that usual?\"","options":[
+          {"label":"\"Go home. That's an order\"","fx":[["sonhome","A"],["love","A",4],["trait","A","yours"]],"after":"You send the dog as well. {A} never thanks you. He just never lets anyone finish a sentence that starts with your name.","end":"home"},
+          {"label":"\"Quite usual\"","fx":[["guard",1],["love","A",-1]],"after":"He nods, and asks what's for dinner. He eats everything they put in front of him, and he doesn't talk about it again.","end":"stayed"}
+        ]},
+        "barred": {"art":"gate","title":"{A} has barred his gate","text":"The week's over, and the boy's still inside. {A} is standing on his own wall with a spear. He's quite calm. \"He's asleep,\" he says. \"You can have me, if you want one of us.\"","options":[
+          {"label":"\"Let him sleep\"","fx":[["sonhome","A"],["dread",-2],["people",1],["love","A",3]],"after":"You ride home. The guards don't look at you. By evening the whole city has heard, and it can't decide what it's heard.","end":"asleep"},
+          {"label":"Take the gate","fx":[["dread",2],["love","A",-4],["might","A",-2],["note","A","blames"]],"after":"It takes four minutes. The boy walks out by himself, dressed, so that nobody will have to touch his father.","end":"gate"},
+          {"label":"Take him at his word","fx":[["sonhome","A"],["oath","A"],["ill","A",1],["love","A",-1]],"after":"He comes down and holds out his wrists. You take him to the goddesses instead, and hand him a torch. He swears to all of it. He'd have sworn to anything.","end":"word"}
+        ]},
+        "chair": {"wait":2,"art":"assembly","title":"A little behind your chair","text":"{A} has come to take his son home. You've no objection. The boy has. He's standing beside your chair and a little behind it, where a guard would stand. {A} looks at how he's standing.","options":[
+          {"label":"\"Go with your father\"","fx":[["sonhome","A"],["love","A",3],["owe","A",1]],"after":"He goes. At the door he turns round and salutes you, properly. {A} has to look at that as well.","end":"gave"},
+          {"label":"\"It's his decision\"","fx":[["guard",2],["love","A",-3],["might","A",-3],["trait","A","hollow"]],"after":"It is, and he makes it. {A} rides home by himself.","end":"taken"}
+        ]}
+      },
+      "ends":{
+        "home": {"epi":"You sent his son home. He'd have walked into the sea for you.","story":"You sent {A}'s son home, with the dog."},
+        "stayed": {"epi":"His son came back to you a day early.","story":"{A}'s son came back to your court without being fetched."},
+        "asleep": {"epi":"He barred his gate against you, and you let the boy sleep.","story":"{A} barred his gate and kept his son, and you let him."},
+        "gate": {"epi":"You took his gate in four minutes. He counted them.","story":"You broke {A}'s gate and took his son back."},
+        "word": {"epi":"He swore to everything, so that the boy could sleep.","story":"{A} swore the great oath in exchange for his son."},
+        "gave": {"epi":"His son came home, and saluted the wrong man.","story":"You gave {A} his son back."},
+        "taken": {"epi":"He had a son once. You have him now.","story":"{A}'s son chose you."}
+      }},
+    {"id":"chair","kind":"invention","name":"The empty chair","source":"Invented. The habit of naming the dead at dinner is borrowed from Theramenes' last toast, Xenophon, Hellenica 2.3.56","weight":9,"cast":{"A":{"mem":["friendDead","mourns"]},"K":{"from":"A","status":"dead"}},"start":"cup",
+      "beats":{
+        "cup": {"art":"feast","title":"A cup for {K}","text":"{A} has asked for one more cup at dinner. It's set in front of {K}'s chair, and filled, and nobody drinks it. He isn't making a point, he says. It's only habit.","options":[
+          {"label":"Drink it","fx":[["dread",1],["love","A",-1],["guard",1]],"after":"It's good wine. You put the cup down empty and pass the bread. It isn't filled again.","to":"tablet"},
+          {"label":"Let it stand","fx":[["dread",-1],["love","A",1]],"after":"It stands there all evening. By the end, people are leaving room for it.","to":"tablet"},
+          {"label":"Put somebody else in the chair","fx":[["love","A",-2],["silver",1]],"after":"The new man thanks you. He finds a cup in front of him, already full, and he drinks it.","to":"tablet"}
+        ]},
+        "tablet": {"wait":2,"route":[{"if":{"K":{"status":"dead","death":"innocent"}},"to":"wrong"},{"to":"right"}]},
+        "wrong": {"art":"letter","title":"It was somebody else","text":"{A} has brought you a tablet. Everything {K} died for is in it. It isn't in {K}'s handwriting. {A} lays it down beside your plate and squares it to the edge of the table.","options":[
+          {"label":"Read it out in the assembly","fx":[["people",2],["dread",-2],["guard",-2],["love","A",4]],"after":"You say that you were wrong. Nobody in Syracuse has heard a ruler say it before. Some of them think it's a trap.","end":"cleared"},
+          {"label":"\"Who else has seen this?\"","fx":[["dread",2],["love","A",-4],["note","A","blames"]],"after":"\"Nobody,\" says {A}. Then he understands why you asked. You hold a corner of it in the lamp.","end":"buried"},
+          {"label":"Pension the widow. Say nothing","fx":[["silver",-3],["kin",-1],["love","A",1]],"after":"She sends back the first month. She keeps the second.","end":"widow"}
+        ]},
+        "right": {"art":"feast","title":"\"He asked me, you know\"","text":"{A} gets drunk, for once. \"{K} asked me to join. I said no. I didn't tell him I'd keep quiet, and I didn't tell you.\" He looks at the full cup. \"I think it's me I've been pouring it for.\"","options":[
+          {"label":"Hand him the cup","fx":[["love","A",3],["trait","A","yours"]],"after":"He drinks it. In the morning the chair's been moved against the wall. He did it himself.","end":"drank"},
+          {"label":"\"You should have told me\"","fx":[["owe","A",2],["dread",1],["trait","A","humbled"]],"after":"\"Yes,\" he says. You write it in the ledger while he's still sitting there.","end":"told"},
+          {"label":"\"Who else said no?\"","fx":[["clue"],["love","A",-2],["guard",1]],"after":"He's too tired to lie. He goes home without his cloak.","end":"others"}
+        ]}
+      },
+      "ends":{
+        "cleared": {"epi":"You gave him his friend's good name back. He'd have settled for that.","story":"You told the assembly that {K} was innocent."},
+        "buried": {"epi":"He knew about {K}. You knew that he knew.","story":"{A} brought you proof that {K} was innocent, and you burned it."},
+        "widow": {"epi":"He took {K}'s widow her money, every month, and told her it was from {K}.","story":"You paid {K}'s widow, and didn't say why."},
+        "drank": {"epi":"He drank {K}'s cup, and never laid another.","story":"{A} drank the cup he'd been pouring for {K}."},
+        "told": {"epi":"He'd kept quiet once. You made him pay for it for years.","story":"{A} admitted that {K} had asked him to join."},
+        "others": {"epi":"He never got his cloak back.","story":"{A} told you who else had said no to {K}."}
+      }},
+    {"id":"pledge","kind":"history","name":"The two friends","source":"A condemned man, a friend who stood bail for his life, and Dionysius asking to be let in as the third: Cicero, Tusculan Disputations 5.63. Which of your men it happens to is invention","weight":12,"cast":{"A":{"known":true},"B":{"notRivalOf":"A","plot":false}},"start":"ask",
+      "beats":{
+        "ask": {"art":"assembly","title":"\"Let me bury her first\"","text":"You've got {A}'s name and {A}'s letters. He doesn't argue. His mother is dying in the country, and he asks for one season. {B} gets up. \"Take me,\" he says. \"If he's late, kill me.\"","options":[
+          {"label":"\"One season\"","fx":[["leaveplot","A"],["ill","A",2],["ill","B",1]],"after":"You have {B} given a comfortable room, facing the road. The city talks about nothing else.","to":"day"},
+          {"label":"\"Nobody stands for anybody. Just go\"","fx":[["leaveplot","A"],["love","A",2],["owe","A",2],["guard",-1]],"after":"He's halfway to the door before he believes it. You find out later that she really was dying.","end":"letgo"},
+          {"label":"\"His mother died four years ago\"","fx":[["execute","A"],["love","B",-2],["dread",1]],"after":"She did, too. You'd sent flowers. {B} sits down again very slowly.","end":"flowers"}
+        ]},
+        "day": {"wait":1,"route":[{"if":{"A":{"loveMin":-3},"chance":0.75},"to":"came"},{"to":"late"}]},
+        "came": {"art":"gate","title":"The last hour","text":"The axe is out. {B} is telling the headsman that the wind must be against him. Then there's shouting at the gate, and it's {A}, barefoot, grey with dust. They both start arguing about which of them you're going to kill.","options":[
+          {"label":"\"Let me be the third\"","fx":[["love","A",4],["love","B",3],["friend","A","B"],["people",2],["dread",-2],["trait","A","yours"]],"after":"You ask if they'd take you in, as a third friend. They look at each other. It's quite a long look. \"No,\" says {A}, gently. You let them both go anyway.","end":"third"},
+          {"label":"\"The law's the law\"","fx":[["execute","A"],["love","B",-5],["dread",2],["note","B","blames"]],"after":"He came back to die, and you let him. It's all perfectly legal. Nobody in the square will look at you.","end":"law"},
+          {"label":"Pardon one, on the other's account","fx":[["owe","A",3],["owe","B",2],["love","A",1]],"after":"You have it written up properly. Each of them now owes you the other. The clerk says he's never seen a loan like it.","end":"account"}
+        ]},
+        "late": {"art":"gate","title":"The road's empty","text":"It's sunset, and {A} isn't here. {B} is still watching the road. \"His horse will have gone lame,\" he says. He's been saying it for an hour. The headsman has started to look sorry for him.","options":[
+          {"label":"\"Then we'll wait till morning\"","fx":[["dread",-1],["love","B",2]],"after":"You send for chairs. The three of you sit there in the dark: you, {B}, and the headsman, who turns out to know some good songs.","to":"dawn"},
+          {"label":"Send {B} home, and tell the whole city why","fx":[["leave","A"],["love","B",1],["owe","B",3],["trait","B","humbled"]],"after":"He walks home through the crowd. Nobody jeers. That's what he remembers.","end":"fool"},
+          {"label":"Do it","fx":[["die","B"],["leave","A"],["dread",3],["people",-2]],"after":"\"Don't be hard on him,\" says {B}, about {A}, to the headsman.","end":"axe"}
+        ]},
+        "dawn": {"route":[{"if":{"chance":0.6},"to":"lame"},{"to":"nobody"}]},
+        "lame": {"art":"horse","title":"A lame horse","text":"In the morning a man comes up the road, very slowly, leading a horse with three good legs. {B} hasn't slept. \"I told you,\" he says to the headsman. \"I told you it was the horse.\"","options":[
+          {"label":"\"Let me be the third\"","fx":[["love","A",4],["love","B",3],["friend","A","B"],["people",2],["dread",-1],["trait","B","yours"]],"after":"You ask if they'd take you in, as a third friend. {A} looks at the chairs, and the cold lamp, and the three cups. He thinks about it for longer than you'd expected.","end":"third"},
+          {"label":"Have the horse seen to","fx":[["love","A",3],["love","B",2],["owe","A",2],["guard",1]],"after":"You go in to breakfast. It's the nearest you can get to saying it.","end":"horse"}
+        ]},
+        "nobody": {"roles":{"A":"table"},"art":"gate","title":"Nobody came","text":"In the morning there's only the road. {B} gets up and folds his blanket. He puts his hand on the block, to see how high it is. He isn't angry. He looks like a man who's done a sum again and got the same answer.","options":[
+          {"label":"\"Go home, {B}\"","fx":[["leave","A"],["love","B",3],["trait","B","hollow"],["people",1]],"after":"\"I'd rather you'd been right about him last night,\" he says. \"I'd have had less time.\"","end":"fool"},
+          {"label":"\"Find him for me\"","fx":[["leave","A"],["storm",-1],["want","B","glory"],["trait","B","sleepless"],["love","B",1]],"after":"He's gone for a month. He comes back alone, and he's different, and you don't ask him about it.","end":"found"}
+        ]}
+      },
+      "ends":{
+        "letgo": {"epi":"You let him go and bury his mother. He never worked out why.","story":"You let {A} go, with nobody standing bail for him."},
+        "flowers": {"epi":"He said his mother was dying. You'd sent flowers four years before.","story":"{A} asked for time to bury his mother. You'd already sent flowers."},
+        "third": {"epi":"He was one of the two friends. You asked to be the third, and they said no.","story":"{A} and {B} each tried to die for the other. You asked to be the third friend."},
+        "law": {"epi":"He came back in time to be killed, and he was.","story":"{A} came back to die in {B}'s place, and you let him."},
+        "account": {"epi":"He owed you his friend.","story":"{A} came back for {B}, and you put them both in the ledger."},
+        "fool": {"epi":"He never came back. {B} watched that road for years.","story":"{A} left {B} to die for him. You sent {B} home."},
+        "axe": {"epi":"His friend died for him. He heard about it in Italy.","story":"{B} died in {A}'s place."},
+        "horse": {"epi":"His horse went lame. {B} had told everyone it was the horse.","story":"{A} was a night late, and you'd waited."},
+        "found": {"epi":"{B} went looking for him. Nobody asked what he found.","story":"{A} never came back, and {B} went to look for him."}
+      }},
+    {"id":"scar","kind":"invention","name":"{A}'s face","source":"Invented","weight":8,"cast":{"A":{"scar":true,"mem":"scar"}},"start":"linen",
+      "beats":{
+        "linen": {"art":"sickness","title":"The bandages come off","text":"The surgeon unwinds the last of the linen. {A} asks for a mirror. {v} Tonight everyone at your table is going to look at him, and then they're going to look at you.","v":[{"if":{"A":{"trait":"proud"}},"say":"He holds it for a long time, a little to one side, as if it might be somebody else in there."},{"if":{"A":{"trait":["brave","drunkard"]}},"say":"He laughs, and it hurts him, and he laughs again."},{"if":{"A":{"trait":"coward"}},"say":"He puts it face down on the bed without having looked."},{"say":"He gives it back and says thank you."}],"options":[
+          {"label":"Seat him at your right hand","fx":[["love","A",3],["might","A",1]],"after":"Everyone looks. You go on looking at him until they've stopped.","to":"tells"},
+          {"label":"Have a mask made. In silver","fx":[["silver",-2],["love","A",1],["title","A","the Silver Face"]],"after":"It's a good likeness, from before. He puts it on, and somebody at the far end of the table drops a cup.","to":"mask"},
+          {"label":"\"Dine at home for a while\"","fx":[["love","A",-3]],"after":"He says he'd been about to suggest it himself.","to":"lamp"}
+        ]},
+        "tells": {"wait":2,"art":"feast","title":"There were nine of them","text":"{A} tells the story at every dinner now. The young men lean in. Last night there were nine men at the top of the ladder. You had the report from that day on your desk. There were two.","options":[
+          {"label":"\"Twelve, I thought\"","fx":[["love","A",2],["might","A",2],["trait","A","sung"]],"after":"He looks at you with enormous gratitude. By spring there's a song, and it's twenty.","end":"twelve"},
+          {"label":"\"Two\"","fx":[["love","A",-2],["might","A",-3],["trait","A","humbled"]],"after":"It's the way you say it, without looking up from the fish. He never tells it again.","end":"two"},
+          {"label":"Ask him, afterwards, what he dreams about","fx":[["love","A",2],["trait","A","sleepless"]],"after":"\"The two,\" he says. He'd like to stand at your door at night, if you don't mind. He's up anyway.","end":"dreams"}
+        ]},
+        "mask": {"wait":2,"art":"mask","title":"He won't take it off","text":"Nobody's seen {A}'s face for half a year. His wife has asked you to speak to him. Last week you talked to him for an hour. Afterwards you heard he'd been out of the city all day.","options":[
+          {"label":"Have five more masks made","fx":[["silver",-2],["guard",3],["dread",1]],"after":"There are six silver men at your door now. One of them is {A}. Nobody tries the door.","end":"six"},
+          {"label":"\"Take it off. Now, please\"","fx":[["reveal","A"],["love","A",-1],["trait","A","frank"]],"after":"He does. It's only a face. He's been crying in there for some time.","end":"off"},
+          {"label":"Ask who you were talking to","fx":[["clue"],["dread",1],["love","A",-1]],"after":"A cousin, it turns out, of about his height. {A} thinks it was a clever idea. It was. That's what you don't like about it.","end":"cousin"}
+        ]},
+        "lamp": {"wait":2,"art":"palm","title":"One lamp","text":"There's been one lamp in {A}'s window every night since you told him to stay at home. You can see it from your bed. His cook says that he sets the table for eight.","options":[
+          {"label":"Go over there, with wine","fx":[["love","A",4],["trait","A","drunkard"]],"after":"There are eight places. You sit down in one of them. Neither of you mentions it. You both get very drunk.","end":"eight"},
+          {"label":"Send him back to work","fx":[["love","A",1],["might","A",1],["trait","A","brave"]],"after":"\"In front of people?\" \"In front of the enemy,\" you say. \"It's them I want to look at you.\"","end":"work"},
+          {"label":"Have the shutters on your side closed","fx":[["love","A",-2],["trait","A","hollow"],["note","A","blames"]],"after":"You sleep better. The lamp's still there, presumably.","end":"shutters"}
+        ]}
+      },
+      "ends":{
+        "twelve": {"epi":"There were two of them. By the time he died there were two hundred.","story":"You swore there were twelve men on {A}'s ladder."},
+        "two": {"epi":"He never told the story again.","story":"You told the table how many men {A} had really fought."},
+        "dreams": {"epi":"He stood at your door at night. He was up anyway.","story":"{A} told you what he dreams about."},
+        "six": {"epi":"They buried him in the silver mask. One of the six, anyway.","story":"Six silver masks stood at your door, and {A} was one of them."},
+        "off": {"epi":"He took the mask off for you, and never put it back on.","story":"{A} took off the silver mask."},
+        "cousin": {"epi":"There were two of him, for a while.","story":"You found another man behind {A}'s mask."},
+        "eight": {"epi":"You were the only one who ever came to dinner.","story":"You went to dinner at {A}'s house, and there were eight places."},
+        "work": {"epi":"The enemy got a good look at him.","story":"You sent {A} back to the front, scars and all."},
+        "shutters": {"epi":"There was a lamp in his window for years. You'd stopped looking.","story":"You closed your shutters on {A}'s lamp."}
+      }},
+    {"id":"stone","kind":"invention","name":"The stone at {p}","source":"Invented. Greek captains did quarrel over whose name went on the victory stone: Sparta cut Pausanias' name off the one at Delphi, Thucydides 1.132","weight":8,"cast":{"A":{"mem":"outshone"},"B":{"from":"A"}},"start":"carved",
+      "beats":{
+        "carved": {"art":"hilltown","title":"The stone says {B}","text":"There's a stone at the gate of {p}. It says that {B} took the town. {A} doesn't mind, he says. He's told everyone at dinner that he doesn't mind.","options":[
+          {"label":"Add {A}'s name, underneath","fx":[["love","A",2],["love","B",-1]],"after":"It's in slightly smaller letters. You'd told the mason to make them the same size. The mason has a cousin in {B}'s company.","to":"chisel"},
+          {"label":"\"Then take a town, and I'll cut you one\"","fx":[["want","A","glory"],["might","A",1],["love","A",1]],"after":"He asked for the maps of the north coast, and took them home with him.","to":"chisel"},
+          {"label":"Let it stand","fx":[["love","A",-1],["love","B",1]],"after":"Of course, says {A}. He says it again when he's leaving.","to":"chisel"}
+        ]},
+        "chisel": {"wait":2,"art":"walls","title":"Someone's been at it with a chisel","text":"Overnight, the stone at {p} has changed. Now it says that {A} took the town. The lettering's lovely. {B} would like a hammer, ten men, and your permission.","options":[
+          {"label":"Have both names cut off, and yours put on","fx":[["guard",1],["love","A",-1],["love","B",-1],["friend","A","B"]],"after":"They go up to look at it together. It's the first thing they've ever agreed about. They stay for dinner and tell each other what they think of you.","end":"mine"},
+          {"label":"Make {A} put it back. By hand","fx":[["love","A",-3],["might","A",-2],["love","B",2],["trait","A","humbled"]],"after":"He kneels there for two days. {B} brings him some water on the second one. {A} doesn't drink it.","end":"knelt"},
+          {"label":"Lend each of them a sword","fx":[["dread",1]],"after":"There are rules for this. You wrote them yourself, that afternoon.","to":"duel"}
+        ]},
+        "duel": {"wait":1,"art":"arms","title":"Only to first blood","text":"It was only to first blood. But {A} has {B} down on one knee, with the edge against his neck, and he's stopped. He isn't looking at {B}. He's looking at you, to see what you'd like.","options":[
+          {"label":"Raise your hand","fx":[["scar","B","the Lame"],["friend","A","B"],["love","B",1],["might","A",1]],"after":"He puts the sword down and helps him up. {B} never walks straight again. He tells people that {A} gave him the limp, and he says it almost proudly.","end":"spared"},
+          {"label":"Look at your cup","fx":[["die","B"],["might","A",2],["dread",1],["trait","A","cruel"]],"after":"When you look up again it's done. You never said a word. {A} wipes the blade and goes home.","end":"killed"},
+          {"label":"\"Now give him the stone\"","fx":[["love","A",-2],["love","B",3],["owe","B",1],["trait","A","humbled"]],"after":"{A} did win. That's what makes it work. He has to say {B}'s name out loud, with the sword still in his hand.","end":"said"}
+        ]}
+      },
+      "ends":{
+        "mine": {"epi":"He and {B} hated you together for years. It was a great friendship.","story":"You put your own name on the stone at {p}."},
+        "knelt": {"epi":"He cut another man's name in a stone, on his knees, for two days.","story":"You made {A} carve {B}'s name again, on his knees."},
+        "spared": {"epi":"He lamed {B}, and then carried him home.","story":"{A} beat {B} in a duel, and you raised your hand."},
+        "killed": {"epi":"He killed {B} for a stone, while you looked at your cup.","story":"{A} killed {B} in a duel. You were looking at your cup."},
+        "said": {"epi":"He won the duel, and said the other man's name.","story":"{A} won the duel and had to give {B} the stone."}
+      }},
+    {"id":"clerk","kind":"invention","name":"The one who's like you","source":"Invented. Dionysius had been a clerk himself: Diodorus 13.96.4. He had the generals who came before him put to death: 13.96.3","weight":7,"cast":{"A":{"mem":"newcomer","loveMin":0,"notIds":["hipparinus","leptines","philistus","polyxenus","thearides","heloris","aristotle"]}},"when":{"min":2},"start":"cup",
+      "beats":{
+        "cup": {"wait":0,"art":"feast","title":"He's copying you","text":"{A} is new at your table. He's started holding his cup the way you do. He waits before he answers, the way you do. He was a grain-dealer's son. He doesn't talk about that now.","options":[
+          {"label":"Teach him","fx":[["might","A",2],["love","A",2]],"after":"You show him how to read a room. By the end of the evening he's reading you.","to":"advice"},
+          {"label":"Give him your old desk","fx":[["love","A",1],["owe","A",1]],"after":"It's got your knife marks on it, from the bad years. He runs his thumb along them.","to":"advice"},
+          {"label":"Do something different, and watch","fx":[["reveal","A"],["dread",1]],"after":"You hold the cup in your left hand. A moment later, so does he. Then he sees you looking.","to":"advice"}
+        ]},
+        "advice": {"wait":2,"cast":{"B":{"mightMin":4}},"else":"question","art":"coins","title":"He gives very good advice","text":"{A} thinks you should bring {B} down before winter. He says how, and why now, and who'd be blamed for it. It's exactly what you'd have told a man like you, at his age.","options":[
+          {"label":"Do as he says","fx":[["might","B",-3],["love","B",-2],["might","A",2],["guard",1]],"after":"It works perfectly. He doesn't even look pleased. You remember not looking pleased.","to":"question"},
+          {"label":"\"And after {B}, who?\"","fx":[["love","A",-1],["might","A",-1],["reveal","A"]],"after":"He waits before he answers. Then he says that he hadn't thought about it.","to":"question"},
+          {"label":"Tell {B} what he said","fx":[["rival","A","B"],["love","B",2],["love","A",-2]],"after":"{B} is charming to him at dinner. {A} doesn't eat anything.","to":"question"}
+        ]},
+        "question": {"wait":2,"art":"feast","title":"\"How did you know it was time?\"","text":"{A} is asking about the old generals. He wants to know when you decided, and what you did first. He's filling your cup while he asks. It's all done with the greatest respect.","options":[
+          {"label":"Tell him the truth","fx":[["want","A","power"],["might","A",2],["love","A",3],["trait","A","schemer"]],"after":"You tell him everything. It's the best conversation you've had in years. He goes home and writes it down.","end":"heir"},
+          {"label":"\"When they stopped watching me\"","fx":[["guard",2],["love","A",-1],["trait","A","humbled"]],"after":"You don't take your eyes off him as you say it. He puts down the jug.","end":"watched"},
+          {"label":"Give him the cup instead","fx":[["love","A",1],["owe","A",1],["trait","A","yours"]],"after":"He looks at it, and he looks at you. Then he drinks it all, straight off, to show you. It's only wine.","end":"drank"},
+          {"label":"Send him to govern somewhere far away","fx":[["leave","A"],["people",1]],"after":"It's an honour. He sees at once what it is. He bows. He's packed by the morning.","end":"away"}
+        ]}
+      },
+      "ends":{
+        "heir": {"epi":"You taught him everything. He wrote it down.","story":"You told {A} how you took the city."},
+        "watched": {"epi":"He might have been you. You kept your eyes on him.","story":"{A} asked how you knew it was time, and you told him you were watching."},
+        "drank": {"epi":"He drank from your cup to show you it was only wine. He never forgave you for wanting to be shown.","story":"{A} drank the wine he'd poured for you."},
+        "away": {"epi":"He governed a small town a long way off, very well, and waited.","story":"You sent {A} away, because he was too much like you."}
+      }},
+    {"id":"tongue","kind":"invention","name":"The man who told","source":"Invented","weight":8,"cast":{"A":{"mem":"confessed"}},"start":"door",
+      "beats":{
+        "door": {"art":"dagger","title":"There's a tongue nailed to his door","text":"{A} gave you a name. Now everyone knows he gave it. This morning there was a tongue nailed to his front door. It's only an ox's. The cook says it was quite a good one.","options":[
+          {"label":"Put him on your own door","fx":[["love","A",2],["guard",1],["dread",1]],"after":"He moves in that night with one bag. He asks which side of the door he should put it.","to":"beside"},
+          {"label":"Serve it at dinner","fx":[["dread",2],["love","A",1]],"after":"With capers. You have it carved at the table, and you watch who doesn't take any.","to":"beside"},
+          {"label":"\"I'd move house\"","fx":[["love","A",-2],["silver",1]],"after":"He sells it at a loss. Your steward buys it, and you have the door mended.","to":"beside"}
+        ]},
+        "beside": {"wait":2,"cast":{"B":{}},"art":"feast","title":"Only {B} sits near him","text":"Nobody will sit next to {A} any more, except for {B}. {B} passes him the bread, and asks after his children, by name. {A} has come to ask whether you think that's better or worse.","options":[
+          {"label":"\"Worse. Stay close to him\"","fx":[["reveal","B"],["clue"],["trait","A","sleepless"]],"after":"He nods. He'd thought so too. He goes back in and laughs at something {B} says.","end":"close"},
+          {"label":"Go and sit on his other side","fx":[["love","A",3],["people",1],["trait","A","yours"]],"after":"You talk about olives, loudly, for an hour. The next night there's a queue for the chair.","end":"olives"},
+          {"label":"\"It's kindness. You've forgotten what it looks like\"","fx":[["friend","A","B"],["love","A",1],["love","B",1]],"after":"You're almost sure that you're right. You have {B} watched for a week, and all he does is buy toys.","end":"toys"}
+        ]}
+      },
+      "ends":{
+        "close": {"epi":"He told on them once, and slept with a chair against the door ever after.","story":"{A} betrayed the plot, and never slept properly again."},
+        "olives": {"epi":"You sat next to him when nobody else would.","story":"You sat down next to {A} when nobody else would."},
+        "toys": {"epi":"{B} was only being kind to him. It took him years to believe it.","story":"{B} was kind to {A}, for no reason at all."}
+      }},
+    {"id":"niece","kind":"invention","name":"Your niece's letters","source":"Invented. A tyrant's wife who saw all of it: Thebe of Pherae, Plutarch, Pelopidas 28 and 35","weight":9,"cast":{"A":{"bound":true,"mem":"married"}},"start":"pages",
+      "beats":{
+        "pages": {"art":"letter","title":"Six pages a month","text":"Your niece writes to you about her husband. That was the arrangement. This month: \"{A} is kind. He talks in his sleep, about money. I don't think he's what you're looking for. You'd find him dull.\"","options":[
+          {"label":"\"What does he say about me?\"","fx":[["reveal","A"],["dread",1]],"after":"\"He says you look tired,\" she writes back. She's underlined it, and you can't tell which of them that's from.","to":"short"},
+          {"label":"\"You needn't write any more\"","fx":[["love","A",2],["guard",-1]],"after":"There's a letter the next month anyway. It's about curtains. You read it twice.","to":"short"},
+          {"label":"Send her a necklace, and more ink","fx":[["silver",-1],["clue"],["guard",1]],"after":"She lists everybody who came to the house, and in what order. She thanks you for the ink.","to":"short"}
+        ]},
+        "short": {"wait":2,"art":"letter","title":"Two lines","text":"This month's letter is two lines long. {A} is well. The weather's good. Either nothing at all is happening in that house, or your niece has stopped telling you about it.","options":[
+          {"label":"Invite yourself to dinner","fx":[["reveal","A"],["love","A",-1]],"after":"They finish each other's sentences. You've taken three cities by treachery, and you know a wall when you see one.","to":"night"},
+          {"label":"\"I'm glad\"","fx":[["love","A",3]],"after":"You sent it with a basket of quinces. Her maid says that she keeps it in the box with her earrings.","to":"night"},
+          {"label":"Buy the cook","fx":[["silver",-1],["guard",1]],"after":"The cook says they're happy. The cook says it as if you'd asked about a fever.","to":"night"}
+        ]},
+        "night": {"wait":2,"route":[{"if":{"A":{"plot":true}},"to":"warn"},{"to":"cradle"}]},
+        "warn": {"art":"gate","title":"She's come without a cloak","text":"It's past midnight, and your niece is at the gate. \"{A} is going to do it,\" she says. \"Soon. I want him to live. You chose him for me, and you owe me that.\"","options":[
+          {"label":"\"He'll live\"","fx":[["leaveplot","A"],["owe","A",3],["love","A",2]],"after":"You go back with her. {A} is sitting up with the lamp lit. He looks at her first, before he looks at you, and you see that she's told him too.","end":"lived"},
+          {"label":"\"I never promised that\"","fx":[["execute","A"]],"after":"You find her another husband. She writes every month. It's always two lines.","end":"two"},
+          {"label":"Give her a ship","fx":[["leave","A"],["guard",1],["people",1]],"after":"They're gone by the morning. There's a letter, from Italy. It's six pages long.","end":"ship"}
+        ]},
+        "cradle": {"art":"wedding","title":"They've named him after you","text":"It's a boy. {A} says the name was her idea. She says it was his. He was crying when you came in. He's got hold of your thumb now, and he's stopped.","options":[
+          {"label":"Stay for a while","fx":[["love","A",2],["trait","A","yours"],["dread",-1]],"after":"You sent word to the envoys that you'd been kept.","end":"thumb"},
+          {"label":"\"Which of you was against it?\"","fx":[["love","A",-1],["trait","A","frank"]],"after":"They look at each other. \"Me,\" says {A}. You find that you like him a great deal better.","end":"against"},
+          {"label":"Give the boy a farm at Leontini","fx":[["silver",-2],["love","A",2],["might","A",1],["owe","A",1]],"after":"He's sick on the deed. It's still valid.","end":"deed"}
+        ]}
+      },
+      "ends":{
+        "lived": {"epi":"His wife told you, and then she told him that she'd told you. He lived.","story":"Your niece gave away {A}'s plot, to save his life."},
+        "two": {"epi":"His widow wrote to you every month. It was always two lines.","story":"Your niece begged for {A}'s life. You'd made no promises."},
+        "ship": {"epi":"He got away to Italy, with your niece and one ship.","story":"You gave your niece a ship, and she took {A} with her."},
+        "thumb": {"epi":"His eldest had your name, and your grip.","story":"{A} named his son after you."},
+        "against": {"epi":"He was the one who hadn't wanted to name the boy after you. He told you so.","story":"{A} admitted that he'd been against naming the boy after you."},
+        "deed": {"epi":"His eldest had your name, and a farm.","story":"You gave {A}'s baby a farm."}
+      }},
+    {"id":"girl","kind":"invention","name":"The girl from {p}","source":"Invented. Dionysius sold the people of Naxos and Catana as slaves: Diodorus 14.15.2 to 14.15.3","weight":10,"cast":{"A":{"mem":"sacked"}},"start":"doorway",
+      "beats":{
+        "doorway": {"art":"fire","title":"He brought one home","text":"{A} has brought a girl back from {p}. She's about eight. She was standing in a doorway, he says, and there wasn't any house behind it. His wife's given her a name. She's got one already, and she won't tell them what it is.","options":[
+          {"label":"Ask her yourself","fx":[["love","A",1],["people",1]],"after":"\"Are you the one who said to burn it?\" You say yes. She nods, as if that's one thing settled. She tells you her name. She asks you not to tell them.","to":"noon"},
+          {"label":"\"Keep her, then\"","fx":[["love","A",2]],"after":"\"She doesn't eat,\" he says. \"She puts it in her sleeve.\" He's a hard man. He's been hiding bread where she'll find it.","to":"noon"},
+          {"label":"\"The rest of them went to the market\"","fx":[["silver",1],["love","A",-3],["dread",1]],"after":"The law's the same for everybody. He walks her there himself, and he comes back by a different road.","end":"market"}
+        ]},
+        "noon": {"wait":3,"art":"palm","title":"She's asked him who did it","text":"The girl from {p} has asked {A} who burned her town. {v} He's been sitting in your hall since noon. He'd like to know what he should tell her.","v":[{"if":{"A":{"trait":"brave"}},"say":"He's gone up ladders for you with his teeth in the rope."},{"if":{"A":{"trait":"cruel"}},"say":"He's done things for you that he laughs about."},{"say":"He's faced Carthage for you, and never asked for advice."}],"options":[
+          {"label":"\"Tell her that it was me\"","fx":[["dread",1],["love","A",3],["trait","A","yours"]],"after":"He tells her. She thinks about it. That night, for the first time, she calls him something that isn't \"sir\". She still puts bread in her sleeve when you come to dinner.","end":"me"},
+          {"label":"\"Tell her it was you\"","fx":[["trait","A","frank"],["might","A",-1]],"after":"She listens to the whole of it. Then she picks up her stool, and moves it to the other side of the fire. It stays there for two years. Then one evening it's back.","end":"him"},
+          {"label":"\"Tell her it was the war\"","fx":[["trait","A","hollow"],["guard",1]],"after":"She looks at him very politely. She never asks him anything again.","end":"war"}
+        ]}
+      },
+      "ends":{
+        "market": {"epi":"He could never walk through the market.","story":"You sent the girl from {p} to be sold with the others."},
+        "me": {"epi":"He brought up a girl from {p}. She knew exactly who you were.","story":"{A} told the girl from {p} that you burned her town."},
+        "him": {"epi":"He brought up a girl from {p}, and told her what he'd done there. She forgave him. It took two years.","story":"{A} told the girl from {p} what he'd done."},
+        "war": {"epi":"He brought up a girl from {p}. She was always very polite to him.","story":"{A} told the girl from {p} that it was the war."}
+      }},
+    {"id":"ditch","kind":"invention","name":"The wrong man pulled him out","source":"Invented","weight":10,"cast":{"A":{},"B":{"rivalOf":"A"}},"when":{"siege":true},"start":"leg",
+      "beats":{
+        "leg": {"art":"siege","title":"The wrong man went back for him","text":"{B} went down in the ditch with a spear through his leg. It was {A} who went back for him. The two of them don't speak. {A} is furious about it.","options":[
+          {"label":"\"Why?\"","fx":[["friend","A","B"],["scar","B","the Lame"],["love","A",1]],"after":"\"I hate him,\" says {A}. \"I've put years into it. I wasn't going to have some stranger finish it in a ditch.\"","end":"hate"},
+          {"label":"Crown him for it, in front of {B}","fx":[["friend","A","B"],["might","A",2],["title","A","Who Went Back"]],"after":"{B} has to be carried in to watch. He claps. He says it's only because he can't walk out.","end":"crown"},
+          {"label":"Give them the same gate to hold","fx":[["friend","A","B"],["walls",2],["love","A",-1],["love","B",-1]],"after":"You can hear them shouting at each other from the palace. Himilcon's men can hear it too, and go to try another gate.","end":"gate"}
+        ]}
+      },
+      "ends":{
+        "hate": {"epi":"He saved {B}'s life, and never forgave him for it.","story":"{A} hated {B}, and went back into the ditch for him."},
+        "crown": {"epi":"He was the one who went back. {B} told everyone, bitterly, for years.","story":"{A} went back for {B}, and you crowned him for it."},
+        "gate": {"epi":"He and {B} held one gate between them, shouting.","story":"{A} and {B} held one gate together."}
+      }}
+  ],
+  "traits": {
+    "yours": {"name":"Yours","does":"He's made up his mind about you. His heart keeps climbing back to loyal, whatever you do."},
+    "humbled": {"name":"Humbled","does":"His might can't rise above 5."},
+    "frank": {"name":"Frank","does":"You can always read his heart, and he'll always say what he wants."},
+    "sleepless": {"name":"Sleepless","does":"At your door he brings a true clue every season there's a plot, unless he's in it."},
+    "hollow": {"name":"Hollow","does":"Something's gone out of him. His heart never rises above unsure."},
+    "sung": {"name":"Sung about","does":"Every winter the people warm to you by 1, for keeping him."}
+  },
+  "looks": [
+    {"re":"^you honoured him","what":"honoured"},
+    {"re":"^you moved him out of","what":"moved"},
+    {"re":"^you promised him a seat and lied","what":"lied"},
+    {"re":"^you kept your promise","what":"kept"},
+    {"re":"^you sent him to lose","what":"beaten"},
+    {"re":"^you sent the reserve in after him","what":"rescued"},
+    {"re":"^you sent the reserve too late","what":"abandoned"},
+    {"re":"^you took the credit for","what":"robbed"},
+    {"re":"^you blamed him for","what":"blamed"},
+    {"re":"^you took the blame for","what":"covered"},
+    {"re":"^you sent him his son's cloak","what":"cloak"},
+    {"re":"^he took ","what":"town"},
+    {"re":"^he won ","what":"talked"},
+    {"re":" took .*, not him$","what":"outshone"},
+    {"re":"insulted him and you did nothing","what":"insult"},
+    {"re":"^you put him on trial and lost","what":"acquitted"},
+    {"re":"^he had nothing to do","what":"idle"},
+    {"re":"^the pay was late","what":"unpaid"},
+    {"re":"^you gave him work that was too much","what":"failed"},
+    {"re":"^you stripped his honours","what":"cut"},
+    {"re":"^you accused him of plotting","what":"accused"},
+    {"re":"^you gave him a way out","what":"confessed"},
+    {"re":"under the sword|^he sat in your place","what":"sat"},
+    {"re":"^he took the blade meant for you","what":"shield"},
+    {"re":"^you gave him a chair","what":"newcomer"},
+    {"re":"^someone set him against a friend","what":"set"}
+  ],
+  "drift": [
+    {"id":"twotowns","if":{"mem":"town","times":2,"not":["proud","humbled"]},"trait":"proud","lose":"modest","head":"{A} has started saying \"my army\"","say":"He took {p}, and it wasn't the first. He's had the word \"again\" put on his helmet."},
+    {"id":"idle","if":{"mem":"idle","times":3,"not":["grudging","yours","steadfast"]},"trait":"grudging","head":"{A} has begun keeping a list","say":"Three seasons with nothing to do is long enough to remember everything."},
+    {"id":"lied","if":{"mem":"lied","not":["grudging","yours"]},"trait":"grudging","lose":"steadfast","head":"{A} asks for it in writing now","say":"You promised him a seat once. Now he brings his own clerk."},
+    {"id":"brave","if":{"scar":true,"trait":"coward"},"trait":"brave","lose":"coward","good":true,"head":"{A} has stopped looking for the door","say":"It's already happened to him. He seems surprised at how much time that saves."},
+    {"id":"beaten","if":{"mem":"beaten","trait":"brave"},"trait":"sleepless","lose":"brave","head":"{A} walks about at night","say":"He used to ask for walls to climb. He doesn't ask now."},
+    {"id":"spoiled","if":{"mem":"honoured","times":3,"not":["greedy","modest","yours"]},"trait":"greedy","head":"{A} has got used to it","say":"The first crown, he wept. For the third, he sent a servant to collect it."},
+    {"id":"swore","if":{"mem":"swore","oath":true,"plot":false,"not":["pious","schemer"],"loveMin":1},"trait":"pious","good":true,"head":"{A} goes down to the goddesses alone now","say":"He only went the once because you made him. He says it was very quiet down there."},
+    {"id":"acquitted","if":{"mem":"acquitted"},"title":"the Acquitted","trait":"proud","lose":"humbled","head":"{A} gives a dinner on the day he was acquitted","say":"He invites the whole jury. He always sends you an invitation too."},
+    {"id":"forgiven","if":{"mem":"forgiven","not":["humbled","proud"]},"trait":"humbled","good":true,"head":"{A} gets up when you come in","say":"You forgave him in public. He's been careful to be seen standing ever since."},
+    {"id":"back","if":{"mem":"back"},"trait":"frank","title":"the Returned","good":true,"head":"{A} says what he thinks these days","say":"He's already been thrown out once. He's found that there's life on the other side of it."},
+    {"id":"abandoned","if":{"mem":"abandoned","not":["humbled","grudging"]},"trait":"grudging","head":"{A} asks who has the reserve","say":"He asks it before every march now, and waits for the answer. He knows how long the last one took to reach him."},
+    {"id":"cut","if":{"mem":"cut","not":["humbled","grudging"]},"trait":"grudging","head":"{A} has kept the empty box","say":"It's where the honours were. He dusts it."},
+    {"id":"afraid","if":{"want":"safety","not":["coward","brave","yours"],"mem":["mourns","friendDead"]},"when":{"dreadMin":6},"trait":"coward","head":"{A} has moved his chair nearer to the door","say":"He says it's for the breeze."},
+    {"id":"shield","if":{"mem":"shield","not":"sleepless"},"trait":"sleepless","good":true,"head":"{A} still checks the stairs","say":"The night they came for you hasn't finished for him. He goes down twice before dawn, and counts them."},
+    {"id":"kept","if":{"mem":["kept"],"trait":"grudging"},"lose":"grudging","good":true,"head":"{A} has lost his list","say":"You promised him something, and you did it. He's been looking for the catch for months. He's given up."},
+    {"id":"failed","if":{"mem":"failed","times":2,"trait":"proud"},"lose":"proud","trait":"modest","good":true,"head":"{A} asks other people what they think now","say":"He's been wrong twice, in public. It's done him a great deal of good."}
+  ],
+  "lines": [
+    {"mem":"town","say":["\"At {p} the gate opened inwards. I still dream it opens outwards.\"","\"They've named a street after me in {p}. It's a short one. It's got a drain.\"","\"I had a letter from {p}. They want a fountain.\""]},
+    {"mem":"outshone","say":["\"{B}? Yes. {p}. I heard. I've heard about it several times.\"","\"It was a small town. I only say that because it was.\""]},
+    {"mem":"sacked","say":["\"You can still see the smoke from {p}, some mornings. No? Perhaps it's a cloud.\"","\"I kept a door-knocker from {p}. I don't know why.\""]},
+    {"mem":"spared","say":["\"They sent me figs from {p}. I had a slave try them. They were only figs.\""]},
+    {"mem":"beaten","say":["\"You've seen the report. I've got nothing to add to the report.\"","\"Don't ask me about the ditch.\""]},
+    {"mem":"rescued","say":["\"One of the men who came in after me has died of it. I've been to see his mother.\"","\"I was glad to see them, that day. I don't think I said so.\""]},
+    {"mem":"abandoned","say":["\"I met the captain of the reserve in the market. He crossed the street.\"","\"How long does it take to run three hundred paces? I've been working it out.\""]},
+    {"mem":"robbed","say":["\"They've put your name on the tripod. It's a good likeness of the name.\""]},
+    {"mem":"blamed","say":["\"A woman spat at me by the fountain. Her son was at the front. I didn't tell her anything.\""]},
+    {"mem":"covered","say":["\"You needn't have said it was yours. Nobody made you.\""]},
+    {"mem":"cloak","say":["\"I've still got the cloak. He'll have grown out of it.\""]},
+    {"mem":"son","say":["\"Is he eating? He doesn't always say.\"","\"His mother's knitted him something. Would you see that he gets it?\"","\"He'll have grown. Don't tell me how much.\""]},
+    {"mem":"swore","say":["\"I can still smell the torch.\"","\"It's a long stair down. It's longer coming up.\""]},
+    {"mem":"married","say":["\"Your niece says hello. She says it in a certain way.\"","\"We're very happy. You can write that down.\""]},
+    {"mem":"honoured","say":["\"I wore the crown to breakfast. My wife took it off me.\"","\"I had the front seat. You can see the actors spit.\""]},
+    {"mem":"moved","say":["\"I went up to my old post this morning, out of habit. There was somebody in my chair.\""]},
+    {"mem":"lied","say":["\"You said by the end of the season. I expect you meant a different one.\"","\"Oh, I'm not waiting for anything. I just like this bench.\""]},
+    {"mem":"acquitted","say":["\"Not guilty. I had it carved over the door.\"","\"I see some of my jury here tonight. Good evening.\""]},
+    {"mem":"accused","say":["\"I've been thinking about what you asked me. I think about it most nights.\""]},
+    {"mem":"friendDead","say":["\"{B} would have laughed at that.\"","\"I keep turning round to tell {B} things.\""]},
+    {"mem":"mourns","say":["\"I walked past {B}'s house. Someone's put washing out.\""]},
+    {"mem":"friendGone","say":["\"I had a letter. From nobody. It was about the weather in Italy.\""]},
+    {"mem":"rivalDead","say":["\"I thought I'd enjoy it more. {B} being dead.\"","\"I've nobody to be better than, now.\""]},
+    {"mem":"sat","say":["\"I've had my ceiling lowered.\"","\"Do you ever get used to it? No. Don't tell me.\""]},
+    {"mem":"shield","say":["\"It's the third stair from the top. I always step over it.\""]},
+    {"mem":"unpaid","say":["\"My landlord sends you his regards. He says you'll know why.\""]},
+    {"mem":"insult","say":["\"What {B} said, at dinner. You were there. You were looking at your plate.\""]},
+    {"mem":"newcomer","say":["\"Is this somebody's chair? It's warm.\"","\"Which one is the poisoned one? I'm joking. Which one is it?\""]},
+    {"mem":"confessed","say":["\"I sit with my back to the wall now. Any wall.\""]},
+    {"mem":"back","say":["\"They burned my house down while I was away. It's got a much better view now.\""]},
+    {"mem":"cut","say":["\"A herald read me out like a shopping list.\""]},
+    {"mem":"talked","say":["\"I got {p} for four jars of wine and a story about your childhood. I made the story up.\""]},
+    {"mem":"failed","say":["\"It isn't that it couldn't be done. It's that I couldn't do it.\""]},
+    {"mark":"blames","say":["\"I sleep very well. Thank you for asking. Do you?\"","He watches your hands when you pour."]},
+    {"trait":"yours","say":["\"Whatever it is, the answer's yes. Go on. What is it?\"","\"They asked me about you again. I fell asleep.\""]},
+    {"trait":"humbled","say":["\"After you. No, no. After you.\""]},
+    {"trait":"frank","say":["\"That was a bad idea. I'll do it. But it was a bad idea.\"","\"You've got something in your beard. There. Nobody else was going to tell you.\""]},
+    {"trait":"sleepless","say":["\"There's a loose shutter on the north side. It's not the wind. I checked.\"","\"You talk in your sleep. I'm only outside the door. I don't listen.\""]},
+    {"trait":"hollow","say":["\"Yes.\"","\"If you like.\""]},
+    {"trait":"sung","say":["\"Verse nine is about my horse. It's the best one.\""]}
+  ],
+  "recall": {
+    "town": "Took {p} for you.",
+    "talked": "Won {p} with words.",
+    "son": "You took his son to court.",
+    "swore": "Swore the great oath for you.",
+    "married": "Married into your house.",
+    "lied": "You promised him a seat, and didn't give it.",
+    "acquitted": "You put him on trial, and lost.",
+    "forgiven": "You forgave him, in public.",
+    "cut": "You had his honours read out and taken back.",
+    "beaten": "Lost a battle for you.",
+    "rescued": "Was cut off, and you sent the reserve in after him.",
+    "abandoned": "Was cut off, and the reserve came late.",
+    "robbed": "Won {p}, and you put your own name on it.",
+    "blamed": "Was blamed for {p}, in front of the city.",
+    "covered": "Lost at {p}, and you took the blame.",
+    "cloak": "Was sent his son's cloak, in the middle of a battle.",
+    "outshone": "Watched {B} take {p}.",
+    "sacked": "Took {p}, and watched it burn.",
+    "friendDead": "Lost his friend {B}.",
+    "shield": "Took a blade that was meant for you.",
+    "confessed": "Left a plot, and gave you a name.",
+    "sat": "Sat under the sword.",
+    "back": "Came home from exile.",
+    "accused": "You accused him of something he hadn't done.",
+    "insult": "Was insulted by {B}, and you let it pass."
+  }
+}

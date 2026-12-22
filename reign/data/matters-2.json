@@ -1,38 +1,1852 @@
 {
  "note": "25 more map jobs and 6 siege jobs, same shape as matters.json. kind history = the situation is in the source named; how it plays is invention. invention = built on the source named, but the situation itself is made up. 'moved earlier' = a real event from after the game's years, 'moved later' = from before them. Optional extra: 'sent' = what happens to, or because of, the man who did it (applies on success; M is that man). The engine ignores 'sent' and 'siegeSeason' until they're wired: see docs/reign-jobs-2.md.",
  "matters": [
-  {"id": "tenthousand", "kind": "history", "star": true, "title": "Ten thousand men, unpaid", "at": [784, 205], "skill": "silver", "need": 4, "text": "They marched out of Persia alive and nobody will feed them. Hire some before Sparta does. Your own soldiers will want to know why.", "win": [["army", 3], ["silver", -2], ["loveFaction", "guard", -1]], "lose": [["people", -1]], "source": "Xenophon, Anabasis 7.8.24 (Sparta hired them, 399 BC)", "when": {"maxYear": 1}, "once": true, "sent": [{"if": {"faction": "guard"}, "fx": [["might", "M", 1]], "say": "They swear to him, not to you."}, {"if": {"faction": "rich"}, "fx": [["might", "M", 1]], "say": "They know whose purse it came out of."}]},
-  {"id": "rhegiummarch", "kind": "history", "star": true, "title": "Messana is marching", "at": [770, 108], "skill": "tongue", "need": 4, "text": "Rhegium talked Messana's generals into war with you. Nobody asked Messana's people. Someone should mention that to the soldiers.", "win": [["people", 1], ["guard", 1]], "lose": [["army", -2], ["silver", -1]], "source": "Diodorus 14.40.3 to 14.40.6", "when": {"maxYear": 1, "town": "messana", "holder": "free"}, "once": true, "sent": [{"if": {"faction": "citizens"}, "fx": [["love", "M", 1]], "say": "He talked an army home. He keeps thinking about that."}]},
-  {"id": "barleyharvest", "kind": "history", "title": "While they cut the barley", "at": [706, 322], "skill": "secrets", "need": 4, "text": "The citizens are out in the fields. Their houses are empty, and their weapons are inside.", "win": [["guard", 3], ["people", -2], ["loveFaction", "citizens", -1]], "lose": [["plot", 1], ["guard", -1]], "source": "Diodorus 14.10.4 (about 403 BC, moved later)", "when": {"maxYear": 2}, "once": true, "sent": [{"if": {"faction": "citizens"}, "fx": [["love", "M", -2]], "say": "You made him rob his own street."}]},
-  {"id": "horsemengraves", "kind": "history", "title": "A funeral for rebels", "at": [628, 262], "skill": "tongue", "need": 3, "text": "Bury the dead horsemen with honour and some families will come home. The rest said they'd gladly do the same for you.", "win": [["kin", -1], ["people", 1], ["loveFaction", "guard", -1]], "lose": [["storm", 1]], "source": "Diodorus 14.9.6 to 14.9.7 (about 403 BC, moved later)", "when": {"town": "aetna", "holder": "exiles"}, "once": true, "sent": [{"if": {"faction": "rich"}, "fx": [["love", "M", 1]], "say": "Two of the dead were his cousins."}]},
-  {"id": "aetnapines", "kind": "history", "star": true, "title": "The pines under Aetna", "at": [676, 196], "skill": "war", "need": 4, "text": "The best fir in Sicily grows below your enemies' walls. Woodcutters need an escort.", "win": [["ships", 3]], "lose": [["ships", -1], ["people", -1]], "source": "Diodorus 14.42.4", "when": {"maxYear": 2, "town": "aetna", "holder": "exiles"}, "sent": [{"if": {"id": "crinippus"}, "fx": [["ships", 1]], "say": "He chose every tree himself."}, {"if": {"faction": "guard"}, "fx": [["silver", -1]], "say": "Some of the best trunks were sold on the way down."}]},
-  {"id": "liberator", "kind": "history", "star": true, "title": "The liberator from Sparta", "at": [752, 322], "skill": "secrets", "need": 4, "text": "He tells the citizens he's here to free them. He tells you he's here for you. Let them confide in him a little longer.", "win": [["plot", -3], ["dread", 1], ["people", -1]], "lose": [["plot", 2]], "source": "Diodorus 14.10.2 to 14.10.3 (about 403 BC, moved later)", "when": {"plot": true}, "once": true, "sent": [{"if": {"trait": "pious"}, "fx": [["love", "M", -1]], "say": "He heard their oaths and then he heard yours."}]},
-  {"id": "libyaplague", "kind": "history", "title": "Carthage is burying her dead", "at": [44, 404], "skill": "silver", "need": 4, "text": "Plague in Libya. Grain sells there for whatever you like to ask. It also keeps them alive.", "win": [["silver", 5], ["storm", 2]], "lose": [["people", -1]], "source": "The plague: Diodorus 14.41.1, 14.45.3", "when": {"maxYear": 2}, "once": true, "sent": [{"if": {"trait": "greedy"}, "fx": [["silver", -1], ["love", "M", 1]], "say": "The price he told you wasn't quite the price."}]},
-  {"id": "heraldletter", "kind": "history", "star": true, "title": "A letter for their senate", "at": [86, 474], "skill": "tongue", "need": 5, "text": "\"Free the Greek cities, or it's war.\" It will be read aloud in Carthage. They aren't ready, and now they'll hurry.", "win": [["people", 3], ["storm", -2], ["landing", -1]], "lose": [["people", -1], ["storm", 1]], "source": "Diodorus 14.47.1 to 14.47.2", "when": {"minSeason": 4, "maxYear": 2}, "once": true, "sent": [{"if": {"trait": "coward"}, "fx": [["love", "M", -1]], "say": "He read it very fast, from beside the door."}]},
-  {"id": "agyrium", "kind": "history", "title": "The lord of Agyrium", "at": [572, 206], "skill": "tongue", "need": 4, "text": "He murdered his richest citizens and keeps their money on his hill. He'd like to be your friend.", "win": [["army", 2], ["loveFaction", "rich", -1]], "lose": [["storm", 1]], "source": "Diodorus 14.95.4 to 14.95.6 (about 392 BC, moved earlier)", "when": {}, "once": true, "sent": [{"if": {"faction": "rich"}, "fx": [["love", "M", -1]], "say": "He dined all night with a man who kills men like him."}]},
-  {"id": "entella", "kind": "history", "title": "The guests at Entella", "at": [277, 190], "skill": "silver", "need": 4, "text": "Your old Campanians. The town took them in, and that night they killed the husbands and married the wives. They're for hire again.", "win": [["army", 3], ["people", -2]], "lose": [["storm", 2]], "source": "Diodorus 14.9.9, 14.61.5", "when": {"minSeason": 2}, "sent": [{"if": {"trait": "cruel"}, "fx": [["army", 1]], "say": "They recognised one of their own."}]},
-  {"id": "ennatyrant", "kind": "invention", "star": true, "title": "Another tyrant for Enna", "at": [521, 245], "skill": "secrets", "need": 4, "text": "You raised one man to rule here, then handed him to the crowd and looked very just. The next man hasn't heard that story.", "win": [["people", 2], ["army", 1], ["dread", 1]], "lose": [["storm", 1], ["people", -1]], "source": "The first one, Aeimnestus: Diodorus 14.14.6 to 14.14.8", "when": {}, "once": true, "sent": [{"if": {"minMight": 5}, "fx": [["might", "M", 1]], "say": "He saw how easily it's done."}]},
-  {"id": "palici", "kind": "invention", "title": "The boiling pools", "at": [606, 300], "skill": "tongue", "need": 4, "text": "Runaway slaves sit at the Palici, where the gods blind liars. No one can drag them out. Their masters are your friends.", "win": [["people", 2], ["loveFaction", "rich", -1]], "lose": [["silver", -2]], "source": "The sanctuary: Diodorus 11.89.5 to 11.89.8", "when": {}, "sent": [{"if": {"faction": "rich"}, "fx": [["love", "M", -1]], "say": "Three of them were his."}, {"if": {"trait": "pious"}, "fx": [["love", "M", 1]], "say": "He swore, and he kept it. He slept well."}]},
-  {"id": "goldbowl", "kind": "history", "title": "Delphi's gold bowl", "at": [676, 18], "skill": "war", "need": 4, "text": "Lipari pirates have caught a gold bowl on its way from Rome to Apollo. Their general wants to give it back. You could get there first.", "win": [["silver", 5], ["dread", 1], ["people", -1]], "lose": [["people", 1], ["silver", -1]], "source": "Diodorus 14.93.3 to 14.93.5 (about 394 BC, moved earlier)", "when": {"minYear": 2}, "once": true, "sent": [{"if": {"trait": "pious"}, "fx": [["love", "M", -2]], "say": "It had the god's name on it."}, {"if": {"trait": "greedy"}, "fx": [["silver", -2]], "say": "It seems smaller than the one described."}]},
-  {"id": "solusgate", "kind": "history", "star": true, "title": "A gate in Solus", "at": [372, 104], "skill": "secrets", "need": 5, "text": "One of the last five towns loyal to Carthage. Somebody inside would like to be rich.", "win": [["storm", -3], ["silver", -2]], "lose": [["storm", 1], ["silver", -1]], "source": "Diodorus 14.48.4, 14.78.7", "when": {"minYear": 2}, "once": true, "sent": [{"if": {"trait": "gossip"}, "fx": [["storm", 1]], "say": "By morning all Panormus knew who opened it."}]},
-  {"id": "selinusstone", "kind": "invention", "title": "The stones of Selinus", "at": [218, 240], "skill": "silver", "need": 3, "text": "Carthage wrecked the city, and its people rent their own fields. Enough cut stone lies there to finish your wall. They still pray in it.", "win": [["walls", 3], ["people", -1]], "lose": [["walls", -1]], "source": "The fall of Selinus: Diodorus 13.59.2 to 13.59.4", "when": {}, "sent": [{"if": {"id": "zoippus"}, "fx": [["love", "M", -2]], "say": "He knows what a taken city looks like."}]},
-  {"id": "herarobe", "kind": "history", "title": "A robe worth a fleet", "at": [786, 44], "skill": "silver", "need": 5, "text": "Hera's great robe, the wonder of Italy. Too fine to wear, too famous to hide. Carthage will pay anything for it.", "win": [["silver", 7], ["people", -2], ["storm", 1]], "lose": [["people", -1]], "source": "Athenaeus 12.541, citing a work under Aristotle's name (date unknown)", "when": {"minSeason": 3}, "once": true, "sent": [{"if": {"trait": "pious"}, "fx": [["love", "M", -2]], "say": "He won't say what the priestess called him."}]},
-  {"id": "olympia", "kind": "history", "star": true, "title": "Your verses at Olympia", "at": [785, 262], "skill": "tongue", "need": 5, "text": "Golden tents, four-horse teams, and actors to read your poems to all Greece. The horses are very good.", "win": [["people", 2], ["guard", 2], ["silver", -2]], "lose": [["people", -2], ["silver", -1]], "source": "Diodorus 14.109.1 to 14.109.5 (388 BC, moved earlier)", "when": {"minYear": 2}, "once": true, "sent": [{"if": {"id": "thearides"}, "fx": [["love", "M", 1]], "say": "He really did like the poems."}, {"if": {"trait": "drunkard"}, "fx": [["people", -1]], "say": "He read the last one himself."}]},
-  {"id": "brandedmen", "kind": "invention", "title": "Men with a horse on the brow", "at": [692, 410], "skill": "tongue", "need": 4, "text": "Athenians taken in the great siege, branded and sold. Send them home and Athens will owe you. Their owners have paid for them.", "win": [["ships", 2], ["people", 1], ["loveFaction", "rich", -1]], "lose": [["people", -1]], "source": "The branded prisoners: Plutarch, Nicias 29", "when": {"maxYear": 3}, "once": true, "sent": [{"if": {"trait": "charming"}, "fx": [["ships", 1]], "say": "He had them sing Euripides at the dock."}]},
-  {"id": "zeusroof", "kind": "invention", "star": true, "title": "The temple with no roof", "at": [384, 322], "skill": "silver", "need": 4, "text": "Acragas never finished the greatest temple in Sicily. Its people would love you for a roof. The masons are busy on your wall.", "win": [["people", 3], ["walls", -2]], "lose": [["people", -1]], "source": "The unfinished temple: Diodorus 13.82.1 to 13.82.4", "when": {"maxYear": 3}, "once": true, "sent": [{"if": {"id": "zoippus"}, "fx": [["love", "M", 2]], "say": "It's his city. He wept, and then he shouted at the masons."}, {"if": {"faction": "rich"}, "fx": [["might", "M", 1]], "say": "His name is carved on the first beam. Yours is on the second."}]},
-  {"id": "phoeniciaships", "kind": "history", "star": true, "title": "Three hundred ships, for whom?", "at": [784, 446], "skill": "secrets", "need": 4, "text": "A Syracusan sailor counted the warships fitting out in Phoenicia, Carthage's old mother country. If they aren't for you, Sparta will pay to know.", "win": [["army", 2], ["storm", -1]], "lose": [["people", -2]], "source": "Xenophon, Hellenica 3.4.1 (Herodas of Syracuse)", "when": {"minYear": 3}, "once": true, "sent": [{"if": {"trait": "schemer"}, "fx": [["silver", 2]], "say": "He sold it to Sparta, and then to Athens."}]},
-  {"id": "paychests", "kind": "history", "star": true, "title": "The hiring party", "at": [640, 24], "skill": "secrets", "need": 4, "text": "Carthage has sent senators to Europe with chests of money to hire soldiers. The roads are bad and the chests are heavy.", "win": [["silver", 4], ["storm", -1], ["dread", 1]], "lose": [["storm", 2]], "source": "Diodorus 14.47.3", "when": {"minYear": 2}, "sent": [{"if": {"faction": "guard"}, "fx": [["silver", -1]], "say": "He listened to their offer first."}]},
-  {"id": "sardiniagrain", "kind": "invention", "star": true, "title": "Sardinian grain", "at": [56, 44], "skill": "war", "need": 5, "text": "Sardinia feeds Carthage's armies. Take the convoy and they'll sail hungry. They'll also sail sooner.", "win": [["storm", -4], ["people", 1], ["landing", -1]], "lose": [["ships", -2]], "source": "Grain from Sardinia: Diodorus 14.63.4", "when": {"minSeason": 5, "minShips": 4}, "once": true, "sent": [{"if": {"id": "leptines"}, "fx": [["might", "M", 1]], "say": "The rowers carried him up the beach."}]},
-  {"id": "pyrgi", "kind": "history", "star": true, "title": "A goddess with a thousand talents", "at": [560, 18], "skill": "war", "need": 5, "text": "The temple at Pyrgi, on the Etruscan shore. Few guards, great wealth. You'd be hunting pirates, naturally.", "win": [["silver", 7], ["dread", 1], ["people", -1]], "lose": [["ships", -2]], "source": "Diodorus 15.14.3 to 15.14.4 (384 BC, moved earlier)", "when": {"minYear": 2, "minShips": 6}, "once": true, "sent": [{"if": {"trait": "greedy"}, "fx": [["silver", -2], ["love", "M", 1]], "say": "He declared half of what he took. You know this trick."}, {"if": {"trait": "pious"}, "fx": [["love", "M", -2]], "say": "There were no pirates."}]},
-  {"id": "taurosnow", "kind": "history", "star": true, "title": "Snow on the Bull", "at": [728, 160], "skill": "war", "need": 5, "text": "The Sikels you gave Naxos's fields to are walling the peak above them. Himilcon asked nicely. It must be climbed at night, in snow.", "win": [["storm", -3], ["army", -1]], "lose": [["storm", 2]], "source": "Diodorus 14.59.1 to 14.59.2, 14.88.2 to 14.88.4 (winter 394, moved earlier)", "when": {"minYear": 3}, "once": true, "sent": [{"if": {"you": true}, "fx": [["guard", 1], ["people", 1]], "say": "You came down with your face frozen and your armour dented. They saw."}, {"if": {"id": "archylus"}, "fx": [["might", "M", 1]], "say": "First up again."}]},
-  {"id": "italianleague", "kind": "invention", "title": "The Italians form a league", "at": [775, 20], "skill": "secrets", "need": 4, "text": "The Greeks of Italy have sworn to stand together against you. The Lucanians in the hills would burn their farms for very little.", "win": [["ships", 2], ["people", -2]], "lose": [["ships", -1]], "source": "The league: Diodorus 14.91.1; your Lucanian alliance: 14.100.5 (393 to 390 BC, moved earlier)", "when": {"minYear": 3}, "sent": [{"if": {"faction": "rich"}, "fx": [["love", "M", -1]], "say": "He has friends in every one of those towns."}]}
+  {
+   "id": "tenthousand",
+   "kind": "history",
+   "star": true,
+   "title": "Ten thousand men, unpaid",
+   "at": [
+    784,
+    205
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "Ten thousand Greeks marched home out of the heart of Persia, and now nobody will feed them. If you don't hire some of them the Spartans will.",
+   "win": [
+    [
+     "army",
+     3
+    ],
+    [
+     "silver",
+     -2
+    ],
+    [
+     "loveFaction",
+     "guard",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "Xenophon, Anabasis 7.8.24 (Sparta hired them, 399 BC)",
+   "when": {
+    "maxYear": 1
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "guard"
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       1
+      ]
+     ],
+     "say": "They swear to him, not to you."
+    },
+    {
+     "if": {
+      "faction": "rich"
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       1
+      ]
+     ],
+     "say": "They know whose purse it came out of."
+    }
+   ],
+   "done": "{A} signed on three thousand of them. They run into battle singing, and your own soldiers don't like it.",
+   "missed": "Sparta got there first. {A} spent the money on the journey.",
+   "left": "You made them no offer. They've gone to the Spartans, and they're singing about it."
+  },
+  {
+   "id": "rhegiummarch",
+   "kind": "history",
+   "star": true,
+   "title": "Messana is marching",
+   "at": [
+    770,
+    108
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "text": "Rhegium has talked the generals of Messana into marching against you. They didn't ask the people of Messana.",
+   "win": [
+    [
+     "people",
+     1
+    ],
+    [
+     "guard",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -2
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.40.3 to 14.40.6",
+   "when": {
+    "maxYear": 1,
+    "town": "messana",
+    "holder": "free"
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "citizens"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       1
+      ]
+     ],
+     "say": "He talked an army home. He keeps thinking about that."
+    }
+   ],
+   "done": "{A} stood up in their camp and asked the soldiers who had voted for this war. They went home.",
+   "missed": "They wouldn't let {A} speak.",
+   "left": "Nobody met them. They burned what they could reach, and went home when they were tired."
+  },
+  {
+   "id": "barleyharvest",
+   "kind": "history",
+   "title": "While they cut the barley",
+   "at": [
+    706,
+    322
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "The citizens are out cutting the barley. Their houses are empty, and their spears and shields are inside.",
+   "win": [
+    [
+     "guard",
+     3
+    ],
+    [
+     "people",
+     -2
+    ],
+    [
+     "loveFaction",
+     "citizens",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "plot",
+     1
+    ],
+    [
+     "guard",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.10.4 (about 403 BC, moved later)",
+   "when": {
+    "maxYear": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "citizens"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -2
+      ]
+     ],
+     "say": "You made him rob his own street."
+    }
+   ],
+   "done": "{A} went from house to house with carts. When they came back from the fields it was done.",
+   "missed": "A boy ran and told them. {A} was in the street with the first cart when they came.",
+   "left": "You left the houses alone. A clerk had talked about the plan, and every man took his spear with him to the fields."
+  },
+  {
+   "id": "horsemengraves",
+   "kind": "history",
+   "title": "A funeral for rebels",
+   "at": [
+    628,
+    262
+   ],
+   "skill": "tongue",
+   "need": 3,
+   "text": "If the dead horsemen are buried with honour some of their families may come home. The others say that they'd be glad to bury you as well.",
+   "win": [
+    [
+     "kin",
+     -1
+    ],
+    [
+     "people",
+     1
+    ],
+    [
+     "loveFaction",
+     "guard",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     1
+    ]
+   ],
+   "source": "Diodorus 14.9.6 to 14.9.7 (about 403 BC, moved later)",
+   "when": {
+    "town": "aetna",
+    "holder": "exiles"
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "rich"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       1
+      ]
+     ],
+     "say": "Two of the dead were his cousins."
+    }
+   ],
+   "done": "{A} buried them well, and some of the families have come back.",
+   "missed": "\"Tell him that we'd do the same for him,\" they said to {A}, \"and soon.\"",
+   "left": "The dead were left where they fell. Their brothers came for them at night."
+  },
+  {
+   "id": "aetnapines",
+   "kind": "history",
+   "star": true,
+   "title": "The pines under Aetna",
+   "at": [
+    676,
+    196
+   ],
+   "skill": "war",
+   "need": 4,
+   "text": "The best fir in Sicily grows on the slopes under Aetna, where your enemies live. The woodcutters won't go without soldiers.",
+   "win": [
+    [
+     "ships",
+     3
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -1
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.42.4",
+   "when": {
+    "maxYear": 2,
+    "town": "aetna",
+    "holder": "exiles"
+   },
+   "sent": [
+    {
+     "if": {
+      "id": "crinippus"
+     },
+     "fx": [
+      [
+       "ships",
+       1
+      ]
+     ],
+     "say": "He chose every tree himself."
+    },
+    {
+     "if": {
+      "faction": "guard"
+     },
+     "fx": [
+      [
+       "silver",
+       -1
+      ]
+     ],
+     "say": "Some of the best trunks were sold on the way down."
+    }
+   ],
+   "done": "{A} stood guard while they cut. The logs are coming down the river.",
+   "missed": "They set fire to the slope with the woodcutters on it.",
+   "left": "You sent no soldiers. They set fire to the slope with the woodcutters on it."
+  },
+  {
+   "id": "liberator",
+   "kind": "history",
+   "star": true,
+   "title": "The liberator from Sparta",
+   "at": [
+    752,
+    322
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "A Spartan has come to help the citizens get their freedom. He came to see you first. He'll let them confide in him a little longer.",
+   "win": [
+    [
+     "plot",
+     -3
+    ],
+    [
+     "dread",
+     1
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "plot",
+     2
+    ]
+   ],
+   "source": "Diodorus 14.10.2 to 14.10.3 (about 403 BC, moved later)",
+   "when": {
+    "plot": true
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "pious"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -1
+      ]
+     ],
+     "say": "He heard their oaths and then he heard yours."
+    }
+   ],
+   "done": "{A} wrote down what they told the Spartan. The man they trusted most is dead, and they don't understand how.",
+   "missed": "He's changed his mind about which of you to help.",
+   "left": "Nobody went near him. He's had three weeks with the citizens, and he's changed his mind about which of you to help."
+  },
+  {
+   "id": "libyaplague",
+   "kind": "history",
+   "title": "Carthage is burying her dead",
+   "at": [
+    44,
+    404
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "There's plague in Libya, and nobody there has ploughed. They'll pay whatever you ask for grain. It'll keep them alive to fight you.",
+   "win": [
+    [
+     "silver",
+     5
+    ],
+    [
+     "storm",
+     2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "The plague: Diodorus 14.41.1, 14.45.3",
+   "when": {
+    "maxYear": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "greedy"
+     },
+     "fx": [
+      [
+       "silver",
+       -1
+      ],
+      [
+       "love",
+       "M",
+       1
+      ]
+     ],
+     "say": "The price he told you wasn't quite the price."
+    }
+   ],
+   "done": "{A} sold them grain at five times the price.",
+   "missed": "Our people saw the grain being loaded for Carthage, and they've asked {A} about it.",
+   "left": "The grain sat on the quay for a month where everybody could see it."
+  },
+  {
+   "id": "heraldletter",
+   "kind": "history",
+   "star": true,
+   "title": "A letter for their senate",
+   "at": [
+    86,
+    474
+   ],
+   "skill": "tongue",
+   "need": 5,
+   "text": "\"Free the Greek cities, or have war.\" It has to be read out in the senate at Carthage. They aren't ready for a war, and after this they'll hurry.",
+   "win": [
+    [
+     "people",
+     3
+    ],
+    [
+     "storm",
+     -2
+    ],
+    [
+     "landing",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ],
+    [
+     "storm",
+     1
+    ]
+   ],
+   "source": "Diodorus 14.47.1 to 14.47.2",
+   "when": {
+    "minSeason": 4,
+    "maxYear": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "coward"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -1
+      ]
+     ],
+     "say": "He read it very fast, from beside the door."
+    }
+   ],
+   "done": "{A} read it aloud to them. They were ill, and afraid of it, and they've sent to Europe for soldiers.",
+   "missed": "They let {A} read half of it.",
+   "left": "You didn't send it. They heard in Carthage that you'd written it."
+  },
+  {
+   "id": "agyrium",
+   "kind": "history",
+   "title": "The lord of Agyrium",
+   "at": [
+    572,
+    206
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "text": "The lord of Agyrium murdered his richest citizens and took their money. He'd like to be your friend.",
+   "win": [
+    [
+     "army",
+     2
+    ],
+    [
+     "loveFaction",
+     "rich",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     1
+    ]
+   ],
+   "source": "Diodorus 14.95.4 to 14.95.6 (about 392 BC, moved earlier)",
+   "when": {},
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "rich"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -1
+      ]
+     ],
+     "say": "He dined all night with a man who kills men like him."
+    }
+   ],
+   "done": "He's sworn an alliance with {A}, and he's sending spearmen.",
+   "missed": "He thought that {A} had looked too long at the strongroom.",
+   "left": "You sent no answer. He's a man who notices."
+  },
+  {
+   "id": "entella",
+   "kind": "history",
+   "title": "The guests at Entella",
+   "at": [
+    277,
+    190
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "These are Campanians you once paid off. The town of Entella took them in. That night they killed all the men, and married the women. They're for hire again.",
+   "win": [
+    [
+     "army",
+     3
+    ],
+    [
+     "people",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     2
+    ]
+   ],
+   "source": "Diodorus 14.9.9, 14.61.5",
+   "when": {
+    "minSeason": 2
+   },
+   "sent": [
+    {
+     "if": {
+      "trait": "cruel"
+     },
+     "fx": [
+      [
+       "army",
+       1
+      ]
+     ],
+     "say": "They recognised one of their own."
+    }
+   ],
+   "done": "{A} hired them. They've brought their wives.",
+   "missed": "Himilcon hired them.",
+   "left": "Himilcon hired them."
+  },
+  {
+   "id": "ennatyrant",
+   "kind": "invention",
+   "star": true,
+   "title": "Another tyrant for Enna",
+   "at": [
+    521,
+    245
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "You once helped a man to make himself tyrant of Enna, and then you gave him to the crowd and were praised for it. There's another man there who'd like your help.",
+   "win": [
+    [
+     "people",
+     2
+    ],
+    [
+     "army",
+     1
+    ],
+    [
+     "dread",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     1
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "The first one, Aeimnestus: Diodorus 14.14.6 to 14.14.8",
+   "when": {},
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "minMight": 5
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       1
+      ]
+     ],
+     "say": "He saw how easily it's done."
+    }
+   ],
+   "done": "It went as it did before. {A} held the man's cloak while he was arrested.",
+   "missed": "He'd heard the story. He told it to {A} in front of his guards.",
+   "left": "You sent no one. He took the town by himself, and he doesn't owe you anything for it."
+  },
+  {
+   "id": "palici",
+   "kind": "invention",
+   "title": "The boiling pools",
+   "at": [
+    606,
+    300
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "text": "At the pools of the Palici no master can touch a runaway slave until he's sworn to treat him kindly, and the gods there blind men who swear falsely. There are two hundred slaves there now, and your friends own them.",
+   "win": [
+    [
+     "people",
+     2
+    ],
+    [
+     "loveFaction",
+     "rich",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "source": "The sanctuary: Diodorus 11.89.5 to 11.89.8",
+   "when": {},
+   "sent": [
+    {
+     "if": {
+      "faction": "rich"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -1
+      ]
+     ],
+     "say": "Three of them were his."
+    },
+    {
+     "if": {
+      "trait": "pious"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       1
+      ]
+     ],
+     "say": "He swore, and he kept it. He slept well."
+    }
+   ],
+   "done": "{A} made the masters swear, and led the slaves home. None of the masters has gone blind yet.",
+   "missed": "The masters wouldn't swear, and they sent {A} the bill.",
+   "left": "You left it to the masters. They sent you the bill for what they'd lost."
+  },
+  {
+   "id": "goldbowl",
+   "kind": "history",
+   "title": "Delphi's gold bowl",
+   "at": [
+    676,
+    18
+   ],
+   "skill": "war",
+   "need": 4,
+   "text": "The Romans are sending a gold bowl to Apollo at Delphi, and pirates from Lipara have caught the ship. Their chief is a pious man, and he wants to let it go.",
+   "win": [
+    [
+     "silver",
+     5
+    ],
+    [
+     "dread",
+     1
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     1
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.93.3 to 14.93.5 (about 394 BC, moved earlier)",
+   "when": {
+    "minYear": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "pious"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -2
+      ]
+     ],
+     "say": "It had the god's name on it."
+    },
+    {
+     "if": {
+      "trait": "greedy"
+     },
+     "fx": [
+      [
+       "silver",
+       -2
+      ]
+     ],
+     "say": "It seems smaller than the one described."
+    }
+   ],
+   "done": "{A} got there before the chief had made up his mind. It's a very large bowl.",
+   "missed": "The chief gave the Romans back their bowl, and gave them an escort. They're all speaking well of him.",
+   "left": "The chief gave the Romans back their bowl, and gave them an escort. They're all speaking well of him."
+  },
+  {
+   "id": "solusgate",
+   "kind": "history",
+   "star": true,
+   "title": "A gate in Solus",
+   "at": [
+    372,
+    104
+   ],
+   "skill": "secrets",
+   "need": 5,
+   "text": "Solus is one of the last five towns loyal to Carthage. There's a man inside who'd open a gate for money.",
+   "win": [
+    [
+     "storm",
+     -3
+    ],
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     1
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.48.4, 14.78.7",
+   "when": {
+    "minYear": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "gossip"
+     },
+     "fx": [
+      [
+       "storm",
+       1
+      ]
+     ],
+     "say": "By morning all Panormus knew who opened it."
+    }
+   ],
+   "done": "The gate was open when {A} came to it.",
+   "missed": "The gate was open, and there were soldiers behind it.",
+   "left": "Nobody came to the gate. The man inside was found out, and he hangs over it."
+  },
+  {
+   "id": "selinusstone",
+   "kind": "invention",
+   "title": "The stones of Selinus",
+   "at": [
+    218,
+    240
+   ],
+   "skill": "silver",
+   "need": 3,
+   "text": "Carthage destroyed Selinus, and its temples are lying on the ground. There's enough cut stone there to finish your wall. The people who are left still pray in it.",
+   "win": [
+    [
+     "walls",
+     3
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "walls",
+     -1
+    ]
+   ],
+   "source": "The fall of Selinus: Diodorus 13.59.2 to 13.59.4",
+   "when": {},
+   "sent": [
+    {
+     "if": {
+      "id": "zoippus"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -2
+      ]
+     ],
+     "say": "He knows what a taken city looks like."
+    }
+   ],
+   "done": "{A} brought it by sea. There are blocks in your wall with pieces of gods on them.",
+   "missed": "They sat down on the stones, and {A} came home without any.",
+   "left": "The stones are lying where they were. The masons have gone home for want of any."
+  },
+  {
+   "id": "herarobe",
+   "kind": "history",
+   "title": "A robe worth a fleet",
+   "at": [
+    786,
+    44
+   ],
+   "skill": "silver",
+   "need": 5,
+   "text": "There's a robe at Hera's temple in Italy, dyed purple, fifteen cubits long, with all the gods woven into it. Carthage would pay a hundred and twenty talents for it.",
+   "win": [
+    [
+     "silver",
+     7
+    ],
+    [
+     "people",
+     -2
+    ],
+    [
+     "storm",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "Athenaeus 12.541, citing a work under Aristotle's name (date unknown)",
+   "when": {
+    "minSeason": 3
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "pious"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -2
+      ]
+     ],
+     "say": "He won't say what the priestess called him."
+    }
+   ],
+   "done": "{A} got it and sold it. Hera's in Carthage now.",
+   "missed": "The priestess burned her own hand on the altar and cursed {A} by name, and he came back.",
+   "left": "Nobody went. The priestess had heard that you were asking about it, and she's told all the Greeks in Italy."
+  },
+  {
+   "id": "olympia",
+   "kind": "history",
+   "star": true,
+   "title": "Your verses at Olympia",
+   "at": [
+    785,
+    262
+   ],
+   "skill": "tongue",
+   "need": 5,
+   "text": "You're sending golden tents to Olympia, and four-horse chariots, and actors to recite your poems before all the Greeks. The horses are very good.",
+   "win": [
+    [
+     "people",
+     2
+    ],
+    [
+     "guard",
+     2
+    ],
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "source": "Diodorus 14.109.1 to 14.109.5 (388 BC, moved earlier)",
+   "when": {
+    "minYear": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "id": "thearides"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       1
+      ]
+     ],
+     "say": "He really did like the poems."
+    },
+    {
+     "if": {
+      "trait": "drunkard"
+     },
+     "fx": [
+      [
+       "people",
+       -1
+      ]
+     ],
+     "say": "He read the last one himself."
+    }
+   ],
+   "done": "The Greeks came to see the tents, and stayed for some of the poems.",
+   "missed": "They laughed, and then they tore the tents down. The chariots ran into each other.",
+   "left": "The horses arrived without anyone in charge of them. They ran into each other at the first turn."
+  },
+  {
+   "id": "brandedmen",
+   "kind": "invention",
+   "title": "Men with a horse on the brow",
+   "at": [
+    692,
+    410
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "text": "There are still Athenians here from the great siege, with a horse branded on their foreheads. If you sent them home Athens would thank you. Their owners paid for them.",
+   "win": [
+    [
+     "ships",
+     2
+    ],
+    [
+     "people",
+     1
+    ],
+    [
+     "loveFaction",
+     "rich",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "The branded prisoners: Plutarch, Nicias 29",
+   "when": {
+    "maxYear": 3
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "charming"
+     },
+     "fx": [
+      [
+       "ships",
+       1
+      ]
+     ],
+     "say": "He had them sing Euripides at the dock."
+    }
+   ],
+   "done": "{A} put them on a ship. Athens has voted you thanks, and sent some hulls.",
+   "missed": "Their owners had hidden them. {A} found four.",
+   "left": "You did nothing. Two of them hanged themselves, and an Athenian has put it in a play."
+  },
+  {
+   "id": "zeusroof",
+   "kind": "invention",
+   "star": true,
+   "title": "The temple with no roof",
+   "at": [
+    384,
+    322
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "The people of Acragas began the largest temple in Sicily, and Carthage came before the roof was on. They'd love the man who finished it. Your masons are all at work on the wall.",
+   "win": [
+    [
+     "people",
+     3
+    ],
+    [
+     "walls",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "The unfinished temple: Diodorus 13.82.1 to 13.82.4",
+   "when": {
+    "maxYear": 3
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "id": "zoippus"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       2
+      ]
+     ],
+     "say": "It's his city. He wept, and then he shouted at the masons."
+    },
+    {
+     "if": {
+      "faction": "rich"
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       1
+      ]
+     ],
+     "say": "His name is carved on the first beam. Yours is on the second."
+    }
+   ],
+   "done": "There's a roof on it, on the east end anyway. {A} saw old men standing under it, looking up.",
+   "missed": "The first beam came down. {A} says that nobody was under it.",
+   "left": "You left it without a roof. The people of Acragas had already sacrificed to you for it."
+  },
+  {
+   "id": "phoeniciaships",
+   "kind": "history",
+   "star": true,
+   "title": "Three hundred ships, for whom?",
+   "at": [
+    784,
+    446
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "A Syracusan sailor counted three hundred warships being fitted out in Phoenicia, and he took the first boat home. If they aren't meant for you Sparta will want to know.",
+   "win": [
+    [
+     "army",
+     2
+    ],
+    [
+     "storm",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ],
+   "source": "Xenophon, Hellenica 3.4.1 (Herodas of Syracuse)",
+   "when": {
+    "minYear": 3
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "schemer"
+     },
+     "fx": [
+      [
+       "silver",
+       2
+      ]
+     ],
+     "say": "He sold it to Sparta, and then to Athens."
+    }
+   ],
+   "done": "They were meant for Sparta. {A} told the Spartans, and they've been grateful.",
+   "missed": "{A} told everybody that they were coming here. The market was empty for a week.",
+   "left": "Nobody asked. The sailor told it in every tavern, and the market was empty for a week."
+  },
+  {
+   "id": "paychests",
+   "kind": "history",
+   "star": true,
+   "title": "The hiring party",
+   "at": [
+    640,
+    24
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "Senators from Carthage are travelling through Spain with chests of money, to hire soldiers. The roads there are bad.",
+   "win": [
+    [
+     "silver",
+     4
+    ],
+    [
+     "storm",
+     -1
+    ],
+    [
+     "dread",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     2
+    ]
+   ],
+   "source": "Diodorus 14.47.3",
+   "when": {
+    "minYear": 2
+   },
+   "sent": [
+    {
+     "if": {
+      "faction": "guard"
+     },
+     "fx": [
+      [
+       "silver",
+       -1
+      ]
+     ],
+     "say": "He listened to their offer first."
+    }
+   ],
+   "done": "{A} met them at a bridge. They walked home.",
+   "missed": "They had more soldiers with them than {A} had been told.",
+   "left": "The chests got through, and there are twenty thousand Iberians marching to the sea."
+  },
+  {
+   "id": "sardiniagrain",
+   "kind": "invention",
+   "star": true,
+   "title": "Sardinian grain",
+   "at": [
+    56,
+    44
+   ],
+   "skill": "war",
+   "need": 5,
+   "text": "Carthage feeds her armies from Sardinia. If you take the convoy they'll come hungry, and they'll come sooner.",
+   "win": [
+    [
+     "storm",
+     -4
+    ],
+    [
+     "people",
+     1
+    ],
+    [
+     "landing",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -2
+    ]
+   ],
+   "source": "Grain from Sardinia: Diodorus 14.63.4",
+   "when": {
+    "minSeason": 5,
+    "minShips": 4
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "id": "leptines"
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       1
+      ]
+     ],
+     "say": "The rowers carried him up the beach."
+    }
+   ],
+   "done": "{A} took fifty ships full of wheat.",
+   "missed": "There were warships behind the grain. {A} got away with half his own.",
+   "left": "The convoy went past you in the night. Two of your ships followed it to see where it went, and they haven't come back."
+  },
+  {
+   "id": "pyrgi",
+   "kind": "history",
+   "star": true,
+   "title": "A goddess with a thousand talents",
+   "at": [
+    560,
+    18
+   ],
+   "skill": "war",
+   "need": 5,
+   "text": "There's a temple on the Etruscan shore with a thousand talents in it, and only a few guards. You'd give out that you were hunting pirates.",
+   "win": [
+    [
+     "silver",
+     7
+    ],
+    [
+     "dread",
+     1
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -2
+    ]
+   ],
+   "source": "Diodorus 15.14.3 to 15.14.4 (384 BC, moved earlier)",
+   "when": {
+    "minYear": 2,
+    "minShips": 6
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "greedy"
+     },
+     "fx": [
+      [
+       "silver",
+       -2
+      ],
+      [
+       "love",
+       "M",
+       1
+      ]
+     ],
+     "say": "He declared half of what he took. You know this trick."
+    },
+    {
+     "if": {
+      "trait": "pious"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -2
+      ]
+     ],
+     "say": "There were no pirates."
+    }
+   ],
+   "done": "{A} landed there at night. There weren't any pirates.",
+   "missed": "The Etruscans came down to the beach, and {A} left ships behind there.",
+   "left": "Your ships lay off the coast waiting for orders until the Etruscans came down to look at them."
+  },
+  {
+   "id": "taurosnow",
+   "kind": "history",
+   "star": true,
+   "title": "Snow on the Bull",
+   "at": [
+    728,
+    160
+   ],
+   "skill": "war",
+   "need": 5,
+   "text": "The Sikels to whom you gave the fields of Naxos have fortified the peak above it, because Himilcon asked them to. It would have to be climbed at night, in the snow.",
+   "win": [
+    [
+     "storm",
+     -3
+    ],
+    [
+     "army",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "storm",
+     2
+    ]
+   ],
+   "source": "Diodorus 14.59.1 to 14.59.2, 14.88.2 to 14.88.4 (winter 394, moved earlier)",
+   "when": {
+    "minYear": 3
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "you": true
+     },
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "say": "You came down with your face frozen and your armour dented. They saw."
+    },
+    {
+     "if": {
+      "id": "archylus"
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       1
+      ]
+     ],
+     "say": "First up again."
+    }
+   ],
+   "done": "{A} came over the top in the dark, with ice in his beard.",
+   "missed": "They were waiting at the top with stones. Six hundred fell.",
+   "left": "Nobody climbed it. They've finished their wall up there, and they light a fire every night to show you."
+  },
+  {
+   "id": "italianleague",
+   "kind": "invention",
+   "title": "The Italians form a league",
+   "at": [
+    775,
+    20
+   ],
+   "skill": "secrets",
+   "need": 4,
+   "text": "The Greeks of Italy have sworn to help each other against you. The Lucanians in the hills would burn their farms if somebody paid them a little.",
+   "win": [
+    [
+     "ships",
+     2
+    ],
+    [
+     "people",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "ships",
+     -1
+    ]
+   ],
+   "source": "The league: Diodorus 14.91.1; your Lucanian alliance: 14.100.5 (393 to 390 BC, moved earlier)",
+   "when": {
+    "minYear": 3
+   },
+   "sent": [
+    {
+     "if": {
+      "faction": "rich"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -1
+      ]
+     ],
+     "say": "He has friends in every one of those towns."
+    }
+   ],
+   "done": "{A} paid the Lucanians, and the league has asked for your help against them.",
+   "missed": "The Lucanians told the league who'd paid them.",
+   "left": "You paid nobody. The league has met again, and it's asked Rhegium for ships."
+  }
  ],
  "siege": [
-  {"id": "s2_gelon", "kind": "history", "star": true, "title": "Gelon's bones", "at": [712, 378], "skill": "war", "need": 5, "text": "Himilcon is building his camp wall out of tombs. Today it's Gelon's, who once beat Carthage. Somebody could bring the old man home.", "win": [["people", 3], ["army", -1]], "lose": [["people", -2]], "source": "Diodorus 14.63.3", "when": {}, "once": true, "sent": [{"if": {"faction": "rich"}, "fx": [["love", "M", 1]], "say": "His grandfather fought under Gelon."}]},
-  {"id": "s2_withoutyou", "kind": "history", "title": "They didn't wait for you", "at": [768, 372], "skill": "war", "need": 4, "text": "A grain ship, five boats, and citizens who want to go now. If they win, they'll notice they won without you.", "win": [["storm", -2], ["people", 1], ["guard", -2]], "lose": [["people", -2]], "source": "Diodorus 14.64.1 to 14.64.4", "when": {}, "once": true, "sent": [{"if": {"you": true}, "fx": [["guard", 3]], "say": "You were in the first boat. Nobody can say you weren't."}, {"if": {"faction": "citizens"}, "fx": [["might", "M", 2]], "say": "They've started asking him what to do next."}]},
-  {"id": "s2_cyane", "kind": "history", "title": "A thousand men you don't need", "at": [718, 362], "skill": "secrets", "need": 5, "text": "Your loudest mercenaries will attack first, by the temple of Cyane. The cavalry has orders to leave them there.", "win": [["storm", -3], ["plot", -3], ["army", -2], ["dread", 1]], "lose": [["army", -1], ["loveFaction", "guard", -2]], "source": "Diodorus 14.72.2 to 14.72.3", "when": {}, "once": true, "sent": [{"if": {"faction": "guard"}, "fx": [["love", "M", -3]], "say": "He counted who came back. It didn't take long."}]},
-  {"id": "s2_ferries", "kind": "history", "title": "Grandfathers in ferry boats", "at": [744, 390], "skill": "silver", "need": 4, "text": "His ships are burning at Dascon. Boys and old men are rowing out to loot them. Somebody should be in charge. Somebody should count it.", "win": [["silver", 4], ["ships", 1], ["people", -1]], "lose": [["people", -2]], "source": "Diodorus 14.73.2 to 14.74.1", "when": {"minSeason": 14, "siegeSeason": 2}, "once": true, "sent": [{"if": {"faction": "citizens"}, "fx": [["people", 1]], "say": "He let the boys keep a helmet each."}, {"if": {"trait": "greedy"}, "fx": [["silver", -2]], "say": "His count was lower than theirs."}]},
-  {"id": "s2_wind", "kind": "invention", "star": true, "title": "The wind from his camp", "at": [722, 388], "skill": "silver", "need": 5, "text": "They've stopped burying their dead, and tonight it's blowing your way. Clean water, fires and gravediggers all cost money.", "win": [["people", 1], ["army", 1], ["silver", -1]], "lose": [["army", -2], ["people", -1]], "source": "The unburied dead: Diodorus 14.71.1 to 14.71.2", "when": {"minSeason": 14, "siegeSeason": 2}, "once": true, "sent": [{"if": {"trait": "beloved"}, "fx": [["people", 1]], "say": "He carried the water himself."}, {"if": {"faction": "citizens"}, "fx": [["might", "M", 1]], "say": "The whole quarter knows who came, and who sent word."}]},
-  {"id": "s2_noises", "kind": "history", "star": true, "title": "Noises in the dark", "at": [700, 376], "skill": "secrets", "need": 5, "text": "Every night his men wake and arm against nobody. It would be kind to send them somebody.", "win": [["storm", -3]], "lose": [["army", -1], ["storm", 1]], "source": "Diodorus 14.63.2", "when": {}, "once": true, "sent": [{"if": {"trait": "cruel"}, "fx": [["dread", 1], ["storm", -1]], "say": "Nobody asks him what he did in there."}]}
+  {
+   "id": "s2_gelon",
+   "kind": "history",
+   "star": true,
+   "title": "Gelon's bones",
+   "at": [
+    712,
+    378
+   ],
+   "skill": "war",
+   "need": 5,
+   "text": "Himilcon is building the wall of his camp out of our tombs. Today they broke up the tomb of Gelon, who beat Carthage in your grandfathers' time.",
+   "win": [
+    [
+     "people",
+     3
+    ],
+    [
+     "army",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ],
+   "source": "Diodorus 14.63.3",
+   "when": {},
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "rich"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       1
+      ]
+     ],
+     "say": "His grandfather fought under Gelon."
+    }
+   ],
+   "done": "{A} brought back Gelon's bones on a shield. The whole city came down to the gate.",
+   "missed": "They were too many. {A} saw the stones go into the wall.",
+   "left": "Nobody went out. From the wall you could see the stones go into the camp, one after another."
+  },
+  {
+   "id": "s2_withoutyou",
+   "kind": "history",
+   "title": "They didn't wait for you",
+   "at": [
+    768,
+    372
+   ],
+   "skill": "war",
+   "need": 4,
+   "text": "A grain ship has been seen, and there are citizens in five boats who want to go out for it now. If they win they'll notice that they did it without you.",
+   "win": [
+    [
+     "storm",
+     -2
+    ],
+    [
+     "people",
+     1
+    ],
+    [
+     "guard",
+     -2
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ],
+   "source": "Diodorus 14.64.1 to 14.64.4",
+   "when": {},
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "you": true
+     },
+     "fx": [
+      [
+       "guard",
+       3
+      ]
+     ],
+     "say": "You were in the first boat. Nobody can say you weren't."
+    },
+    {
+     "if": {
+      "faction": "citizens"
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       2
+      ]
+     ],
+     "say": "They've started asking him what to do next."
+    }
+   ],
+   "done": "They took the ship, and then they beat forty Carthaginians. {A} was with them.",
+   "missed": "They went without orders and most of them were drowned. People say that you let them go.",
+   "left": "They went without orders, and most of them were drowned. People say that you let them go."
+  },
+  {
+   "id": "s2_cyane",
+   "kind": "history",
+   "title": "A thousand men you don't need",
+   "at": [
+    718,
+    362
+   ],
+   "skill": "secrets",
+   "need": 5,
+   "text": "There are a thousand mercenaries who give more trouble than the enemy. They're to attack first, by the temple of Cyane, and the cavalry has orders to leave them there.",
+   "win": [
+    [
+     "storm",
+     -3
+    ],
+    [
+     "plot",
+     -3
+    ],
+    [
+     "army",
+     -2
+    ],
+    [
+     "dread",
+     1
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -1
+    ],
+    [
+     "loveFaction",
+     "guard",
+     -2
+    ]
+   ],
+   "source": "Diodorus 14.72.2 to 14.72.3",
+   "when": {},
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "guard"
+     },
+     "fx": [
+      [
+       "love",
+       "M",
+       -3
+      ]
+     ],
+     "say": "He counted who came back. It didn't take long."
+    }
+   ],
+   "done": "Nobody was sent for them. {A} took the fort beyond while it was happening.",
+   "missed": "Some of them got back, and they've told the rest of the guard.",
+   "left": "You did nothing about them. They heard what had been proposed, and they've told the rest of the guard."
+  },
+  {
+   "id": "s2_ferries",
+   "kind": "history",
+   "title": "Grandfathers in ferry boats",
+   "at": [
+    744,
+    390
+   ],
+   "skill": "silver",
+   "need": 4,
+   "text": "His ships are burning at Dascon. Boys and old men are rowing out in ferry boats to get what they can from them.",
+   "win": [
+    [
+     "silver",
+     4
+    ],
+    [
+     "ships",
+     1
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "people",
+     -2
+    ]
+   ],
+   "source": "Diodorus 14.73.2 to 14.74.1",
+   "when": {
+    "minSeason": 14,
+    "siegeSeason": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "faction": "citizens"
+     },
+     "fx": [
+      [
+       "people",
+       1
+      ]
+     ],
+     "say": "He let the boys keep a helmet each."
+    },
+    {
+     "if": {
+      "trait": "greedy"
+     },
+     "fx": [
+      [
+       "silver",
+       -2
+      ]
+     ],
+     "say": "His count was lower than theirs."
+    }
+   ],
+   "done": "{A} went out with the ferries. They towed in a whole trireme with the oars still in it.",
+   "missed": "Two ferries were upset. {A} says that one of them was full of boys.",
+   "left": "Nobody took charge of it. Two ferries were upset, and one of them was full of boys."
+  },
+  {
+   "id": "s2_wind",
+   "kind": "invention",
+   "star": true,
+   "title": "The wind from his camp",
+   "at": [
+    722,
+    388
+   ],
+   "skill": "silver",
+   "need": 5,
+   "text": "They've stopped burying their dead in Himilcon's camp, and tonight the wind is from there.",
+   "win": [
+    [
+     "people",
+     1
+    ],
+    [
+     "army",
+     1
+    ],
+    [
+     "silver",
+     -1
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -2
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "source": "The unburied dead: Diodorus 14.71.1 to 14.71.2",
+   "when": {
+    "minSeason": 14,
+    "siegeSeason": 2
+   },
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "beloved"
+     },
+     "fx": [
+      [
+       "people",
+       1
+      ]
+     ],
+     "say": "He carried the water himself."
+    },
+    {
+     "if": {
+      "faction": "citizens"
+     },
+     "fx": [
+      [
+       "might",
+       "M",
+       1
+      ]
+     ],
+     "say": "The whole quarter knows who came, and who sent word."
+    }
+   ],
+   "done": "{A} kept fires burning along the wall and had the water carried from the far springs.",
+   "missed": "The sickness is on this side of the wall now.",
+   "left": "No water was brought and no fires were lit. The sickness is on this side of the wall now."
+  },
+  {
+   "id": "s2_noises",
+   "kind": "history",
+   "star": true,
+   "title": "Noises in the dark",
+   "at": [
+    700,
+    376
+   ],
+   "skill": "secrets",
+   "need": 5,
+   "text": "The men in his camp wake up every night and arm themselves against nobody. It would be kind to send somebody.",
+   "win": [
+    [
+     "storm",
+     -3
+    ]
+   ],
+   "lose": [
+    [
+     "army",
+     -1
+    ],
+    [
+     "storm",
+     1
+    ]
+   ],
+   "source": "Diodorus 14.63.2",
+   "when": {},
+   "once": true,
+   "sent": [
+    {
+     "if": {
+      "trait": "cruel"
+     },
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "storm",
+       -1
+      ]
+     ],
+     "say": "Nobody asks him what he did in there."
+    }
+   ],
+   "done": "{A} went in among them in the dark. Most of the dead in the morning had been killed by their friends.",
+   "missed": "They'd been told to expect it, and {A} was lucky to get out.",
+   "left": "You left them to it. They've stopped being afraid, and they sleep now."
+  }
  ]
 }

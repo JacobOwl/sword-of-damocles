@@ -81,7 +81,7 @@ For `reign/data/audiences-2.json` (thread 68, 2026-12-21). One row per scene.
 - **A cloak for all seasons.** Cicero puts the statue in the Peloponnese, at the temple of Olympian Zeus. The scene leaves the place out.
 - **The hangman's daughter.** Diodorus gives the vote in 14.44.5 and the insult in 14.107.3 ("we are told").
 - **When you've beaten your betters.** Dionysius died after winning a prize at Athens. The joke about coming last turns that round.
-- **The honest guest** and **Your poems at Olympia** happened about 388 BC, later than the game's start. They only appear from the ninth or tenth season.
+- **The honest guest** and **Your poems at Olympia** happened about 388 BC, later than the game's start. **The honest guest** (Plato) only appears between 390 and 388 BC, so only a long reign meets him.
 - **Lysander's two dresses.** Plutarch gives no date for the embassy. He died in 395 BC, so the scene stops after season 8.
 - **Gold on the outside.** Herodotus himself calls the story the less credible one.
 - **Changed relations.** The wife, daughter or son in a borrowed story is often a niece or nephew here, because the ruler's own children would be infants.

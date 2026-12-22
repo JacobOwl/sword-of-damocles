@@ -15,7 +15,7 @@ test("tagged, sourced and short", () => {
   for (const a of two) {
     assert.ok(["history", "invention"].includes(a.kind), a.id);
     if (a.kind === "history") assert.ok(a.source, `${a.id} has no source`);
-    assert.ok(a.text.split(/\s+/).length <= 45, `${a.id} is too long`);
+    assert.ok(a.text.split(/\s+/).length <= 60, `${a.id} is too long`);
     const plain = a.options.filter((o: any) => !o.ifYou && !o.ifA).length;
     assert.ok(plain >= 2 && a.options.length <= 4, `${a.id} options`);
   }

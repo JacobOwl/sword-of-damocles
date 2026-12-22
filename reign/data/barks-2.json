@@ -1,68 +1,867 @@
 {
-  "note": "More things men say. All invention, some leaning on a real story (the great oath: Plutarch, Dion 56; sons as hostages: Diodorus 14.61.6; Antisthenes on his neighbour's field: 13.84.4; Gelon's tomb: 14.63.3; Philoxenus' Cyclops is general knowledge, not checked in a saved text). Same shape as barks in traits.json, tried in order. Put this list before the old one, whose last entry fits anyone. Order here: what binds him, then his own lines, then the rest. NEW TESTS the engine must know before loading this file, or these lines will come out of the wrong mouths: id (this man only), owes (he owes you a favour), hostage (his son is at court), oath (he swore the great oath), bound (married into your house), example (you have ended a house), promised (you promised him a seat).",
-  "barks": [
-    {"group": "debt", "if": {"owes": true}, "p": 0.5, "say": ["\"I haven't forgotten what I owe you. You'd never let me.\"", "\"A favour, you called it. My wife calls it a leash.\"", "\"Ask for it soon, would you? I'd like to sleep.\"", "\"I had it worked out. If you die, I'm clear. ...That's a joke.\"", "\"You were so generous. I've been wondering why.\"", "\"Other men lend at twelve in the hundred. You never say the number.\""]},
-    {"group": "sons", "if": {"hostage": true}, "p": 0.5, "say": ["\"My boy writes that the food is good. He writes it every time.\"", "\"Does he still sleep with a lamp? He'd be ashamed that I asked.\"", "\"His mother set his place at table last night. Nobody said anything.\"", "\"He's taller, they tell me. They tell me.\"", "\"He bowed to me on the steps. Very correct. You've taught him well.\"", "\"Yes. Of course. Whatever you think best. How is he?\"", "\"He called you 'sir' without being told. He used to call me that.\""]},
-    {"group": "oath", "if": {"oath": true}, "p": 0.45, "say": ["\"I swore in the goddess's purple. It smelled of other men's oaths.\"", "\"I can still feel the torch. Odd, what a hand remembers.\"", "\"I gave my word. I had only the one, so look after it.\"", "\"You made me swear. You could have just asked me.\"", "\"The goddess has it in writing, so to speak. Do you sleep better?\"", "\"An oath's a fine wall. I'd still keep the other walls.\""]},
-    {"group": "marriage", "if": {"bound": true}, "p": 0.4, "say": ["\"We're family now. I've started lying to you about small things.\"", "\"The bride sends her love. She was told to.\"", "\"If it's a boy, they want your name. I said to wait and see.\"", "\"One house, you said at the wedding. I notice it's yours.\""]},
-    {"group": "song", "if": {"example": true}, "p": 0.35, "say": ["\"My daughter was humming it. I told her to stop. She asked why.\"", "\"It's a good tune. That's the worst of it.\"", "\"They stop singing when your guards go by. Then they start again, slower.\"", "\"I passed the place today. Nothing grows. You did ask for salt.\"", "\"There's a new verse. It doesn't have a name in it yet.\"", "\"Eleven at that table, once. I had the lamb.\""]},
-    {"group": "promise", "if": {"promised": true}, "p": 0.6, "say": ["\"You said soon. I only mention it because it was some time ago.\"", "\"I told my father about the seat. He's told everyone.\"", "\"Your word's good. I've been telling people so. Loudly.\""]},
-    {"group": "own", "if": {"id": "arcesilaus", "loveMax": -1}, "p": 0.6, "say": ["\"I've checked your gates. Professional habit.\""]},
-    {"group": "own", "if": {"id": "arcesilaus"}, "p": 0.45, "say": ["\"Midnight's the best hour for a gate. The good guards are tired and the bad ones are paid.\"", "\"I loved my city. I got a fair price for it.\""]},
-    {"group": "own", "if": {"id": "argeius", "loveMax": -1}, "p": 0.6, "say": ["\"I know that sound outside. I've heard a crowd make up its mind.\""]},
-    {"group": "own", "if": {"id": "argeius"}, "p": 0.45, "say": ["\"They ran out of stones, or out of anger. I've never known which.\"", "\"I was the youngest. That was the whole of my defence.\""]},
-    {"group": "own", "if": {"id": "exaenetus", "loveMax": -1}, "p": 0.6, "say": ["\"I only ever learned one thing. Wait for the other man to look round.\""]},
-    {"group": "own", "if": {"id": "exaenetus"}, "p": 0.45, "say": ["\"Six hundred feet. My whole life was six hundred feet long.\"", "\"Three hundred chariots! ...You weren't there. You were a clerk, I think.\""]},
-    {"group": "own", "if": {"id": "antisthenes", "loveMax": -1}, "p": 0.6, "say": ["\"I've begun giving things away. It leaves less to confiscate.\""]},
-    {"group": "own", "if": {"id": "antisthenes"}, "p": 0.45, "say": ["\"Never squeeze a poor neighbour. Make him rich. Then he wants more land, and sells you what he has.\"", "\"I asked the whole city to my daughter's wedding. It was cheaper than being envied.\""]},
-    {"group": "own", "if": {"id": "menes", "loveMax": -1}, "p": 0.6, "say": ["\"I've been asked to say a few words in the assembly. Just a few.\""]},
-    {"group": "own", "if": {"id": "menes"}, "p": 0.45, "say": ["\"I only asked them a question. The stones were their own idea.\"", "\"A crowd's a horse. It goes where it was going, and you sit up straight.\""]},
-    {"group": "own", "if": {"id": "pharacidas", "loveMax": -1}, "p": 0.6, "say": ["\"My orders are to help Syracuse. They're quite short, my orders. You're not in them.\""]},
-    {"group": "own", "if": {"id": "pharacidas"}, "p": 0.45, "say": ["\"You call this a plain supper? In Sparta it would be a scandal.\"", "\"I write home every month. I say you're well. So far.\""]},
-    {"group": "own", "if": {"id": "marsyas", "loveMax": -1}, "p": 0.6, "say": ["\"I've stopped sleeping. It seemed safest for both of us.\""]},
-    {"group": "own", "if": {"id": "marsyas"}, "p": 0.45, "say": ["\"I had it again last night. Don't ask. You weren't hurt. Much.\"", "\"You made me. I'd be a spear in the third row. I say so every night, to nobody.\""]},
-    {"group": "own", "if": {"id": "philoxenus", "loveMax": -1}, "p": 0.6, "say": ["\"I'm writing about a Cyclops. One eye, big cave, sings badly. No, nobody you know.\""]},
-    {"group": "own", "if": {"id": "philoxenus"}, "p": 0.45, "say": ["\"Your new verses? They're moving. I moved.\"", "\"I asked the quarries to keep my old spot. It has a view.\""]},
-    {"group": "own", "if": {"id": "magius", "loveMax": -1}, "p": 0.6, "say": ["\"Carthage pays in land. I only mention it. Land is never late.\""]},
-    {"group": "own", "if": {"id": "magius"}, "p": 0.45, "say": ["\"Thirty of our boys you keep. My men ask me to count them. I count them.\"", "\"Greeks fight for freedom. We fight for the first of the month.\""]},
-    {"group": "own", "if": {"id": "eucles", "loveMax": -1}, "p": 0.6, "say": ["\"I know where that wall is hollow. I told you in the spring. You were busy.\""]},
-    {"group": "own", "if": {"id": "eucles"}, "p": 0.45, "say": ["\"It threw a stone clean over the harbour. We'd aimed at the harbour.\"", "\"I asked for ox sinew and got a speech. Could I have the ox sinew?\""]},
-    {"group": "own", "if": {"id": "bodostor", "loveMax": -1}, "p": 0.6, "say": ["\"Someone chalked my door last night. I left it. I wanted to see if you'd ask.\""]},
-    {"group": "own", "if": {"id": "bodostor"}, "p": 0.45, "say": ["\"My cousins in Carthage think I'm Greek. My neighbours don't.\"", "\"In a war I lose either way. In a peace I make eleven in the hundred.\""]},
-    {"group": "own", "if": {"id": "telesides", "loveMax": -1}, "p": 0.6, "say": ["\"I told my mother you were just the same. She knew. She always knows when I'm lying.\""]},
-    {"group": "own", "if": {"id": "telesides"}, "p": 0.45, "say": ["\"You cried when the goat died. I've never told them. I've told a few.\"", "\"My mother asks if you're eating. She doesn't ask about the rest.\""]},
-    {"group": "own", "if": {"id": "leptines"}, "p": 0.25, "say": ["\"The lads on the ships say hello. Well. They said something.\"", "\"You were always the clever one. I was always the one who got hit.\"", "\"Mother thinks you're a magistrate. I haven't corrected her.\"", "\"Give me a wind and an enemy. I'm no good with the other things. Tables.\"", "\"I backed you in every fight we ever had. You did start them all.\""]},
-    {"group": "own", "if": {"id": "philistus"}, "p": 0.25, "say": ["\"How would you like this year to have gone?\"", "\"I've left a line blank for what you do next.\"", "\"I paid your first fine. I had it entered as an investment.\"", "\"Posterity will be fair to you. I'm writing it.\"", "\"Dragged out by the leg. I still think that's the only way to leave.\""]},
-    {"group": "own", "if": {"id": "heloris"}, "p": 0.35, "say": ["\"A tyrant who runs is only a thief with a head start.\"", "\"It's a good winding-sheet, that cloak. Mind the hem.\""]},
-    {"group": "own", "if": {"id": "hipparinus"}, "p": 0.35, "say": ["\"When I put you forward, you had one good cloak. I remember, because it was mine.\"", "\"Colleagues, they called us. It was a nice word.\""]},
-    {"group": "own", "if": {"id": "thearides"}, "p": 0.35, "say": ["\"Leptines says yes to you. I say yes, sir. Has anyone noticed?\"", "\"I did exactly as you said. It didn't work, but it was exact.\""]},
-    {"group": "own", "if": {"id": "polyxenus"}, "p": 0.35, "say": ["\"The fast grey's saddled. For exercise. She likes to be ready.\"", "\"Corinth sends regards. Sparta sends advice. Nobody sends money.\""]},
-    {"group": "own", "if": {"id": "theodorus"}, "p": 0.35, "say": ["\"I'll say it to your face, and then I'll say it to theirs.\"", "\"A free man would answer that. I'll just drink my wine.\""]},
-    {"group": "own", "if": {"id": "andron"}, "p": 0.35, "say": ["\"All the keys are here. I counted them twice. You may count them too.\"", "\"Somebody said something to me. I'm trying to remember when.\""]},
-    {"group": "own", "if": {"id": "aristotle"}, "p": 0.35, "say": ["\"Ten thousand men asked me about pay today. I said it one at a time.\"", "\"Sparta taught me to want nothing. Then I left Sparta.\""]},
-    {"group": "own", "if": {"id": "biton"}, "p": 0.35, "say": ["\"The gate's shut.\"", "\"Nothing to report. I've written it down.\""]},
-    {"group": "own", "if": {"id": "archylus"}, "p": 0.35, "say": ["\"First up the ladder. Second man gets the same view and none of the song.\"", "\"What rhymes with Archylus? Think about it. No hurry.\""]},
-    {"group": "own", "if": {"id": "damon"}, "p": 0.25, "say": ["\"That hat we passed round for you. It was my hat.\"", "\"I tell them you're one of us. Come down and be seen, would you?\"", "\"I shoe your horses. I know how fast you've been leaving places.\"", "\"Iron tells you before it breaks. So do people. You have to be standing near.\"", "\"Nobody on my street wants much. That's what should frighten you.\""]},
-    {"group": "own", "if": {"id": "crinippus"}, "p": 0.35, "say": ["\"She'll float. Whether she'll fight is up to your brother.\"", "\"Green timber warps. So do young admirals.\""]},
-    {"group": "own", "if": {"id": "telines"}, "p": 0.35, "say": ["\"I can't tell you what he confessed. I can tell you he took an hour.\"", "\"The goddess forgives. She does like to be asked before, though.\""]},
-    {"group": "own", "if": {"id": "timocrates"}, "p": 0.35, "say": ["\"Bread's a loaf an obol dearer. That's how it starts. That's how it always starts.\"", "\"I can tell you the day they'll riot. I'd need to see the harbour first.\""]},
-    {"group": "own", "if": {"id": "zoippus"}, "p": 0.35, "say": ["\"My house in Acragas had a fig tree. A Libyan's got it now. I hope it's bad for him.\"", "\"The road to Gela. I can still show you who sat down, and where.\""]},
-    {"group": "own", "if": {"id": "dexippus"}, "p": 0.35, "say": ["\"Three doors, one window, eleven men. Go on, I'm listening.\"", "\"A sling's a poor man's bow. It doesn't care whose head it is.\""]},
-    {"group": "idle", "if": {"idle": true, "trait": "brave"}, "say": ["\"I fought a door this morning. The door started it.\""]},
-    {"group": "idle", "if": {"idle": true, "trait": "greedy"}, "say": ["\"Idleness is very expensive. I'm sending you the bill.\""]},
-    {"group": "idle", "if": {"idle": true, "trait": "schemer"}, "say": ["\"Don't trouble about me. I've found things to do.\""]},
-    {"group": "idle", "if": {"idle": true, "want": "power"}, "say": ["\"I don't mind the bench. You can see the whole room from it.\""]},
-    {"group": "great", "if": {"mightMin": 7}, "p": 0.5, "say": ["\"I had to come in by the side gate. The crowd, you know. Mine.\"", "\"Your guards saluted me. I told them to stop. They'll stop.\""]},
-    {"group": "plot", "if": {"plotter": true, "dreadMax": 6}, "p": 0.35, "say": ["\"You should come to dinner. Leave the guards. My wife finds them grim.\"", "\"I've been thinking about old times. We were all so equal.\"", "\"Which gate do you ride out by, these days? I worry.\""]},
-    {"group": "fear", "if": {"dreadMin": 7}, "p": 0.6, "say": ["\"I agree. I'd agreed before you came in.\"", "\"No complaints. The man who had complaints has moved away.\"", "\"I laughed at your joke, didn't I? Please tell them I laughed.\"", "\"We all voted yes. It was over before anyone asked the question.\""]},
-    {"group": "siege", "if": {"siege": true}, "p": 0.4, "say": ["\"They've pitched on Gelon's tomb. I hope he's a light sleeper.\"", "\"Two hundred sails, and not a gull. The gulls know something.\"", "\"I've eaten the good horse. We're saving yours.\""]},
-    {"group": "siege", "if": {"siege": true, "trait": "coward"}, "say": ["\"There's a boat. I'm only saying there's a boat. It seats two.\""]},
-    {"group": "want", "if": {"want": "power"}, "p": 0.35, "say": ["\"You look comfortable. Is it comfortable?\""]},
-    {"group": "want", "if": {"want": "glory"}, "p": 0.4, "say": ["\"Put my name on something. Stone, for preference.\""]},
-    {"group": "want", "if": {"want": "people"}, "p": 0.4, "say": ["\"A woman stopped me for bread and gave me her opinion of you. I'll give you the bread part.\""]},
-    {"group": "want", "if": {"want": "respect"}, "p": 0.4, "say": ["\"You gave him the good couch. No, no. I'm sure it was the draught.\""]},
-    {"group": "want", "if": {"want": "safety"}, "p": 0.4, "say": ["\"My brother died of an opinion. I've gone without ever since.\""]},
-    {"group": "cold", "if": {"loveMax": -2}, "p": 0.6, "say": ["\"My health? How kind. You're the second man to ask, and the first was the doctor.\"", "\"I was only admiring the ceiling. How is it held up?\"", "\"No, sit. Please. It's your chair.\""]},
-    {"group": "warm", "if": {"loveMin": 3}, "p": 0.5, "say": ["\"They offered me a good price for you. I threw in a kick.\"", "\"If it ever goes wrong, come to my house first. The back door.\"", "\"You were a worse clerk than you are a tyrant. I'll say that for you.\""]}
-  ]
+ "note": "More things men say. All invention, some leaning on a real story (the great oath: Plutarch, Dion 56; sons as hostages: Diodorus 14.61.6; Antisthenes on his neighbour's field: 13.84.4; Gelon's tomb: 14.63.3; Philoxenus' Cyclops is general knowledge, not checked in a saved text). Same shape as barks in traits.json, tried in order. Put this list before the old one, whose last entry fits anyone. Order here: what binds him, then his own lines, then the rest. NEW TESTS the engine must know before loading this file, or these lines will come out of the wrong mouths: id (this man only), owes (he owes you a favour), hostage (his son is at court), oath (he swore the great oath), bound (married into your house), example (you have ended a house), promised (you promised him a seat).",
+ "barks": [
+  {
+   "group": "debt",
+   "if": {
+    "owes": true
+   },
+   "p": 0.5,
+   "say": [
+    "\"I haven't forgotten what I owe you. You'd never let me.\"",
+    "\"A favour, you called it. My wife calls it a leash.\"",
+    "\"Ask for it soon, would you? I'd like to sleep.\"",
+    "\"I had it worked out. If you die, I'm clear. ...That's a joke.\"",
+    "\"Other men lend at twelve in the hundred. You never say the number.\""
+   ]
+  },
+  {
+   "group": "sons",
+   "if": {
+    "hostage": true
+   },
+   "p": 0.5,
+   "say": [
+    "\"My boy writes that the food is good. He writes it every time.\"",
+    "\"Does he still sleep with a lamp? He'd be ashamed that I asked.\"",
+    "\"His mother set his place at table last night. Nobody said anything.\"",
+    "\"He's taller, they tell me. They tell me.\"",
+    "\"He bowed to me on the steps. Very correct. You've taught him well.\"",
+    "\"Yes. Of course. Whatever you think best. How is he?\"",
+    "\"He called you 'sir' without being told. He used to call me that.\""
+   ]
+  },
+  {
+   "group": "oath",
+   "if": {
+    "oath": true
+   },
+   "p": 0.45,
+   "say": [
+    "\"I swore in the goddess's purple. It smelled of other men's oaths.\"",
+    "\"I gave my word. I had only the one, so look after it.\"",
+    "\"You made me swear. You could have just asked me.\"",
+    "\"The goddess has it in writing, so to speak. Do you sleep better?\""
+   ]
+  },
+  {
+   "group": "marriage",
+   "if": {
+    "bound": true
+   },
+   "p": 0.4,
+   "say": [
+    "\"We're family now. I've started lying to you about small things.\"",
+    "\"The bride sends her love. She was told to.\"",
+    "\"If it's a boy, they want your name. I said to wait and see.\"",
+    "\"One house, you said at the wedding. I notice it's yours.\""
+   ]
+  },
+  {
+   "group": "song",
+   "if": {
+    "example": true
+   },
+   "p": 0.35,
+   "say": [
+    "\"My daughter was humming it. I told her to stop. She asked why.\"",
+    "\"It's a good tune. That's the worst of it.\"",
+    "\"They stop singing when your guards go by. Then they start again, slower.\"",
+    "\"I passed the place today. Nothing grows. You did ask for salt.\"",
+    "\"They've put a new verse to that song. My boy came home singing it.\"",
+    "\"Eleven at that table, once. I had the lamb.\""
+   ]
+  },
+  {
+   "group": "promise",
+   "if": {
+    "promised": true
+   },
+   "p": 0.6,
+   "say": [
+    "\"You said soon. I only mention it because it was some time ago.\"",
+    "\"I told my father about the seat. He's told everyone.\"",
+    "\"Your word's good. I've been telling people so. Loudly.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "arcesilaus",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I've checked your gates. Professional habit.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "arcesilaus"
+   },
+   "p": 0.45,
+   "say": [
+    "\"Midnight's the best hour for a gate. The good guards are tired and the bad ones are paid.\"",
+    "\"I loved my city. I got a fair price for it.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "argeius",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I know that sound outside. I've heard a crowd make up its mind.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "argeius"
+   },
+   "p": 0.45,
+   "say": [
+    "\"They ran out of stones, or out of anger. I've never known which.\"",
+    "\"I was the youngest. That was the whole of my defence.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "exaenetus",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I only ever learned one thing. Wait for the other man to look round.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "exaenetus"
+   },
+   "p": 0.45,
+   "say": [
+    "\"Six hundred feet. My whole life was six hundred feet long.\"",
+    "\"Three hundred chariots! ...You weren't there. You were a clerk, I think.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "antisthenes",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I've begun giving things away. It leaves less to confiscate.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "antisthenes"
+   },
+   "p": 0.45,
+   "say": [
+    "\"Never squeeze a poor neighbour. Make him rich. Then he wants more land, and sells you what he has.\"",
+    "\"I asked the whole city to my daughter's wedding. It was cheaper than being envied.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "menes",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I've been asked to say a few words in the assembly. Just a few.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "menes"
+   },
+   "p": 0.45,
+   "say": [
+    "\"I only asked them a question. The stones were their own idea.\"",
+    "\"A crowd's a horse. It goes where it was going, and you sit up straight.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "pharacidas",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"My orders are to help Syracuse. They're quite short, my orders. You're not in them.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "pharacidas"
+   },
+   "p": 0.45,
+   "say": [
+    "\"You call this a plain supper? In Sparta it would be a scandal.\"",
+    "\"I write home every month. I say you're well. So far.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "marsyas",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I've stopped sleeping. It seemed safest for both of us.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "marsyas"
+   },
+   "p": 0.45,
+   "say": [
+    "\"I had it again last night. Don't ask. You weren't hurt. Much.\"",
+    "\"You made me. I'd be a spear in the third row. I say so every night, to nobody.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "philoxenus",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I'm writing about a Cyclops. One eye, big cave, sings badly. No, nobody you know.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "philoxenus"
+   },
+   "p": 0.45,
+   "say": [
+    "\"Your new verses? They're moving. I moved.\"",
+    "\"I asked the quarries to keep my old spot. It has a view.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "magius",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"Carthage pays in land. I only mention it. Land is never late.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "magius"
+   },
+   "p": 0.45,
+   "say": [
+    "\"Thirty of our boys you keep. My men ask me to count them. I count them.\"",
+    "\"Greeks fight for freedom. We fight for the first of the month.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "eucles",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I know where that wall is hollow. I told you in the spring. You were busy.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "eucles"
+   },
+   "p": 0.45,
+   "say": [
+    "\"It threw a stone clean over the harbour. We'd aimed at the harbour.\"",
+    "\"I asked for ox sinew and got a speech. Could I have the ox sinew?\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "bodostor",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"Someone chalked my door last night. I left it. I wanted to see if you'd ask.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "bodostor"
+   },
+   "p": 0.45,
+   "say": [
+    "\"My cousins in Carthage think I'm Greek. My neighbours don't.\"",
+    "\"In a war I lose either way. In a peace I make eleven in the hundred.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "telesides",
+    "loveMax": -1
+   },
+   "p": 0.6,
+   "say": [
+    "\"I told my mother you were just the same. She knew. She always knows when I'm lying.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "telesides"
+   },
+   "p": 0.45,
+   "say": [
+    "\"You cried when the goat died. I've never told them. I've told a few.\"",
+    "\"My mother asks if you're eating. She doesn't ask about the rest.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "leptines"
+   },
+   "p": 0.25,
+   "say": [
+    "\"The lads on the ships say hello. Well. They said something.\"",
+    "\"You were always the clever one. I was always the one who got hit.\"",
+    "\"Mother thinks you're a magistrate. I haven't corrected her.\"",
+    "\"Give me a wind and an enemy. I'm no good with the other things. Tables.\"",
+    "\"I backed you in every fight we ever had. You did start them all.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "philistus"
+   },
+   "p": 0.25,
+   "say": [
+    "\"How would you like this year to have gone?\"",
+    "\"I've left a line blank for what you do next.\"",
+    "\"I paid your first fine. I had it entered as an investment.\"",
+    "\"Posterity will be fair to you. I'm writing it.\"",
+    "\"Dragged out by the leg. I still think that's the only way to leave.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "heloris"
+   },
+   "p": 0.35,
+   "say": [
+    "\"A tyrant who runs is only a thief with a head start.\"",
+    "\"It's a good winding-sheet, that cloak. Mind the hem.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "hipparinus"
+   },
+   "p": 0.35,
+   "say": [
+    "\"When I put you forward, you had one good cloak. I remember, because it was mine.\"",
+    "\"Colleagues, they called us. It was a nice word.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "thearides"
+   },
+   "p": 0.35,
+   "say": [
+    "\"Leptines says yes to you. I say yes, sir. Has anyone noticed?\"",
+    "\"I did exactly as you said. It didn't work, but it was exact.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "polyxenus"
+   },
+   "p": 0.35,
+   "say": [
+    "\"The fast grey's saddled. For exercise. She likes to be ready.\"",
+    "\"I've had a letter from Corinth. It's four pages, and there's no money in it.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "theodorus"
+   },
+   "p": 0.35,
+   "say": [
+    "\"I'll say it to your face, and then I'll say it to theirs.\"",
+    "\"A free man would answer that. I'll just drink my wine.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "andron"
+   },
+   "p": 0.35,
+   "say": [
+    "\"All the keys are here. I counted them twice. You may count them too.\"",
+    "\"Somebody said something to me. I'm trying to remember when.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "aristotle"
+   },
+   "p": 0.35,
+   "say": [
+    "\"Ten thousand men asked me about pay today. I said it one at a time.\"",
+    "\"Sparta taught me to want nothing. Then I left Sparta.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "biton"
+   },
+   "p": 0.35,
+   "say": [
+    "\"The gate's shut.\"",
+    "\"Nothing to report. I've written it down.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "archylus"
+   },
+   "p": 0.35,
+   "say": [
+    "\"First up the ladder. Second man gets the same view and none of the song.\"",
+    "\"What rhymes with Archylus? Think about it. No hurry.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "damon"
+   },
+   "p": 0.25,
+   "say": [
+    "\"That hat we passed round for you. It was my hat.\"",
+    "\"I tell them you're one of us. Come down and be seen, would you?\"",
+    "\"I shoe your horses. I know how fast you've been leaving places.\"",
+    "\"The smith says he can hear it when iron is going to break. I've asked him to teach me.\"",
+    "\"Nobody on my street wants much. That's what should frighten you.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "crinippus"
+   },
+   "p": 0.35,
+   "say": [
+    "\"She'll float. Whether she'll fight is up to your brother.\"",
+    "\"Green timber warps. So do young admirals.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "telines"
+   },
+   "p": 0.35,
+   "say": [
+    "\"I can't tell you what he confessed. I can tell you he took an hour.\"",
+    "\"The goddess forgives. She does like to be asked before, though.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "timocrates"
+   },
+   "p": 0.35,
+   "say": [
+    "\"Bread's a loaf an obol dearer. That's how it starts. That's how it always starts.\"",
+    "\"I can tell you the day they'll riot. I'd need to see the harbour first.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "zoippus"
+   },
+   "p": 0.35,
+   "say": [
+    "\"My house in Acragas had a fig tree. A Libyan's got it now. I hope it's bad for him.\"",
+    "\"The road to Gela. I can still show you who sat down, and where.\""
+   ]
+  },
+  {
+   "group": "own",
+   "if": {
+    "id": "dexippus"
+   },
+   "p": 0.35,
+   "say": [
+    "\"Three doors, one window, eleven men. Go on, I'm listening.\"",
+    "\"A sling's a poor man's bow. It doesn't care whose head it is.\""
+   ]
+  },
+  {
+   "group": "idle",
+   "if": {
+    "idle": true,
+    "trait": "schemer"
+   },
+   "say": [
+    "\"Don't trouble about me. I've found things to do.\""
+   ]
+  },
+  {
+   "group": "idle",
+   "if": {
+    "idle": true,
+    "want": "power"
+   },
+   "say": [
+    "\"I don't mind the bench. You can see the whole room from it.\""
+   ]
+  },
+  {
+   "group": "great",
+   "if": {
+    "mightMin": 7
+   },
+   "p": 0.5,
+   "say": [
+    "\"I had to come in by the side gate. The crowd, you know. Mine.\"",
+    "\"Your guards saluted me. I asked them who had told them to.\""
+   ]
+  },
+  {
+   "group": "plot",
+   "if": {
+    "plotter": true,
+    "dreadMax": 6
+   },
+   "p": 0.35,
+   "say": [
+    "\"You should come to dinner. Leave the guards. My wife finds them grim.\"",
+    "\"I've been thinking about old times. We were all so equal.\"",
+    "\"Which gate do you ride out by, these days? I worry.\""
+   ]
+  },
+  {
+   "group": "fear",
+   "if": {
+    "dreadMin": 7
+   },
+   "p": 0.6,
+   "say": [
+    "\"I agree. I'd agreed before you came in.\"",
+    "\"No complaints. The man who had complaints has moved away.\"",
+    "\"We all voted yes. It was over before anyone asked the question.\""
+   ]
+  },
+  {
+   "group": "siege",
+   "if": {
+    "siege": true
+   },
+   "p": 0.4,
+   "say": [
+    "\"They've pitched on Gelon's tomb. I hope he's a light sleeper.\"",
+    "\"I've eaten the good horse. We're saving yours.\""
+   ]
+  },
+  {
+   "group": "siege",
+   "if": {
+    "siege": true,
+    "trait": "coward"
+   },
+   "say": [
+    "\"There's a boat. I'm only saying there's a boat. It seats two.\""
+   ]
+  },
+  {
+   "group": "want",
+   "if": {
+    "want": "glory"
+   },
+   "p": 0.4,
+   "say": [
+    "\"Put my name on something. Stone, for preference.\""
+   ]
+  },
+  {
+   "group": "want",
+   "if": {
+    "want": "people"
+   },
+   "p": 0.4,
+   "say": [
+    "\"A woman stopped me for bread and gave me her opinion of you. I'll give you the bread part.\""
+   ]
+  },
+  {
+   "group": "want",
+   "if": {
+    "want": "respect"
+   },
+   "p": 0.4,
+   "say": [
+    "\"You gave him the good couch. No, no. I'm sure it was the draught.\""
+   ]
+  },
+  {
+   "group": "cold",
+   "if": {
+    "loveMax": -2
+   },
+   "p": 0.6,
+   "say": [
+    "\"My health? How kind. You're the second man to ask, and the first was the doctor.\"",
+    "\"I was only admiring the ceiling. How is it held up?\"",
+    "\"No, sit. Please. It's your chair.\""
+   ]
+  },
+  {
+   "group": "warm",
+   "if": {
+    "loveMin": 3
+   },
+   "p": 0.5,
+   "say": [
+    "\"If it ever goes wrong, come to my house first. The back door.\"",
+    "\"You were a worse clerk than you are a tyrant. I'll say that for you.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "idle": true,
+    "trait": "proud"
+   },
+   "p": 0.45,
+   "say": [
+    "\"My father sat on the council for thirty years. My son asked me yesterday what it is that I do.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "idle": true
+   },
+   "p": 0.45,
+   "say": [
+    "\"I got up before dawn and dressed, and then there was nowhere to go.\"",
+    "\"Give me the bread, or the gate. Give me the drains. I don't mind what it is.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "want": "silver"
+   },
+   "p": 0.45,
+   "say": [
+    "\"My daughter's fifteen. You know what they ask for a dowry now?\"",
+    "\"The roof's gone at my mother's house. I only mention it.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "want": "safety"
+   },
+   "p": 0.45,
+   "say": [
+    "\"My wife wants to go to her people in Italy until the autumn. I said that I'd ask you.\"",
+    "\"They took my neighbour on the tenth. What had he done?\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "want": "people"
+   },
+   "p": 0.45,
+   "say": [
+    "\"There were women at the granary again this morning. I gave them what I had on me.\"",
+    "\"They used to call out to you in the street. Do you remember what they said?\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "want": "glory"
+   },
+   "p": 0.45,
+   "say": [
+    "\"They've put up a statue of my cousin at Gela. My cousin! He was sick the whole of that campaign.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "want": "power"
+   },
+   "p": 0.45,
+   "say": [
+    "\"If you were ill, for a week, say, whom would they come to?\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "want": "respect"
+   },
+   "p": 0.45,
+   "say": [
+    "\"You asked his opinion before mine. Everybody saw it.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "trait": "brave"
+   },
+   "p": 0.45,
+   "say": [
+    "\"Let me have forty men and a dark night. I'd be back by breakfast.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "trait": "pious"
+   },
+   "p": 0.45,
+   "say": [
+    "\"The goddess's feast is on the ninth. You haven't been to it since you took the citadel.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "trait": "builder"
+   },
+   "p": 0.45,
+   "say": [
+    "\"The north tower wants lead under it. If it's not done before the rains I won't answer for it.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "trait": "schemer"
+   },
+   "p": 0.45,
+   "say": [
+    "\"There's a man who writes letters for people at the harbour. I pay him to write them twice.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "trait": "greedy"
+   },
+   "p": 0.45,
+   "say": [
+    "\"The Elymians pay their tax in honey. Nobody's counted the jars since your peace.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "loveMin": 3
+   },
+   "p": 0.45,
+   "say": [
+    "\"Come and eat with us tonight. There's a kid, and nobody else is coming.\"",
+    "\"I told my sons that if you ask for anything they're to give it to you, and to ask me afterwards.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "loveMax": -2
+   },
+   "p": 0.45,
+   "say": [
+    "\"I've an old debt at Corinth. I may have to go and see about it.\"",
+    "\"My brother's farm was good land. Who has it now?\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "siege": true
+   },
+   "p": 0.45,
+   "say": [
+    "\"I went along the wall last night. There are boys of fourteen up there.\"",
+    "\"We had the donkey on Tuesday.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {
+    "dreadMin": 7
+   },
+   "p": 0.45,
+   "say": [
+    "\"I've sent my sons to the country. For the air.\""
+   ]
+  },
+  {
+   "group": "plain",
+   "if": {},
+   "p": 0.45,
+   "say": [
+    "\"There was a Phoenician selling glass on the quay. My wife bought two.\"",
+    "\"They're putting on the Medea again at the festival.\"",
+    "\"The swallows are late this year.\"",
+    "\"Somebody's cut the head off the Hermes at my corner.\""
+   ]
+  }
+ ]
 }
