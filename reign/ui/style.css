@@ -235,3 +235,4 @@ u.term:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 .fx[data-tip]{cursor:help}
 .weigh .pl{background:linear-gradient(90deg,var(--red) var(--lo,100%),#a8483a80 var(--lo,100%))}
 .versus{white-space:nowrap}.stat span{white-space:nowrap}
+.foe .wide{font-style:normal}@media(max-width:980px){.foe .wide{display:none}}
