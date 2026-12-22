@@ -34,7 +34,7 @@
 .moment .card.ill .pic::before{content:"";position:absolute;inset:0 -20% 0 0;z-index:1;background:radial-gradient(70% 70% at 40% 45%,#0000 30%,#7a0f08a6);mix-blend-mode:multiply;pointer-events:none}.moment .card.ill .cast,.moment .card.ill .paint{animation:strike .7s .1s both}
 .moment .card.ill .words h2{color:#ff9d84}.moment .cast{z-index:2}
 /* the feast: the whole hall, and you choose from the guests along the front */
-.k-feast .card{display:block!important}.k-feast .couch{position:absolute;inset:0;max-height:none!important;height:100%}.k-feast .stage{position:absolute!important;left:50%;top:41%;transform:translate(-50%,-50%);width:max(100vw,160vh)!important;margin:0!important}
+.k-feast .card{display:block!important}.k-feast .couch{position:absolute;inset:0;max-height:none!important;height:100%}.k-feast .stage{position:absolute!important;left:50%;top:-3vh;transform:translate(-50%,0);width:max(100vw,160vh)!important;margin:0!important}
 .k-feast .words{position:absolute!important;bottom:0;transform:none;left:0!important;max-width:none!important;width:100%;padding:70px max(40px,calc(50vw - 520px)) 22px!important;text-align:center;background:linear-gradient(#0000,#0a0605e8 34%)}
 .k-feast .words>p:not(.kick):not(.src){background:none!important;color:#f1e4c8!important;box-shadow:none!important;padding:2px 0!important}.k-feast .faces.big .face{width:112px!important}.k-feast .after{background:none!important;color:#f1e4c8!important;box-shadow:none!important}
 }
