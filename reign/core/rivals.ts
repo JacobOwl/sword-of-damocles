@@ -250,9 +250,9 @@ function letter(s: State, r: Rival): Scene {
   r.known = true; // he has walked in and shown you whose enemy he is
   note(s, r, k === "letter" ? `He brought you a letter in ${B}'s name. ${real(s, r.target!) ? "It was a true one." : "He'd had it written."}` : `He brought you a witness against ${B}.`);
   return { kind: "rival", id: k, who: r.who, ...roles(r), art: k === "letter" ? "letter" : "trial", title: fill(D.scenes[k].title, roles(r)), text: fill(D.scenes[k].text, roles(r)), options: [
-    { label: `Take ${B}'s seat and honours from him`, fx: [["unseat", "B"], ["might", "B", -2], ["love", "B", -3], ["love", "A", 1]], after: "" },
+    { label: `Take ${B}'s seat and honours from him`, fx: [["unseat", "B"], ["might", "B", -2], ["love", "B", -3], ["love", "A", 1]], after: "", deed: "you took everything from him because of a letter" },
     { label: "Have the handwriting compared", cost: 3, blocked: hand ? undefined : "Needs a spymaster who isn't one of the two", fx: [["silver", -3]], after: "", hint: `Silver −3. You learn if it's true. ${A} will hear that you asked.` },
-    { label: `Burn it, and tell ${B}`, fx: [["love", "B", 2], ["love", "A", -2], ["enemies", "A", "B"]], after: "" },
+    { label: `Burn it, and tell ${B}`, fx: [["love", "B", 2], ["love", "A", -2], ["enemies", "A", "B"]], after: "", deed: `you told ${B} who had brought you the letter` },
     { label: "Thank him, and do nothing", fx: [], after: "", hint: "Nothing happens tonight. He'll remember that." },
   ] } as Scene;
 }
@@ -261,8 +261,8 @@ function sale(s: State, r: Rival): Scene {
   return { kind: "rival", id: "sale", who: r.who, A: r.who, art: "coins", title: fill(D.scenes.sale.title, roles(r)), text: fill(D.scenes.sale.text, { A: r.who, P: post }), options: [
     { label: "\"You'll have it.\"", fx: [["promise", "A"], ["might", "A", 1], ["love", "A", 1]], after: "" },
     { label: "Offer silver instead", cost: 4, fx: [["silver", -4]], after: "", hint: "Silver −4. He tells you the name, and leaves something out." },
-    { label: "\"And what did you say, when he asked you?\"", fx: [["love", "A", -2]], after: "", hint: "You learn what he's been doing himself. The other man is warned." },
-    { label: "Send him home", fx: [["love", "A", -1]], after: "", hint: "He'll go back to the other man." },
+    { label: "\"And what did you say, when he asked you?\"", fx: [["love", "A", -2]], after: "", deed: "he came to you with a name and you asked what he'd been doing", hint: "You learn what he's been doing himself. The other man is warned." },
+    { label: "Send him home", fx: [["love", "A", -1]], after: "", deed: "he came to you with a name and you sent him home", hint: "He'll go back to the other man." },
   ] } as Scene;
 }
 const best = (id: string) => (["war", "silver", "tongue", "secrets"] as const).reduce((a, b) => (MEN[id].skills[b] > MEN[id].skills[a] ? b : a));
@@ -282,14 +282,14 @@ export function accuse(s: State, id: string) {
   s.inputs.push({ k: "accuse", id }); s.flags.sent = s.t; s.flags.midplan = true; s.phase = "scene"; const r = planOf(s, id);
   if (!r) {
     for (const x of active(s)) { if (!x.clear.includes(id)) x.clear.push(id); if (!x.known) { x.low = s.t; x.blocks++; note(s, x, `You accused ${G.short(id)} of what he was doing himself. He took more care after that.`, true); } }
-    s.scenes = [{ kind: "rival", id: "wrong", who: id, A: id, art: "walls", title: fill(D.scenes.wrong.title, { A: id }), text: fill(D.scenes.wrong.text, { A: id }), options: [{ label: "Beg his pardon", fx: [["love", "A", -2]], after: "He said that it was nothing. He went home by the long way, and he's told his wife." }, { label: "\"See that it stays so.\"", fx: [["love", "A", -3], ["dread", 1]], after: "He was silent all the way back along the wall." }] } as Scene]; return;
+    s.scenes = [{ kind: "rival", id: "wrong", who: id, A: id, art: "walls", title: fill(D.scenes.wrong.title, { A: id }), text: fill(D.scenes.wrong.text, { A: id }), options: [{ label: "Beg his pardon", fx: [["love", "A", -2]], after: "He said that it was nothing. He went home by the long way, and he's told his wife.", deed: "you accused him of what another man was doing" }, { label: "\"See that it stays so.\"", fx: [["love", "A", -3], ["dread", 1]], after: "He was silent all the way back along the wall.", deed: "you accused him of what another man was doing" }] } as Scene]; return;
   }
   r.known = true; const p = G.postOf(s, id);
   s.scenes = [{ kind: "rival", id: "talk", who: id, A: id, art: "walls", title: fill(D.scenes.talk.title, { A: id }), text: fill(D.scenes.talk.text, { A: id, K: now(s, r) }), options: [
     { label: r.aim === "ruin" ? "\"You may have your quarrel. Do it in the open.\"" : "\"There's room for a second man. Be that.\"", fx: r.aim === "ruin" ? [["enemies", "A", "B"], ["love", "A", 1]] : [["love", "A", 3], ["might", "A", 2], ["owe", "A", 1]], after: "", hint: r.aim === "ruin" ? undefined : `${G.short(id)}: heart +3, might +2, and he owes you. He gives it up. The others will want to know why.` },
-    { label: "\"It stops tonight.\"", fx: [["love", "A", -1], ["owe", "A", 1], ["dread", 1]], after: "", hint: "He stops, and owes you for his life. It doesn't change what he wants." },
+    { label: "\"It stops tonight.\"", fx: [["love", "A", -1], ["owe", "A", 1], ["dread", 1]], after: "", deed: "you walked him along the wall and told him where the guards were standing", hint: "He stops, and owes you for his life. It doesn't change what he wants." },
     { label: "\"Go on with it, and tell me everything.\"", fx: [], after: "", hint: "If enough holds him to you, he's your ear among the others. If not, he'll say yes, and go on." },
-    ...(p ? [{ label: "Take his seat, and say why to nobody", fx: [["unseat", "A"], ["might", "A", -2], ["love", "A", -3]] as Fx[], after: "" }] : []),
+    ...(p ? [{ label: "Take his seat, and say why to nobody", fx: [["unseat", "A"], ["might", "A", -2], ["love", "A", -3]] as Fx[], after: "", deed: "you took his seat and wouldn't tell anybody why" }] : []),
   ].map((o) => ({ ...o, fx: o.fx as Fx[] })), B: r.target } as Scene];
 }
 
