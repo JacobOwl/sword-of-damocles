@@ -1,0 +1,23 @@
+{
+ "note": "What the men do for each other without asking you. Invention, on the customs of Greek houses: loans, dowries, guarantees.",
+ "debt": {
+  "title": ["{A} has paid {B}'s debts", "Somebody has paid {B}'s debts"],
+  "text": [
+   "{B}'s creditors came to his house with a cart, and {A} sent a slave after them with the money. He told nobody about it. {B} told everybody.",
+   "{B} lost a good deal at dice, and the men he'd lost to weren't friends of his. {A} settled it the same night, and wouldn't take a receipt.",
+   "{B} wanted to buy back his father's farm. {A} lent him the price of it, and said that there was no hurry about the interest.",
+   "There was a bad harvest on {B}'s land. {A} has fed his people through the winter, and {B} has begun to agree with him in council."
+  ]
+ },
+ "marriage": {
+  "title": ["{A}'s daughter marries {B}'s son"],
+  "text": [
+   "They held the wedding in the lower town, and you were asked. When you came in they all stood up, and nobody began to talk again until you'd gone.",
+   "The two houses have one courtyard now. They've taken down the wall between them.",
+   "It was arranged at the festival by the two mothers. {A} says that he was told about it afterwards.",
+   "The girl's dowry was a ship. {A} and {B} had been seen together on the quay for a month, and nobody had wondered why."
+  ]
+ },
+ "hidden": "The moneylenders by the harbour say that {B} is clear. They were paid in new silver by a man they didn't know. {B} says that he had a good year.",
+ "bought": "You sent {A} the money, with your thanks for having looked after {B}. He had to hand over the tablet. {B} came to see it burned, and you told him that you'd rather keep it."
+}

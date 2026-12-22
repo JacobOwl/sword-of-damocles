@@ -1,0 +1,128 @@
+{
+ "note": "Damocles at court. He is real (Cicero, Tusculan Disputations 5.61); every line here is invention.",
+ "flattery": [
+  {
+   "if": {
+    "first": true
+   },
+   "say": [
+    "\"Sir, I looked at you just now with the light behind you, and I thought: there goes the luckiest man alive.\""
+   ]
+  },
+  {
+   "if": {
+    "sat": true,
+    "siege": true
+   },
+   "say": [
+    "\"I wouldn't be you tonight for all the gold in Persia, sir. I used to say the opposite.\""
+   ]
+  },
+  {
+   "if": {
+    "sat": true
+   },
+   "say": [
+    "\"I sit by the door now, sir. I find I like a low ceiling with nothing on it.\"",
+    "\"I've taken up fishing.\"",
+    "\"I had a cake yesterday, sir. At home. I looked up first.\"",
+    "\"I still dream about it. It's always just about to.\""
+   ]
+  },
+  {
+   "if": {
+    "siege": true
+   },
+   "say": [
+    "\"What a view you must have of the fighting, sir. From so far up.\"",
+    "\"They'd never dare, sir. I said so to my wife as we were packing.\""
+   ]
+  },
+  {
+   "if": {
+    "example": true,
+    "dreadMin": 7
+   },
+   "say": [
+    "\"They've a new song in the taverns, sir. Very respectful. Nobody joins in.\"",
+    "\"You spoke for an hour, sir, and nobody coughed. I nearly died of it.\""
+   ]
+  },
+  {
+   "if": {
+    "killed": true
+   },
+   "say": [
+    "\"You were so calm, sir. I was watching your hands. I'm always watching your hands.\"",
+    "\"I'd gladly take his chair, sir, if it's in the way.\""
+   ]
+  },
+  {
+   "if": {
+    "dreadMin": 7
+   },
+   "say": [
+    "\"You made a joke yesterday, sir, and I've not stopped laughing. I daren't.\"",
+    "\"I tell everyone I'd give an eye to be you. Then I check who's listening.\"",
+    "\"Everybody loves you, sir. I asked them with the guard there.\""
+   ]
+  },
+  {
+   "if": {
+    "peopleMax": 3
+   },
+   "say": [
+    "\"That noise, sir? Cheering. From quite far away. With stones in it.\"",
+    "\"The common people don't deserve you, sir. They've said so themselves.\""
+   ]
+  },
+  {
+   "if": {
+    "towns": 4
+   },
+   "say": [
+    "\"Half of Sicily, sir! I lose count, and I've been counting out loud, near you, on purpose.\"",
+    "\"All those towns, sir! My brother-in-law has one farm, and he never stops talking about it.\""
+   ]
+  },
+  {
+   "if": {
+    "dreadMin": 4
+   },
+   "say": [
+    "\"What it must be, sir, to have a whole room go quiet when you come in.\"",
+    "\"They do whatever you say. Imagine it! I do imagine it. I imagine it a good deal.\"",
+    "\"I gave my wife your exact words, sir. She sent me to sleep in the yard.\""
+   ]
+  },
+  {
+   "if": {
+    "plot": true
+   },
+   "say": [
+    "\"So many friends whispering about you, sir. I've never been whispered about in my life.\"",
+    "\"You hardly touched your wine. Oh, to be so rich in wine that one needn't!\""
+   ]
+  },
+  {
+   "if": {},
+   "say": [
+    "\"The gold, the ships, all of them jumping when you cough. Was any man ever happier?\"",
+    "\"If I could have one day of it, sir. One. I'd never ask for anything again.\"",
+    "\"I had the fish, sir. I thought: this is his fish. He has this every day.\"",
+    "\"I counted the lamps while you were eating, sir. Forty! We have the one.\"",
+    "\"I tried your walk this morning, down the colonnade. It's harder than it looks.\""
+   ]
+  }
+ ],
+ "seat": {
+  "damocles": "He lay down on the gold and sighed. He praised the perfume, and the boys, and the cakes. He was reaching for a cake when he looked up.\n\nHe didn't touch it. After that he saw nothing of the silver or the boys. The garland slid off his head. \"Please let me go,\" he said. \"I don't want to be happy any more.\"\n\nEveryone laughed, and {W} laughed last.",
+  "plotter": "{A} lay down and looked up at the sword, and then he looked at you. He believed that you knew. You hadn't known.\n\nHe talked for an hour, and nobody had asked him anything. He kept his head quite still. The name he gave you was {B}.",
+  "lonePlotter": "{A} lay down and looked up at the sword, and then he looked at you. He believed that you knew. You hadn't known.\n\nHe told you all of it in a very low voice, so as not to shake the hair. He'd meant to do it at the vintage, by himself.",
+  "power": "{A} has wanted that place for years. He lay down in it easily, and ran his hand along the gold. Then somebody moved a lamp, and he saw the blade.\n\nHe stayed until the end, because everyone was watching him. Afterwards he came to you alone. \"Is it like that every night?\" he asked. You told him that it was.",
+  "loyal": "{A} looked up at it, and then across at you. He ate his dinner and asked for more of the lamb. When he got up his tunic was wet through to the waist.\n\n\"You should have told me,\" he said.",
+  "brave": "{A} looked up at it and laughed until he had to put down his cup. He drank its health, and gave it a name. By morning they were telling it in all the barracks.",
+  "bitter": "{A} didn't look up at it at all. He looked at you, all evening. He said later that he'd noticed it as he came in, and that he'd wondered which of the two of you it was meant for.",
+  "unsure": "{A} sat very straight, and said that the food was excellent. A drop of wax fell on his hand and he screamed. Nobody laughed. He went home without his cloak."
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "posts": [
+  {
+   "id": "door",
+   "name": "Your door",
+   "seat": "Captain of the guard",
+   "skill": "might",
+   "icon": "guard",
+   "does": "His might is added to your guard."
+  },
+  {
+   "id": "spies",
+   "name": "The spies",
+   "seat": "Master of spies",
+   "skill": "secrets",
+   "icon": "spies",
+   "does": "Brings clues about the plot. Can watch one man."
+  },
+  {
+   "id": "treasury",
+   "name": "The treasury",
+   "seat": "Treasurer",
+   "skill": "silver",
+   "icon": "treasury",
+   "does": "Squeezes the city for silver."
+  },
+  {
+   "id": "bread",
+   "name": "The market",
+   "seat": "Steward of bread",
+   "skill": "tongue",
+   "icon": "grain",
+   "does": "Feeds the people and speaks for you."
+  },
+  {
+   "id": "army",
+   "name": "The army",
+   "seat": "General",
+   "skill": "war",
+   "icon": "generalship",
+   "does": "Hires and drills soldiers."
+  },
+  {
+   "id": "ships",
+   "name": "The ships",
+   "seat": "Admiral",
+   "skill": "silver",
+   "icon": "fleet",
+   "does": "Builds warships in the Great Harbour."
+  },
+  {
+   "id": "walls",
+   "name": "The walls",
+   "seat": "Master of the walls",
+   "skill": "tongue",
+   "icon": "citadel",
+   "does": "Drives the gangs on Epipolae."
+  }
+ ],
+ "towns": [
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "x": 734,
+   "y": 365,
+   "holder": "you"
+  },
+  {
+   "id": "leontini",
+   "name": "Leontini",
+   "x": 672,
+   "y": 311,
+   "near": [
+    "syracuse",
+    "catana",
+    "aetna"
+   ],
+   "holder": "free",
+   "need": 7,
+   "talk": 6,
+   "silver": 1
+  },
+  {
+   "id": "catana",
+   "name": "Catana",
+   "x": 693,
+   "y": 252,
+   "near": [
+    "leontini",
+    "aetna",
+    "messana"
+   ],
+   "holder": "free",
+   "need": 10,
+   "talk": 8,
+   "silver": 1
+  },
+  {
+   "id": "aetna",
+   "name": "Aetna",
+   "x": 652,
+   "y": 232,
+   "near": [
+    "leontini",
+    "catana"
+   ],
+   "holder": "exiles",
+   "need": 9,
+   "silver": 0,
+   "note": "The horsemen who once tried to kill you live here."
+  },
+  {
+   "id": "messana",
+   "name": "Messana",
+   "x": 792,
+   "y": 70,
+   "near": [
+    "catana",
+    "panormus"
+   ],
+   "holder": "free",
+   "need": 13,
+   "talk": 9,
+   "silver": 1,
+   "blocks": 2
+  },
+  {
+   "id": "gela",
+   "name": "Gela",
+   "x": 518,
+   "y": 366,
+   "near": [
+    "syracuse",
+    "acragas"
+   ],
+   "holder": "tribute",
+   "need": 9,
+   "talk": 7,
+   "silver": 1,
+   "blocks": 2
+  },
+  {
+   "id": "acragas",
+   "name": "Acragas",
+   "x": 377,
+   "y": 306,
+   "near": [
+    "gela",
+    "motya",
+    "panormus"
+   ],
+   "holder": "tribute",
+   "need": 12,
+   "talk": 9,
+   "silver": 1,
+   "blocks": 2
+  },
+  {
+   "id": "panormus",
+   "name": "Panormus",
+   "x": 328,
+   "y": 90,
+   "near": [
+    "messana",
+    "acragas",
+    "motya"
+   ],
+   "holder": "carthage",
+   "need": 17,
+   "silver": 2,
+   "blocks": 3
+  },
+  {
+   "id": "motya",
+   "name": "Motya",
+   "x": 142,
+   "y": 154,
+   "near": [
+    "acragas",
+    "panormus"
+   ],
+   "holder": "carthage",
+   "need": 20,
+   "silver": 2,
+   "blocks": 5
+  }
+ ]
+}
