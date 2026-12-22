@@ -1,6 +1,33 @@
 # Handoff
 
+## 2026-12-21: the new game (thread 66)
+
+**Built.** A new core game in `reign/`: read `docs/reign-design.md` first (one page). Hold a table of up to seven men by debts, marriages, oaths, hostages and fear; send them to too few jobs; read the clues; survive the plot and then Carthage. Art, sound and the stage view are in `ui/look` and `reign/sound`. Build with `node scripts/build-reign.ts` (writes `reign/dist/index.html`), and update the page at https://claude.ai/artifact/D5BYSuDQ5ukxU3DVfD5DnB.
+
+**Changed.** The old game (`src/`, `ui/`, Test 6) is untouched and stays playable. New work goes into `reign/`.
+
+**Broke.** Nothing known.
+
+**Still weak.** Battles are one choice in one scene (a fuller design waits on branch `claude/project-thread-qn1ya0`). The siege is less rich than the table. Some answers are obvious picks. Written and tested by bots and Claude's own play only; Jacob hasn't played it.
+
+**Parked, on branches:** battles (`claude/project-thread-qn1ya0`), an empire after the siege (`claude/project-thread-np3686`), a deeper web of secrets and purses (`claude/project-thread-i80alb`, `docs/web-design.md`).
+
+**Questions for the next design session.**
+1. Which moment did you tell someone about, if any?
+2. Where did you stop caring what happened?
+3. Is an hour right, or should a reign be shorter and harder?
+
+---
+
+*Older handoff, for the game before the overhaul:*
+
 The thread that finishes a session writes this, not Jacob. Rewrite it at the end of every session.
+
+## Rules for making games (thread 77, 2026-12-21)
+- **Built:** `docs/making-games.md` (20 rules with sources). No code changed.
+- **Changed:** `CLAUDE.md` points to it and names the no test.
+- **Broke:** nothing.
+- **Question for Jacob:** are the stopping numbers in rule 20 right (one week to a toy, three playtests)?
 
 ## The prophecy, built (thread 55, 2026-12-19)
 **Built, switch `prophecy`, off by default; a "new" tickbox beside each preset.** Spec 3 of `docs/council/2026-12-19-three-story-specs.md` (the other two specs, the night assault and the brother, are designed and not built; Jacob's order: prophecy, night assault, brother).

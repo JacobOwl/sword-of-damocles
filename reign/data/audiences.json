@@ -1,0 +1,2458 @@
+{
+ "note": "One of these comes to the ruler each season, chosen by what is true in the game. A and B are picked from the men who fit. kind history = the story is in the source; who plays the part and every number are invention.",
+ "audiences": [
+  {
+   "id": "damocles",
+   "kind": "history",
+   "art": "feast",
+   "title": "The luckiest man alive",
+   "source": "Cicero, Tusculan Disputations 5.61",
+   "once": true,
+   "force": 3,
+   "text": "Damocles has been praising you since the fish. He names the gold, the ships, the army, and says that no man was ever happier. He'd give his life, he says, for one evening of it.",
+   "options": [
+    {
+     "label": "\"Then somebody shall have one\"",
+     "fx": [],
+     "after": "You sent for a gold couch, a sword, and one hair from a horse's tail."
+    },
+    {
+     "label": "Laugh. Keep the idea for later",
+     "fx": [
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "The table laughed, and the talk turned to horses. You noticed that there was a strong beam over your couch. (Click the sword above your head when you want the feast.)"
+    },
+    {
+     "label": "\"Then who here envies me most?\"",
+     "fx": [
+      [
+       "revealWorst"
+      ]
+     ],
+     "after": "He was drunk enough to answer, and he looked at {W}."
+    }
+   ]
+  },
+  {
+   "id": "triumph",
+   "kind": "invention",
+   "art": "herald",
+   "title": "They are cheering him",
+   "A": {
+    "flag": "tookTown"
+   },
+   "prio": 9,
+   "text": "The crowd has carried {A} on their shoulders from the gate to the market. They're shouting his name, and an old man is asking you to move aside so that he can see.",
+   "options": [
+    {
+     "label": "Give him his parade",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "might",
+       "A",
+       2
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "He rode through the city twice, and gave his crown to the temple in his own name."
+    },
+    {
+     "label": "Ride beside him",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "guard",
+       1
+      ]
+     ],
+     "after": "You had your chariot brought and stood in it beside him. Half the crowd thought the parade was yours."
+    },
+    {
+     "label": "Send him straight to the barracks",
+     "fx": [
+      [
+       "love",
+       "A",
+       -3
+      ],
+      [
+       "might",
+       "A",
+       -1
+      ]
+     ],
+     "after": "He saluted and took his men to barracks. They had wanted wine, and they knew who had stopped it."
+    },
+    {
+     "label": "\"He says it was the men, not him\"",
+     "ifA": "modest",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "\"The men did it,\" he told the crowd, and went home by the back streets. The men heard of it, and drank to you both."
+    },
+    {
+     "label": "\"I'd have taken it with half the men\"",
+     "ifYou": "soldier",
+     "fx": [
+      [
+       "guard",
+       2
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ]
+     ],
+     "after": "The older soldiers laughed, because they'd seen you do it. {A} didn't laugh."
+    }
+   ]
+  },
+  {
+   "id": "fleetask",
+   "kind": "invention",
+   "art": "warship",
+   "title": "{A} wants a seat",
+   "A": {
+    "idle": true,
+    "mightMin": 3
+   },
+   "prio": 4,
+   "text": "{A} comes to you before the others are up. \"I've bled for this city, and I sit on a bench like a man with a petition. Give me something to command.\"",
+   "options": [
+    {
+     "label": "\"Soon. You have my word.\"",
+     "fx": [
+      [
+       "promise",
+       "A"
+      ]
+     ],
+     "after": "You gave him your hand on it. He'll wait until the end of next season, and he's told his brothers the date."
+    },
+    {
+     "label": "Pay him to be patient",
+     "cost": 2,
+     "fx": [
+      [
+       "silver",
+       -2
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "He took the purse and thanked you, and asked again when the seat would be free."
+    },
+    {
+     "label": "\"There are twenty men who'd like your bench.\"",
+     "fx": [
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "He bowed and went out. The others had heard it through the door."
+    },
+    {
+     "label": "\"Have another cup.\"",
+     "ifA": "drunkard",
+     "fx": [
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "By the third cup he'd forgotten what he came for. He told the guard you were a good listener."
+    }
+   ]
+  },
+  {
+   "id": "philistuswedding",
+   "kind": "history",
+   "art": "wedding",
+   "title": "A wedding you weren't told about",
+   "source": "Plutarch, Dion 11",
+   "once": true,
+   "A": {
+    "id": "philistus"
+   },
+   "B": {
+    "id": "leptines"
+   },
+   "prio": 8,
+   "min": 4,
+   "text": "{B} has given his daughter to {A}, and they've kept it from you for a month. Your cook told you. He'd been asked to make the cake.",
+   "options": [
+    {
+     "label": "Bless the marriage",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "love",
+       "B",
+       1
+      ],
+      [
+       "friends",
+       "A",
+       "B"
+      ]
+     ],
+     "after": "You sent a gold cup and drank from it with them. They were relieved, and they sat together all evening."
+    },
+    {
+     "label": "Banish {A}",
+     "fx": [
+      [
+       "exile",
+       "A"
+      ],
+      [
+       "love",
+       "B",
+       -2
+      ]
+     ],
+     "after": "He was given until sunset. He spent the time packing papers, and {B} carried the boxes down to the ship with him."
+    },
+    {
+     "label": "Say nothing. Let them wonder what you know",
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "love",
+       "B",
+       -1
+      ],
+      [
+       "reveal",
+       "A"
+      ],
+      [
+       "reveal",
+       "B"
+      ]
+     ],
+     "after": "You said nothing about it at dinner. By midnight both of them had come to you separately to explain."
+    }
+   ]
+  },
+  {
+   "id": "dream",
+   "kind": "history",
+   "art": "dagger",
+   "title": "A dream of a knife",
+   "source": "Plutarch, Dion 9",
+   "A": {
+    "faction": "guard"
+   },
+   "prio": 5,
+   "min": 2,
+   "text": "{A} dreamed that he cut your throat, and was fool enough to tell a friend. The friend has told you. A man doesn't dream at night, you think, of what he hasn't thought of by day.",
+   "options": [
+    {
+     "label": "Kill him for it",
+     "fx": [
+      [
+       "kill",
+       "A"
+      ]
+     ],
+     "after": "He was killed that evening. The friend who had told you left the city, and gave no reason."
+    },
+    {
+     "label": "Tell him you know, and laugh",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "reveal",
+       "A"
+      ]
+     ],
+     "after": "You told him his own dream at dinner, before he could. He laughed after a moment, and his cup shook."
+    },
+    {
+     "label": "Have him watched",
+     "fx": [
+      [
+       "reveal",
+       "A"
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "Your man stood across from his door for a month. {A} sent him out a stool."
+    },
+    {
+     "label": "\"I have the same dream about you\"",
+     "ifYou": "actor",
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "love",
+       "A",
+       1
+      ],
+      [
+       "might",
+       "A",
+       -1
+      ]
+     ],
+     "after": "He laughed at first. He was seen walking home the long way round, by the lighted streets."
+    }
+   ]
+  },
+  {
+   "id": "barber",
+   "kind": "invention",
+   "art": "dagger",
+   "title": "The barber's joke",
+   "source": "The walnut shells: Cicero, Tusculan Disputations 5.58",
+   "once": true,
+   "prio": 3,
+   "text": "Your barber has been telling the tavern that he holds a razor to the tyrant's throat every morning.",
+   "options": [
+    {
+     "label": "Singe your own beard with hot walnut shells",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "Your daughters singe your beard now, with hot walnut shells. The barber lost his living, and he tells that in the tavern too."
+    },
+    {
+     "label": "Crucify him",
+     "fx": [
+      [
+       "dread",
+       2
+      ]
+     ],
+     "after": "He was nailed up outside the tavern where he said it. Nobody has shaved you since but your own daughters."
+    },
+    {
+     "label": "Keep him, and tip him double",
+     "cost": 1,
+     "fx": [
+      [
+       "silver",
+       -1
+      ],
+      [
+       "people",
+       1
+      ],
+      [
+       "dread",
+       -1
+      ]
+     ],
+     "after": "You paid him double and told him the joke was a good one. He's stopped telling it."
+    }
+   ]
+  },
+  {
+   "id": "spear",
+   "kind": "history",
+   "art": "battle",
+   "title": "The borrowed spear",
+   "source": "Plutarch, Dion 9",
+   "once": true,
+   "A": {
+    "id": "leptines"
+   },
+   "prio": 5,
+   "text": "Your brother is explaining a town to you, and to draw the ground he takes a spear from the guard and scratches in the dust. For that moment {A} is standing over you, armed.",
+   "options": [
+    {
+     "label": "Execute the guard who handed it over",
+     "fx": [
+      [
+       "dread",
+       2
+      ],
+      [
+       "guard",
+       1
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ]
+     ],
+     "after": "The guard was put to death that day. {A} asked you twice what the man had done."
+    },
+    {
+     "label": "Finish the map together",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "You bent down and drew the river in yourself. He gave the spear back when he'd finished with it."
+    }
+   ]
+  },
+  {
+   "id": "theste",
+   "kind": "history",
+   "art": "hearth",
+   "title": "Your sister speaks",
+   "source": "Plutarch, Dion 21",
+   "A": {
+    "id": "polyxenus",
+    "loveMax": 1
+   },
+   "prio": 6,
+   "text": "{A} has a horse saddled at the north gate. You ask your sister Theste why she didn't tell you her husband meant to run. \"Do you think me so mean a wife?\" she says. \"I'd rather be called the wife of the exile than the sister of the tyrant.\"",
+   "options": [
+    {
+     "label": "Go to his house. Unarmed",
+     "fx": [
+      [
+       "love",
+       "A",
+       3
+      ],
+      [
+       "dread",
+       -1
+      ]
+     ],
+     "after": "You went to his house without your guard and talked until the lamps were out. In the morning he sent the horse back to its stable."
+    },
+    {
+     "label": "Let him run",
+     "fx": [
+      [
+       "exile",
+       "A"
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "He was over the river by dark. The women of the city took Theste's side, and she went on living in Syracuse as if you weren't there."
+    },
+    {
+     "label": "Double the watch on his door",
+     "fx": [
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "dread",
+       1
+      ],
+      [
+       "reveal",
+       "A"
+      ]
+     ],
+     "after": "He found four men at his door in the morning, and he hasn't gone out since."
+    },
+    {
+     "label": "\"He's packed again? He's always packed.\"",
+     "ifA": "coward",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ]
+     ],
+     "after": "You sent him a better saddle. He laughed when he saw it, and he stayed."
+    }
+   ]
+  },
+  {
+   "id": "brides",
+   "kind": "history",
+   "art": "wedding",
+   "title": "Two brides, one day",
+   "source": "Diodorus 14.44.6 to 14.45.1; Plutarch, Dion 3",
+   "once": true,
+   "min": 4,
+   "max": 10,
+   "prio": 7,
+   "text": "Doris of Locri comes with warships. Aristomache of Syracuse comes with her father, {H}. The city wants an heir. No Greek has ever married both.",
+   "options": [
+    {
+     "label": "Marry both on one day",
+     "cost": 3,
+     "fx": [
+      [
+       "silver",
+       -3
+      ],
+      [
+       "ships",
+       2
+      ],
+      [
+       "people",
+       1
+      ],
+      [
+       "loveId",
+       "hipparinus",
+       3
+      ],
+      [
+       "guard",
+       1
+      ]
+     ],
+     "after": "You married them on one day and dined with both. Nobody has been allowed to say which marriage came first."
+    },
+    {
+     "label": "Doris, and the ships",
+     "fx": [
+      [
+       "ships",
+       3
+      ],
+      [
+       "loveId",
+       "hipparinus",
+       -2
+      ]
+     ],
+     "after": "She sailed in on the first five-oared ship ever built. The old families of Syracuse stood on the quay with their arms folded."
+    },
+    {
+     "label": "Aristomache, and the city",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "loveId",
+       "hipparinus",
+       4
+      ]
+     ],
+     "after": "Four white horses brought her to your door. Locri sent word that it had found another use for the ships."
+    }
+   ]
+  },
+  {
+   "id": "rivalsA",
+   "kind": "invention",
+   "art": "mask",
+   "title": "One of them has to go",
+   "rivals": true,
+   "prio": 7,
+   "text": "{A} won't sit at a table with {B}, and {B} has said the same to anyone who'll listen. Each has asked you, privately, to send the other away.",
+   "options": [
+    {
+     "label": "Take {A}'s side",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "love",
+       "B",
+       -2
+      ],
+      [
+       "might",
+       "A",
+       1
+      ]
+     ],
+     "after": "You moved {B} to the lower couch. He ate nothing, and left when the lamps were lit."
+    },
+    {
+     "label": "Take {B}'s side",
+     "fx": [
+      [
+       "love",
+       "B",
+       2
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "might",
+       "B",
+       1
+      ]
+     ],
+     "after": "You moved {A} to the lower couch. He said that he understood, and he left before the wine."
+    },
+    {
+     "label": "Let them hate each other",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "love",
+       "B",
+       -1
+      ]
+     ],
+     "after": "You told them both that you had no opinion. They stopped speaking, to each other and to you."
+    },
+    {
+     "label": "Eat with both. Say nothing until they do",
+     "ifYou": "patient",
+     "fx": [
+      [
+       "love",
+       "A",
+       1
+      ],
+      [
+       "love",
+       "B",
+       1
+      ]
+     ],
+     "after": "You kept them at dinner for four hours and let them talk. In the end they found that they both disliked your verses."
+    }
+   ]
+  },
+  {
+   "id": "bigman",
+   "kind": "invention",
+   "art": "assembly",
+   "title": "A second court",
+   "A": {
+    "mightMin": 6
+   },
+   "prio": 8,
+   "text": "There are more petitioners in the morning at {A}'s door than at yours. The line goes round the corner, and men in it have stopped looking away when you pass.",
+   "options": [
+    {
+     "label": "Praise him in public, and move him down a rank",
+     "fx": [
+      [
+       "might",
+       "A",
+       -3
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ]
+     ],
+     "after": "You praised him before the assembly for an hour, and at the end of it he had a smaller command."
+    },
+    {
+     "label": "Give him your niece",
+     "fx": [
+      [
+       "bind",
+       "A"
+      ]
+     ],
+     "after": "Your niece went to his house with a good dowry. The petitioners brought her presents too."
+    },
+    {
+     "label": "Join the queue",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "You stood in the line yourself with a petition in your hand. The street roared, and {A} had to come out and let you in."
+    },
+    {
+     "label": "Send him one jar of wine, unsealed",
+     "ifYou": "ruthless",
+     "fx": [
+      [
+       "dread",
+       2
+      ],
+      [
+       "might",
+       "A",
+       -3
+      ]
+     ],
+     "after": "You sent him one jar of wine with the seal broken. He didn't drink it. The people at his door heard about the jar, and went home."
+    }
+   ]
+  },
+  {
+   "id": "hungry",
+   "kind": "invention",
+   "art": "riot",
+   "title": "Bread, bread",
+   "maxPeople": 3,
+   "prio": 9,
+   "text": "Women are beating pots under the citadel wall because there's no bread at a price they can pay. There were ten of them at dawn. Now they fill the square.",
+   "options": [
+    {
+     "label": "Open the granary",
+     "cost": 3,
+     "fx": [
+      [
+       "silver",
+       -3
+      ],
+      [
+       "people",
+       3
+      ]
+     ],
+     "after": "The granary doors stood open for two days. An old woman kissed the hand of your guard, and he didn't know what to do."
+    },
+    {
+     "label": "Clear the square",
+     "fx": [
+      [
+       "dread",
+       2
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "The horsemen cleared the square before noon. Eleven were trampled, and one was a baker's wife whom everybody knew."
+    },
+    {
+     "label": "Blame {A}",
+     "A": true,
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "love",
+       "A",
+       -3
+      ],
+      [
+       "might",
+       "A",
+       -1
+      ]
+     ],
+     "after": "You told them who had charge of the grain. They went to {A}'s house and broke his doors, and he had to hide on the roof."
+    },
+    {
+     "label": "Go down and talk to them",
+     "ifYou": "orator",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "You went down without the guard and told them how much grain there was, and when the ships were due. They let you walk back up."
+    },
+    {
+     "label": "Read out who is hoarding",
+     "ifYou": "ledger",
+     "fx": [
+      [
+       "people",
+       3
+      ],
+      [
+       "loveFaction",
+       "rich",
+       -1
+      ]
+     ],
+     "after": "You read out the names from the harbour ledgers, with the number of sacks. They were rich men's names, and the bread was cheaper by evening."
+    }
+   ],
+   "A": {
+    "any": true,
+    "notFaction": "citizens"
+   }
+  },
+  {
+   "id": "winding",
+   "kind": "history",
+   "art": "sickness",
+   "title": "\"A fair winding-sheet\"",
+   "source": "Diodorus 14.8.5",
+   "once": true,
+   "siege": true,
+   "prio": 7,
+   "A": {
+    "any": true
+   },
+   "text": "It's a bad night, and the friends have come together by one lamp. Someone says to take the fastest horse and go. {A} says that a tyrant should leave his palace only when he's dragged out by the leg.",
+   "options": [
+    {
+     "label": "\"Then I'll be dragged.\"",
+     "fx": [
+      [
+       "guard",
+       2
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "You said they'd have to drag you. {A} embraced you, and nobody mentioned the horse again."
+    },
+    {
+     "label": "Keep the horse saddled anyway",
+     "fx": [
+      [
+       "guard",
+       -1
+      ],
+      [
+       "silver",
+       2
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "The horse stood saddled for nine days. You sold some plate for the journey, and the man who bought it talked."
+    }
+   ]
+  },
+  {
+   "id": "himilconoffer",
+   "kind": "history",
+   "art": "herald",
+   "title": "Three hundred talents",
+   "source": "Diodorus 14.75.1",
+   "once": true,
+   "plagued": true,
+   "prio": 10,
+   "text": "There's plague in his camp. By night Himilcon sends you an offer: everything in his war-chest, if you'll let the citizens of Carthage sail home and say nothing. He'll leave his hired men behind.",
+   "options": [
+    {
+     "label": "Take the silver. Look away",
+     "fx": [
+      [
+       "silver",
+       6
+      ],
+      [
+       "storm",
+       -4
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "Forty ships went out past the harbour mouth in the dark, and your guard-boats were told to look the other way. The men he left behind woke up without a general."
+    },
+    {
+     "label": "Refuse, and tell the assembly",
+     "fx": [
+      [
+       "people",
+       4
+      ],
+      [
+       "army",
+       1
+      ]
+     ],
+     "after": "You read the letter out in the assembly. They cheered for so long that the enemy must have heard it across the water."
+    }
+   ]
+  },
+  {
+   "id": "oracle",
+   "kind": "invention",
+   "art": "omen",
+   "title": "The priest won't say it",
+   "once": true,
+   "prio": 3,
+   "plot": true,
+   "text": "The priest looks at the liver and then asks for a second animal. \"The danger isn't from the sea,\" he says. He doesn't want to say more in front of so many.",
+   "options": [
+    {
+     "label": "Clear the room",
+     "fx": [
+      [
+       "clue"
+      ],
+      [
+       "clue"
+      ]
+     ],
+     "after": "When they'd gone he told you what he'd been hearing in the temple, and from whom. It had nothing to do with the liver."
+    },
+    {
+     "label": "\"Then it's from the sea. Announce that.\"",
+     "fx": [
+      [
+       "people",
+       1
+      ],
+      [
+       "army",
+       1
+      ]
+     ],
+     "after": "It was announced that the gods warned of a danger from the sea. Two hundred men enlisted by the evening."
+    }
+   ]
+  },
+  {
+   "id": "insult",
+   "kind": "invention",
+   "art": "lyre",
+   "title": "Your new poem",
+   "prio": 2,
+   "once": true,
+   "A": {
+    "any": true
+   },
+   "text": "You've read your new tragedy to the table, all of it. There's a silence, and then {A} says that the ending was very complete.",
+   "options": [
+    {
+     "label": "Laugh",
+     "fx": [
+      [
+       "dread",
+       -1
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "You laughed first, and then they all did. The wine went round, and nobody asked for the second play."
+    },
+    {
+     "label": "Send him to the quarries for a week",
+     "fx": [
+      [
+       "dread",
+       2
+      ],
+      [
+       "love",
+       "A",
+       -3
+      ]
+     ],
+     "after": "He was taken to the quarries. When you sent for him a week later to hear it again, he listened for a while and then asked to be taken back."
+    },
+    {
+     "label": "Read it again. Slower",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "reveal",
+       "A"
+      ]
+     ],
+     "after": "You began again from the beginning. By the second messenger's speech {A} had put his hand over his eyes."
+    },
+    {
+     "label": "\"It's terrible!\" shouts {A}, happily",
+     "ifA": "drunkard",
+     "fx": [
+      [
+       "dread",
+       -1
+      ],
+      [
+       "people",
+       1
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "\"It's terrible!\" he shouted, and he fell on your neck. You'd suspected it for some time."
+    }
+   ]
+  },
+  {
+   "id": "keeper",
+   "kind": "history",
+   "art": "letter",
+   "title": "An offer he was slow to mention",
+   "source": "Polyaenus 5.2.4",
+   "A": {
+    "post": "treasury"
+   },
+   "prio": 6,
+   "min": 3,
+   "text": "A stranger offered {A} money to open the strongroom while you were away. He refused. He's telling you now, and it happened a month ago.",
+   "options": [
+    {
+     "label": "Thank him for his honesty",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "clue"
+      ]
+     ],
+     "after": "He told you everything he could remember about the man, down to his boots."
+    },
+    {
+     "label": "A month is a long time to think. Kill him",
+     "fx": [
+      [
+       "kill",
+       "A"
+      ]
+     ],
+     "after": "He was dead before dark. The steward who served with him has asked to be moved to the farms."
+    },
+    {
+     "label": "Take the seat from him",
+     "fx": [
+      [
+       "unseat",
+       "A"
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ]
+     ],
+     "after": "He unhooked the keys from his belt and put them on your table, and asked who was to have them."
+    }
+   ]
+  },
+  {
+   "id": "skim",
+   "kind": "invention",
+   "art": "coins",
+   "title": "The books don't balance",
+   "A": {
+    "post": "treasury",
+    "want": "silver"
+   },
+   "prio": 7,
+   "text": "{A} has built a marble porch. The treasury is short by about the price of a marble porch.",
+   "options": [
+    {
+     "label": "Admire the porch",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "silver",
+       -2
+      ]
+     ],
+     "after": "He gave you dinner under it. You praised the columns, and he told you what each of them had cost."
+    },
+    {
+     "label": "Take the porch. And the house",
+     "fx": [
+      [
+       "silver",
+       5
+      ],
+      [
+       "love",
+       "A",
+       -4
+      ],
+      [
+       "might",
+       "A",
+       -1
+      ]
+     ],
+     "after": "Your men took the porch down and carried it through the market, column by column, to the temple of Zeus."
+    },
+    {
+     "label": "\"Show him the second set of books.\"",
+     "ifYou": "ledger",
+     "fx": [
+      [
+       "silver",
+       3
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "might",
+       "A",
+       -1
+      ]
+     ],
+     "after": "You laid your own copy of the accounts beside his. \"You were a clerk,\" he said, after a time. \"I'd forgotten it.\" He paid back half."
+    }
+   ]
+  },
+  {
+   "id": "crowdhero",
+   "kind": "invention",
+   "art": "riot",
+   "title": "The people have a favourite",
+   "A": {
+    "faction": "citizens",
+    "mightMin": 3
+   },
+   "prio": 5,
+   "text": "The assembly wants to vote {A} a crown of leaves. Nobody remembers who proposed it.",
+   "options": [
+    {
+     "label": "Crown him yourself",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "might",
+       "A",
+       1
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "You put it on his head yourself. He wore it to dinner, and he's hung it over his door."
+    },
+    {
+     "label": "Crown everyone who fought",
+     "cost": 2,
+     "fx": [
+      [
+       "silver",
+       -2
+      ],
+      [
+       "people",
+       1
+      ],
+      [
+       "might",
+       "A",
+       -1
+      ]
+     ],
+     "after": "You had four thousand crowns made, and gave one to every man who'd fought. {A} got his with the rest."
+    },
+    {
+     "label": "Forbid it",
+     "fx": [
+      [
+       "people",
+       -2
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ]
+     ],
+     "after": "The herald said that the vote was out of order. They shouted him down, and some of them threw stones at your litter."
+    },
+    {
+     "label": "\"He's one of you. So was I.\"",
+     "ifYou": "plain",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "You told them that he was one of them, as you'd been, and that they'd chosen well. It was a short speech, and they believed it."
+    }
+   ]
+  },
+  {
+   "id": "guardpay",
+   "kind": "invention",
+   "art": "camp",
+   "title": "Pay day was last week",
+   "maxSilver": 2,
+   "A": {
+    "faction": "guard"
+   },
+   "prio": 9,
+   "text": "The soldiers' pay is eight days late. {A} mentions it politely. There are thirty of his men in the courtyard behind him.",
+   "options": [
+    {
+     "label": "Sell your own table silver",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "love",
+       "A",
+       1
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "The plate went to the mint that night. You've eaten from wood since, and the soldiers like to be told so."
+    },
+    {
+     "label": "Promise them the houses of the rich",
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "loveFaction",
+       "rich",
+       -2
+      ]
+     ],
+     "after": "You told them there were good houses in the city with too few people in them. They began that evening to walk about and look at doors."
+    },
+    {
+     "label": "\"Next month.\"",
+     "fx": [
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "army",
+       -2
+      ]
+     ],
+     "after": "Two companies marched out before dawn, and took the tents."
+    },
+    {
+     "label": "Pay them from your own strongbox. You kept one back",
+     "ifYou": "paymaster",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "army",
+       1
+      ]
+     ],
+     "after": "You'd kept a chest under your bed for this. {A} counted it in front of the men."
+    }
+   ]
+  },
+  {
+   "id": "exileletter",
+   "kind": "invention",
+   "art": "letter",
+   "title": "A letter from abroad",
+   "exiles": true,
+   "prio": 6,
+   "text": "{X} writes from abroad. He says that the bread is bad there, and that he was wrong, and that he knows what Carthage means to do in the spring.",
+   "options": [
+    {
+     "label": "Call him home",
+     "fx": [
+      [
+       "recall"
+      ],
+      [
+       "storm",
+       -2
+      ]
+     ],
+     "after": "He knelt on the quay and kissed the stones. His old friends came to see it, and you had their names taken."
+    },
+    {
+     "label": "Take his news and leave him there",
+     "fx": [
+      [
+       "storm",
+       -1
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "You used what he'd told you, and sent no answer. He didn't write again."
+    }
+   ]
+  },
+  {
+   "id": "funeral",
+   "kind": "invention",
+   "art": "sack",
+   "title": "A very large funeral",
+   "recentKill": true,
+   "prio": 9,
+   "text": "They're burying {K} today. His whole street is walking behind the bier, and people have come in from the farms.",
+   "options": [
+    {
+     "label": "Walk behind him too",
+     "fx": [
+      [
+       "dread",
+       -1
+      ],
+      [
+       "people",
+       1
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "You walked behind it with your head uncovered. They made room for you, and nobody spoke."
+    },
+    {
+     "label": "Take names",
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "clue"
+      ]
+     ],
+     "after": "Your clerk stood at the corner with a tablet. Some of the mourners spelled their names for him."
+    },
+    {
+     "label": "Give his sons a pension",
+     "cost": 2,
+     "fx": [
+      [
+       "silver",
+       -2
+      ],
+      [
+       "kin",
+       -1
+      ]
+     ],
+     "after": "The widow sent the money back. The eldest son came the next day, alone, and took it."
+    },
+    {
+     "label": "\"I did it. I'd do it again.\"",
+     "ifYou": "ruthless",
+     "fx": [
+      [
+       "dread",
+       1
+      ],
+      [
+       "guard",
+       2
+      ]
+     ],
+     "after": "You went up to the grave and told them that you'd killed him, and why, and that you'd do it again. They went home quietly."
+    }
+   ]
+  },
+  {
+   "id": "young",
+   "kind": "invention",
+   "art": "horse",
+   "title": "Someone hungry",
+   "table": "room",
+   "prio": 4,
+   "text": "{N} has waited at your gate for three days, in the rain. The guard asks what you want done with him. \"The men at your table are full,\" he says. \"I'm hungry.\"",
+   "options": [
+    {
+     "label": "Give him a chair",
+     "fx": [
+      [
+       "recruit"
+      ]
+     ],
+     "after": "You had him brought in and gave him a chair. He'd eaten everything in front of him before anyone spoke to him."
+    },
+    {
+     "label": "Not yet",
+     "fx": [
+      [
+       "silver",
+       1
+      ]
+     ],
+     "after": "You sent him away. He left you a present with the guard, a good knife, and asked when he should come back."
+    }
+   ]
+  },
+  {
+   "id": "ball",
+   "kind": "history",
+   "art": "dice",
+   "title": "The joke at the ball game",
+   "source": "Cicero, Tusculan Disputations 5.60",
+   "once": true,
+   "A": {
+    "any": true
+   },
+   "prio": 3,
+   "text": "You take off your cloak to play ball, and hand your sword to a boy who's fond of you. \"There, now,\" says {A}, \"you've trusted someone with your life.\" And the boy smiles.",
+   "options": [
+    {
+     "label": "Laugh",
+     "fx": [
+      [
+       "love",
+       "A",
+       1
+      ],
+      [
+       "dread",
+       -1
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "You laughed and played on, but you dropped the next three throws, and the boy was sent home early."
+    },
+    {
+     "label": "Have them both killed",
+     "fx": [
+      [
+       "kill",
+       "A"
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "You had {A} killed for showing how it could be done, and the boy for smiling at it. You'd loved the boy. You didn't leave your room for some days."
+    },
+    {
+     "label": "Take the sword back, and play with it on",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "You strapped it on again and played in it. It bruised your leg. The others let you win."
+    },
+    {
+     "label": "\"He was an actor once. So was I.\"",
+     "ifYou": "actor",
+     "fx": [
+      [
+       "people",
+       1
+      ],
+      [
+       "guard",
+       1
+      ]
+     ],
+     "after": "You clutched your side and fell. When you got up again they were all so white that you gave each of them a present."
+    }
+   ]
+  },
+  {
+   "id": "dug",
+   "kind": "invention",
+   "art": "gate",
+   "title": "\"My\" {P}",
+   "A": {
+    "dug": true
+   },
+   "prio": 6,
+   "text": "{A} has begun to say \"my men\" and \"my gate\". He's held the {P} so long that the clerks ask him before they ask you.",
+   "options": [
+    {
+     "label": "Let him have the word",
+     "fx": [
+      [
+       "love",
+       "A",
+       1
+      ],
+      [
+       "might",
+       "A",
+       1
+      ]
+     ],
+     "after": "You let it pass. He's had his name cut over the door."
+    },
+    {
+     "label": "Correct him, in front of them",
+     "fx": [
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "\"Whose gate?\" you asked, with the others there. \"Yours,\" he said. He said it again in the evening, though nobody had asked."
+    },
+    {
+     "label": "Split the seat's pay with his clerks",
+     "cost": 1,
+     "fx": [
+      [
+       "silver",
+       -1
+      ],
+      [
+       "might",
+       "A",
+       -2
+      ]
+     ],
+     "after": "You doubled the pay of his clerks and had them paid from your own hand. They bring you the letters first now."
+    },
+    {
+     "label": "\"Whose gate?\" asks your wife's ghost",
+     "ifYou": "haunted",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "reveal",
+       "A"
+      ]
+     ],
+     "after": "You heard yourself ask your wife whose gate it was. He looked at the place where you were looking. Then he told you what he thought of you, quite gently."
+    }
+   ]
+  },
+  {
+   "id": "spyfound",
+   "kind": "invention",
+   "art": "mask",
+   "title": "Two reports",
+   "A": {
+    "post": "spies"
+   },
+   "plot": true,
+   "prio": 6,
+   "text": "{A}'s report says that all's quiet. The fishwife at the Achradina gate, who's been right before, says that it isn't.",
+   "options": [
+    {
+     "label": "Trust {A}",
+     "fx": [
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "You put her note in the fire, and told {A} that you had. He thanked you."
+    },
+    {
+     "label": "Test him",
+     "fx": [
+      [
+       "reveal",
+       "A"
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "You told {A} something false, in confidence, and waited for it. It came back to you in nine days, by way of a flute-girl."
+    },
+    {
+     "label": "Pay the fishwife",
+     "cost": 1,
+     "fx": [
+      [
+       "silver",
+       -1
+      ],
+      [
+       "trueclue"
+      ]
+     ],
+     "after": "She counted the money twice, and then she told you."
+    },
+    {
+     "label": "Forgive him before he asks",
+     "ifYou": "forgiving",
+     "fx": [
+      [
+       "love",
+       "A",
+       3
+      ]
+     ],
+     "after": "You told him that whatever it was, it was forgiven. He opened his mouth to answer, and then he wept."
+    }
+   ]
+  },
+  {
+   "id": "walls_song",
+   "kind": "history",
+   "art": "walls",
+   "title": "The tyrant carries stones",
+   "source": "Diodorus 14.18.6 to 14.18.7",
+   "once": true,
+   "A": {
+    "post": "walls"
+   },
+   "prio": 5,
+   "text": "It's noon on the heights, and the gangs building the wall have sat down. {A} says that they'd get up for one thing, and that's to see you carry a stone.",
+   "options": [
+    {
+     "label": "Strip and carry stones",
+     "fx": [
+      [
+       "walls",
+       2
+      ],
+      [
+       "people",
+       2
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "You took off your cloak and carried stones with them until dark. Anyone could have come up to you, and many did, and helped."
+    },
+    {
+     "label": "Offer a prize to the fastest gang",
+     "cost": 2,
+     "fx": [
+      [
+       "silver",
+       -2
+      ],
+      [
+       "walls",
+       2
+      ]
+     ],
+     "after": "You offered a silver cup to each gang that finished its stretch first. They worked by torchlight."
+    },
+    {
+     "label": "Send whips",
+     "fx": [
+      [
+       "walls",
+       2
+      ],
+      [
+       "people",
+       -2
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "The overseers were given whips. The wall went up on time."
+    }
+   ]
+  },
+  {
+   "id": "motyan",
+   "kind": "history",
+   "art": "hilltown",
+   "title": "War, or not yet",
+   "source": "Diodorus 14.45.2 to 14.47",
+   "once": true,
+   "min": 5,
+   "max": 9,
+   "prio": 7,
+   "A": {
+    "best": "war"
+   },
+   "text": "{A} wants to sail against Carthage now. \"They've had plague in the city,\" he says. \"A year from now they'll be well again, and you'll be a year older.\"",
+   "options": [
+    {
+     "label": "Send the herald: war now",
+     "fx": [
+      [
+       "storm",
+       -4
+      ],
+      [
+       "landing",
+       -1
+      ],
+      [
+       "army",
+       1
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "Your herald read the letter aloud in their senate: free the Greek cities, or have war. They hired every man they could find, and there weren't enough."
+    },
+    {
+     "label": "Buy time with gifts",
+     "cost": 3,
+     "fx": [
+      [
+       "silver",
+       -3
+      ],
+      [
+       "landing",
+       1
+      ]
+     ],
+     "after": "You sent them horses and a gold cup. Their envoys stayed for a month, and walked round the walls every morning."
+    },
+    {
+     "label": "Neither. Keep building",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "{A} rolled up his map and asked whether he might go to his farm."
+    },
+    {
+     "label": "\"I'll lead it myself. Every town we have\"",
+     "ifYou": "relentless",
+     "fx": [
+      [
+       "storm",
+       -5
+      ],
+      [
+       "landing",
+       -2
+      ],
+      [
+       "army",
+       2
+      ]
+     ],
+     "after": "You struck the table and said that you'd lead it yourself, and before summer. They were still cheering when the smiths were woken."
+    }
+   ]
+  },
+  {
+   "id": "debt",
+   "kind": "invention",
+   "art": "dice",
+   "title": "He's gambling",
+   "A": {
+    "faction": "family"
+   },
+   "prio": 3,
+   "once": true,
+   "text": "{A} owes money to some merchants with Carthaginian names. He's come to tell you before they do.",
+   "options": [
+    {
+     "label": "Pay it",
+     "cost": 3,
+     "fx": [
+      [
+       "silver",
+       -3
+      ],
+      [
+       "love",
+       "A",
+       3
+      ]
+     ],
+     "after": "You paid it. He wept, and then he mentioned that there was a second debt, a smaller one."
+    },
+    {
+     "label": "Let him sweat",
+     "fx": [
+      [
+       "plotSilver",
+       1
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "You told him that a man should pay what he owes. He's been seen since at the merchants' house, and he comes out cheerful."
+    }
+   ]
+  },
+  {
+   "id": "mercland",
+   "kind": "history",
+   "art": "harvest",
+   "title": "Land instead of pay",
+   "source": "Diodorus 14.78.2",
+   "A": {
+    "faction": "guard"
+   },
+   "town": "leontini",
+   "prio": 5,
+   "once": true,
+   "min": 4,
+   "text": "{A}'s men are growing old. They'd take the farms of Leontini, he says, in place of their pay, and never ask you for silver again.",
+   "options": [
+    {
+     "label": "Give them the town",
+     "fx": [
+      [
+       "army",
+       3
+      ],
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "people",
+       -2
+      ],
+      [
+       "townFree",
+       "leontini"
+      ]
+     ],
+     "after": "Ten thousand soldiers were given land there. The people of Leontini walked to Syracuse with what they could carry on their backs."
+    },
+    {
+     "label": "Refuse",
+     "fx": [
+      [
+       "love",
+       "A",
+       -2
+      ]
+     ],
+     "after": "You said that the farms had owners. {A} said that so had many places he'd taken for you."
+    }
+   ]
+  },
+  {
+   "id": "bed",
+   "kind": "history",
+   "art": "gate",
+   "title": "The bridge to your bed",
+   "source": "Cicero, Tusculan Disputations 5.59",
+   "once": true,
+   "dreadMin": 5,
+   "prio": 4,
+   "text": "You haven't slept for eleven nights. The builder proposes a ditch round your bed, with a plank across it that you can pull in after you.",
+   "options": [
+    {
+     "label": "Dig it",
+     "cost": 1,
+     "fx": [
+      [
+       "silver",
+       -1
+      ],
+      [
+       "guard",
+       2
+      ]
+     ],
+     "after": "It was dug in a week. Every night you cross, and draw in the plank, and listen to the water."
+    },
+    {
+     "label": "Sleep in the barracks",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "loveFaction",
+       "guard",
+       1
+      ],
+      [
+       "loveFaction",
+       "family",
+       -1
+      ]
+     ],
+     "after": "You had a cot put among the soldiers. They snore, and one of them talks. Your wives have heard where you sleep."
+    },
+    {
+     "label": "Sleep with the door open",
+     "fx": [
+      [
+       "dread",
+       -2
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "after": "You slept with the door open. In the morning the guard told you that your brother's dog had come in, and gone out again."
+    }
+   ]
+  },
+  {
+   "id": "aristippus",
+   "kind": "invention",
+   "art": "lyre",
+   "title": "The philosopher of comfort",
+   "once": true,
+   "prio": 3,
+   "dreadMin": 3,
+   "text": "Aristippus of Cyrene wants a favour for a friend, and he's thrown himself at your feet to get it. Somebody laughs at him. \"It isn't my fault,\" he says from the floor. \"The man has his ears in his feet.\"",
+   "options": [
+    {
+     "label": "Keep him at court",
+     "cost": 1,
+     "fx": [
+      [
+       "silver",
+       -1
+      ],
+      [
+       "dread",
+       -2
+      ]
+     ],
+     "after": "You gave him the favour and a place at dinner. He eats well, and he's told you two true things already."
+    },
+    {
+     "label": "\"Whose ears do you have?\"",
+     "fx": [
+      [
+       "revealWorst"
+      ]
+     ],
+     "after": "You asked him whose ears he'd borrow, if he wanted to hear what was said of you. He thought about it, and he nodded towards {W}."
+    }
+   ],
+   "source": "The joke about the feet: Diogenes Laertius 2.79, the visit's date is unknown"
+  },
+  {
+   "id": "soldierslove",
+   "kind": "invention",
+   "art": "camp",
+   "title": "Songs in the camp",
+   "A": {
+    "post": "army",
+    "mightMin": 4
+   },
+   "prio": 6,
+   "text": "The soldiers have a marching song with six verses about {A}. You come into the fourth.",
+   "options": [
+    {
+     "label": "Learn it. Sing it with them",
+     "fx": [
+      [
+       "guard",
+       1
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "You learned it and marched with them to the river, singing. They've put you in the second verse."
+    },
+    {
+     "label": "Promote him out of the army",
+     "fx": [
+      [
+       "unseat",
+       "A"
+      ],
+      [
+       "might",
+       "A",
+       -2
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ]
+     ],
+     "after": "You gave him an honour that has to be exercised in the city. The song has got slower."
+    },
+    {
+     "label": "Leave it",
+     "fx": [
+      [
+       "might",
+       "A",
+       1
+      ]
+     ],
+     "after": "They'd made nine verses of it by the spring."
+    }
+   ]
+  },
+  {
+   "id": "drunk",
+   "kind": "invention",
+   "art": "amphora",
+   "title": "Wine talks",
+   "A": {
+    "trait": "drunkard"
+   },
+   "prio": 7,
+   "text": "{A} is standing on the table and telling every man there what the others think of him. He's going round in order, and he's three places from you.",
+   "options": [
+    {
+     "label": "Let him finish",
+     "fx": [
+      [
+       "clue"
+      ],
+      [
+       "reveal",
+       "A"
+      ],
+      [
+       "love",
+       "A",
+       1
+      ]
+     ],
+     "after": "He got as far as you, and stopped, and said that he'd always liked you. Then he fell. You'd learned a good deal by then."
+    },
+    {
+     "label": "Get him down before he reaches you",
+     "fx": [
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "guard",
+       1
+      ]
+     ],
+     "after": "The guards lifted him down when he was one place from you. The others were disappointed, and they didn't hide it well."
+    }
+   ]
+  },
+  {
+   "id": "luckyman",
+   "kind": "invention",
+   "art": "dice",
+   "title": "Double sixes",
+   "A": {
+    "trait": "lucky"
+   },
+   "prio": 4,
+   "text": "{A} has won eleven throws running, and the guards are touching his shoulder for luck. He offers you one throw, for anything you like.",
+   "options": [
+    {
+     "label": "Throw for silver",
+     "fx": [
+      [
+       "silver",
+       3
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ]
+     ],
+     "after": "You threw, and you won. He'd never lost before. He asked to see the dice."
+    },
+    {
+     "label": "Throw for his secrets",
+     "fx": [
+      [
+       "reveal",
+       "A"
+      ],
+      [
+       "clue"
+      ]
+     ],
+     "after": "He lost, and he paid. He told you a thing about himself, and then a thing about somebody else."
+    },
+    {
+     "label": "\"Keep your luck. I may need it.\"",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ]
+     ],
+     "after": "You told him to keep his luck, because you might need it. He gave you one of the dice, and you've kept it."
+    }
+   ]
+  },
+  {
+   "id": "cruelwork",
+   "kind": "invention",
+   "art": "mask",
+   "title": "What he does at night",
+   "A": {
+    "trait": "cruel"
+   },
+   "prio": 6,
+   "text": "The neighbours have complained of the noise from {A}'s cellar. He says that he's saving your life down there.",
+   "options": [
+    {
+     "label": "\"Carry on.\"",
+     "fx": [
+      [
+       "clue"
+      ],
+      [
+       "dread",
+       2
+      ],
+      [
+       "people",
+       -1
+      ]
+     ],
+     "after": "You told him to go on. He brought you a name at breakfast, and the man it belonged to was already dead."
+    },
+    {
+     "label": "Go down and see",
+     "fx": [
+      [
+       "dread",
+       -1
+      ],
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "people",
+       1
+      ]
+     ],
+     "after": "You went down and had them all let out. One of them kissed your hand. {A} asked how he was expected to do his work."
+    }
+   ]
+  },
+  {
+   "id": "piouswarn",
+   "kind": "invention",
+   "art": "temple",
+   "title": "The goddess is waiting",
+   "A": {
+    "trait": "pious"
+   },
+   "prio": 5,
+   "text": "There was thunder last night in a clear sky. {A} says that the goddess wants back what you took from her temple. He's afraid for you, and he hasn't slept.",
+   "options": [
+    {
+     "label": "Give the temple its gold back",
+     "cost": 3,
+     "fx": [
+      [
+       "silver",
+       -3
+      ],
+      [
+       "dread",
+       -2
+      ],
+      [
+       "love",
+       "A",
+       2
+      ]
+     ],
+     "after": "You sent it all back, with a white ox. {A} went with it himself, barefoot."
+    },
+    {
+     "label": "\"Then she can queue.\"",
+     "fx": [
+      [
+       "love",
+       "A",
+       -2
+      ],
+      [
+       "dread",
+       1
+      ]
+     ],
+     "after": "You said that the goddess could stand in line with the others. It thundered again that night, and {A} stayed until morning in her temple."
+    }
+   ]
+  },
+  {
+   "id": "beloved2",
+   "kind": "invention",
+   "art": "assembly",
+   "title": "They touch his cloak",
+   "A": {
+    "trait": "beloved"
+   },
+   "prio": 5,
+   "text": "When {A} walks through the market people touch his cloak. When you walk through it they step back.",
+   "options": [
+    {
+     "label": "Walk with him",
+     "fx": [
+      [
+       "people",
+       2
+      ],
+      [
+       "might",
+       "A",
+       1
+      ]
+     ],
+     "after": "You went with him. They came up to him as they always do, and some of them, being so close, spoke to you as well."
+    },
+    {
+     "label": "Ask him how he does it",
+     "fx": [
+      [
+       "love",
+       "A",
+       2
+      ],
+      [
+       "dread",
+       -1
+      ]
+     ],
+     "after": "\"I ask them how they are,\" he said, \"and then I wait to be told.\""
+    }
+   ]
+  },
+  {
+   "id": "twins",
+   "kind": "invention",
+   "art": "feast",
+   "title": "Old friends",
+   "A": {
+    "any": true
+   },
+   "B": {
+    "any": true
+   },
+   "prio": 4,
+   "min": 3,
+   "friends": true,
+   "text": "{A} and {B} now dine together four nights in seven. They stop talking when the servants come in. It was the servants who told you.",
+   "options": [
+    {
+     "label": "Invite yourself",
+     "fx": [
+      [
+       "love",
+       "A",
+       1
+      ],
+      [
+       "love",
+       "B",
+       1
+      ],
+      [
+       "friends",
+       "A",
+       "B"
+      ]
+     ],
+     "after": "You invited yourself. They told you a long story about a goat, and were good company."
+    },
+    {
+     "label": "Send one of them away on business",
+     "fx": [
+      [
+       "love",
+       "B",
+       -1
+      ],
+      [
+       "reveal",
+       "A"
+      ]
+     ],
+     "after": "You sent {B} to look at some timber. Without him {A} talked freely, and mostly about you."
+    },
+    {
+     "label": "Tell each what the other said",
+     "fx": [
+      [
+       "enemies",
+       "A",
+       "B"
+      ],
+      [
+       "love",
+       "A",
+       -1
+      ],
+      [
+       "love",
+       "B",
+       -1
+      ]
+     ],
+     "after": "You told each of them what the other had said about him. Neither had said it. By spring they'd both said worse."
+    }
+   ]
+  }
+ ]
+}

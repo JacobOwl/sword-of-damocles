@@ -1,5 +1,7 @@
 # Scope
 
+**Current build (Jacob, 2026-12-21): the overhaul in `reign/`.** In: one ruler, one city, one table, and everything in `docs/reign-design.md`. Out: a second campaign or ruler, an empire after the siege, a city map, multiplayer. The Phase 2 list below describes the older game, which stays playable but isn't being built on.
+
 Current phase: **2, "The Island"**, the target of the first real test. Change this file only by a logged decision.
 
 Phase 1, "The Citadel", is the foundation Phase 2 is built on. It stays playable as its own scenario (Syracuse alone, Carthage as a clock), and everything in it carries over. It is no longer a gate. (Jacob, 2026-11-22.)
