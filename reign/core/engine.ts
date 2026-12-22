@@ -1,6 +1,7 @@
 // The reign game, headless and deterministic: one seeded stream, no clock, no page.
 // One season: scenes (goal, audience) -> plan (send each man to one job) -> endSeason (jobs, war, siege, hearts, the sword).
-import { MEN, WANTS, SCARS, POSTS, TOWNS, MATTERS, SIEGE, matterDef, AUDIENCES, YOU, YOUR_SKILLS, TRAITS, YOURS, BARKS, PROLOGUE, DAMOCLES, dateOf } from "./data.ts";
+import { MEN, WANTS, SCARS, POSTS, TOWNS, MATTERS, SIEGE, matterDef, AUDIENCES, YOU, YOUR_SKILLS, TRAITS, BORN, YOURS, BARKS, PROLOGUE, DAMOCLES, dateOf } from "./data.ts";
+import { arcScene, arcChoose, arcsEnd, arcFxText, arcApply, arcBark } from "../arcs/arcs.ts";
 import type { State, Man, Skill, Fx, Mode, Scene, Step, Clue, Goal, Decree, Want, Intent, Faction, Vote, Call, Link } from "./types.ts";
 
 // ---------- small helpers ----------
@@ -227,11 +228,12 @@ export function fxText(s: State, fx: Fx[], r: Roles = {}): string[] {
     else if (k === "kinUp") out.push("Their kin will help any plot (+1)");
     else if (k === "enemies") out.push("They become enemies");
     else if (k === "townFree") out.push(`You give up ${TOWNS[a as string].name}`);
+    else { const t = arcFxText(s, [k, a, b] as Fx, r); if (t) out.push(t); }
   }
   return out;
 }
 export function apply(s: State, fx: Fx[], r: Roles = {}, why = "what you decided") {
-  for (const [k, a, b] of fx) {
+  for (const [k, a, b, c] of fx) {
     const n = a as number, id = r[a as string] ?? (a as string);
     if (k === "silver") s.silver = Math.max(0, s.silver + n);
     else if (k === "people") s.people = clamp(s.people + n, 0, 10);
@@ -266,11 +268,14 @@ export function apply(s: State, fx: Fx[], r: Roles = {}, why = "what you decided
     else if (k === "recruit") recruit(s, r.N!);
     else if (k === "kin") s.kin = Math.max(0, s.kin - 1);
     else if (k === "townFree") s.towns[a as string] = { id: a as string, holder: "you", fate: "sacked" };
+    else arcApply(s, [k, a, b, c] as Fx, r, why);
   }
 }
 export function see(s: State, id: string) { const m = s.men[id]; if (!m) return; m.seen = s.t; m.wantKnown = true; delete s.flags[`lieseen_${id}`]; }
+/** A man falls: dead, out of his seat, out of any plot. No dread, no feud. */
+export function fall(s: State, id: string) { s.men[id].status = "dead"; vacate(s, id); leavePlot(s, id); }
 function vacate(s: State, id: string) { const p = postOf(s, id); if (p) s.posts[p] = null; delete s.plan[id]; if (s.watch === id) s.watch = null; s.intents = s.intents.filter((i) => i.who !== id && i.other !== id); }
-function leavePlot(s: State, id: string) {
+export function leavePlot(s: State, id: string) {
   if (!s.plot) return;
   s.plot.members = s.plot.members.filter((x) => x !== id);
   if (!s.plot.members.length) { s.plot = null; story(s, "The plot fell apart."); }
@@ -581,9 +586,9 @@ export const candidates = (s: State) => s.flags.cands as string[];
 
 // ---------- a new game ----------
 function rollTraits(s: State, id: string): string[] {
-  const own = Object.keys(TRAITS).filter((k) => TRAITS[k].fit?.includes(id) || MEN[id].fit?.includes(k)), out = own.length ? [own[0]] : [];
+  const own = Object.keys(BORN).filter((k) => TRAITS[k].fit?.includes(id) || MEN[id].fit?.includes(k)), out = own.length ? [own[0]] : [];
   const clash: [string, string][] = [["proud", "modest"], ["brave", "coward"], ["steadfast", "grudging"], ["cruel", "beloved"]];
-  while (out.length < 2) { const k = pick(s, Object.keys(TRAITS)); if (!out.includes(k) && !clash.some(([a, b]) => (a === k && out.includes(b)) || (b === k && out.includes(a)))) out.push(k); }
+  while (out.length < 2) { const k = pick(s, Object.keys(BORN)); if (!out.includes(k) && !clash.some(([a, b]) => (a === k && out.includes(b)) || (b === k && out.includes(a)))) out.push(k); }
   return out;
 }
 function makeMan(s: State, id: string): Man {
@@ -641,7 +646,7 @@ function openSeason(s: State) {
   if (s.landed && !s.plagued && s.t === s.landing + 2) plague(s);
   intents(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4) s.scenes.push(goalScene(s));
-  const a = audience(s); if (a) s.scenes.push(a);
+  const a = arcScene(s) ?? audience(s); if (a) s.scenes.push(a);
   if (!s.scenes.length) s.phase = "plan";
 }
 function land(s: State) {
@@ -743,6 +748,7 @@ function barks(s: State): Record<string, string> {
     const from = BARKS.filter((b) => fitsBark(s, id, b.if) && !(masked && (b.if.loveMax !== undefined) ) && !(s.men[id].liar && b.if.loveMax !== undefined));
     for (const b of from) { if (b.p !== undefined && rnd(st) > b.p) continue; const left = b.say.filter((x) => !said.includes(x) && !heard.includes(x)); if (!left.length) continue; out[id] = left[Math.floor(rnd(st) * left.length)]; said.push(out[id]); heard.push(out[id]); break; }
   }
+  for (const id of table(s)) { const x = arcBark(s, id); if (x) out[id] = x; } // what he remembers comes first
   return out;
 }
 const fill = (s: State, x: string, r: Roles) => x.replace(/\{([ABHXKNWP])\}/g, (_m, k) => (k === "P" ? (POSTS.find((p) => p.id === postOf(s, r.A!))?.name.replace(/^(the|your) /i, "") ?? "seat") : r[k] ? short(r[k]!) : "someone"));
@@ -768,6 +774,7 @@ export function choose(s: State, i: number) {
   if (sc.id === "damocles" && i === 0) { s.scenes.splice(1, 0, feast(s)); }
   if (sc.kind === "sentence" && i === 3) story(s, `You forgave ${name(sc.who!)}, in public.`);
   if (sc.kind === "audience") story(s, `${sc.title}: ${o.label.replace(/^"|"$/g, "")}.`);
+  if (sc.kind === "audience") arcChoose(s, sc, i);
   sc.result = o.after ?? "";
 }
 export function next(s: State) { // close an answered scene
@@ -899,6 +906,7 @@ function rest(s: State) { // after the war is decided: siege, intents, hearts, p
   if (s.over) return finish(s);
   for (const i of s.intents) resolveIntent(s, i, add);
   hearts(s, add);
+  arcsEnd(s, add);
   checkGoals(s, add);
   if (s.people >= 8) s.people -= 1; // the loved are soon taken for granted
   // purse

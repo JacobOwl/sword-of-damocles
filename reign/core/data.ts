@@ -8,6 +8,7 @@ import matters2J from "../data/matters-2.json" with { type: "json" };
 import audJ from "../data/audiences.json" with { type: "json" };
 import aud2J from "../data/audiences-2.json" with { type: "json" };
 import traitJ from "../data/traits.json" with { type: "json" };
+import arcJ from "../data/arcs.json" with { type: "json" };
 import type { ManDef, Fx, Skill, Want } from "./types.ts";
 
 export const MEN = Object.fromEntries(([...menJ.men, ...men2J.men] as any[]).map((m) => [m.id, m])) as Record<string, ManDef>;
@@ -35,7 +36,9 @@ export const dateOf = (t: number) => {
 };
 
 export interface TraitDef { name: string; does: string; fit?: string[] }
-export const TRAITS = traitJ.traits as Record<string, TraitDef>;
+/** The traits a man can start with, and the ones he can only earn in his story. */
+export const BORN = traitJ.traits as Record<string, TraitDef>;
+export const TRAITS = { ...BORN, ...arcJ.traits } as Record<string, TraitDef>;
 export const YOURS = traitJ.yours as Record<string, TraitDef>;
 export const BARKS = [...barks2J.barks, ...traitJ.barks] as { if: any; p?: number; say: string[] }[];
 export interface PrologueDef { id: string; history?: boolean; art: string; year: string; title: string; source: string; text: string; options: { label: string; trait?: string; who?: string; fx: Fx[]; after: string }[] }

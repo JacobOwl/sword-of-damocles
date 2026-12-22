@@ -11,7 +11,7 @@ export interface ManDef {
 export interface Man {
   id: string; might: number; love: number; want: Want; wantKnown: boolean; seen: number; // last season his heart was read
   liar: boolean; // the best liar at the table: shows Loyal whatever he feels
-  status: "table" | "dead" | "exile"; bound: boolean; traits: string[]; tenure: number;
+  status: "table" | "dead" | "exile" | "gone"; bound: boolean; traits: string[]; tenure: number;
   titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
   log: { t: number; love: number; why: string }[]; hist: number[]; // true feeling, season by season (shown only at the end)
   trueDeath?: "guilty" | "innocent"; tried?: boolean;
