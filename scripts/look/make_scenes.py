@@ -5,11 +5,12 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 from cut_heads import load
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT=os.path.join(ROOT,'ui/look/art/scenes'); os.makedirs(OUT,exist_ok=True)
+# (harvest, fire and street are made by make_battles.py)
 # id: (met object, centre x, centre y, width as a share of the picture, brightness, shape as width over height)
-P={'lyre':(247009,.52,.50,.74,.82,.95),'assembly':(437330,.56,.52,.76,1.5,1.1),'dagger':(437286,.42,.36,.90,1.35,1.0),'fire':(435678,.36,.42,.58,1.25,1.05),
+P={'lyre':(247009,.52,.50,.74,.82,.95),'assembly':(437330,.56,.52,.76,1.5,1.1),'dagger':(437286,.42,.36,.90,1.35,1.0),
 'gate':(437479,.50,.78,.96,1.5,1.15),'siege':(437795,.60,.62,.80,1.12,1.0),'hilltown':(436553,.48,.52,.80,1.0,1.05),
 'sickness':(437507,.46,.52,.94,2.1,.85),'temple':(438949,.50,.42,.96,1.0,.95),
-'wedding':(437268,.52,.42,.92,1.05,1.05),'walls':(436455,.56,.45,.90,1.1,.95),'harvest':(435773,.44,.55,.68,1.35,1.15),'herald':(437788,.50,.50,.92,1.15,.9),
+'wedding':(437268,.52,.42,.92,1.05,1.05),'walls':(436455,.56,.45,.90,1.1,.95),'herald':(437788,.50,.50,.92,1.15,.9),
 'storm':(438950,.52,.52,.74,1.9,1.1),'camp':(437327,.52,.42,.94,1.2,.95),
 'battle':(437794,.40,.48,.80,1.25,1.0),'riot':(437329,.46,.60,.72,1.4,1.1),'trial':(437333,.50,.42,.92,1.9,.95),'sack':(438559,.52,.50,.80,1.1,1.05),'isle':(435683,.50,.50,.66,1.35,1.1)}
 def lamp(im,gain=1.,cx=.42,cy=.40,warm=1.,edge=1.):

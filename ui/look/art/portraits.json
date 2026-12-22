@@ -168,6 +168,120 @@
    "date": "early 5th century BCE",
    "accession": "74.51.2837",
    "url": "https://www.metmuseum.org/art/collection/search/242388"
+  },
+  "antisthenes": {
+   "file": "men/antisthenes.webp",
+   "object": "Marble portrait bust of an elderly man",
+   "culture": "Roman",
+   "date": "2nd century CE",
+   "accession": "08.258.45",
+   "url": "https://www.metmuseum.org/art/collection/search/248117"
+  },
+  "arcesilaus": {
+   "file": "men/arcesilaus.webp",
+   "object": "Marble portrait bust of a man",
+   "culture": "Roman",
+   "date": "mid-1st century CE",
+   "url": "https://www.metmuseum.org/art/collection/search/252470"
+  },
+  "argeius": {
+   "file": "men/argeius.webp",
+   "object": "Marble relief fragment with the head of Mars",
+   "culture": "Roman",
+   "date": "early 3rd century CE",
+   "url": "https://www.metmuseum.org/art/collection/search/250709"
+  },
+  "aristomache": {
+   "file": "men/aristomache.webp",
+   "object": "Marble female herm",
+   "culture": "Roman",
+   "date": "1st century CE",
+   "url": "https://www.metmuseum.org/art/collection/search/254498"
+  },
+  "bodostor": {
+   "file": "men/bodostor.webp",
+   "object": "Limestone male head",
+   "culture": "Cypriot",
+   "date": "late 6th century BCE",
+   "accession": "74.51.2836",
+   "url": "https://www.metmuseum.org/art/collection/search/242387"
+  },
+  "damocles": {
+   "file": "men/damocles.webp",
+   "object": "Marble head of Herakles",
+   "culture": "Roman",
+   "date": "1st century CE",
+   "accession": "28.57.1",
+   "url": "https://www.metmuseum.org/art/collection/search/252953"
+  },
+  "doris": {
+   "file": "men/doris.webp",
+   "object": "Marble head of an elderly woman",
+   "culture": "Roman",
+   "date": "ca. 40-20 BCE",
+   "accession": "2000.38",
+   "url": "https://www.metmuseum.org/art/collection/search/257433"
+  },
+  "eucles": {
+   "file": "men/eucles.webp",
+   "object": "Marble portrait head of an elderly man",
+   "culture": "Roman",
+   "date": "1st century BCE",
+   "accession": "13.229.4",
+   "url": "https://www.metmuseum.org/art/collection/search/248800"
+  },
+  "exaenetus": {
+   "file": "men/exaenetus.webp",
+   "object": "Marble head of a man wearing a laurel wreath",
+   "culture": "Roman",
+   "date": "1st century CE",
+   "accession": "09.221.7",
+   "url": "https://www.metmuseum.org/art/collection/search/248144"
+  },
+  "magius": {
+   "file": "men/magius.webp",
+   "object": "Marble portrait of a man",
+   "culture": "Roman",
+   "date": "late 1st century BCE",
+   "url": "https://www.metmuseum.org/art/collection/search/251040"
+  },
+  "marsyas": {
+   "file": "men/marsyas.webp",
+   "object": "Marble head of Herakles",
+   "culture": "Roman",
+   "date": "1st or 2nd century CE",
+   "accession": "18.145.14",
+   "url": "https://www.metmuseum.org/art/collection/search/250678"
+  },
+  "menes": {
+   "file": "men/menes.webp",
+   "object": "Marble head of an old fisherman",
+   "culture": "Roman",
+   "date": "1st-2nd century CE",
+   "url": "https://www.metmuseum.org/art/collection/search/252536"
+  },
+  "pharacidas": {
+   "file": "men/pharacidas.webp",
+   "object": "Marble head of Herakles",
+   "culture": "Roman",
+   "date": "1st century CE",
+   "url": "https://www.metmuseum.org/art/collection/search/252932"
+  },
+  "philoxenus": {
+   "file": "men/philoxenus.webp",
+   "object": "Marble portrait head of Antinoos",
+   "culture": "Roman",
+   "date": "ca. 130-138 CE",
+   "accession": "1996.401",
+   "url": "https://www.metmuseum.org/art/collection/search/256530"
+  },
+  "telesides": {
+   "file": "men/telesides.webp",
+   "object": "Marble bust of a man",
+   "culture": "Roman",
+   "date": "14-68 CE",
+   "accession": "21.88.11",
+   "url": "https://www.metmuseum.org/art/collection/search/251037"
   }
  }
 }

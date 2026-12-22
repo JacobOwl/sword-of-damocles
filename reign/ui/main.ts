@@ -6,6 +6,8 @@ import "../../ui/look/stage.css";
 import terrain from "../../ui/look/art/map.webp";
 import swordArt from "../../ui/look/art/sword.webp";
 import { LINK_ART, drawChain, linksReady, pen, type Bond } from "../../ui/look/look.ts";
+import { strike } from "../core/coins.ts";
+import { coinHtml, coinSays, keep, box } from "./coin.ts";
 import { obituary } from "../core/obituary.ts";
 import * as GW from "../core/works.ts";
 import * as G from "../core/engine.ts";
@@ -298,7 +300,7 @@ function title() {
   const old = stored();
   return `<div class="screen title"><div class="titleart"><i class="hairline"></i><img class="bigsword" src="${swordArt}" alt="">${face(YOU)}</div><div class="titletext"><h1>The Sword of Damocles</h1><p class="epi">The tyrant of Syracuse used to say he had fastened his rule with adamantine bonds: fear, and force, and ships, and guards.<small>Plutarch, Dion 7 and 10</small></p>
 <p>You are Dionysius. You were a clerk. Hold seven men by what they owe you, what they swore, and what they're afraid of. Carthage lands in three years.</p>
-<div class="starts">${old && !old.s.over ? `<button class="go" data-do="resume"><b>Go back to your reign</b><span>${dateOf(old.s.t)}</span></button>` : ""}<button class="${old && !old.s.over ? "" : "go"}" data-do="start|learn"><b>A first reign</b><span>A little more guard, a little less Carthage. You'll probably still die.</span></button><button data-do="start|tyrant"><b>Tyrant</b><span>As it was meant.</span></button><button data-do="start|damocles"><b>Under the sword</b><span>For people who've won.</span></button></div><p class="small">About an hour. Hover over anything, or hold it on a phone, to see what it means.</p></div></div>`;
+<div class="starts">${old && !old.s.over ? `<button class="go" data-do="resume"><b>Go back to your reign</b><span>${dateOf(old.s.t)}</span></button>` : ""}<button class="${old && !old.s.over ? "" : "go"}" data-do="start|learn"><b>A first reign</b><span>A little more guard, a little less Carthage. You'll probably still die.</span></button><button data-do="start|tyrant"><b>Tyrant</b><span>As it was meant.</span></button><button data-do="start|damocles"><b>Under the sword</b><span>For people who've won.</span></button></div>${box()}<p class="small">About an hour. Hover over anything, or hold it on a phone, to see what it means.</p></div></div>`;
 }
 function scene(sc: Scene & { tag?: string }) {
   const st = s!, done = sc.result !== undefined, said = `${sc.title} ${sc.text} ${sc.result ?? ""} ${sc.options.map((o) => o.label).join(" ")}`, who = [sc.who, sc.A, sc.B].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && (x === YOU || x === "damocles" || !!MEN[x]) && (x === sc.who || said.includes(nm(x)))); // a man stands on stage only if the scene is about him
@@ -336,10 +338,12 @@ function logView() {
 const HEART = ["#7c1717", "#8d2a22", "#a2483a", "#b77560", "#c9a184", "#d9c9a3", "#c5c594", "#9fb07a", "#7c9a62", "#5a834e", "#3a6b3f"];
 function ending() {
   const st = s!, o = st.over!, ids = st.order.filter((id) => st.men[id].hist.some((x) => x !== undefined)), last = Math.max(...ids.map((id) => st.men[id].hist.length - 1), 0);
+  const coin = strike(st); keep(coin);
   const row = (id: string) => { const m = st.men[id], killer = o.killers?.includes(id), end = m.love;
     const fate = epilogue(st, id) ?? (killer ? "He held one of the knives." : m.trueDeath === "innocent" ? "You killed him. He was innocent." : m.trueDeath === "guilty" ? "You killed him. He was guilty." : m.status === "dead" ? "He died for you." : m.status === "exile" ? "He sailed to Carthage." : (m.status as string) === "gone" ? "He left Sicily." : end <= -3 ? "He hated you, and smiled." : end < 0 ? "You'd lost him. He never said." : end < 2 ? "He hadn't decided." : end < 4 ? "He was yours." : "He'd have died for you.");
     return `<li class="${killer ? "killer" : ""}">${face(id)}<b>${esc(nm(id))}</b><div class="cells">${Array.from({ length: last + 1 }, (_, t) => { const v = m.hist[t]; return `<i style="background:${v === undefined || v === null ? "transparent" : HEART[v + 5]}" ${v === undefined || v === null ? "" : T(`text|${dateOf(t)}: ${G.band(v).toLowerCase()}`)}></i>`; }).join("")}</div><span>${fate}</span></li>`; };
   return `<div class="screen endv ${o.won ? "won" : "lost"}"><div class="scroll wide">${o.how === "sword" ? couch([...(o.killers ?? [])].sort((a, b) => st.men[b].might - st.men[a].might)[0] ?? null, true) : `<div class="endpic">${pic(o.how === "breach" ? "sack" : o.how === "broke" ? "battle" : o.how === "master" ? "herald" : "isle")}</div>`}<div class="endhead"><div><p class="kick">${dateOf(st.t)}</p><h1>${say(o.title)}</h1>${paras(o.text)}<p class="epithet">They'll call you <b>Dionysius ${esc(o.epithet)}</b>.</p></div></div>
+<section class="minted">${coinHtml(coin)}<div><h3>The coin of your reign</h3><p>${esc(coinSays(coin))}${coin.mine ? " It says ΔΙΟΝΥΣΙΟΥ, of Dionysius. The real coins of his reign say only that they belong to the Syracusans." : ""}</p></div></section>
 <section class="obit"><h3>What was written of him</h3><p>${obituary(st).map(esc).join(" ")}</p></section>
 ${o.won ? "" : `<section class="why"><h3>Why you fell</h3><ul>${why(st).map((x) => `<li>${x}</li>`).join("")}</ul></section>`}
 <div class="tabs"><button aria-selected="${ui.endTab === "hearts"}" data-do="etab|hearts">What they really felt</button><button aria-selected="${ui.endTab === "story"}" data-do="etab|story">The story</button></div>
@@ -393,6 +397,7 @@ function act(verb: string, a: string, b: string, c: string) {
     case "enemy": ui.sel = ui.sel?.k === "enemy" ? null : { k: "enemy", id: "" }; sfx("tap"); break;
     case "chair": ui.sel = ui.sel?.k === "chair" ? null : { k: "chair", id: "" }; break;
     case "plot": ui.sel = null; if (G.feastReady(st)) ui.feast = !ui.feast; break;
+    case "flip": document.querySelector(`.coin`)?.classList.toggle("over"); sfx("coin"); return;
     case "hire": G.hire(st); sfx("coin"); break;
     case "work": { const n0 = st.silver; if (a === "start") GW.start(st); else GW.pay(st); if (st.silver < n0) sfx("coin"); break; }
     case "feast": ui.feast = false; G.holdFeast(st); sfx("blade"); break;
