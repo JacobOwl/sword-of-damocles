@@ -48,3 +48,6 @@
 .empire .plot .hint{color:#d9b9a4}.empire #sword{pointer-events:none}.rows .ic .emblem{width:38px;height:38px}
 @media(max-width:980px){.endboard{height:100%}}
 @media(max-width:980px){.empire #map{overflow-x:auto;scrollbar-width:none}.empire #board{width:max(100%,640px);margin-left:0}.empire #seats{position:sticky;left:8px;width:calc(100vw - 16px)}.empire .when{flex:1 1 170px}.empire .beads{display:none}.empire .stat.people span,.empire .stat.dread span,.empire .stat.name span{font-size:0}.empire .stat.people span::before{content:"People";font-size:14px}.empire .stat.dread span::before{content:"Dread";font-size:14px}.empire .stat.name span::before{content:"Name";font-size:14px}}
+.empire .stakes{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.friendly{display:flex;gap:11px;align-items:center;margin-top:10px}.friendly button{flex:none}.friendly .face{width:52px;height:52px;display:block}
+.place .patron{position:absolute;left:50%;top:-4px;width:30px;height:30px;margin-left:4px;border:2px solid #e0a03f;border-radius:50%;z-index:2}

@@ -31,7 +31,16 @@
      -1
     ]
    ],
-   "source": "Justin 20.5.4 to 20.5.6"
+   "source": "Justin 20.5.4 to 20.5.6",
+   "done": "{A} drank with them for three nights. Two thousand came over the mountains in the spring, and they want to know where the wine is kept.",
+   "fail": "They asked {A} how many men you'd killed yourself. They didn't think much of the answer, and went home.",
+   "skip": [
+    [
+     "dread",
+     -1
+    ]
+   ],
+   "left": "Nobody saw them. They waited in the courtyard for a week, and people came to look at them. They told everybody that you'd been afraid to come out."
   },
   {
    "id": "twentyships",
@@ -68,7 +77,16 @@
      -1
     ]
    ],
-   "source": "Xenophon, Hellenica 5.1.26 to 5.1.28"
+   "source": "Xenophon, Hellenica 5.1.26 to 5.1.28",
+   "done": "The twenty ships met the Spartans at Abydus in time. Athens lost its grain route, and the captains came home with their pay and some of the prisoners' armour.",
+   "fail": "The ships got as far as Corcyra and stopped there, waiting for the weather. The Spartans have written a short letter.",
+   "skip": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "left": "You sent Sparta your good wishes."
   },
   {
    "id": "pyrgi",
@@ -105,7 +123,11 @@
      -1
     ]
    ],
-   "source": "Diodorus 15.14.3 to 15.14.4"
+   "source": "Diodorus 15.14.3 to 15.14.4",
+   "done": "{A} landed before dawn and was gone by noon. They were three days carrying the gold up from the harbour. Nobody asked about pirates.",
+   "fail": "The men of Agylla were waiting on the beach. {A} got off it with fewer ships, and the goddess still has her gold.",
+   "skip": [],
+   "left": "The wind changed. The goddess still has her gold."
   },
   {
    "id": "alcetas",
@@ -141,7 +163,11 @@
      -2
     ]
    ],
-   "source": "Diodorus 15.13.2 to 15.13.3"
+   "source": "Diodorus 15.13.2 to 15.13.3",
+   "done": "{A} put him back on his father's chair in a month. He has sent silver, and a hunting dog, and he signs his letters as a king again.",
+   "fail": "The Molossians came down on the column in a pass. Alcetas ran early. He's in your guest rooms again and has asked for a better bed.",
+   "skip": [],
+   "left": "Alcetas has stopped asking. He's teaching your cooks a Molossian way with lamb."
   },
   {
    "id": "lucanians",
@@ -173,7 +199,11 @@
      -1
     ]
    ],
-   "source": "Diodorus 14.100.5"
+   "source": "Diodorus 14.100.5",
+   "done": "{A} ate their food and swore by their gods. They've been raiding down to the sea this summer, and no town in the league will send its men away from home.",
+   "fail": "They took the presents and gave {A} a guide back to the road.",
+   "skip": [],
+   "left": "The Lucanians made their treaty with nobody, and raided as they always do."
   },
   {
    "id": "suniatus",
@@ -200,7 +230,16 @@
      2
     ]
    ],
-   "source": "Justin 20.5.11 to 20.5.12"
+   "source": "Justin 20.5.11 to 20.5.12",
+   "done": "The answer went in a jar of salted fish. Half the general's money was held up in council this year, and nobody there can say who began it.",
+   "fail": "The man who carried it was searched on the quay at Carthage. {A} hasn't heard from him, and the general has been given everything he asked for.",
+   "skip": [
+    [
+     "carth",
+     1
+    ]
+   ],
+   "left": "Nobody answered the letter, and there hasn't been another. The general got his money."
   },
   {
    "id": "embassy",
@@ -228,7 +267,16 @@
      1
     ]
    ],
-   "source": "Plutarch, Dion 5"
+   "source": "Plutarch, Dion 5",
+   "done": "{A} spoke to the council for two days through an interpreter. They voted to look into it again in two years.",
+   "fail": "They kept {A} waiting at an inn for a month, and then showed {A2} the new ships.",
+   "skip": [
+    [
+     "carth",
+     1
+    ]
+   ],
+   "left": "Nobody went. The council took it that you had nothing to say."
   },
   {
    "id": "pharos",
@@ -261,7 +309,16 @@
      -1
     ]
    ],
-   "source": "Diodorus 15.13.4, 15.14.2"
+   "source": "Diodorus 15.13.4, 15.14.2",
+   "done": "{A} caught the small boats against the shore and sank them. The Parians have their island. They've set up a stone with your name on it.",
+   "fail": "By the time the ships got there the Illyrians were eating the settlers' goats.",
+   "skip": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "left": "You didn't send anyone. A few of the settlers got home to Paros, and they've told people."
   },
   {
    "id": "grainathens",
@@ -291,7 +348,16 @@
      "name",
      -1
     ]
-   ]
+   ],
+   "done": "Eleven ships went into Piraeus in one week, and {A} sold at last year's price. The assembly voted you a crown.",
+   "fail": "{A} waited for a better price. The Athenians have noticed that you had grain and that you waited.",
+   "skip": [
+    [
+     "name",
+     -1
+    ]
+   ],
+   "left": "Your grain stayed in the barns. Athens bought from the Black Sea, at four times the price, and knows that you had it."
   },
   {
    "id": "doctors",
@@ -323,7 +389,16 @@
      -1
     ]
    ],
-   "source": "Herodotus 3.131, on Croton's doctors"
+   "source": "Herodotus 3.131, on Croton's doctors",
+   "done": "The doctor came, with two pupils and a great many boxes. He made the harbour people boil their water, and they stopped dying.",
+   "fail": "He read the letter in front of {A}, and asked what had become of the last man who told you something you didn't want to hear.",
+   "skip": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "left": "Nobody went to fetch him. They've been burying people from the harbour houses since the spring."
   },
   {
    "id": "pirates",
@@ -350,7 +425,16 @@
      -2
     ]
    ],
-   "source": "Diodorus 15.14.3"
+   "source": "Diodorus 15.14.3",
+   "done": "{A} went out with the grain boats, with soldiers under the sacks. The merchants have paid what they promised.",
+   "fail": "They let {A} chase them as far as Lipara. While you had no ships at the cape, they took six more boats.",
+   "skip": [
+    [
+     "silver",
+     -2
+    ]
+   ],
+   "left": "The merchants waited to hear from you. The pirates took nine boats, and then they took the merchants' own."
   },
   {
    "id": "mercs",
@@ -381,7 +465,11 @@
      -1
     ]
    ],
-   "source": "Diodorus 14.44.1 to 14.44.2, 15.14.4"
+   "source": "Diodorus 14.44.1 to 14.44.2, 15.14.4",
+   "done": "{A} walked down the rows at Taenarum and took the men whose straps were mended. They'll sail when they've been paid.",
+   "fail": "A Spartan officer had been there the day before with more money. The men who were left weren't worth the passage.",
+   "skip": [],
+   "left": "A Persian paymaster took all four thousand of them, for Egypt."
   },
   {
    "id": "kinsmen",
@@ -412,7 +500,16 @@
      "people",
      -1
     ]
-   ]
+   ],
+   "done": "{A} went to each house alone and sat with the old people. They took the silver. One of them has put the extra plate away.",
+   "fail": "They didn't let {A} past the door. The neighbours came out to watch.",
+   "skip": [
+    [
+     "people",
+     -1
+    ]
+   ],
+   "left": "Nobody went to see them. There are more plates laid than there were."
   },
   {
    "id": "exiles",
@@ -442,7 +539,16 @@
      2
     ]
    ],
-   "source": "Diodorus 14.103.4"
+   "source": "Diodorus 14.103.4",
+   "done": "{A} paid the man's bill at the cookshop. He has been very willing to talk since.",
+   "fail": "They knew who {A} was before the soup came. They've moved to another cookshop, and they're writing to friends in the city.",
+   "skip": [
+    [
+     "plot",
+     2
+    ]
+   ],
+   "left": "Nobody looked into it. The cook has been paid."
   },
   {
    "id": "horses",
@@ -474,7 +580,11 @@
      -1
     ]
    ],
-   "source": "Strabo 5.1.4"
+   "source": "Strabo 5.1.4",
+   "done": "{A} bought eight, all bays, and slept in the stable with them all the way down the Adriatic.",
+   "fail": "{A} paid for eight horses, and the eight that came off the ship were different ones.",
+   "skip": [],
+   "left": "Somebody from Thebes bought them."
   },
   {
    "id": "plague",
@@ -500,7 +610,16 @@
      "people",
      -2
     ]
-   ]
+   ],
+   "done": "{A} had the doors opened and the dead carried out, and paid for the lime. People in the lower city say good morning to your guards now.",
+   "fail": "{A} went as far as the corner and gave orders from there. They buried their own.",
+   "skip": [
+    [
+     "people",
+     -2
+    ]
+   ],
+   "left": "Nobody went down there. It burned itself out when it had run out of people."
   },
   {
    "id": "hippo",
@@ -532,7 +651,241 @@
      1
     ]
    ],
-   "source": "Diodorus 14.77.1 to 14.77.5"
+   "source": "Diodorus 14.77.1 to 14.77.5",
+   "done": "{A} got a grain ship into Tunis at night. It won't feed them for long, but Carthage has called her army home to deal with them.",
+   "fail": "The rebels were already eating their horses. Carthage found the ship, and it had your mark on the sails.",
+   "skip": [
+    [
+     "carth",
+     1
+    ]
+   ],
+   "left": "Nobody went. Carthage bought the rebels' captains one at a time, and has her army back."
+  },
+  {
+   "id": "qraid",
+   "kind": "history",
+   "title": "{Q} is being raided",
+   "at": [
+    0,
+    0
+   ],
+   "skill": "war",
+   "need": 4,
+   "asks": [
+    "rhegium",
+    "croton",
+    "thurii",
+    "taras",
+    "locri"
+   ],
+   "text": "The Lucanians have come down from the hills and burned the farms at {Q}. They've written to you, because you told them that you were their friend.",
+   "done": "{A} met them on the way home, when they were slow with other people's cattle. The cattle at {Q} all have {A2} to thank.",
+   "fail": "{A} got there after the Lucanians had gone, and then followed them into the hills. {Q} has made its own peace with them.",
+   "left": "Nobody came. {Q} has made its own peace with the Lucanians, and it doesn't write to you now.",
+   "win": [
+    [
+     "name",
+     1
+    ],
+    [
+     "friend",
+     "Q",
+     "M"
+    ]
+   ],
+   "lose": [
+    [
+     "leave",
+     "Q"
+    ]
+   ],
+   "skip": [
+    [
+     "leave",
+     "Q"
+    ]
+   ],
+   "source": "Diodorus 14.101.1 to 14.102.1: the Lucanians and Thurii"
+  },
+  {
+   "id": "qwill",
+   "kind": "invention",
+   "title": "Two brothers at {Q}",
+   "at": [
+    0,
+    0
+   ],
+   "skill": "tongue",
+   "need": 4,
+   "asks": [
+    "rhegium",
+    "croton",
+    "thurii",
+    "taras",
+    "locri",
+    "acragas",
+    "messana",
+    "tauromenium"
+   ],
+   "text": "A rich man at {Q} has died and left everything to both his sons, by two different wills. Half the town is behind each of them, and they've begun to sleep in their armour. They'd accept a judge from outside.",
+   "done": "{A} read both wills aloud in the theatre, and then burned them, and cut the farm in two. The brothers haven't spoken since, and nobody has been killed.",
+   "fail": "{A} found for the elder brother. The younger one had more friends, and they have the town now.",
+   "left": "No judge came. The younger brother opened a gate one night, and the people who hold {Q} now don't know you.",
+   "win": [
+    [
+     "friend",
+     "Q",
+     "M"
+    ]
+   ],
+   "lose": [
+    [
+     "leave",
+     "Q"
+    ]
+   ],
+   "skip": [
+    [
+     "leave",
+     "Q"
+    ]
+   ]
+  },
+  {
+   "id": "qgrain",
+   "kind": "invention",
+   "title": "{Q} is hungry",
+   "at": [
+    0,
+    0
+   ],
+   "skill": "silver",
+   "need": 3,
+   "asks": [
+    "rhegium",
+    "croton",
+    "thurii",
+    "taras",
+    "locri",
+    "acragas",
+    "messana",
+    "tauromenium"
+   ],
+   "text": "It hasn't rained at {Q} since the winter before last. They aren't asking for a present, they say. They'd like to buy, and pay when they can.",
+   "done": "{A} had it measured out in the market, a family at a time, and wrote down what each of them owed. Then the list was lost.",
+   "fail": "The grain was wet when it got there. They ate it, and some of them were ill, and they remember who sent it.",
+   "left": "They bought it from Carthage in the end. There's a man from Carthage on their council now.",
+   "win": [
+    [
+     "silver",
+     -1
+    ],
+    [
+     "friend",
+     "Q",
+     "M"
+    ]
+   ],
+   "lose": [
+    [
+     "leave",
+     "Q"
+    ]
+   ],
+   "skip": [
+    [
+     "leave",
+     "Q"
+    ]
+   ]
+  },
+  {
+   "id": "qgate",
+   "kind": "invention",
+   "title": "Somebody at {Q} has a new house",
+   "at": [
+    0,
+    0
+   ],
+   "skill": "secrets",
+   "need": 3,
+   "asks": [
+    "acragas",
+    "messana",
+    "tauromenium"
+   ],
+   "text": "There's a man at {Q} who had debts last year. This year he has a new house, and guests who speak Punic. The council at {Q} would like to know what he's being paid for.",
+   "done": "{A} stayed at the new house for a week as a wool merchant. The plan was for the north gate, in the autumn. The council have the man's letters, and his house.",
+   "fail": "They'd been told that {A} was coming. The man with the new house has told the town that you're spying on it.",
+   "left": "It was for the north gate. {Q} belongs to that man now, and he belongs to somebody else.",
+   "win": [
+    [
+     "carth",
+     -1
+    ],
+    [
+     "friend",
+     "Q",
+     "M"
+    ]
+   ],
+   "lose": [
+    [
+     "leave",
+     "Q"
+    ]
+   ],
+   "skip": [
+    [
+     "leave",
+     "Q"
+    ]
+   ]
+  },
+  {
+   "id": "qvets",
+   "kind": "invention",
+   "title": "Your old soldiers at {Q}",
+   "at": [
+    0,
+    0
+   ],
+   "skill": "war",
+   "need": 3,
+   "asks": [
+    "rhegium",
+    "croton",
+    "thurii",
+    "taras",
+    "locri",
+    "acragas",
+    "messana",
+    "tauromenium"
+   ],
+   "text": "Two hundred men that you paid off last year are living in the hills behind {Q}, on other people's sheep. They still carry your shields, so {Q} has written to you.",
+   "done": "{A} knew a good many of them by name. They were given land a long way off, and four of them were hanged.",
+   "fail": "They wouldn't come down, and they knew the ground. The people of {Q} have hired somebody else to do it.",
+   "left": "The people of {Q} dealt with them. They've sent you back two hundred shields, with the name of your city scratched out.",
+   "win": [
+    [
+     "friend",
+     "Q",
+     "M"
+    ]
+   ],
+   "lose": [
+    [
+     "leave",
+     "Q"
+    ]
+   ],
+   "skip": [
+    [
+     "leave",
+     "Q"
+    ]
+   ]
   }
  ]
 }

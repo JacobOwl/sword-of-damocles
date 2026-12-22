@@ -579,7 +579,12 @@
     },
     {
      "label": "Free the prisoners in the quarries",
+     "cost": 2,
      "fx": [
+      [
+       "silver",
+       -2
+      ],
       [
        "name",
        2
@@ -1023,7 +1028,7 @@
    "id": "spyletter",
    "kind": "history",
    "art": "letter",
-   "title": "Suniatus writes again",
+   "title": "Suniatus has written",
    "source": "Justin 20.5.11 to 20.5.13",
    "carth": "suniatus",
    "min": 2,
@@ -1444,8 +1449,18 @@
   "source": "Diodorus 14.109; Lysias 33",
   "teams": {
    "label": "Send your horses",
-   "after_good": "Your four bays won by a length and a half. There was a silence when the herald read out whose they were, and after it they cheered.",
-   "after_bad": "Two of your teams ran off the course, and two ran into each other. The crowd enjoyed it."
+   "after_good": [
+    "Your four bays won by a length and a half. There was a silence when the herald read out whose they were, and after it they cheered.",
+    "Second, by a neck, behind a widow from Sparta. She sent your driver a jar of oil, and people liked you for the way he thanked her.",
+    "They won again. A boy from Argos asked your driver if you were really a king, and your driver said no, just rich.",
+    "Your teams came first and third. Somebody has offered to do you a statue of the third."
+   ],
+   "after_bad": [
+    "Two of your teams ran off the course, and two ran into each other. The crowd enjoyed it.",
+    "One of the judges found something wrong with your harness. He'd brought it with him.",
+    "Your horses won. The herald read out your name, and they waited until he had finished, and then they went to look at the wrestling.",
+    "They threw fruit at the drivers on the first lap. The horses stopped to eat it."
+   ]
   },
   "poems": {
    "label": "Send your poems, with the best reciters you can hire",
@@ -1457,7 +1472,12 @@
   },
   "gift": {
    "label": "Send gold to the god, and no name on it",
-   "after": "There was no name on it. Everybody knew by the evening."
+   "after": [
+    "There was no name on it. Everybody knew by the evening.",
+    "The priests put it in the same place as the last one. They've begun to dust there.",
+    "Nobody asked who it was from this time.",
+    "Nobody asked who it was from this time."
+   ]
   },
   "stay": {
    "label": "Stay home",
@@ -1503,5 +1523,17 @@
     "after": "They cheered that. The priest wrote it down."
    }
   ]
+ },
+ "son": {
+  "source": "Plutarch, Dion 9 (the wagons); Justin 21.5 (the schoolmaster at Corinth); what he said about Plato is after Plutarch, Timoleon 15",
+  "good": "Your son ruled for thirty years. He slept with his door open. When people asked him what you'd been like, he said that you'd once sat on a floor with him and looked at some wheels.",
+  "able": "Your son was better at it than you'd been. He had your statue moved to where the afternoon sun would be in its eyes, and he never said your name if there was another way to put it.",
+  "taught": "Your son did it for twenty years, carefully, with a list beside him. He never took a town and he never lost one that he could keep by writing a letter.",
+  "fond": "Your son kept it for ten years. He cried when they told him about you, and nobody knew what to do about that. When it was over he went to Corinth and taught boys their letters. He made each of them a wagon.",
+  "cold": "Your son hadn't been out of the house for long enough to know which of them to be afraid of. He was drunk for ninety days, and then he was tyrant for ten years. He finished in Corinth, teaching boys their letters, and he was good at it.",
+  "fallen": "Your son got away with one ship. In Corinth he taught boys their letters. Travellers used to ask him what Plato had taught him. He said, how to put up with this.",
+  "passed": "{H} gave your son a farm, and a man to watch it. The boy knew as much about ruling as {H} did, and both of them knew that. He was dead within three years, of a fever.",
+  "spared": "{H} let your son keep his workshop. There's a chair of his in the council house. People say that it's the only one there you can sit in for a whole day.",
+  "free": "Your son voted with the others. Afterwards he took a shop by the harbour and made tables. When people found out who he was, they said that they'd thought he'd be bigger."
  }
 }

@@ -13,7 +13,7 @@ const won: string[] = []; for (let i = 1; won.length < 14; i++) { const s = wonR
 const start = (i = 0): State => JSON.parse(won[i]);
 const ended = BOTS.flatMap((b) => won.map((w) => run(JSON.parse(w), b)));
 /** A won reign with the first scenes answered, ready to plan. */
-function ready(i = 0) { const s = start(i); M.begin(s); for (let n = 0; n < 40 && (s.scenes.length || M.emp(s).scenes.length); n++) { const q = s.scenes[0] ?? M.emp(s).scenes[0]; q.result !== undefined ? M.next(s) : M.choose(s, 0); } return s; }
+function ready(i = 0) { const s = start(i); M.begin(s); for (let n = 0; n < 40 && (s.scenes.length || M.emp(s).scenes.length); n++) { const q = M.answered(s) ? M.emp(s).scenes[0] : s.scenes[0] ?? M.emp(s).scenes[0]; q.result !== undefined ? M.next(s) : M.choose(s, 0); } return s; }
 
 test("empire: it only begins on a reign that has won", () => {
   const s = start(); assert.ok(M.canBegin(s)); M.begin(s); assert.ok(!M.canBegin(s)); assert.ok(!M.canBegin(G.newGame(5, "tyrant", false)));
@@ -56,4 +56,12 @@ test("empire: no scripted routine wins more than two in three, and doing nothing
 });
 test("empire: loading it leaves the first act as it was", () => {
   const s = B.play(11, B.attentive, "tyrant"); assert.ok(s.over); assert.ok(!Object.keys(s.towns).some((t) => t in M.PLACES && !["acragas", "messana"].includes(t)));
+});
+
+test("what came of an answer is read before the scenes it set going", () => {
+  const s = ready(); const id = G.table(s)[0];
+  M.emp(s).scenes = [{ kind: "court", title: "t", text: "t", art: "dagger", roles: {}, options: [{ label: "go", fx: [["silver", 1]], after: "So." }] }];
+  M.choose(s, 0); s.scenes = [{ kind: "news", title: "n", text: "n", options: [{ label: "ok", fx: [], after: "" }], who: id } as any];
+  assert.equal(M.answered(s), true); M.next(s);
+  assert.equal(M.answered(s), false); assert.equal(s.scenes.length, 1); assert.equal(M.emp(s).scenes.length, 0);
 });

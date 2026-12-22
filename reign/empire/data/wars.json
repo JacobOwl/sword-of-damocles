@@ -1,6 +1,15 @@
 {
  "note": "How the great towns are fought for. 'open' entries go into the battle system of reign/core/battle.ts, in its own format. kind history: the situation is in the source; the choices and numbers are ours. 'fates' is what you find when the gate opens.",
- "open": [
+ "fieldWon": ["They threw down their shields so that they could run faster. The boys from the farms were collecting them by evening.", "The Libyans gave up first, all together, and sat down where they were. After that it was a matter of rope."],
+  "fieldLost": ["The men on the far side of the field stopped shouting your name, and then they stopped shouting.", "The road back was narrow, and everybody wanted it."],
+  "peace": [
+    { "title": "They want to go home", "text": "An old man in purple has walked over to your tent by himself. He asks what it would cost for Carthage to go home.", "silver": "It came in nine carts, and most of it was small coins." },
+    { "title": "The same old man", "text": "It's the same old man, in the same purple. He sits down without being asked this time. He says that you both know how this goes, and he's sorry to have to ask you for some water first.", "silver": "It took them a year to find it. Some of the plate had the names of temples on it." },
+    { "title": "A younger man", "text": "The old man died in the winter. They've sent his son, who has learned the speech by heart, and stops in the middle of it to look at the dead. Then he asks you what it would cost.", "silver": "He counted it out himself on your table. He asked for a receipt." }
+  ],
+  "gaveUpAt": { "rhegium": "It took eleven months. Then they opened the gate, and those who could walk came out." },
+  "gaveUp": ["It surrendered when it saw how many of you there were.", "They counted the tents from the wall, and sent the keys down with a boy.", "The gates were open when you got there. Somebody had swept the road.", "They asked for one night to talk it over, and in the morning they came out with olive branches."],
+  "open": [
   {"id":"e_tauromenium","in":"town","place":"tauromenium","art":"storm","kind":"history","source":"Diodorus 14.87.4 to 14.88.4: he climbed it on a moonless night in snow, was thrown off, and lost six hundred men","title":"Snow on the rock","text":"It's the shortest day of the year, with no moon, and the snow is over the men's ankles. The Sicels at the top have stopped posting a watch on the steep side, because nobody could climb it tonight.","options":[
     {"label":"Climb it tonight","roll":{"k":"war","of":"L"},"win":{"line":4,"say":"The first of them were over the wall before a dog barked. Their eyes had half frozen shut."},"lose":{"line":-2,"fx":[["army",-1]],"say":"Somebody was awake. The men went back down the way they'd come up, and most of them fell."}},
     {"label":"Hold the road until they're hungry","fx":[["silver",-3]],"line":2,"say":"The army sat across the road for two months. The Sicels ate their mules and began to send down old men to talk."},
@@ -30,7 +39,18 @@
     {"label":"Send the horsemen round behind","roll":{"k":"war","of":"L"},"win":{"line":4,"say":"The dust went up behind the Carthaginian camp a little before noon, and men in the back rows began to turn round."},"lose":{"line":-2,"say":"The horsemen found the baggage, and weren't seen again until the evening."}},
     {"label":"Wait for them on the slope","line":0,"say":"They waited too. It was afternoon before anybody moved."}]}
  ],
- "fates": {
+ "after": {
+    "hold": ["{A} chose a house on the harbour, with a view of the road.", "{A} asked for a list of the richest men in {T}, and a second list of their sons.", "{A} had the statue in the square cleaned, and asked who it was."],
+    "empty": ["It took eleven days to walk them all down to the ships, and a month to pull down the wall.", "Some of them had locked their doors behind them. The soldiers brought you the keys in a basket.", "They've been given houses by the marshes, and the vote. The site is let for grazing."],
+    "free": ["Nobody moved. You had to say it again. In the spring they sent you a gold crown, and they'd all paid something towards it.", "The magistrates asked for it in writing, and then they asked for a copy. They've named a month after you.", "They walked your army to the edge of their land, with flutes. Your captains looked back at the houses a good deal."]
+  },
+  "afterAt": {
+    "croton": { "free": "You told the first of them that he could go home, and he asked you which home. By evening there were ten thousand men on the road, and they were singing. Every one of their cities has sent you a gold crown." },
+    "rhegium": { "free": "You had bread brought up from the ships before you said it. Phyton thanked you. He said that it would have been a good thing to hear eleven months ago.", "empty": "Most of them had to be carried down to the ships. Phyton wouldn't be. When they'd gone you gave the site to the people of Locri, who had asked you for it twice." },
+    "tauromenium": { "free": "The old man went round behind your soldiers with a wet cloth, and cleaned the names off the doors." },
+    "taras": { "free": "Archytas sent you back your spears, counted and tied in bundles, with a note of how many there should have been." }
+  },
+  "fates": {
   "default": {"title":"{T} is yours","text":"The gate is open, and the magistrates are waiting on the steps in their good clothes. They'd like to know what you're going to do with them."},
   "croton": {"title":"Ten thousand prisoners","source":"Diodorus 14.105.1 to 14.105.4: he let them all go without ransom, and it was thought the finest act of his life","text":"The league's army gave itself up on a hill with no water. They're coming down in single file, ten thousand of them, and you're counting them with a stick. They all think they know what happens at the bottom."},
   "rhegium": {"title":"Phyton of Rhegium","source":"Diodorus 14.111.4 to 14.112.5","text":"Six thousand people are left in Rhegium, and most of them can't stand. Their general Phyton can. He held the town against you for eleven months, and he'd like to be spoken to first."},

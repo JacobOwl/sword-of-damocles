@@ -16,19 +16,25 @@ const okv = (s: State, id: string, spot: string) => { const p = M.preview(s, id,
 const by = (s: State, xs: string[], k: any) => [...xs].sort((a, b) => G.skillIn(s, b, k) - G.skillIn(s, a, k));
 
 /** What every scripted ruler does: fill the seats and the empty towns, meet Carthage, take what's sure, send the rest on errands. */
-function routine(s: State, o: { gov: (id: string, pl: string) => number; war: boolean; talk: boolean; max: number; bigDoor?: boolean }) {
+function routine(s: State, o: { gov: (id: string, pl: string) => number; war: boolean; talk: boolean; max: number; bigDoor?: boolean; looksAfter?: boolean }) {
   const e = M.emp(s), used = new Set<string>(), free = () => men(s).filter((x) => !used.has(x)), put = (id: string | undefined, spot: string) => { if (!id || !okv(s, id, spot)) return false; M.send(s, id, spot); used.add(id); return true; };
   for (const p of M.held(s)) if (!M.govOf(s, p.id)) { const w = free().sort((a, b) => o.gov(b, p.id) - o.gov(a, p.id))[0]; put(w, `gov:${p.id}`); }
   const door = free().sort((a, b) => (o.bigDoor ? 1 : G.reading(s, b).tone === "good" ? 1 : 0) * G.doorMight(s, b) - (o.bigDoor ? 1 : G.reading(s, a).tone === "good" ? 1 : 0) * G.doorMight(s, a))[0]; if (door && G.doorMight(s, door) >= 3) put(door, "post:door");
   const warrior = () => by(s, [...free(), ...(s.hurt > s.t || used.has(YOU) ? [] : [YOU])], "war")[0], tryWar = (t: string, risk: boolean) => { const w = warrior(); if (!w) return false; const pv = okv(s, w, `war:${t}`); if (!pv) return false; const gap = pv.need! + (risk ? 0 : 2) - pv.total!; if (gap > 3 || (gap > 0 && s.silver < gap)) return false; if (gap > 0) M.setBacking(s, `war:${t}`, gap); return put(w, `war:${t}`); };
   let war = false; if (e.carth.here) { const w = warrior(); const pv = w && okv(s, w, "war:carthage"); if (pv && pv.total! + 3 >= pv.need! - 3) { M.setBacking(s, "war:carthage", Math.min(3, s.silver)); war = put(w, "war:carthage"); } }
+  if (o.looksAfter) { // a town that asks gets an answer, from a man who'd keep it
+    const sound = (id: string) => (id === YOU ? 0 : ({ good: 3, mid: 0, mask: 0 } as any)[G.reading(s, id).tone] ?? -4) + (id !== YOU && s.men[id].oath ? 2 : 0) + (id !== YOU && s.men[id].bound ? 2 : 0) - (id !== YOU ? s.men[id].might / 4 : 0);
+    const best = (spot: string) => [...free(), ...(used.has(YOU) || s.hurt > s.t ? [] : [YOU])].map((id) => ({ id, pv: okv(s, id, spot) })).filter((x) => x.pv && x.pv.need! - x.pv.total! <= Math.min(3, s.silver - M.spent(s))).sort((a, b) => sound(b.id) - Math.max(0, b.pv!.need! - b.pv!.total!) - sound(a.id) + Math.max(0, a.pv!.need! - a.pv!.total!))[0];
+    for (const j of e.jobs.filter((x) => x.q)) { const w = best(`job:${j.uid}`); if (w) { M.setBacking(s, `job:${j.uid}`, Math.max(0, w.pv!.need! - w.pv!.total!)); put(w.id, `job:${j.uid}`); } }
+    for (const p of Object.values(e.places)) if (p.holder === "ally" && !p.king && (p.patron === "none" || (p.patron === YOU && e.turn >= 9))) { const w = best(`talk:${p.id}`); if (w && w.id !== YOU) { M.setBacking(s, `talk:${p.id}`, Math.max(0, w.pv!.need! - w.pv!.total!)); put(w.id, `talk:${p.id}`); } }
+  }
   const spy = by(s, free(), "secrets")[0]; if (!s.posts.spies || used.has(s.posts.spies)) put(spy, "post:spies"); else used.add(s.posts.spies);
   const mayor = by(s, free(), "silver")[0]; if (mayor) put(mayor, "post:treasury");
   const mineCount = M.held(s).length;
   if (o.talk) for (const d of Object.values(M.PLACES).filter((x) => x.talk && ["free", "rebel"].includes(e.places[x.id].holder)).sort((a, b) => a.talk! - b.talk!)) { const w = by(s, [...free(), ...(used.has(YOU) || s.hurt > s.t ? [] : [YOU])], "tongue")[0]; if (!w) break; const pv = okv(s, w, `talk:${d.id}`); if (!pv) continue; const gap = pv.need! - pv.total!; if (gap <= 3 && s.silver >= Math.max(0, gap)) { M.setBacking(s, `talk:${d.id}`, Math.max(0, gap)); put(w, `talk:${d.id}`); break; } }
   if (o.war && !war && !e.carth.here && mineCount < o.max) for (const d of Object.values(M.PLACES).filter((x) => x.need && ["free", "rebel", "carthage"].includes(e.places[x.id].holder)).sort((a, b) => M.needOf(s, a.id) - M.needOf(s, b.id))) if (tryWar(d.id, false)) break;
   if (mineCount < o.max && e.places.lissus.holder === "free" && s.silver >= 8) put(by(s, free(), "silver")[0], "found:lissus");
-  for (const j of e.jobs) { const d = M.JOBS[j.id], w = by(s, [...free(), ...(used.has(YOU) || s.hurt > s.t ? [] : [YOU])], d.skill)[0]; if (!w) break; const pv = okv(s, w, `job:${j.uid}`); if (!pv) continue; const gap = pv.need! - pv.total!; if (gap <= 0 || (gap <= 2 && s.silver >= 5)) { M.setBacking(s, `job:${j.uid}`, Math.max(0, gap)); put(w, `job:${j.uid}`); } }
+  for (const j of e.jobs) { const d = M.jobDef(j), w = by(s, [...free(), ...(used.has(YOU) || s.hurt > s.t ? [] : [YOU])], d.skill)[0]; if (!w) break; const pv = okv(s, w, `job:${j.uid}`); if (!pv) continue; const gap = pv.need! - pv.total!; if (gap <= 0 || (gap <= 2 && s.silver >= 5)) { M.setBacking(s, `job:${j.uid}`, Math.max(0, gap)); put(w, `job:${j.uid}`); } }
   while (s.silver - M.spent(s) >= 7 && s.army < 14 && M.hire(s, "army")) { /* buy men */ } if (s.ships < 4) M.hire(s, "ships");
 }
 const recruit = (s: State) => { while (G.table(s).length < 7 && M.order(s, { kind: "raise", who: G.candidates(s)[0] })) { /* fill the table */ } };
@@ -62,11 +68,13 @@ export const attentive: EBot = {
     recruit(s);
     for (const x of M.atHome(s).sort((a, b) => s.men[b].might - s.men[a].might)) { if (G.reading(s, x).tone !== "good") { if (M.order(s, { kind: "honour", who: x })) continue; } if (!s.men[x].bound && M.order(s, { kind: "bind", who: x })) continue; if (!s.men[x].oath && G.reading(s, x).tone === "good") M.order(s, { kind: "oath", who: x }); }
     const pals = (id: string, pl: string) => M.held(s).filter((p) => M.nextTo(p.id, pl)).map((p) => M.govOf(s, p.id)).filter(Boolean).reduce((a, o) => a + (G.isRival(s, id, o!) ? 1.5 : G.isFriend(s, id, o!) ? -1 : 0), 0);
-    routine(s, { gov: (id, pl) => G.chain(s, id) + ({ good: 2, mid: 0, mask: 0 } as any)[G.reading(s, id).tone] - (s.men[id].might >= 7 ? 1.5 : 0) + pals(id, pl) - (s.men[id].wantKnown && s.men[id].want === "power" ? 2 : 0), war: true, talk: true, max: Math.max(3, G.table(s).length - 3) });
+    routine(s, { gov: (id, pl) => G.chain(s, id) + ({ good: 2, mid: 0, mask: 0 } as any)[G.reading(s, id).tone] - (s.men[id].might >= 7 ? 1.5 : 0) + pals(id, pl) - (s.men[id].wantKnown && s.men[id].want === "power" ? 2 : 0), war: true, talk: true, max: Math.max(3, G.table(s).length - 3), looksAfter: true });
     for (const l of e.letters) if (e.ears.length < M.earsMax(s) && M.placeOf(s, l.who) === l.place && !e.ears.includes(l.place)) M.setEar(s, l.place); works(s); void T;
   },
 };
-export const BOTS = [idle, homebody, grabber, fearful, kindly, binder, attentive];
+/** The same care, and every town let go: what a good player does if letting go is always right. */
+export const liberator: EBot = { ...attentive, id: "liberator", name: "Pays attention, and frees every town", fate: () => "free" };
+export const BOTS = [idle, homebody, grabber, fearful, kindly, binder, attentive, liberator];
 
 export function answer(s: State, bot: EBot, r: R): number {
   if (s.scenes.length) { const sc = s.scenes[0]; if (sc.kind === "fight") return fightBot(s, r, bot.careful || bot.id !== "idle"); if (sc.kind === "sentence" && sc.options.length > 1) return bot.id === "fear" ? 0 : 3; const ok = sc.options.findIndex((o) => !G.optionBlocked(s, o)); return Math.max(0, ok); }
@@ -85,7 +93,8 @@ export function wonReign(seed: number): State | null { const s = play(seed, actO
 export function run(s: State, bot: EBot, seed = s.seed, until = 99): State {
   const st = { rng: seed * 7919 + 17 }, r = () => G.rnd(st); if (!M.emp(s)) M.begin(s);
   for (let n = 0; n < 1500 && !M.emp(s).over && M.emp(s).turn < until; n++) { const e = M.emp(s);
-    if (s.scenes.length) { if (s.scenes[0].result !== undefined) M.next(s); else M.choose(s, answer(s, bot, r)); }
+    if (M.answered(s)) M.next(s);
+    else if (s.scenes.length) { if (s.scenes[0].result !== undefined) M.next(s); else M.choose(s, answer(s, bot, r)); }
     else if (e.scenes.length) { if (e.scenes[0].result !== undefined) M.next(s); else M.choose(s, answer(s, bot, r)); }
     else { const key = `${e.turn}`; if (s.flags.eplanned !== key) { s.flags.eplanned = key; bot.plan(s, r); if (s.trial) G.judge(s); } else { bot.plan === idle.plan || routineAgain(s, bot, r); } if (!e.scenes.length && !s.scenes.length) M.pass(s); } }
   return s;
