@@ -2,10 +2,6 @@
 
 Dated log: decision, why. Newest at the bottom. If a chat and this file disagree, this file wins.
 
-## 2026-12-23: the second act's last season keeps its word (thread 74)
-
-Played by hand from the first start. No easing of the numbers: the act was hard but fair until the last season, where the screen's number and the real one differed. That was a fault, and it's fixed. The scripted player's low win rate is mostly the script playing badly at home (most of its losses are knives, not towns). Still on its own page, not in the live game.
-
 ## 2026-11-21 (design session)
 
 - Build an original game rather than an Old World mod. Why: owning the engine avoids fighting someone else's code.
@@ -1049,3 +1045,7 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - **The plot's count** also drops when you kill or exile a plotter you hadn't known about, and it tells you that he was one of them.
 - Checked: 424 tests pass, saves from the page before load, scripted reigns end as before (60 each).
 - Not changed: "You moved him out of the treasury" as a reason. The game names his two biggest reasons, added up over the reign.
+
+## 2026-12-23: the second act's last season keeps its word (thread 74)
+
+Played by hand from the first start. No easing of the numbers: the act was hard but fair until the last season, where the screen's number and the real one differed. That was a fault, and it's fixed. The scripted player's low win rate is mostly the script playing badly at home (most of its losses are knives, not towns). Still on its own page, not in the live game.
