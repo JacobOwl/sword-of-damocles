@@ -38,6 +38,10 @@
   "battle-walls": [
    "438950"
   ],
+  "broom": [
+   "255408",
+   "436455"
+  ],
   "camp": [
    "437327"
   ],
@@ -437,6 +441,13 @@
    "title": "Terracotta amphora",
    "by": "Roman, Early Imperial",
    "url": "https://www.metmuseum.org/art/collection/search/239969"
+  },
+  "255408": {
+   "title": "Bronze statuette of a veiled and masked dancer",
+   "by": "Greek",
+   "date": "3rd-2nd century BCE",
+   "accession": "1972.118.95",
+   "url": "https://www.metmuseum.org/art/collection/search/255408"
   },
   "254801": {
    "title": "Terracotta funerary plaque",
