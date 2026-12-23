@@ -943,3 +943,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Not done, waits for Jacob:** clues that leave more suspects, and taking away "You live". A reign begun on the last version still loads.
 - **Three small faults found by thread 74:** presents under "Enrich your friends" now show in "Dues and pay" and in the forecast; losses such as "Himilcon +1" are red; taking a Carthaginian town only says that he's coming a season sooner when he is, and with one season left it no longer gives you another. A town that doesn't stand in his way no longer says "Himilcon −undefined".
 - **Six more faults, found by thread 74's playtest:** an ally is no longer offered as the year's goal; a town taken a second time has its own scene; nobody asks if a man who married into your house is single; an envoy isn't told that they'll open the gates; a story cut short doesn't start again; the last page names your allies.
+
+## 2026-12-22 (gods and religion, thread 88)
+
+- **Jacob asked** for ways to add "some creative god/religion flavor or minor mechanic". Ideas only, nothing built: https://claude.ai/artifact/M6a7tm8Gty3u4Ks9UeGnsG.
+- **Our proposal, not yet Jacob's decision:** the men disagree about the gods, by trait, and the game never says who's right. No favour meter for each god.
