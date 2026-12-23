@@ -1,5 +1,19 @@
 # Handoff
 
+## 2026-12-23: the younger Dionysius, a second ruler (thread 87)
+
+**Built.** A whole reign on its own page: https://claude.ai/artifact/NonooYKwWwAQrgGk7gaSY8. Design: `docs/second-dionysius-design.md`. Sources: `docs/research/second-dionysius.md`. Code: `reign/second/`; `node scripts/build-second.ts` builds it, `node scripts/second-sim.ts 150 all tyrant` counts it.
+
+**Changed.** Small hooks in the shared files, on branch `claude/project-thread-1omkox` only: `reign/core/{acts,clear,data,engine,types}.ts`, `reign/ui/{acts,battle,main,tips}.ts`, `ui/look/look.ts`, `scripts/build-reign.ts`. Thread 66 reads the diff before anything goes to main. The first act plays exactly as before.
+
+**Broke.** Nothing known.
+
+**Not done.** No person or tester has played it. It has no sound or pictures of its own; the heads and paintings are borrowed from the first act. Some visitors are borrowed too.
+
+**Questions for the next design session.**
+1. Is it fun to start at the top and hold on, or does it only feel like losing?
+2. Did you keep Dion or drive him out, and was it a hard choice?
+
 ## 2026-12-22: what makes games fun, and what ours is missing (thread 83)
 
 **Built.** A study, no code: https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. It has the reading, a played reign, measurements from scripted players, a verdict on stages, and eight ranked changes.

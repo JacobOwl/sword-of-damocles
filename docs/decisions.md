@@ -979,3 +979,13 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 ## 2026-12-22, late (thread 74: the second act after a newcomer played it)
 
 - Magon loses less in each scene, and one who has taken nothing by his third season goes for one town with nearly everything. Why: in the newcomer's game the war was settled by its second season, so his offer and the signal fires had nothing at stake.
+
+## 2026-12-23 (thread 87: the younger Dionysius)
+
+- **Asked:** Jacob: "Can you get started on another stage or character", then "KEEP GOING MORE WORK". The coordinator picked the younger Dionysius. This lifts the stop on a second ruler (2026-12-21) for this one reign, on its own page.
+- **Decided:** the same screen, orders, plots and siege as the first act, and one new rule: your father's bonds get 1 weaker each season until you tie a man yourself. Why: Jacob found the game obtuse and doesn't want separate mini games.
+- **Decided:** no marching. Why: he inherits an empire, and the reign is about the men.
+- **Decided:** you're at home when the exiles land, though he was really in Italy. The scene's source line says so.
+- **Decided:** Dion can stay. If he does, somebody else leads the exiles, weaker by 6.
+- **Counted:** 150 reigns each. Tying the right men wins 69% / 41% / 35% by setting; swearing a man every season 49% / 25% / 21%; doing nothing 0%.
+- **Open:** whether starting at the top is fun. No person has played it.

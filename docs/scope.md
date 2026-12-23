@@ -1,6 +1,6 @@
 # Scope
 
-**Current build (Jacob, 2026-12-21): the overhaul in `reign/`.** In: one ruler, one city, one table, and everything in `docs/reign-design.md`. Out: a second campaign or ruler, an empire after the siege, a city map, multiplayer. The Phase 2 list below describes the older game, which stays playable but isn't being built on.
+**Current build (Jacob, 2026-12-21): the overhaul in `reign/`.** In: one ruler, one city, one table, and everything in `docs/reign-design.md`. Out: a second campaign or ruler in the main game, an empire after the siege in the main game, a city map, multiplayer. Being tried on pages of their own, after Jacob asked for "another stage or character" (2026-12-22): the empire (`docs/empire-design.md`) and one reign of the younger Dionysius (`docs/second-dionysius-design.md`). The Phase 2 list below describes the older game, which stays playable but isn't being built on.
 
 Current phase: **2, "The Island"**, the target of the first real test. Change this file only by a logged decision.
 

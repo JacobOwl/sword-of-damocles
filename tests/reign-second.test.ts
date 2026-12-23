@@ -28,7 +28,7 @@ test("the same start and the same choices give the same reign", () => {
   const b = BOTS.find((x) => x.id === "careful")!; assert.equal(JSON.stringify(run(5, b)), JSON.stringify(run(5, b)));
 });
 test("every kind of player gets to an end, at every setting", () => {
-  for (const b of BOTS) for (const m of ["learn", "tyrant", "damocles"] as const) for (let i = 1; i <= 3; i++) { const s = run(i * 17, b, m, i === 2); assert.ok(s.over, `${b.id} ${m} ${i}`); assert.ok(s.over!.title && s.over!.text, `${b.id} ${m} ${i} has no last page`); }
+  for (const b of BOTS) for (const m of ["learn", "tyrant", "damocles"] as const) for (let i = 1; i <= 3; i++) { const s = run(i * 17, b, m, i === 2); assert.ok(s.over, `${b.id} ${m} ${i}`); assert.ok(s.over!.title && s.over!.text, `${b.id} ${m} ${i} has no last page`); assert.notEqual(s.over!.epithet, "the Conqueror", "he conquered nothing"); }
 });
 test("your father's bonds loosen by one a season, and a man you've made your own stays", () => {
   const s = first(4), [a, b, c] = H.heirlooms(s), was = [a, b, c].map((x) => H.father(s, x)); assert.ok(was.every((n) => n > 0));
