@@ -1007,3 +1007,11 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - **The plot's count** also drops when you kill or exile a plotter you hadn't known about, and it tells you that he was one of them.
 - Checked: 424 tests pass, saves from the page before load, scripted reigns end as before (60 each).
 - Not changed: "You moved him out of the treasury" as a reason. The game names his two biggest reasons, added up over the reign.
+
+## 2026-12-23 (night): the phone, from a first-time player's test
+- **Order on a phone:** the season's list (with the goal in the first season), then every man at once in rows of four, then the seats, the map and the long panel. Before, the first screen was the map and the seats.
+- **Tapping a number** at the top opens its explanation. It used to close again with the same tap.
+- **Favours:** the button shows might +1, and says when that raises what he needs. The list says when a favour settles what he asked for but won't hold him, and ticks it at once.
+- **Taking a seat away** shows what it would make of him. A broken man's choices say that they aren't enough alone.
+- Smaller: the number at the top is named, a feast that you've stopped says so, "It pays no silver", and a man who's bitter on the first day has a reason.
+- Checked: 425 tests, saves from the page before, random clicking on both sizes, screenshots at 390, 820 and 1440 wide.

@@ -55,7 +55,8 @@ export function tips(first: HTMLElement, html: (key: string) => string, busy: ()
   };
   // After a click the page changes under a mouse that hasn't moved. Nothing opens until it has.
   let still: { x: number; y: number } | null = null;
-  document.addEventListener("click", (e) => { still = { x: e.clientX, y: e.clientY }; hide(); }, true);
+  let tapped = 0; // when a finger last opened a tip: the click that follows the same tap mustn't close it
+  document.addEventListener("click", (e) => { still = { x: e.clientX, y: e.clientY }; if (Date.now() - tapped > 700) hide(); }, true);
   const moved = (e: PointerEvent) => !still || Math.hypot(e.clientX - still.x, e.clientY - still.y) > 6;
   document.addEventListener("pointermove", (e) => { if (still && e.pointerType === "mouse" && moved(e)) { still = null; const el = pointed(e.target as HTMLElement); if (el && depth(e.target as Node) < 0 && !busy()) open = window.setTimeout(() => show(el, 0), 220); } });
   document.addEventListener("pointerover", (e) => {
@@ -71,8 +72,8 @@ export function tips(first: HTMLElement, html: (key: string) => string, busy: ()
   document.addEventListener("scroll", () => hide(), true);
   // On a phone: a tap on anything that isn't a button shows its tip, a long press works on everything, and words inside a tip can be tapped.
   let press = 0, held = false;
-  document.addEventListener("touchstart", (e) => { const at = e.target as HTMLElement, el = pointed(at); held = false; if (depth(at) >= 0) return; hide(); if (el) press = window.setTimeout(() => { show(el, 0, true); held = true; }, 420); }, { passive: true });
-  document.addEventListener("touchend", (e) => { clearTimeout(press); if (held) return; const at = e.target as HTMLElement, d = depth(at), el = pointed(at); if (d >= 0) { if (el && layers[d].el.contains(el)) show(el, d + 1, true); else if (d) hide(d + 1); return; } if (el && !at.closest("[data-do]")?.contains(el)) show(el, 0, true); }, { passive: true });
+  document.addEventListener("touchstart", (e) => { const at = e.target as HTMLElement, el = pointed(at); held = false; if (depth(at) >= 0) return; hide(); if (el) press = window.setTimeout(() => { show(el, 0, true); held = true; tapped = Date.now() + 3000; }, 420); }, { passive: true });
+  document.addEventListener("touchend", (e) => { clearTimeout(press); if (held) { tapped = Date.now(); return; } const at = e.target as HTMLElement, d = depth(at), el = pointed(at); if (d >= 0) { tapped = Date.now(); if (el && layers[d].el.contains(el)) show(el, d + 1, true); else if (d) hide(d + 1); return; } if (el && !at.closest("[data-do]")?.contains(el)) { tapped = Date.now(); show(el, 0, true); } else if (d < 0) tapped = 0; }, { passive: true });
   document.addEventListener("touchmove", () => clearTimeout(press), { passive: true });
   document.addEventListener("click", (e) => { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener("contextmenu", (e) => { if ((e.target as HTMLElement).closest("[data-tip]") && matchMedia("(pointer:coarse)").matches) e.preventDefault(); });

@@ -85,14 +85,17 @@ function seat(s: State, id: string, sc: Scene) {
   sc.resultFx = [...(sc.resultFx ?? []), `${G.short(id)} has the army`, ...(was ? [`${was === YOU ? "You lose" : `${G.short(was)} loses`} it`] : [])];
 }
 /** What he does with your answer, when the season ends. */
+/** He's had it from you in the ordinary way: the army, or a favour this season. */
+export function given(s: State): boolean {
+  const a = live(s); return !!a && at(s, a.who) && (a.want === "glory" && s.posts.army === a.who || s.men[a.who].log.some((x) => x.t === s.t && x.love > 0 && /honoured|married|kept your promise/.test(x.why)));
+}
 export function close(s: State, add: (x: Step) => void) {
   const b = s.flags.asks as Book | undefined, a = b?.live; if (!b || !a) return;
   const end = () => { b.live = null; b.last = s.t; };
   if (!at(s, a.who)) return end();
   const m = s.men[a.who], n = G.short(a.who);
   // you can still give it to him in the ordinary way
-  const got = a.want === "glory" ? s.posts.army === a.who : m.log.some((x) => x.t === s.t && x.love > 0 && /honoured|married|kept your promise/.test(x.why));
-  if (got) { G.feel(s, a.who, 1, "you gave him what he'd asked for"); delete b.log[a.who]; add({ kind: "note", who: a.who, title: `${n} has what he asked for`, text: a.want === "glory" ? "He has the army, and he's stopped waiting for your answer." : "It wasn't quite the thing he'd named. He took it for an answer, and he's content.", delta: ["Heart +1"], good: true }); return end(); }
+  if (given(s)) { G.feel(s, a.who, 1, "you gave him what he'd asked for"); delete b.log[a.who]; add({ kind: "note", who: a.who, title: `${n} has what he asked for`, text: a.want === "glory" ? "He has the army, and he's stopped waiting for your answer." : "It wasn't quite the thing he'd named. He took it for an answer, and he's content.", delta: ["Heart +1"], good: true }); return end(); }
   if (a.stage !== "refused" || s.t < a.due) return;
   if (G.hold(s, a.who) >= need(s, a.who)) return end(); // he swallows it, and nobody tells you
   if ((G.has(s, a.who, "coward") || m.might <= 2) && MEN[a.who].faction !== "family") { G.defect(s, a.who); G.story(s, `${G.name(a.who)} left his house at night and went over to Carthage.`); add({ kind: "note", who: a.who, title: `${n} has gone over to Carthage`, text: fill(D.leaves, a.who), art: "warship", good: false }); return end(); }
