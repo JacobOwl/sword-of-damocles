@@ -91,3 +91,7 @@ test("a town taken twice has another scene the second time", () => {
   const take = (before: string[]) => { const s = start(); s.flags.held = before; s.towns.gela = { id: "gela", holder: "carthage" }; s.scenes = []; G.won(s, YOU, "gela", 0, () => {}); return s.scenes.find((x) => x.kind === "fate")!; };
   const a = take([]), b = take(["gela"]); assert.equal(a.text, F.gela.text); assert.ok(F.again.text.includes(b.text), b.text); assert.notEqual(a.options[0].after, b.options[0].after);
 });
+test("a Magon who has taken nothing by his third season stops splitting his army, and goes where he was refused", () => {
+  let n = 0; for (let i = 0; i < 12; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!; M.begin(s); run(s, b, i + 3, M.realm(s).land + 2); if (s.over) continue; const f = M.realm(s).fronts, o = s.scenes.find((x) => x.id === "offer");
+    if (!M.took(s).length && f.length) { n++; assert.equal(f.length, 1); assert.equal(f[0].force, M.allForce(s)); if (o) assert.equal(f[0].town, o.town); } else if (o) assert.ok(f.some((x) => x.town === o.town && x.by === "land")); } assert.ok(n > 0);
+});

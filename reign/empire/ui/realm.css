@@ -18,3 +18,4 @@
 .cand2.by .fx{background:#0005!important}.onetab{margin-top:14px}
 .cand2.cant{opacity:.62;cursor:default;filter:saturate(.4)}.cand2.cant:hover{background:none}
 .foe .goal{display:none;font-style:normal;font-weight:700}.foe .goal.few{color:#e8b04a}@media(max-width:980px){.foe .goal{display:block}}
+#panel .link{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
