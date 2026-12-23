@@ -44,15 +44,18 @@ export function moves(s: State) {
   const m = bag[Math.floor(G.rnd(s) * bag.length)]; s.flags.enemyMoved = s.t; s.flags.enemyLast = m.id;
   s.matters.unshift({ uid: `${m.id}-${s.t}`, id: m.id, need: Math.min(6, m.need + (e.might >= 7 ? 1 : 0)) }); if (s.matters.length > 2) s.matters.length = 2;
 }
+/** He's taken alive the fourth time he's beaten, and not before: he gets away with a few men. */
+export const TAKEN = 4;
+const least = (e: Enemy) => (e.beaten >= TAKEN - 1 ? 0 : 1);
 /** Effects only he has. */
 export function enemyFx(s: State, f: Fx): string | null {
-  const e = enemy(s); if (f[0] === "enemy") return e ? `${e.name}: might ${G.sgn(f[1] as number)}` : null;
+  const e = enemy(s); if (f[0] === "enemy") { if (!e) return null; const n = Math.max(least(e) - e.might, f[1] as number); return n ? `${e.name}: might ${G.sgn(n)}` : `${e.name} gets away`; }
   if (f[0] === "turncoat") return "He buys one of your men";
   return null;
 }
 export function enemyApply(s: State, f: Fx) {
   const e = enemy(s); if (!e) return;
-  if (f[0] === "enemy") { e.might = Math.max(0, Math.min(12, e.might + (f[1] as number))); return; }
+  if (f[0] === "enemy") { e.might = Math.max(least(e), Math.min(12, e.might + (f[1] as number))); return; }
   if (f[0] === "turncoat") { const w = [...G.table(s)].filter((x) => !s.men[x].oath && !s.men[x].bound).sort((a, b) => G.hold(s, a) - G.hold(s, b))[0]; if (w) { G.feel(s, w, -2, `${e.name}'s silver reached him`); if (s.plot) s.plot.silver += 1; else s.flags.seed = (s.flags.seed ?? 0) + 2; } }
 }
 /** After his move: what he makes of it. Losing marks him, and the third time he's cornered. */
@@ -61,12 +64,12 @@ export function after(s: State, def: { id: string; done?: string; missed?: strin
   if (who) {
     e.beaten += 1; const by = who === YOU ? "You" : G.short(who); e.grudges.push({ t: s.t, text: `${by} beat him.`, say: who === YOU ? "You came out to me yourself, that time. I thought better of you for it." : `You sent ${by} to do it.` });
     if (e.beaten === 1 || e.beaten === 3) { const sc = enemyJ.scars.filter((x) => !e.scars.includes(x)); const x = sc[Math.floor(G.rnd(s) * sc.length)]; if (x) { e.scars.push(x); e.title = /eye/.test(x) ? "the One-eyed" : /burn/i.test(x) ? "the Burned" : /stick/.test(x) ? "the Lame" : /ear/.test(x) ? "the Cropped" : "the Three-fingered"; } }
-    if (e.might <= 0 || e.beaten >= 4) return corner(s, who);
+    if (e.might <= 0 || e.beaten >= TAKEN) return corner(s, who);
     e.said = `He got away again. ${e.scars.length ? `${e.scars[e.scars.length - 1]}.` : ""}`.trim();
   } else {
     const left = enemyJ.again.filter((x) => !e.boasts.includes(x) && (!x.includes("{M}"))), x = left[Math.floor(G.rnd(s) * left.length)]; if (x) { e.boasts.push(x); e.said = x; }
     if (e.might >= 7 && !e.title) e.title = "the Horseman";
-    if (e.might >= 8 && s.plot) { s.kin += 1; add({ kind: "plot", who: e.face, title: `${e.name} has friends inside`, text: "His silver and the plot at your table have found each other.", delta: ["The plot +1"], good: false }); }
+    if (e.might >= 8 && s.plot) { s.kin += 1; add({ kind: "plot", who: e.face, title: `${e.name} has friends inside`, text: "His silver and the plot at your table have found each other.", delta: ["Plot +1"], good: false }); }
   }
 }
 export function corner(s: State, who: string) {

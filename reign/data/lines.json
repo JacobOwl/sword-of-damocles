@@ -86,6 +86,17 @@
   "He told them what had happened at Naxos, and then he told them what you were offering. They asked him to say the second part again.",
   "They'll send you silver, and they'd rather not send you men. He said that would do for now."
  ],
+ "talkedYou": [
+  "You were there four days. They opened the gate for you in the morning, and by evening they'd found that you were cousins.",
+  "You told them what had happened at Naxos, and then you told them what you were offering. They asked you to say the second part again.",
+  "They'd expected an envoy. When they saw that you'd come yourself they sent out for better wine, and voted the next day.",
+  "They'll send you silver, and they'd rather not send you men. You said that would do for now."
+ ],
+ "courtedYou": [
+  "The Carthaginian had brought a purple cloak for each of the magistrates. They've kept the cloaks.",
+  "You and the Carthaginian ate at the same table for three days. On the fourth he called for his mules.",
+  "They'd already written the letter to Carthage. They let you burn it yourself."
+ ],
  "courtedStay": [
   "The Carthaginian had brought a purple cloak for each of the magistrates. They've kept the cloaks.",
   "The two envoys ate at the same table for three days. On the fourth the Carthaginian called for his mules.",

@@ -181,7 +181,7 @@ function grow(s: State, r: Rival, add: (x: Step) => void) {
     const x = b.x!, need = Math.max(1, Math.ceil(G.hold(s, x) / 2)), n = (r.court[x] = (r.court[x] ?? 0) + 1);
     if (n < need) { note(s, r, `He began to work on ${G.short(x)}.`); return trace(s, r, add, fill(nth(s, D.court, r), { B: x }), [x]); }
     const offer = OFFER[s.men[x].want]; r.men.push({ id: x, h: G.hold(s, x), offer }); note(s, r, `He won ${G.short(x)}, and promised him ${offer}.`);
-    if (r.struck && s.plot && s.plot.members.length < 4 && !s.plot.members.includes(x)) { s.plot.members.push(x); (s.plot.drew ??= {})[x] = { by: r.who, kind: "promise" }; }
+    if (r.struck && s.plot && s.plot.members.length < 4 && !s.plot.members.includes(x) && !G.outOfIt(s, x)) { s.plot.members.push(x); (s.plot.drew ??= {})[x] = { by: r.who, kind: "promise" }; }
     return trace(s, r, add, fill(D.win[s.men[x].want], { B: x }), [x], [`Somebody has a hold on ${G.short(x)}`]);
   }
   if (b.k === "seat") { r.ask = b.x; r.sore.seat = s.t + 2; note(s, r, `He decided that he needed ${seatName(b.x)}.`); return trace(s, r, add, fill(G.inTurn(s, "ask", D.ask), { P: b.x }), [s.posts[b.x!] ?? undefined]); }
