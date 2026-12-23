@@ -55,6 +55,8 @@ Later the same day: the report in the side panel, one report a season, silver th
 
 Then, from the fun study: a living plot is always first on the list, as a question, and a betrayal recalls what was between you (`between()` in `reign/core/engine.ts`, `reign/data/vows.json`).
 
+That night: early clues leave more than one suspect, men ask, demand and then act (`reign/core/asks.ts`), the last season of the siege has a gate to guard (`reign/core/gate.ts`), and eight faults from the empire's newcomer test are fixed. Numbers, and what they didn't achieve, are in `docs/decisions.md`.
+
 **Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
 
 **Questions for the next design session.**

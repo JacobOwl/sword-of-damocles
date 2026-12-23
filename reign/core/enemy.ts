@@ -30,11 +30,11 @@ export function meet(s: State) {
   s.scenes.push({ kind: "enemy", who: face, art: k === "relentless" ? "fire" : "horse", title: `${e.name}, at Aetna`, history: true, source: "The horsemen and their flight to Aetna: Diodorus 13.112 to 13.113, 14.7 to 14.8. Who leads them is invented.", text: `${fillE(s, enemyJ.arrive[k])}\n\n${e.line}`, options: [{ label: "Remember his name", fx: [], after: "You had it written on a tablet, and the tablet put where you'd see it in the mornings.", hint: "He makes a move most seasons. It shows on the map. Stop him and he shrinks. Leave him and he grows, and he'll be on the first ship when Carthage lands." }] });
 }
 /** A man you send away goes to him, or becomes him. */
-export function sentAway(s: State, id: string) {
+export function sentAway(s: State, id: string, left = false) {
   const m = s.men[id], e = enemy(s), why = m.log.filter((x) => x.love < 0).slice(-1)[0]?.why;
-  const g = { t: s.t, text: `You sent ${G.short(id)} away${why ? ` (${why})` : ""}.`, say: `${G.short(id)} sends you his greeting. He's holding my horse.` };
+  const g = { t: s.t, text: `${left ? `${G.short(id)} left you` : `You sent ${G.short(id)} away`}${why ? ` (${why})` : ""}.`, say: `${G.short(id)} sends you his greeting. He's holding my horse.` };
   if (e && e.status === "out") { e.might = Math.min(12, e.might + Math.ceil(m.might / 2)); e.grudges.push(g); e.said = `${G.short(id)} has joined him, and has told him everything he knows about your table.`; return; }
-  const n: Enemy = { face: id, man: id, name: G.short(id), who: `Once at your own table`, line: "He sat at your table. He knows which door you sleep behind.", might: Math.max(3, m.might), status: "out", scars: [...m.scars], title: "the Exile", grudges: [{ t: s.t, text: `You sent him away${why ? ` (${why})` : ""}.`, say: "I had a chair in there. Who's in it?" }], beaten: 0, boasts: [], said: fillE({ ...s, flags: { ...s.flags, enemy: { name: G.short(id) } } } as State, enemyJ.arrive.exile) };
+  const n: Enemy = { face: id, man: id, name: G.short(id), who: `Once at your own table`, line: "He sat at your table. He knows which door you sleep behind.", might: Math.max(3, m.might), status: "out", scars: [...m.scars], title: "the Exile", grudges: [{ t: s.t, text: `${left ? "He left you" : "You sent him away"}${why ? ` (${why})` : ""}.`, say: "I had a chair in there. Who's in it?" }], beaten: 0, boasts: [], said: fillE({ ...s, flags: { ...s.flags, enemy: { name: G.short(id) } } } as State, enemyJ.arrive.exile) };
   s.flags.enemy = n; m.status = "exile";
 }
 /** His move this season, put on the map as a job. */

@@ -1,0 +1,9 @@
+{
+ "kind": "invention",
+ "note": "The last season of the siege. {A} is one of your men, {F} the enemy commander.",
+ "title": "The small gate",
+ "text": "A slave was caught at first light on the shore, with a letter sewn into his belt. It was for {F}. It says that the small gate by the harbour will be open on the third night, and it isn't signed. The slave says that he never saw who gave it to him.\n\nShips came in to him last night with fresh men. This is his last season, and he'll come at the walls, the harbour and the field all at once.",
+ "trust": { "label": "Put {A} on the gate, and show him the letter", "hint": "If you hold {A}, he lets them in and shuts it behind them: every attack loses a quarter. If you don't, he opens it: that's a breach, and he goes over to them.", "good": "They came in the dark, about six hundred of them, with cloth round their feet. {A} let them get as far as the fig trees. Then he shut the gate.\n\nIn the morning he brought you the letter back.", "bad": "{A} read the letter twice and went down to the gate. On the third night it was open, and he'd gone out by it.\n\nYou had put him there yourself." },
+ "self": { "label": "Keep watch there yourself", "hint": "Nobody gets in. You can't do anything else this season, so whatever you were doing needs another man.", "after": "You sat by that gate for the whole of the third night, with a sword across your knees. Towards dawn somebody scratched at it, twice, and you didn't answer." },
+ "brick": { "label": "Have it bricked up", "after": "The masons did it by lamplight. The women who used to go out that way for water have to walk round by the market now, and they say so." }
+}
