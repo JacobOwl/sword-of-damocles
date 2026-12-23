@@ -943,3 +943,11 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Not done, waits for Jacob:** clues that leave more suspects, and taking away "You live". A reign begun on the last version still loads.
 - **Three small faults found by thread 74:** presents under "Enrich your friends" now show in "Dues and pay" and in the forecast; losses such as "Himilcon +1" are red; taking a Carthaginian town only says that he's coming a season sooner when he is, and with one season left it no longer gives you another. A town that doesn't stand in his way no longer says "Himilcon −undefined".
 - **Six more faults, found by thread 74's playtest:** an ally is no longer offered as the year's goal; a town taken a second time has its own scene; nobody asks if a man who married into your house is single; an envoy isn't told that they'll open the gates; a story cut short doesn't start again; the last page names your allies.
+
+**2026-12-23: every scene rewritten (thread 86)**
+
+- **Why:** Jacob's "in general things are too obtuse". Clear about how things work; still uncertain about what a man feels.
+- **Rules for scene text from now on:** the title is a statement that says who wants what, never a question, because the story log puts a full stop after it. The first paragraph of the line afterwards says what you did, so it makes sense in the log alone. Job titles start with a verb and stay under about 25 letters, because the map labels are narrow. No clever last lines.
+- **Cut as repeats:** five audience scenes, listed in `docs/handoff.md`.
+- **Measured:** the text of a scene went from 33 words to 29 on average, and the longest from 71 to 46. All the text together is only about 6% shorter, so most of the gain is in clarity.
+- **Checked:** 402 tests pass; 100 seeds of the old game and 240 reigns of the new one ran without a crash or a hole in the text; every scene was opened at computer and phone size.

@@ -46,7 +46,7 @@
     "flag": "tookTown"
    },
    "prio": 9,
-   "text": "{A} took a town for you, and the crowd is carrying him through the market on their shoulders. The more they love him, the less he needs you.",
+   "text": "{A} took a town for you, and the crowd is carrying him through the market. The more they love him, the less he needs you.",
    "options": [
     {
      "label": "Give him a parade",

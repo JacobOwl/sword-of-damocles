@@ -392,7 +392,7 @@
    "kind": "invention",
    "art": "trial",
    "title": "Someone knows it was forged",
-   "text": "A friend of one of the four dead men has compared the letters, and Himilcon writes just as {A} does. {A} thinks that it would calm everyone if he married into your house.",
+   "text": "A friend of one of the four dead men has seen that Himilcon writes just as {A} does. {A} says that a marriage into your house would calm everyone.",
    "A": {
     "holds": "letter"
    },
