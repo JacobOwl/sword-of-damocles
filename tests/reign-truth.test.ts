@@ -1,0 +1,72 @@
+// What the game says about a man has to match what's so, or what you've been told.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import * as G from "../reign/core/engine.ts";
+import * as Rv from "../reign/core/rivals.ts";
+import { attentive, generous } from "../reign/core/bots.ts";
+import { fightBot } from "../reign/core/battle.ts";
+import { agenda } from "../reign/ui/agenda.ts";
+import type { Scene } from "../reign/core/types.ts";
+
+test("when a man leaves a plot the count drops by what he brought, and you hear it if he was the one counting", () => {
+  const s = G.newGame(4, "learn", false, true); s.t = 5; const [a, b] = G.table(s);
+  s.posts.spies = a; s.plot = { members: [b, a], silver: 3, born: 2, clues: [], reported: 0, known: [] }; s.plot.reported = G.plotAll(s);
+  assert.match(agenda(s).find((x) => x.what === "Who wants you dead?")!.why, new RegExp(`^${G.short(a)} says that`));
+  G.leavePlot(s, a); assert.equal(s.plot!.reported, G.plotAll(s)); assert.match(s.plot!.grew!, /was counting them for you/);
+  G.leavePlot(s, a); assert.equal(s.plot!.reported, G.plotAll(s), "leaving twice changes nothing");
+});
+test("a witness isn't burned, and nobody looks at his handwriting", () => {
+  for (const i of [0, 1, 2, 3]) for (const guilty of [true, false]) {
+    const s = G.newGame(8, "learn", false, true); s.t = 6; s.phase = "scene"; const [a, b, c] = G.table(s); s.posts.spies = c; s.silver = 20;
+    s.plot = guilty ? { members: [b], silver: 3, born: 5, clues: [], reported: 5, known: [] } : null;
+    s.flags.plans = [{ who: a, aim: "ruin", target: b, due: "letter2", born: 1, men: [], court: {}, sore: {}, step: 0, traces: [], clear: [], blocks: 0, low: 0, log: [], known: false }];
+    const sc = Rv.open(s) as Scene; assert.ok(sc, "the witness is brought"); assert.equal(sc.id, "letter2"); s.scenes = [sc];
+    const said = sc.options.map((o) => `${o.label} ${o.deed ?? ""}`).join(" "); G.choose(s, i);
+    assert.doesNotMatch(`${said} ${s.scenes[0].result} ${s.story.at(-1)!.text}`, /\b[Bb]urned|\b[Bb]urn it|handwriting|the letter\b|undefined|\{/);
+  }
+});
+test("in whole reigns no scene shows code, the tallest man is the tallest, and nobody swears twice", () => {
+  let seen = 0;
+  for (let i = 1; i <= 40; i++) for (const b of [attentive, generous]) {
+    const s = G.newGame(i, "learn", false, true), st = { rng: i * 7919 + 13 }, r = () => G.rnd(st);
+    for (let k = 0; k < 1500 && !s.over; k++) {
+      if (s.phase === "scene") {
+        const sc = s.scenes[0]; if (sc.result === undefined) {
+          seen++; assert.doesNotMatch(JSON.stringify([sc.title, sc.text, sc.options.map((o) => [o.label, o.after])]), /\{[A-Z]\}|undefined/, sc.id);
+          if (sc.id === "tallstalk") assert.equal(s.men[sc.A!].might, Math.max(...G.table(s).map((x) => s.men[x].might)));
+          if (sc.id === "greatoath") assert.ok(!s.men[sc.A!].oath);
+        }
+        if (sc.result !== undefined) G.next(s); else G.choose(s, sc.kind === "fight" ? fightBot(s, r, true) : b.scene(s, r));
+      } else { b.plan(s, r); for (const m of s.matters) assert.doesNotMatch(G.jobTitle(s, m.uid), /\{/); if (s.phase === "plan" && !s.over && (s.decreeUsed || !s.flags.tried)) G.endSeason(s); }
+    }
+  }
+  assert.ok(seen > 1000);
+});
+test("men who came at night are guilty when you kill them, and nobody's oath is broken by it", () => {
+  let n = 0;
+  for (let i = 1; i <= 60; i++) {
+    const s = G.newGame(i, "learn", false, true); s.t = 5; s.phase = "plan"; const [a, b, c] = G.table(s); s.men[a].oath = s.men[c].oath = true; s.men[b].oath = false;
+    s.plot = { members: [a, b], silver: 0, born: 1, clues: [], reported: 0, known: [] }; s.guard = 1; for (let g = 0; g < 20 && G.plotAll(s) - G.guardNow(s) > 2; g++) s.guard++;
+    if (s.posts.door === a || s.posts.door === b) s.posts.door = null;
+    G.endSeason(s); for (let k = 0; k < 30 && !s.over && s.scenes[0] && s.scenes[0].kind !== "loyal"; k++) if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, s.scenes[0].options.findIndex((o) => !G.optionBlocked(s, o)));
+    if (s.over || s.scenes[0]?.kind !== "loyal") continue; n++;
+    G.choose(s, 0); assert.ok(!s.flags.innocents, "nobody innocent died"); for (const x of [a, b]) if (s.men[x].status === "dead") assert.equal(s.men[x].trueDeath, "guilty"); if (s.men[c].status === "table") assert.ok(s.men[c].oath);
+  }
+  assert.ok(n > 5, `${n} nights`);
+});
+test("a man who's gone doesn't come in with what he was waiting to say", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 4; s.phase = "scene"; const [a, b] = G.table(s);
+  const sc = (kind: any, who: string) => ({ kind, who, A: who, title: "", text: "", art: "", options: [] }) as Scene;
+  s.scenes = [sc("sentence", a), sc("ask", a), sc("ask", b), sc("audience", a)]; G.exile(s, a);
+  assert.deepEqual(s.scenes.slice(0, 2).map((x) => [x.kind, x.who]), [["sentence", a], ["ask", b]]); assert.ok(!s.scenes.slice(1).some((x) => x.who === a && x.kind !== "enemy"));
+});
+test("what you've found out isn't forgotten when he says he's loyal", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 4; s.dread = 0; const [a] = G.table(s), m = s.men[a]; m.traits = []; m.mood = undefined; m.liar = true; m.love = -4;
+  G.see(s, a); assert.equal(G.reading(s, a).label, "Hates you"); s.t += 3; assert.equal(G.reading(s, a).label, "Says he's loyal"); s.t += 4; assert.equal(G.reading(s, a).label, "Loyal");
+});
+test("a just man needs one vote fewer, and a house can be taken only once", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 5; s.phase = "plan"; const [a] = G.table(s); s.trial = { who: a, called: [], bought: [] };
+  const n = G.needed(s); s.flags.sayings = ["justBlessed"]; assert.equal(G.needed(s), n - 1); s.flags.sayings = [];
+  const fine = () => { s.trial = { who: a, called: G.table(s).filter((x) => x !== a), bought: [] }; s.scenes = []; const had = s.silver; G.judge(s); G.choose(s, 2); return s.silver - had; };
+  assert.equal(fine(), 6); assert.equal(fine(), 1);
+});

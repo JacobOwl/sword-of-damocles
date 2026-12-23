@@ -2574,7 +2574,8 @@
    "title": "{A} wants to swear loyalty",
    "source": "Borrowed from Callippus, who swore it and then killed Dion: Plutarch, Dion 56",
    "A": {
-    "loveMax": 1
+    "loveMax": 1,
+    "unsworn": true
    },
    "prio": 6.4,
    "min": 2,
@@ -2847,77 +2848,14 @@
    ]
   },
   {
-   "id": "bees",
-   "kind": "invention",
-   "art": "horse",
-   "title": "Bees in your horse's mane",
-   "source": "A sign told of Dionysius before he took power: Cicero, On Divination 1.73",
-   "once": true,
-   "prio": 5.8,
-   "A": {
-    "any": true
-   },
-   "text": "You left your horse for dead in a river near Leontini. Now it's come up behind you with a swarm of bees in its mane. It must be a sign, and the whole army wants to know what it means.",
-   "options": [
-    {
-     "label": "\"I'll rule for a long time\"",
-     "fx": [
-      [
-       "people",
-       1
-      ],
-      [
-       "guard",
-       1
-      ],
-      [
-       "dread",
-       1
-      ]
-     ],
-     "after": "It meant long rule, you said, and the seers agreed. You had the horse and the bees painted for the temple."
-    },
-    {
-     "label": "Ask each seer alone",
-     "fx": [
-      [
-       "revealWorst"
-      ],
-      [
-       "people",
-       -1
-      ]
-     ],
-     "after": "You asked each seer alone. The last one said that {W} had paid him to call it a bad sign."
-    },
-    {
-     "label": "\"It means honey\"",
-     "fx": [
-      [
-       "dread",
-       -2
-      ],
-      [
-       "people",
-       1
-      ],
-      [
-       "guard",
-       -1
-      ]
-     ],
-     "after": "\"It means honey,\" you said, and had it gathered. The seers ate their share and said nothing."
-    }
-   ]
-  },
-  {
    "id": "tallstalk",
    "kind": "invention",
    "art": "harvest",
    "title": "Cut down the tallest",
    "source": "Borrowed from Corinth and Miletus: Aristotle, Politics 1311a; Herodotus 5.92",
    "A": {
-    "mightMin": 5
+    "mightMin": 5,
+    "tallest": true
    },
    "B": {
     "any": true

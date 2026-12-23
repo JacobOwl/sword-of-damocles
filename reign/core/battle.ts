@@ -223,7 +223,7 @@ export function battleMove(s: State, b: Battle, i: number): void {
   b.who = null; b.moment = build(s, b, ending(s, b), "end");
 }
 function fall(s: State, b: Battle, id: string) { // killed by the enemy: no dread, no feud, and nobody can prove anything
-  const m = s.men[id]; m.trueDeath = s.plot?.members.includes(id) ? "guilty" : "innocent"; m.status = "dead"; G.vacate(s, id); G.leavePlot(s, id); b.lost.push(id);
+  const m = s.men[id]; m.trueDeath = G.guilty(s, id) || m.caught !== undefined ? "guilty" : "innocent"; m.status = "dead"; G.vacate(s, id); G.leavePlot(s, id); b.lost.push(id);
   for (const o of G.table(s)) G.feel(s, o, G.isFriend(s, o, id) ? -1 : 0, `${G.short(id)} died in your war`);
   G.story(s, `${G.name(id)} died at ${placeOf(s, b)}.`, true); if (b.lead === id) { b.lead = b.second; b.second = null; }
 }

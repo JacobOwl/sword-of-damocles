@@ -1006,3 +1006,42 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 ## 2026-12-22, night (thread 74: the price of selling a man)
 
 - Selling a man to Magon also loses you your allies. Why: scripted players who only swore everybody were winning mostly by taking the deal, as often as the ones who read their men. With the price they win 11% against 18%.
+**2026-12-22, later that night: the siege is played, not only prepared (thread 66)**
+
+- **What was wrong:** we took each scripted careful reign at the landing and let five kinds of player finish it. Once Carthage had landed, playing with care won 46% of the time, and doing the same thing every season won 50%. How you played the siege didn't matter.
+- **He strikes your weakest place first,** and one other. The season list already said he would, but it was drawn by lot.
+- **Soldiers can go from the field to the walls or the harbour,** for one season at a time ("Where your soldiers stand", `lend()` in the engine). They don't fight in both places, so you may have to choose what to lose.
+- **He strikes harder on the first level** (0.8 of his strength at one place, not 0.66) and a little less hard on the others (0.6). Fresh men in the last season bring him to at least 65% of what he landed with.
+- **Measured the same way, first level, 60 careful reigns:** careful play now wins about 53%, the same routine about 19%, clicking at random about 22%. In 39 of 44 landings the end depends on how it's played.
+- **Still true:** on "Tyrant", about half of the careful reigns that reach the landing are lost whatever is done.
+
+**2026-12-22, evening: signs and the woman with the broom (thread 88)**
+
+- **Jacob's decision:** "Signs and the woman with the broom", from four ideas. The debt to Demeter and the festival plot stay parked.
+- **How a sign works:** the man you listen to likes you more and grows by 1 might. A devout man minds it when you explain a sign away. While there's a plot, one man may tell you to go out without your guard. It's usually a plotter, but sometimes an honest man, so it's a clue and not proof. Three sayings give you an answer of your own.
+- **The game never says if a sign is true.**
+
+## 2026-12-22 (night): the signs go live
+- Done: thread 88's signs and the woman with the broom checked in play and put on the live page. All four answers to a sign now fit on a short laptop screen (1366 by 768) without scrolling.
+- Checked: saves from the page before this one load. Saves stopped on scenes that have since been removed (troublemakers, the false bribe, harvest arms, bees, oracle) can be answered and played to the end. The bees and oracle saves were made by hand from the old scene data, because no scripted reign reached them.
+- Open: Jacob hasn't played it.
+
+## 2026-12-22 (night): what the game says about a man has to be so
+Found by thread 85's test of the younger Dionysius; these four were in this game too.
+- **The plot's count:** when you got a man out of a plot, the count still included him until the next season. It drops at once now. If he was your spymaster, the plot box says that he'd been counting low.
+- **"They won't come this season"** was stated as a fact, though a spymaster in the plot can lie. The list now says who counted, and "If that's right".
+- **The table:** a man's mood (Frank, Sullen, Vengeful) took the place of "Ready to turn". The mood is now a tag over his head. "Taking" is called "Stealing".
+- **A man's card:** a man you hold no longer reads as safe when everything you've heard about the plot fits him.
+- **Scenes:** the witness against a man is questioned or sent home, not compared or burned. "The tallest man at your table" is the mightiest. A man who has sworn doesn't offer to swear again. A dead man doesn't fall down the stairs.
+- **Last page:** it counts only the sons whose fathers are still at your table.
+- Not in this game: the raw {F} on the sundial, and the forgery line. They belong to the younger Dionysius.
+- Checked: `npm test`, 420 tests, all passing; 100-seed run without a crash; saves from the page before load.
+
+## 2026-12-22 (night): men who came to kill you are guilty (from thread 85's second test)
+- **The worst fault:** when a plot struck and failed, the plot was gone before you chose what to do with the men. Killing them counted as killing innocent men: people −1, every heart −1, other men's oaths broken, and "He was innocent". They count as guilty now, for that season and the next. The last page remembers anyone you caught plotting.
+- **Trials:** a man you caught and let live can be tried for it for a year (evidence 2 of 4). "The just man is blessed" really takes one vote fewer. A man's house can be taken once; a second fine brings 1 silver. A fine costs heart 3, not 2.
+- **What you know about a man:** a card says "Seems loyal" unless you know. If you found out within five seasons that he was against you, a loyal face reads "Says he's loyal", and the card tells you when you last knew for certain.
+- **A man who's gone** no longer comes in with a demand he was waiting to make.
+- **The plot's count** also drops when you kill or exile a plotter you hadn't known about, and it tells you that he was one of them.
+- Checked: 424 tests pass, saves from the page before load, scripted reigns end as before (60 each).
+- Not changed: "You moved him out of the treasury" as a reason. The game names his two biggest reasons, added up over the reign.

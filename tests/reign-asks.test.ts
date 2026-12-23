@@ -54,3 +54,13 @@ test("an order that makes a man too great to hold says so before you give it", (
   const s = start(4), id = G.table(s)[0]; Object.assign(s.men[id], { want: "power", wantKnown: true, might: 7, love: 0, owes: 1, seen: s.t, traits: [], bound: false, oath: false, hostage: false }); s.silver = 20; s.phase = "plan"; s.scenes = [];
   const said = C.after(s, { kind: "honour", who: id })!; assert.equal(said.need, 6); G.decree(s, { kind: "honour", who: id }); assert.equal(C.risk(s, id).need, 6); assert.equal(C.risk(s, id).k === "held", said.k === "held");
 });
+test("soldiers sent to the walls count there and not in the field, and go back next season", () => {
+  const s = start(6); s.landed = true; s.landing = 4; s.t = 5; s.phase = "plan"; s.scenes = []; s.army = 9; s.walls = 3; s.attacks = [{ on: "walls", force: 8 }, { on: "army", force: 6 }];
+  const w = G.defence(s, "walls").total, f = G.defence(s, "army").total; G.lend(s, "walls", 4);
+  assert.equal(G.defence(s, "walls").total, w + 4); assert.equal(G.defence(s, "army").total, f - 4); assert.equal(s.army, 9);
+  G.lend(s, "walls", 99); assert.equal(G.field(s), 0); G.lend(s, "walls", -99); assert.equal(G.field(s), 9);
+  G.lend(s, "walls", 2); G.openSeason(s); assert.equal(G.lent(s), 0);
+});
+test("he strikes the weakest place first", () => {
+  for (let i = 1; i < 12; i++) { const s = start(i); s.landed = true; s.landing = 4; s.t = 5; s.walls = 15; s.army = 15; s.ships = 0; G.openSeason(s); assert.equal(s.attacks[0].on, "ships"); }
+});

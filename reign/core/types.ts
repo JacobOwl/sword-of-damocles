@@ -15,6 +15,8 @@ export interface Man {
   titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
   log: { t: number; love: number; why: string }[]; hist: number[]; // true feeling, season by season (shown only at the end)
   trueDeath?: "guilty" | "innocent"; tried?: boolean;
+  caught?: number; // the last season you learned for certain that he'd plotted against you
+  found?: { t: number; label: string }; fined?: number; // what you last knew for certain that he felt, and how often you've fined him
   mood?: string; broke?: number; // how he broke, and when
 }
 export interface Matter { uid: string; id: string; need: number; siege?: boolean }
@@ -26,7 +28,7 @@ export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }
 export interface Step { kind: string; who?: string; other?: string; title: string; text: string; good?: boolean; delta?: string[]; art?: string }
 export interface Scene {
-  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying" | "fight" | "rival" | "guest" | "ask" | "realm";
+  kind: "audience" | "battle" | "fate" | "goal" | "plague" | "landing" | "loyal" | "rise" | "sentence" | "feast" | "enemy" | "break" | "saying" | "fight" | "rival" | "guest" | "ask" | "sign" | "realm";
   guest?: { id: string; name: string }; // someone from abroad, who has no chair
   fight?: any; // a battle in progress, see battle.ts
   id?: string; A?: string; B?: string; X?: string; K?: string; N?: string; W?: string; town?: string; who?: string;
