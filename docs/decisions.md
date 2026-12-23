@@ -951,3 +951,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Cut as repeats:** five audience scenes, listed in `docs/handoff.md`.
 - **Measured:** the text of a scene went from 33 words to 29 on average, and the longest from 71 to 46. All the text together is only about 6% shorter, so most of the gain is in clarity.
 - **Checked:** 402 tests pass; 100 seeds of the old game and 240 reigns of the new one ran without a crash or a hole in the text; every scene was opened at computer and phone size.
+
+## 2026-12-22 (gods and religion, thread 88)
+
+- **Jacob asked** for ways to add "some creative god/religion flavor or minor mechanic". Ideas only, nothing built: https://claude.ai/artifact/M6a7tm8Gty3u4Ks9UeGnsG.
+- **Our proposal, not yet Jacob's decision:** the men disagree about the gods, by trait, and the game never says who's right. No favour meter for each god.

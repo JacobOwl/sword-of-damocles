@@ -10,6 +10,17 @@
 
 **Questions for the next design session.** Does a person who skims now know what each choice is for? Only Claude has read the new text.
 
+## 2026-12-22: gods and religion, ideas only (thread 88)
+
+**Built.** Four small ideas with sources, no code: https://claude.ai/artifact/M6a7tm8Gty3u4Ks9UeGnsG.
+
+**Changed.** Nothing in the game. The ideas are parked in `docs/later.md`.
+
+**Broke.** Nothing.
+
+**Questions for the next design session.**
+1. Build the signs and the woman with the broom, or wait until Jacob has played the clearer build?
+
 ## 2026-12-22: what makes games fun, and what ours is missing (thread 83)
 
 **Built.** A study, no code: https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. It has the reading, a played reign, measurements from scripted players, a verdict on stages, and eight ranked changes.
