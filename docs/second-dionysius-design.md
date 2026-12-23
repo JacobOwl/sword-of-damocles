@@ -18,17 +18,17 @@ The same screen, seasons, seats, orders, plots, siege and sword as the first act
 
 Starting at the top and losing things may not be fun. So the season screen puts the bonds first and says what each will be next season, and every tie you make stays made. Whether that's enough is for a person to say.
 
-## What the scripted players say (150 reigns each, 2026-12-23)
+## What the scripted players say (150 reigns each, counted again late on 2026-12-22)
 
 | Player | First reign | Tyrant | Under the sword |
 |---|---|---|---|
-| Ties the right men, and watches | 55% | 27% | 17% |
-| Swears a man every season | 39% | 19% | 11% |
-| Watches, but never ties men first | 10% | 7% | 5% |
-| A favour every season | 6% | | |
-| Same routine, clicks at random, does nothing | 0 to 3% | 0% for doing nothing | 0% for doing nothing |
+| Ties the right men, and watches | 37% | 27% | 24% |
+| Swears a man every season | 18% | 15% | 12% |
+| Watches, but never ties men first | 6% | 3% | 3% |
+| A favour every season | 1% | 1% | 2% |
+| Same routine every season, or does nothing | 0% | 0% | 0% |
 
-These are with the first act's newer dangers in (men who ask, then demand, then act, and a last siege season with fresh men and a letter about the small gate). Before those, the first row was 69%, 41% and 35%. The guided start hasn't been counted since. Nobody asks for anything when years would pass before he came back for his answer.
+These are with the first act's newer dangers in, up to PR 189: men who ask, then demand, then act; a siege that strikes the weakest place first; soldiers you can move; and signs from the gods. The version of 2026-12-22 without them gave the first row 69%, 41% and 35%. The guided start hasn't been counted since. Nobody asks for anything when years would pass before he came back for his answer.
 
 Counted to look for broken results, not tuned to history. The knife ends far more reigns than the siege does.
 

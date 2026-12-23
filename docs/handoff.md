@@ -13,6 +13,18 @@
 **Questions for the next design session.**
 1. Is it fun to start at the top and hold on, or does it only feel like losing?
 2. Did you keep Dion or drive him out, and was it a hard choice?
+## 2026-12-22: signs from the gods, and the woman with the broom (thread 88)
+
+**Built.** Jacob picked both. Six signs, about once a year: three of your men each say what it means, by their nature, and you announce one (`reign/core/signs.ts`, `reign/data/signs.json`). The woman with the broom, at most once a reign, when a plot is as strong as your guard. Her picture: `scripts/look/make_broom.py`. Cards: `docs/research/signs.md`. Tests: `tests/reign-signs.test.ts`.
+
+**Changed.** The audience scenes `bees` and `oracle` are gone. Signs use the audience slot, and only on a day with nothing else waiting. Guard can now change for one season only (`watchful`).
+
+**Broke.** Nothing known.
+
+**Questions for the next design session.**
+1. Did you suspect the man who told you to leave your guard at home?
+2. Did the woman frighten you, or did you click past her?
+
 ## 2026-12-23: every scene rewritten to be clearer (thread 86)
 
 **Built.** New words for every audience, offer, job, personal story and battle in `reign/data/`. The title says who wants what, the options say what you do, and the line afterwards makes sense in the story log by itself. No rules, numbers or option orders changed.
@@ -110,6 +122,8 @@ Then, from the fun study: a living plot is always first on the list, as a questi
 
 **Broke.** Nothing known.
 That night: early clues leave more than one suspect, men ask, demand and then act (`reign/core/asks.ts`), the last season of the siege has a gate to guard (`reign/core/gate.ts`), and eight faults from the empire's newcomer test are fixed. Numbers, and what they didn't achieve, are in `docs/decisions.md`.
+
+Then the siege: he strikes the weakest place, and soldiers can be moved to it (`lend()`, `threaten()` in `reign/core/engine.ts`).
 
 **Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
 

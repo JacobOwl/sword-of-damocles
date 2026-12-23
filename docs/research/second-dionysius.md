@@ -23,6 +23,7 @@ Saved files used (read-only, in the Phoenician-Punic World project under `source
 | The speech from the sundial; the wall across the citadel; strong wine, then the sortie | *Dion* 29 to 30 | Siege jobs and battles |
 | The letter marked "To his father" | *Dion* 31 | Season 15 |
 | Philistus lost with the fleet; the offer to leave; the flight to Italy, with Apollocrates left in the citadel | *Dion* 35 to 37 | Seasons 16 and 17 |
+| An eagle takes a guard's lance; the sea by the acropolis is "sweet and potable for a whole day"; pigs are born without ears | *Dion* 24 | Three signs from the gods. What your men say about them is invented |
 
 ## Where the game leaves the history
 

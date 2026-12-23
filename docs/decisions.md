@@ -1000,6 +1000,21 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Eight faults from the empire's newcomer test,** all in shared files: the favour card counts the might it gives him; a wounded man says so; "How they took it" is higher in the report; "Turn your honours down" shows its effect and the right number; the same breaking scene doesn't come for two men in a row; no tooltip opens until the mouse moves; an apology costs guard when there's no dread to pay with; picking a man and then a job sends him.
 - **The version before this** is commit e0f4179 on main (PR 183), and the built page is in the project files, `reign/before-suspects/`.
 
+**2026-12-22, later that night: the siege is played, not only prepared (thread 66)**
+
+- **What was wrong:** we took each scripted careful reign at the landing and let five kinds of player finish it. Once Carthage had landed, playing with care won 46% of the time, and doing the same thing every season won 50%. How you played the siege didn't matter.
+- **He strikes your weakest place first,** and one other. The season list already said he would, but it was drawn by lot.
+- **Soldiers can go from the field to the walls or the harbour,** for one season at a time ("Where your soldiers stand", `lend()` in the engine). They don't fight in both places, so you may have to choose what to lose.
+- **He strikes harder on the first level** (0.8 of his strength at one place, not 0.66) and a little less hard on the others (0.6). Fresh men in the last season bring him to at least 65% of what he landed with.
+- **Measured the same way, first level, 60 careful reigns:** careful play now wins about 53%, the same routine about 19%, clicking at random about 22%. In 39 of 44 landings the end depends on how it's played.
+- **Still true:** on "Tyrant", about half of the careful reigns that reach the landing are lost whatever is done.
+
+**2026-12-22, evening: signs and the woman with the broom (thread 88)**
+
+- **Jacob's decision:** "Signs and the woman with the broom", from four ideas. The debt to Demeter and the festival plot stay parked.
+- **How a sign works:** the man you listen to likes you more and grows by 1 might. A devout man minds it when you explain a sign away. While there's a plot, one man may tell you to go out without your guard. It's usually a plotter, but sometimes an honest man, so it's a clue and not proof. Three sayings give you an answer of your own.
+- **The game never says if a sign is true.**
+
 ## 2026-12-22, late (thread 74: the second act after a newcomer played it)
 
 - Magon loses less in each scene, and one who has taken nothing by his third season goes for one town with nearly everything. Why: in the newcomer's game the war was settled by its second season, so his offer and the signal fires had nothing at stake.
@@ -1024,3 +1039,11 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 ## 2026-12-22, night (thread 74: the price of selling a man)
 
 - Selling a man to Magon also loses you your allies. Why: scripted players who only swore everybody were winning mostly by taking the deal, as often as the ones who read their men. With the price they win 11% against 18%.
+
+## 2026-12-22, late (thread 87: the siege and the signs, in the younger Dionysius)
+
+- Merged main at PR 189 and the empire branch. Why: it's meant to be the same game.
+- **Three of the signs are his own.** Plutarch (*Dion* 24) tells of the pigs without ears, the sweet sea and the eagle under this ruler, so here they're marked as history. The bees (his father's) and the moon (already in the Zacynthus scene) are left out.
+- **A sign can take the place of an ordinary visitor** even though this reign has a story scene every season. Without that it would almost never have come.
+- **Counted:** 150 reigns each, tying the right men wins 37% / 27% / 24%, swearing a man every season 18% / 15% / 12%. Not tuned.
+- **Open:** is the first level too hard now? The best scripted player loses about six in ten, mostly to the knife.

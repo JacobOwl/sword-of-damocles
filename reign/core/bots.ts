@@ -39,6 +39,12 @@ function routine(s: State, careful: boolean, avoid: string[] = []) {
   } else { const id = best((x) => G.skillIn(s, x, "war")); if (id && ["sure"].includes(G.preview(s, id, "camp").result)) send(id, "camp"); }
   // the seats that will be attacked
   for (const a of s.attacks) { const id = s.landed ? best((x) => G.skillIn(s, x, "war")) : undefined; if (id && !used.has(id)) send(id, `post:${a.on}`); }
+  // soldiers from the field for whatever they can save
+  if (careful && s.landed && s.attacks.length) {
+    const short = (on: "walls" | "ships" | "army") => { const a = s.attacks.find((x) => x.on === on); return a ? a.force + 1 - G.defence(s, on).total : -99; };
+    for (const on of (["walls", "ships"] as const).slice().sort((a, b) => short(a) - short(b))) { const n = short(on); if (n > 0 && G.field(s) - n >= 0 && (short("army") + n <= 0 || n < 99 && s.attacks.every((a) => a.on !== "army"))) G.lend(s, on, n); }
+    if (G.canHire(s) && s.attacks.some((a) => short(a.on) > 0)) G.hire(s);
+  }
   // jobs on the map
   for (const m of s.matters) { const d = matterDef(m.id), spot = `matter:${m.uid}`; const id = best((x) => G.skillIn(s, x, d.skill) - (hold(x) ? 0.5 : 0) + (careful && d.star && x === YOU ? 1 : 0)); if (id && G.skillIn(s, id, d.skill) + (s.silver > 5 ? 1 : 0) >= m.need) { if (G.skillIn(s, id, d.skill) < m.need) G.setBacking(s, spot, 1); send(id, spot); } }
   // the remaining seats
@@ -63,7 +69,7 @@ export const attentive: Bot = {
     if (sc.kind === "rival" && (s.flags.careful as boolean)) { if (sc.id === "letter" || sc.id === "letter2") return ok.includes(1) ? 1 : 2; if (sc.id === "sale") return 0; if (sc.id === "talk") return G.hold(s, sc.A!) >= 4 ? 2 : 1; }
     if (sc.id === "postern") return risk(s, sc.A!).k === "held" ? 0 : ok.includes(2) && s.silver >= 5 ? 2 : 1;
     let best = ok[0], bv = -99;
-    for (const i of ok) { let v = r() * 0.5; for (const f of sc.options[i].fx) { const [k, a, b] = f as any; v += k === "love" ? b * (s.men[(sc as any)[a] ?? a]?.love < 1 ? 1.2 : 0.7) : k === "kill" ? -6 : k === "exile" ? -5 : k === "dread" ? -a * 0.7 : k === "guard" ? a * 1.6 : k === "might" ? -b * 0.6 : k === "storm" ? -a * 0.5 : ["silver", "people", "walls", "ships", "army"].includes(k) ? a * 0.8 : k === "clue" || k === "reveal" ? 1 : k === "promise" ? 0.5 : k === "bind" ? 3 : k === "recruit" ? 3 : 0; } if (v > bv) { bv = v; best = i; } }
+    for (const i of ok) { let v = r() * 0.5; for (const f of sc.options[i].fx) { const [k, a, b] = f as any; v += k === "love" ? b * (s.men[(sc as any)[a] ?? a]?.love < 1 ? 1.2 : 0.7) : k === "kill" ? -6 : k === "exile" ? -5 : k === "dread" ? -a * 0.7 : k === "guard" ? a * 1.6 : k === "watchful" ? (s.plot ? a * 1.2 : 0) : k === "might" ? -b * 0.6 : k === "storm" ? -a * 0.5 : ["silver", "people", "walls", "ships", "army"].includes(k) ? a * 0.8 : k === "clue" || k === "reveal" ? 1 : k === "promise" ? 0.5 : k === "bind" ? 3 : k === "recruit" ? 3 : 0; } if (v > bv) { bv = v; best = i; } }
     return best;
   },
   plan: (s) => {

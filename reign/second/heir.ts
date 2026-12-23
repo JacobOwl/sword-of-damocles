@@ -10,6 +10,7 @@ import type { Fx, Link, Mode, Scene, State, Step } from "../core/types.ts";
 import rivalsJ from "../data/rivals.json" with { type: "json" };
 import battlesJ from "../data/battles.json" with { type: "json" };
 import linesJ from "../data/lines.json" with { type: "json" };
+import SG from "../data/signs.json" with { type: "json" };
 import C from "./data/cast.json" with { type: "json" };
 import S from "./data/story.json" with { type: "json" };
 import F from "./data/battles.json" with { type: "json" };
@@ -140,13 +141,13 @@ function gives(s: State, d: { kind: string; who: string }): string[] {
   return ["bind", "oath", "hostage"].includes(d.kind) ? [`Your father's bond stays at ${n} for good`] : d.kind === "honour" && !paused(s, d.who) ? ["Your father's bond won't loosen this season"] : [];
 }
 /** On a first reign the parts of the game arrive one at a time. Tying a man comes first here, because it's what this reign is about. */
-const OPENS: Record<string, number> = { ask: 3, spies: 1, watch: 1, walls: 2, raise: 2, plot: 2, sayings: 3, plans: 4, strip: 3, kill: 3, try: 3, odds: 3, example: 4, feast: 4, hire: 4, goal: 4 };
+const OPENS: Record<string, number> = { ask: 3, signs: 3, spies: 1, watch: 1, walls: 2, raise: 2, plot: 2, sayings: 3, plans: 4, strip: 3, kill: 3, try: 3, odds: 3, example: 4, feast: 4, hire: 4, goal: 4 };
 /** A man asks, and comes back two or three seasons later. Nobody asks when years would go by before he did. */
 const ASKS = [2, 3, 4, 8];
 const shut = (s: State, key: string) => key === "work" || (key === "ask" && !s.flags.asks?.live && !ASKS.includes(s.t)) || (key === "goal" && s.t < 4) || (!!s.flags.staged && s.t < (OPENS[key] ?? 0));
 
 function news(s: State): { title: string; text: string }[] {
-  if (s.landed) return [];
+  if (s.landed) return s.flags.staged && s.t === s.landing ? [{ title: `${foe(s)} is at the walls`, text: "Each season he strikes the weakest of your three places, and one other. You can move soldiers from the field to the walls or the harbour, for that season only. You may not be able to hold everything. Three breaches and the citadel falls." }] : [];
   if (s.t === 8) return [{ title: "Five years have gone by", text: "Your men are where you left them, and so are their bonds. Somebody is coming to take the city in five seasons. You'll have to hold the walls, the harbour and the field." }];
   if (s.t === 12) return [{ title: "Three more years have gone by", text: `${foe(s) === "The exiles" ? "They land" : `${foe(s)} lands`} next season. If the people are at 5 or less they'll help ${foe(s) === "The exiles" ? "them" : "him"}. At 8 or more they'll stay at home.` }];
   if (!s.flags.staged) return [];
@@ -214,6 +215,8 @@ export function install() {
   for (const m of C.men as any[]) D.MEN[m.id] = m;
   Object.assign(D.YOUR_SKILLS, C.you.skills);
   D.CALENDAR.it = (t) => { const [y, w] = t < 8 ? [367 - Math.floor(t / 4), t % 4] : t < 12 ? [361, t % 4] : [357 - Math.floor((t - 12) / 4), t % 4]; return w === 3 ? `Winter ${y}/${y - 1} BC` : `${D.SEASONS[w]} ${y} BC`; };
+  // Three of these signs were told of this very ruler. The bees were his father's, and the moon goes dark at Zacynthus in his own story.
+  const own = ["pigs", "sweetsea", "eagle"], signs = SG as any; refill(signs.signs, JSON.parse(JSON.stringify(signs.signs).replace(/Carthage should hear/g, "The exiles should hear").replace(/towards Carthage/g, "towards Italy")).filter((d: any) => !["bees", "moon"].includes(d.id)).map((d: any) => (own.includes(d.id) ? { ...d, kind: "history", source: "Plutarch, Dion 24, who tells it of you, about 357 BC. What your men say is invented" } : d)));
   refill(D.PROLOGUE, []); // newGame here lays its own
   for (const [k, v] of Object.entries(C.yours)) Object.assign(D.YOURS[k], v);
   const plain = (x: any): any => JSON.parse(JSON.stringify(x).replace(/your wife's ghost/g, "your father's ghost").replace(/ask your wife whose/g, "ask your father whose").replace(/You were a clerk,\\" he said, after a time\. \\"I'd forgotten it\./g, "You can count,\\\" he said, after a time. \\\"Nobody told me.").replace(/disliked your verses/g, "disliked your chairs"));

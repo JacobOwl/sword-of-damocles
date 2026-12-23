@@ -6,12 +6,13 @@ import { act } from "./acts.ts";
 
 // ---------- a first year that starts small ----------
 /** In a first reign some things are kept back until the season given here. Seats go by their id. */
-const OPENS: Record<string, number> = { ask: 3, spies: 1, watch: 1, walls: 2, ships: 2, raise: 2, plot: 2, bind: 3, oath: 3, try: 4, odds: 4, strip: 4, kill: 4, example: 4, hostage: 4, goal: 4, sayings: 4, feast: 5, plans: 5, work: 5, hire: 5 };
+const OPENS: Record<string, number> = { ask: 3, spies: 1, watch: 1, walls: 2, ships: 2, raise: 2, plot: 2, bind: 3, oath: 3, try: 4, odds: 4, strip: 4, kill: 4, example: 4, hostage: 4, goal: 4, sayings: 4, signs: 3, feast: 5, plans: 5, work: 5, hire: 5 };
 export const shut = (s: State, key: string) => act(s)?.shut?.(s, key) ?? (!!s.flags.staged && s.t < (OPENS[key] ?? 0));
 export const openPosts = (s: State) => POSTS.filter((p) => !shut(s, p.id));
 /** What the panel says is new, the season it opens. */
 export function news(s: State): { title: string; text: string }[] {
   const more = act(s)?.news(s); if (more) return more;
+  if (s.flags.staged && s.landed && s.t === s.landing) return [{ title: `${G.foe(s)} is at the walls`, text: "Each season he strikes the weakest of your three places, and one other. You can move soldiers from the field to the walls or the harbour, for that season only. You may not be able to hold everything. Three breaches and the city falls." }];
   if (!s.flags.staged || s.landed) return [];
   if (s.t === 1) return [
     { title: "The spies", text: "A man you don't hold well enough may plot to kill you. Whoever is on the spies brings you clues about who it is. He can also follow one man and tell you what that man feels." }];
