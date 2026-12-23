@@ -1,5 +1,13 @@
 # Handoff
 
+## 2026-12-23 (night): the main game on a phone (thread 66)
+
+**Changed.** Phone layout: list, men, seats, map. Taps on numbers explain them. The list shows every effect of a job. His camp needs 5 more in the season he lands. The report is in the project files, playtests/2026-12-23-main-game-phone.
+
+**Broke.** Nothing known. No sign from the gods came up in that test, so they're untested by a player.
+
+**Questions.** On the first screen, did you know what to do?
+
 ## 2026-12-22 (night): what the game says about a man has to be so (thread 66)
 
 **Changed.** The plot count drops as soon as a man leaves the plot, and the season list says who counted. A man's mood is a tag over his head, so "Ready to turn" always shows. The second accusation is about a witness, with its own answers. Tests: `tests/reign-truth.test.ts`.

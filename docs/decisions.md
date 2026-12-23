@@ -1015,3 +1015,12 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - **Taking a seat away** shows what it would make of him. A broken man's choices say that they aren't enough alone.
 - Smaller: the number at the top is named, a feast that you've stopped says so, "It pays no silver", and a man who's bitter on the first day has a reason.
 - Checked: 425 tests, saves from the page before, random clicking on both sizes, screenshots at 390, 820 and 1440 wide.
+
+## 2026-12-23 (night): the phone test's second half
+- **The list shows every effect of a job,** with Himilcon's strength and the season he lands. Before, it showed only your own gains.
+- **Silver:** work on seats is paid before jobs and marches bring silver in. The rule hasn't changed; the list now says it. "The full strongroom" says what you'll have when the season is over.
+- **A liar:** if you accuse a man you'd just found out and he lies, he reads "Says he's loyal", not "Loyal, Held".
+- **His camp needs 5 more in the season he lands,** because his men are fresh. The tester won in that season for 8 silver, and the siege is meant to last. Attacking his army on the mountain road costs army 3 for Himilcon −3 (it was 2 for −4).
+- **Phone:** the map scrolls to the west, and the commander's name shows in a battle with two men.
+- **The number the siege shows:** checked in 1,567 attacks by scripted players, and the number that came was the number shown every time. The empire act's fault isn't here.
+- Checked: 427 tests, 100-seed run without a crash, saves load. Scripted reigns on the first level: generous 55%, attentive 38%, as before.

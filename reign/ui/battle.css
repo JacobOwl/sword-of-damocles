@@ -46,3 +46,4 @@
 @media(max-height:640px) and (min-width:981px){.battle{overflow:auto!important}}
 .battle .worth{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:5px 0 0}.battle .worth span{display:inline-flex;align-items:center;gap:7px}.battle .worth u{text-decoration:none;opacity:.75}
 .battle .rail b.late{animation:late 1.5s both}@keyframes late{0%,80%{opacity:0}to{opacity:1}}
+@media(max-width:980px){.battle .ours figure:first-child:not(:last-child){z-index:2}.battle .ours figure:first-child:not(:last-child) figcaption{left:33%}.battle .ours figure.two figcaption{left:62%}}
