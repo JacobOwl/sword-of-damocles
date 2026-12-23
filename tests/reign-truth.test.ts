@@ -42,3 +42,31 @@ test("in whole reigns no scene shows code, the tallest man is the tallest, and n
   }
   assert.ok(seen > 1000);
 });
+test("men who came at night are guilty when you kill them, and nobody's oath is broken by it", () => {
+  let n = 0;
+  for (let i = 1; i <= 60; i++) {
+    const s = G.newGame(i, "learn", false, true); s.t = 5; s.phase = "plan"; const [a, b, c] = G.table(s); s.men[a].oath = s.men[c].oath = true; s.men[b].oath = false;
+    s.plot = { members: [a, b], silver: 0, born: 1, clues: [], reported: 0, known: [] }; s.guard = 1; for (let g = 0; g < 20 && G.plotAll(s) - G.guardNow(s) > 2; g++) s.guard++;
+    if (s.posts.door === a || s.posts.door === b) s.posts.door = null;
+    G.endSeason(s); for (let k = 0; k < 30 && !s.over && s.scenes[0] && s.scenes[0].kind !== "loyal"; k++) if (s.scenes[0].result !== undefined) G.next(s); else G.choose(s, s.scenes[0].options.findIndex((o) => !G.optionBlocked(s, o)));
+    if (s.over || s.scenes[0]?.kind !== "loyal") continue; n++;
+    G.choose(s, 0); assert.ok(!s.flags.innocents, "nobody innocent died"); for (const x of [a, b]) if (s.men[x].status === "dead") assert.equal(s.men[x].trueDeath, "guilty"); if (s.men[c].status === "table") assert.ok(s.men[c].oath);
+  }
+  assert.ok(n > 5, `${n} nights`);
+});
+test("a man who's gone doesn't come in with what he was waiting to say", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 4; s.phase = "scene"; const [a, b] = G.table(s);
+  const sc = (kind: any, who: string) => ({ kind, who, A: who, title: "", text: "", art: "", options: [] }) as Scene;
+  s.scenes = [sc("sentence", a), sc("ask", a), sc("ask", b), sc("audience", a)]; G.exile(s, a);
+  assert.deepEqual(s.scenes.slice(0, 2).map((x) => [x.kind, x.who]), [["sentence", a], ["ask", b]]); assert.ok(!s.scenes.slice(1).some((x) => x.who === a && x.kind !== "enemy"));
+});
+test("what you've found out isn't forgotten when he says he's loyal", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 4; s.dread = 0; const [a] = G.table(s), m = s.men[a]; m.traits = []; m.mood = undefined; m.liar = true; m.love = -4;
+  G.see(s, a); assert.equal(G.reading(s, a).label, "Hates you"); s.t += 3; assert.equal(G.reading(s, a).label, "Says he's loyal"); s.t += 4; assert.equal(G.reading(s, a).label, "Loyal");
+});
+test("a just man needs one vote fewer, and a house can be taken only once", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 5; s.phase = "plan"; const [a] = G.table(s); s.trial = { who: a, called: [], bought: [] };
+  const n = G.needed(s); s.flags.sayings = ["justBlessed"]; assert.equal(G.needed(s), n - 1); s.flags.sayings = [];
+  const fine = () => { s.trial = { who: a, called: G.table(s).filter((x) => x !== a), bought: [] }; s.scenes = []; const had = s.silver; G.judge(s); G.choose(s, 2); return s.silver - had; };
+  assert.equal(fine(), 6); assert.equal(fine(), 1);
+});
