@@ -613,6 +613,7 @@ export function decreeInfo(s: State, d: Decree): { ok: boolean; why?: string; co
   if (s.decreeUsed) return { ok: false, why: "You've given your one order this season.", cost, gives: [] };
   if (s.silver - committed(s) < cost) return { ok: false, why: `Needs ${cost} silver.`, cost, gives: [] };
   if ((k === "kill" || k === "example") && Y.holds(s, "justBlessed")) return { ok: false, why: "You've sworn to live as a just man. There's always the court.", cost, gives: [] };
+  const bar = act(s)?.bar?.(s, d); if (bar) return { ok: false, why: bar, cost, gives: [] };
   if (k === "bind" && (s.flags.brides ?? 0) <= 0) return { ok: false, why: "Your house has nobody left to marry.", cost, gives: [] };
   if (k === "bind" && m.bound) return { ok: false, why: "He's already married into your house.", cost, gives: [] };
   if (k === "oath" && m.oath) return { ok: false, why: "He's sworn already.", cost, gives: [] };

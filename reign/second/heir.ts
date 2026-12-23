@@ -2,6 +2,7 @@
 // One thing is new. Every man at the table starts out held, but the bond was made with your father. It loosens by 1 a season until you tie him yourself.
 // No page code here. install() changes the shared content in place, so only a page or a script that plays this reign may call it.
 import * as G from "../core/engine.ts";
+import { loosest } from "../core/clear.ts";
 import * as T from "../core/ties.ts";
 import * as D from "../core/data.ts";
 import { ARCS } from "../arcs/arcs.ts";
@@ -21,7 +22,9 @@ export const LANDS = 13, STAYS = 4;
 /** How strong the exiles are at the start, by level. */
 const STORM: Record<Mode, number> = { learn: 25, tyrant: 31, damocles: 34 };
 /** What Dion is worth to them, over and above any other man. */
-export const DION_BRINGS = 6;
+export const DION_BRINGS = 3;
+/** At this might he stops wanting only the people's good. If you frighten it out of him under the sword, he begins again at the second. */
+export const turnsAt = (s: State) => (s.flags.dionWants === undefined ? 9 : 12);
 export interface CastMan { id: string; name: string; face: string; father?: number; held?: string; start?: boolean }
 export const CAST = C.men as unknown as CastMan[];
 export const castOf = (id: string) => CAST.find((m) => m.id === id);
@@ -51,6 +54,9 @@ function links(s: State, id: string): Link[] {
 }
 function loosen(s: State, add: (x: Step) => void) {
   const went: string[] = [], ended: string[] = [];
+  const was = (s.flags.tied ??= {}) as Record<string, boolean>, cut: string[] = [];
+  for (const id of heirlooms(s)) { const k = kept(s, id); if (was[id] && !k && father(s, id)) cut.push(id); was[id] = k; }
+  for (const id of cut) add({ kind: "bond", who: id, title: `Nothing keeps your father's bond on ${G.short(id)} now`, text: "What tied him to you yourself is broken. What your father had on him has begun to loosen again.", delta: ["It gets 1 weaker each season again"], good: false });
   for (const id of heirlooms(s)) if (bondOf(s, id) === "loose") { bonds(s)[id] -= 1; (bonds(s)[id] ? went : ended).push(id); }
   for (const id of ended) {
     const xs = S.lapse, text = G.inTurn(s, "lapse", xs).replace(/\{A\}/g, G.short(id));
@@ -81,7 +87,7 @@ const FIRST = ["acragas", "gela"];
 function land(s: State) {
   s.landed = true; s.landing = s.t;
   const L = leader(s); s.flags.leader = L; const F = NAMES[L];
-  const swing = s.people <= 3 ? 6 : s.people <= 5 ? 3 : s.people >= 8 ? -4 : 0; s.storm = Math.max(10, s.storm + swing); s.flags.landedWith = s.storm;
+  const swing = s.people <= 2 ? 6 : s.people <= 4 ? 3 : s.people >= 8 ? -4 : 0; s.storm = Math.max(10, s.storm + swing); s.flags.landedWith = s.storm;
   const over = FIRST.filter((t) => ["you", "ally"].includes(s.towns[t].holder)); for (const t of over) s.towns[t] = { id: t, holder: "carthage" };
   const ex = Object.values(s.men).filter((m) => m.status === "exile" && m.id !== L).map((m) => G.short(m.id));
   G.story(s, `${F} landed, and marched on Syracuse, ${s.storm} strong.`, true);
@@ -121,6 +127,7 @@ function choose(s: State, sc: Scene, i: number) {
   G.story(s, `${sc.title.replace(/[.:]$/, "")}. ${(o.after ?? "").split("\n")[0]}`);
   for (const k of o.do ?? []) {
     if (k === "loosenAll") for (const id in bonds(s)) bonds(s)[id] = Math.max(0, bonds(s)[id] - 1);
+    if (k === "drown" && at(s, "philistus")) { G.fall(s, "philistus"); G.story(s, "Philistus took out the ships, and he was killed.", true); }
     if (k === "freeze") s.flags.frozen = s.t;
     if (k === "philistus") { join(s, "philistus", 3); if (at(s, "dion") && !G.isRival(s, "dion", "philistus")) s.rivals.push(["dion", "philistus"]); G.story(s, "Philistus came home, after twenty years.", true); }
     if (k === "dionHome") dionHome(s);
@@ -132,13 +139,31 @@ function choose(s: State, sc: Scene, i: number) {
 // ---------- a season ----------
 function season(s: State, add: (x: Step) => void) {
   loosen(s, add);
+  if (JUMPS[s.t]) years(s, add);
   const d = s.men.dion; if (!d || d.status !== "table") return;
   if (s.t % 2 && d.might < 12) { d.might += 1; add({ kind: "bond", who: "dion", title: "Dion is a bigger man", text: G.inTurn(s, "dion", ["The judges have begun to ask him what he thinks before they ask you.", "He settled a quarrel between two villages, and both of them have sent him a cheese.", "Some of the young men have given up wine, because he doesn't drink it.", "He walked across the market, and people got up from their benches."]), delta: ["Dion: might +1"], good: false }); }
-  if (d.might >= 9 && s.t % 2 === 0 && !s.landed) { s.guard = Math.max(1, s.guard - 1); add({ kind: "bond", who: "dion", title: "Your guards salute Dion first", text: "It's only that he remembers their names. You've heard two of them say that things would be simpler if he were the one upstairs.", delta: ["Guard −1"], good: false }); }
+  if (d.want !== "power" && d.might >= turnsAt(s)) {
+    s.flags.dionWants = s.t; d.want = "power"; d.wantKnown = true; G.feel(s, "dion", -1, "he thinks that he could do it better");
+    add({ kind: "note", who: "dion", title: "Dion thinks that he could do it better", text: "He hasn't said so. But he's had a plan of a government drawn up, with kings in it, and a council, and laws, and he left it where you'd find it. There was no place in it for you.", delta: ["He wants your chair now", `Might ${d.might}`], good: false });
+    G.story(s, "Dion had grown great, and he began to think that he could do it better.", true); return;
+  }
+  if (d.might >= 9 && s.t % 2 === 0 && !s.landed) { s.guard = Math.max(1, s.guard - 1); add({ kind: "bond", who: "dion", title: "Your guards salute Dion first", text: G.inTurn(s, "salute", ["It's only that he remembers their names. You've heard two of them say that things would be simpler if he were the one upstairs.", "He'd stopped to ask one of them about his mother. You hadn't known that the man had a mother.", "You were walking beside him. The sergeant looked at him, and then at you, and then he put his hand up.", "He's asked them not to. They do it when he's gone past."]), delta: ["Guard −1"], good: false }); }
 }
+/** The two times that years go by at once, and how it's put. */
+const JUMPS: Record<number, string> = { 7: "Five", 11: "Three" };
+/** Ties keep a man where he is while the years go by, and he does well out of them. A man with nothing to keep him forgets you. */
+function years(s: State, add: (x: Step) => void) {
+  const all = G.table(s), tied = all.filter((id) => kept(s, id)), free = all.filter((id) => !kept(s, id));
+  for (const id of tied) s.men[id].might = Math.min(12, s.men[id].might + 1);
+  for (const id of free) G.feel(s, id, -1, "years went by, and you gave him nothing to remember you by");
+  if (tied.length) add({ kind: "bond", title: `${JUMPS[s.t]} years go by, and your own men do well`, text: "They're your kin, or they've sworn to you, or you have their sons. They've bought land, and people have got used to asking them for things.", delta: tied.map((id) => `${G.short(id)}: might +1`), good: true });
+  if (free.length) add({ kind: "bond", title: `${JUMPS[s.t]} years go by, and the others forget you`, text: "You never gave them a reason to stay. They come when they're called, and they've stopped bringing you news.", delta: free.map((id) => `${G.short(id)}: heart −1`), good: false });
+}
+/** Dion has been your sister's husband for years. A wedding can't hold him again. */
+const bar = (_s: State, d: { kind: string; who: string }) => (d.kind === "bind" && d.who === "dion" ? "He's your sister's husband already." : null);
 function gives(s: State, d: { kind: string; who: string }): string[] {
   const n = father(s, d.who); if (!n || kept(s, d.who)) return [];
-  return ["bind", "oath", "hostage"].includes(d.kind) ? [`Your father's bond stays at ${n} for good`] : d.kind === "honour" && !paused(s, d.who) ? ["Your father's bond won't loosen this season"] : [];
+  return ["bind", "oath", "hostage"].includes(d.kind) ? [`Your father's bond stays at ${n} for as long as this holds`] : d.kind === "honour" && !paused(s, d.who) ? ["Your father's bond won't loosen this season"] : [];
 }
 /** On a first reign the parts of the game arrive one at a time. Tying a man comes first here, because it's what this reign is about. */
 const OPENS: Record<string, number> = { ask: 3, signs: 3, spies: 1, watch: 1, walls: 2, raise: 2, plot: 2, sayings: 3, plans: 4, strip: 3, kill: 3, try: 3, odds: 3, example: 4, feast: 4, hire: 4, goal: 4 };
@@ -148,8 +173,9 @@ const shut = (s: State, key: string) => key === "work" || (key === "ask" && !s.f
 
 function news(s: State): { title: string; text: string }[] {
   if (s.landed) return s.flags.staged && s.t === s.landing ? [{ title: `${foe(s)} is at the walls`, text: "Each season he strikes the weakest of your three places, and one other. You can move soldiers from the field to the walls or the harbour, for that season only. You may not be able to hold everything. Three breaches and the citadel falls." }] : [];
-  if (s.t === 8) return [{ title: "Five years have gone by", text: "Your men are where you left them, and so are their bonds. Somebody is coming to take the city in five seasons. You'll have to hold the walls, the harbour and the field." }];
-  if (s.t === 12) return [{ title: "Three more years have gone by", text: `${foe(s) === "The exiles" ? "They land" : `${foe(s)} lands`} next season. If the people are at 5 or less they'll help ${foe(s) === "The exiles" ? "them" : "him"}. At 8 or more they'll stay at home.` }];
+  if (s.t === 8) return [{ title: "Five years have gone by", text: "Somebody is coming to take the city in five seasons. You'll have to hold the walls, the harbour and the field." }];
+  if (JUMPS[s.t]) return [{ title: `${JUMPS[s.t]} years will go by after this season`, text: "A man you've tied to you yourself will do well in them: might +1. A man you haven't will forget you: heart −1. This is your last order before they do." }];
+  if (s.t === 12) return [{ title: "Three more years have gone by", text: `${foe(s) === "The exiles" ? "They land" : `${foe(s)} lands`} next season. If the people are at 4 or less they'll help ${foe(s) === "The exiles" ? "them" : "him"}. At 8 or more they'll stay at home.` }];
   if (!s.flags.staged) return [];
   if (s.t === 1) return [{ title: "The spies", text: "A man you don't hold well enough may plot to kill you. Whoever is on the spies brings you clues about who it is. He can also follow one man and tell you what that man feels." }];
   if (s.t === 2) return [{ title: "The walls, and new men", text: "You can put a man on the walls now. If there's an empty chair at your table, click it to bring in somebody new. A new man never belonged to your father." }];
@@ -158,9 +184,11 @@ function news(s: State): { title: string; text: string }[] {
   return [];
 }
 function agenda(s: State): Need[] {
-  const xs = heirlooms(s).filter((id) => bondOf(s, id) === "loose"), id = xs.filter((x) => father(s, x) <= 2)[0] ?? xs.sort((a, b) => s.men[b].might - s.men[a].might)[0]; if (!id || s.landed || s.decreeUsed) return [];
-  const n = father(s, id);
-  return [{ what: `Make ${G.short(id)} your own man`, why: `Your father's bond on him goes from ${n} to ${n - 1} this season.`, do: "Click him. A marriage, an oath or his son stops it for good. A favour stops it for now.", tone: "now", face: id }];
+  if (s.landed || s.decreeUsed) return [];
+  // the man you hold least, so that this and "Give your one order" never send you to two different men
+  const x = loosest(s)[0]; if (!x || bondOf(s, x.id) !== "loose") return [];
+  const id = x.id, n = father(s, id);
+  return [{ what: `Make ${G.short(id)} your own man`, why: `Your father's bond on him goes from ${n} to ${n - 1} this season.`, do: `Click him. ${bar(s, { kind: "bind", who: id }) ? "An oath or his son stops it." : "A marriage, an oath or his son stops it."} A favour stops it for now.`, tone: "now", face: id }];
 }
 
 // ---------- the start and the end ----------
@@ -193,8 +221,8 @@ function end(s: State) {
   if (o.how === "peace") { o.title = "A ship for Locri"; o.text = `You went aboard at night with your father's treasure and the friends who wanted to come. Your son Apollocrates stood at the top of the harbour steps. He's holding the citadel for you. You told him that it wouldn't be for long.\n\nThey were kind to you at Locri. You're a guest there now. You have a good house, and you've begun to make furniture again.`; o.epithet = "the Guest"; }
 }
 
-const act: Act = {
-  on, own: true, seat, foe, links, gives, shut, land, sent, end, open, choose, season, news, agenda,
+export const act: Act = {
+  on, own: true, seat, foe, links, gives, bar, shut, land, sent, end, open, choose, season, news, agenda,
   preview: () => null, jobs: () => {}, income: () => [],
   need: (_s, town) => D.TOWNS[town].need ?? 0,
 };

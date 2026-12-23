@@ -37,6 +37,8 @@ export interface Act {
   land?: (s: State) => void;
   /** Where a man goes when you exile him. */
   sent?: (s: State, id: string, left?: boolean) => void;
+  /** Why an order can't be given to this man in this act, if it can't. */
+  bar?: (s: State, d: { kind: string; who: string }) => string | null;
   /** The last page, once the reign is over: its words can be changed here. */
   end?: (s: State) => void;
 }

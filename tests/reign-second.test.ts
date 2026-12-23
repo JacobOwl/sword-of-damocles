@@ -70,3 +70,15 @@ test("nobody comes back for an answer after years have gone by", () => {
   for (let i = 1; i <= 25; i++) { const from: Record<string, number> = {}; run(i, BOTS.find((b) => b.id === "careful")!, "learn", false, (s) => { const sc = s.phase === "scene" ? s.scenes[0] : null; if (sc?.kind !== "ask" || sc.id === "postern" || !sc.who) return; if (sc.id === "ask") { asked++; from[sc.who] = s.t; } else assert.equal(block(from[sc.who]), block(s.t), `${sc.who} asked in ${from[sc.who]} and came back in ${s.t}`); }); }
   assert.ok(asked > 10, `${asked}`);
 });
+test("a wedding can't hold Dion, and at might 9 he wants your chair", () => {
+  const s = first(4); assert.match(G.decreeInfo(s, { kind: "bind", who: "dion" }).why ?? "", /sister's husband/); assert.ok(G.decreeInfo(s, { kind: "oath", who: "dion" }).ok);
+  s.men.dion.might = 9; G.endSeason(s); assert.equal(s.men.dion.want, "power"); assert.ok(s.steps.some((x) => x.title === "Dion thinks that he could do it better"));
+  s.men.dion.want = "safety"; assert.equal(H.turnsAt(s), 12);
+});
+test("while years go by, a man you've tied does well and the others forget you", () => {
+  const s = first(4); s.t = 7; for (const id of G.table(s)) if (id !== "timocrates") s.men[id].oath = false; s.men.timocrates.oath = true; assert.ok(H.act.news(s)[0].title.startsWith("Five years"));
+  G.endSeason(s); const x = s.steps.find((q) => /your own men do well/.test(q.title)), y = s.steps.find((q) => /others forget you/.test(q.title)); assert.deepEqual(x?.delta, ["Timocrates: might +1"]); assert.ok(y && y.delta!.length >= 3 && !y.delta!.some((d) => d.startsWith("Timocrates")));
+});
+test("the season list never sends your one order to two different men", () => {
+  for (let i = 1; i <= 12; i++) run(i, BOTS.find((b) => b.id === "careful")!, "learn", false, (s) => { if (s.phase !== "plan" || s.decreeUsed) return; const a = H.act.agenda(s)[0]; if (a) assert.equal(a.face, C.loosest(s)[0].id); });
+});

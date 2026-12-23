@@ -20,7 +20,14 @@ const careful: Bot = { id: "careful", name: "Ties the right men", scene: (s, r) 
     }
     attentive.plan(s, r);
   } };
-export const BOTS: Bot[] = [idle, random, autopilot, generous, attentive, habit("oaths", "Swears a man every season", ["oath", "honour"]), habit("sons", "Takes a son every season", ["hostage", "honour"]), habit("favours", "A favour every season", ["honour"]), habit("weds", "Weds, then swears, then favours", ["bind", "oath", "honour"]), habit("killdion", "Swears everybody, kills Dion", ["oath", "honour"], 3), habit("keepdion", "Swears everybody, keeps Dion", ["oath", "honour"], 2), habit("boat", "Swears everybody, exiles Dion", ["oath", "honour"], 0), careful, { ...careful, id: "carefulboat", name: "Ties the right men, exiles Dion", scene: (s, r) => (s.scenes[0].id === "letter" ? 0 : careful.scene(s, r)) }];
+/** The same, but once Dion wants the chair it puts him under the sword. */
+const wary: Bot = { id: "wary", name: "Ties the right men, seats Dion under the sword", scene: (s, r) => { const sc = s.scenes[0], i = sc.options.findIndex((o) => o.tag === "dion"); return sc.kind === "feast" && i >= 0 && s.men.dion?.want === "power" ? i : careful.scene(s, r); },
+  plan: (s, r) => {
+    const d = s.men.dion, big = d?.status === "table" && d.want === "power" && d.might >= 5;
+    if (big && G.feastReady(s)) { G.holdFeast(s); delete s.flags.planned; return; }
+    careful.plan(s, r);
+  } };
+export const BOTS: Bot[] = [idle, random, autopilot, generous, attentive, habit("oaths", "Swears a man every season", ["oath", "honour"]), habit("sons", "Takes a son every season", ["hostage", "honour"]), habit("favours", "A favour every season", ["honour"]), habit("weds", "Weds, then swears, then favours", ["bind", "oath", "honour"]), habit("killdion", "Swears everybody, kills Dion", ["oath", "honour"], 3), habit("keepdion", "Swears everybody, keeps Dion", ["oath", "honour"], 2), habit("boat", "Swears everybody, exiles Dion", ["oath", "honour"], 0), careful, wary, { ...careful, id: "carefulboat", name: "Ties the right men, exiles Dion", scene: (s, r) => (s.scenes[0].id === "letter" ? 0 : careful.scene(s, r)) }];
 export function run(seed: number, b: Bot, mode: "learn" | "tyrant" | "damocles" = "tyrant", staged = false, look?: (s: State) => void): State {
   const s = H.newGame(seed, mode, staged), st = { rng: seed * 7919 + 17 }, r = () => G.rnd(st), plays = b.id !== "idle" && b.id !== "random";
   for (let n = 0; n < 1500 && !s.over; n++) {

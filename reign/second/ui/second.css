@@ -11,3 +11,4 @@
 .heir .fb-loose em, .heir .fb-gone em { color: #8d2a22; }
 .heir .fb-kept em { color: #3a6b3f; }
 .heirtitle .kick { margin: .2rem 0 1rem; color: #e8cf97; }
+.heir .dion { display: grid; grid-template-columns: 34px 1fr; gap: .55rem; align-items: center; margin: .7rem 0 0; padding: .5rem .35rem 0; border-top: 1px solid rgba(120, 82, 30, .3); }
