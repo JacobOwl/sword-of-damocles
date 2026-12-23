@@ -98,6 +98,7 @@ export function reading(s: State, id: string): { label: string; sure: boolean; t
   const m = s.men[id];
   const tone = (l: string) => (l === "Hates you" ? "bad" : l === "Bitter" ? "poor" : l === "Unsure" ? "mid" : "good") as any;
   if (m.traits.includes("drunkard") || m.mood === "drunk" || m.mood === "frank") { const l = band(m.love); return { label: l, sure: true, tone: tone(l) }; }
+  if (s.t - m.seen <= 1 && s.flags[`lieseen_${id}`] && doubted(s, id)) return { label: "Says he's loyal", sure: false, tone: "mask" }; // you knew better a moment ago
   if (s.t - m.seen <= 1) { const l = s.flags[`lieseen_${id}`] ? "Loyal" : band(m.love); return { label: l, sure: true, tone: tone(l) }; }
   if (Y.holds(s, "knowThyself")) return { label: band(m.love), sure: false, tone: tone(band(m.love)) };
   if (s.dread >= 7) return { label: "Says he's devoted", sure: false, tone: "mask" };
@@ -186,7 +187,9 @@ export const townNeed = (s: State, town: string) => (TOWNS[town].need ?? 0) + Ma
 /** An army that marched last season marches badly. */
 export const tired = (s: State) => (s.flags.marched !== undefined && s.flags.marched === s.t - 1 && !Y.holds(s, "greatestState") ? 3 : 0);
 export const talkNeed = (s: State, town: string) => (TOWNS[town].talk ?? 0) + (s.dread >= 6 ? 2 : 0);
-export const campNeed = (s: State) => s.storm + 5;
+/** What it takes to burn his camp. In his first season there his men are fresh, and they're all awake. */
+export const campNeed = (s: State) => s.storm + 5 + (fresh(s) ? 5 : 0);
+export const fresh = (s: State) => s.landed && s.t <= s.landing;
 
 /** Some jobs sit differently with some men. The first line that fits him counts, and only if he succeeds. */
 export const sentFor = (s: State, id: string, def: { sent?: any[] }) => def.sent?.find(({ if: c }) => c.you ? id === YOU : id !== YOU && (!c.faction || MEN[id].faction === c.faction) && (!c.trait || has(s, id, c.trait)) && (!c.id || c.id === id) && (!c.minMight || s.men[id].might >= c.minMight));
@@ -375,6 +378,7 @@ export function leavePlot(s: State, id: string) {
   const less = brings(s, id), lied = s.posts.spies === id && !p.known.includes(id) && s.men[id].status === "table";
   p.members = p.members.filter((x) => x !== id);
   // the count drops at once, and you hear it if he was one of them, or the one who counted
+  p.grew = undefined;
   if (!p.known.includes(id) && s.men[id].status !== "table") p.grew = `It's weaker without ${short(id)}. He was one of them.`;
   p.reported = Math.max(1, p.reported - less);
   if (lied) p.grew = `${short(id)} was counting them for you, and he told you a smaller number than the true one.`;

@@ -5,6 +5,7 @@ import * as G from "../reign/core/engine.ts";
 import * as Rv from "../reign/core/rivals.ts";
 import { attentive, generous } from "../reign/core/bots.ts";
 import { fightBot } from "../reign/core/battle.ts";
+import { MATTERS } from "../reign/core/data.ts";
 import { agenda } from "../reign/ui/agenda.ts";
 import type { Scene } from "../reign/core/types.ts";
 
@@ -76,4 +77,13 @@ test("a favour answers what a man asked for at once, and the list says when it w
   s.flags.asks = { last: 4, log: {}, live: { who: a, want: "power", asked: 4, due: 7, stage: "put off" } };
   const row = () => agenda(s).find((x) => x.what.endsWith("is waiting for an answer"))!;
   assert.match(row().why, /mightier for it/); assert.ok(!row().done); G.decree(s, { kind: "honour", who: a }); assert.ok(row().done);
+});
+test("a man who lies to you after you'd found him out isn't shown as held, and the list shows every effect of a job", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 9; s.phase = "plan"; s.dread = 0; const [a] = G.table(s), m = s.men[a]; m.traits = []; m.mood = undefined; m.love = -4; m.found = { t: 8, label: "Bitter" }; m.seen = 9; s.flags[`lieseen_${a}`] = true;
+  assert.equal(G.reading(s, a).label, "Says he's loyal"); m.found = undefined; assert.equal(G.reading(s, a).label, "Loyal");
+  const id = "Capture Carthage's grain", d = MATTERS.find((x: any) => x.title === id)!; s.matters = [{ uid: `${d.id}-9`, id: d.id, need: 5 }];
+  assert.match(agenda(s).find((x) => x.what === id)!.why, /Himilcon −4.*Carthage comes a season sooner/);
+});
+test("his camp is harder to burn in the season he lands", () => {
+  const s = G.newGame(3, "learn", false, true); s.landed = true; s.t = s.landing; const n = G.campNeed(s); s.t++; assert.equal(G.campNeed(s), n - 5);
 });
