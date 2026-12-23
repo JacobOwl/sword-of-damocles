@@ -1,5 +1,15 @@
 # Handoff
 
+## 2026-12-23 (night): one reign of the second act played by hand (thread 74, own branch)
+
+**Changed.** Main up to PR 192 is merged in. In the last season Magon's number was fixed when he set out, so a job that said "Carthage comes 2 stronger" changed nothing. It counts now, and the list says "Syracuse can hold, but only just" when an unanswered job would lose you the city. His quiet growth no longer adds 1 behind your back in that season. "Spare it" no longer talks about Carthage landing when it has landed. Tests: two new ones in `tests/reign-empire.test.ts`.
+
+**Played.** "The careful ruler", 12 seasons, by Claude: five towns, one plot broken by honouring the right man, one gate opened by a man whose letter had turned sweet. Won by a point or two, and it felt fair apart from the last season's number.
+
+**Broke.** Nothing known. Walls stop at 20, but the bar still shows "20+1" (main game too).
+
+**Questions.** Is the peaceful year too comfortable for you?
+
 ## 2026-12-22 (night): what the game says about a man has to be so (thread 66)
 
 **Changed.** The plot count drops as soon as a man leaves the plot, and the season list says who counted. A man's mood is a tag over his head, so "Ready to turn" always shows. The second accusation is about a witness, with its own answers. Tests: `tests/reign-truth.test.ts`.

@@ -104,3 +104,15 @@ test("selling a man costs you your allies too, and the offer says so", () => {
   let n = 0; for (let i = 0; i < 12 && !n; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!; M.begin(s); run(s, b, i + 3, M.realm(s).land + 1); if (s.over) continue; s.towns.gela = { id: "gela", holder: "ally" }; s.towns.acragas = { id: "acragas", holder: "ally" }; run(s, b, i + 3, s.t + 1);
     const o = s.scenes.find((x) => x.id === "offer"), was = M.allied(s); if (s.over || !o || !was.length) continue; s.scenes = [o]; for (const t of was) assert.match(o.options[0].hint!, new RegExp(TOWNS[t].name)); G.choose(s, 0); assert.equal(M.allied(s).length, 0); n++; } assert.ok(n > 0);
 });
+test("in the last season the jobs that strengthen Magon really do, and the list says when they'd lose you the city", () => {
+  let n = 0; for (let i = 0; i < 12 && !n; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!; M.begin(s); run(s, b, i + 3, M.realm(s).end - 1); if (s.over || !M.realm(s).last) continue; n++; calm(s);
+    s.matters = [{ uid: "letters-x", id: "letters", need: 5, siege: false } as any]; s.plan = {}; assert.equal(M.loose(s), 2);
+    const f = M.lastForce(s); s.storm += 2; assert.equal(M.lastForce(s), f + 2); s.storm -= 2; s.posts.walls = null; M.realm(s).fires = []; s.walls = f + 1;
+    const line = () => agenda(s).find((x) => /^(Hold )?Syracuse/.test(x.what))!; assert.match(line().what, /only just/); assert.match(line().why, new RegExp(`he comes with ${f + 2} and you lose`)); s.walls = f + 2; assert.equal(line().what, "Syracuse can hold"); }
+  assert.ok(n > 0);
+});
+test("he comes to Syracuse with the number you were shown, and only what your jobs added", () => {
+  const why: string[] = []; let n = 0; for (let i = 0; i < 12; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!; M.begin(s); run(s, b, i + 3, M.realm(s).end - 1); if (s.over || !M.realm(s).last) continue; calm(s); s.plan = {}; s.plot = null; s.scenes = []; s.walls = 1; s.posts.walls = null; M.realm(s).fires = [];
+    const f = M.lastForce(s) + M.loose(s); G.endSeason(s); const o = s.over as State["over"]; if (o?.how !== "breach") { why.push(o?.how ?? "none"); continue; } n++; assert.match(o.text, new RegExp(`came with ${f}\\.`)); }
+  assert.ok(n > 0, why.join());
+});

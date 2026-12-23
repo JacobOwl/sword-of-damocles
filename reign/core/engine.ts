@@ -1174,7 +1174,7 @@ export function won(s: State, id: string, town: string | undefined, loss: number
   // a town taken a second time isn't the town in the old story any more
   const f = (had ? { ...(fatesJ as any).again, text: fill(s, inTurn(s, "again", (fatesJ as any).again.text), {}) } : (fatesJ as any)[town]) as { text: string; source: string; history: boolean; after: string[] };
   s.scenes.push({ kind: "fate", town, art: "gate", title: `${TOWNS[town].name} waits`, text: `${easy ? `${id === YOU ? "You" : short(id)} came with ${easy.total}, and ${TOWNS[town].name} had ${easy.need}. They saw how many you were and opened the gate without a fight. ` : ""}${f.text}`, source: f.source, history: f.history, options: [
-    { label: "Spare it", fx: [["people", 1]], after: f.after[0], hint: `Pays ${(TOWNS[town].silver ?? 0) + 1} silver a season. It keeps its spears: if the people are below 5 when Carthage lands, it goes over` },
+    { label: "Spare it", fx: [["people", 1]], after: f.after[0], hint: `Pays ${(TOWNS[town].silver ?? 0) + 1} silver a season${s.t >= s.landing ? "" : ". It keeps its spears: if the people are below 5 when Carthage lands, it goes over"}` },
     { label: "Sack it", fx: [["silver", 6], ["dread", 1]], after: f.after[1], hint: "Pays nothing after" },
     { label: "Give it to your soldiers", fx: [["army", 2], ["people", -1]], after: f.after[2], hint: `Pays ${TOWNS[town].silver ?? 0} silver a season` },
     { label: "Bring its people to Syracuse", fx: [["people", -2], ["army", 1]], after: f.after[3], hint: "The empty town pays nothing, but the new citizens pay 1 silver a season for good, even if Carthage takes it. The other towns don't grow warier" },

@@ -16,7 +16,7 @@ export interface Gov { who: string; since: number; crown: number; met?: number; 
 export interface Front { town: string; force: number; by: "land" | "sea"; all?: boolean }
 export interface Realm {
   from: number; land: number; end: number; war: boolean; govs: Record<string, Gov>; letters: Letter[]; short: Record<string, "king" | "luck">; extra: Record<string, number>;
-  fronts: Front[]; hit: Record<string, number>; kings: Record<string, string>; used: string[]; heard: Record<string, number>; courted?: string; courtedAt?: number; pick?: string; built?: number; walls?: Record<string, number>; last?: boolean; lastN?: number; fires?: string[]; stayed?: string[]; peace?: boolean; past: { who: string; town: string; from: number; to: number; end: string }[];
+  fronts: Front[]; hit: Record<string, number>; kings: Record<string, string>; used: string[]; heard: Record<string, number>; courted?: string; courtedAt?: number; pick?: string; built?: number; walls?: Record<string, number>; last?: boolean; lastStorm?: number; lastSum?: string; lastN?: number; fires?: string[]; stayed?: string[]; peace?: boolean; past: { who: string; town: string; from: number; to: number; end: string }[];
 }
 /** Towns you must still hold when Magon goes home. */
 export const NEED_TOWNS = 5;
@@ -273,7 +273,11 @@ export const took = (s: State) => his(s).filter((t) => t !== "motya" && t !== "p
 export const allForce = (s: State) => Math.round(s.storm * 0.8);
 /** What he brings to Syracuse: half of what he has left, the towns he holds, and the men who left you. Every town you lose on the way comes back here. */
 export const lastParts = (s: State): { label: string; n: number }[] => [took(s).length ? { label: "Half of what he has left", n: Math.round(s.storm * 0.5) } : { label: "Most of what he has left, since he has no town of yours to leave men in", n: Math.round(s.storm * LASTING) }, { label: `3 for each town he holds (${his(s).length})`, n: his(s).length * 3 }, ...turned(s).map((id) => ({ label: `${n_(id)}, who went over to him`, n: Math.floor(s.men[id].might / 2) }))].filter((x) => x.n);
-export const lastForce = (s: State) => realm(s).lastN ?? lastParts(s).reduce((a, x) => a + x.n, 0);
+/** Once he sets out his number is known. What you do to him in that season still counts, one for one. */
+const since = (s: State) => { const R = realm(s); return R.lastStorm === undefined ? 0 : s.storm - R.lastStorm; };
+export const lastForce = (s: State) => { const R = realm(s); return Math.max(1, (R.lastN ?? lastParts(s).reduce((a, x) => a + x.n, 0)) + since(s)); };
+/** What the season's jobs will add to him if nobody goes. */
+export const loose = (s: State) => s.matters.filter((m) => !Object.values(s.plan).includes(`matter:${m.uid}`)).reduce((a, m) => a + G.jobStakes(s, m.uid).lose.reduce((b, x) => b + Number(/^Himilcon \+(\d+)$/.exec(x)?.[1] ?? 0), 0), 0);
 export const atHome = (s: State) => { const w = s.posts.walls; return s.walls + (w && !G.away(s, w) ? G.skillIn(s, w, "war") : 0); };
 function aim(s: State) {
   const R = realm(s), xs = ROAD.filter((t) => held(s).includes(t)).sort((a, b) => (R.hit[a] ?? 0) - (R.hit[b] ?? 0) || ROAD.indexOf(a) - ROAD.indexOf(b)); R.fronts = [];
@@ -304,7 +308,8 @@ function homeBeaten(s: State, id: string, town: string) { const full = G.table(s
 /** The last season: everything he has, against your own walls. */
 export const summoned = (s: State) => (realm(s).fires ?? []).reduce((a, id) => a + G.skillIn(s, id, "war") + Math.floor(s.men[id].might / 2), 0);
 function stand(s: State, news: (x: Step) => void) {
-  const R = realm(s), n = atHome(s) + summoned(s), f = lastForce(s), who = R.fires ?? [];
+  const R = realm(s); if (s.t % 2 === 1 && R.lastStorm !== undefined) R.lastStorm += 1; // his army grows every other season: he has already set out, and nobody told you about it
+  const n = atHome(s) + summoned(s), f = lastForce(s), who = R.fires ?? [];
   if (n < f) { const e = D.ends.fell; s.over = { won: false, how: "breach", title: e.title, text: `${G.foe(s)} came with ${f}. You had ${n} on the walls.\n\n${e.text}`, epithet: G.epithet(s, false) }; G.story(s, `${G.foe(s)} took the city.`, true); return; }
   s.storm = Math.max(4, s.storm - 6); news({ kind: "siege", title: "The walls of Syracuse held", text: `He came with ${f}, and there were ${n} waiting. ${who.length ? `${list(who.map(n_))} stood on the wall beside you.` : ""} He tried it once, in the morning, and by the evening they were taking down their tents.`, delta: [`Himilcon −6`], good: true }); G.story(s, `${G.foe(s)} came to the walls of Syracuse, and went away again.`, true);
 }
@@ -325,7 +330,7 @@ function open(s: State) {
   }
   if (R.war) {
     const w = s.t - R.land;
-    if (w === WAR - 1) { R.last = true; R.fronts = []; R.lastN = lastForce(s); s.scenes.push(mk(s, "last", { ...D.last, options: abroad(s).length ? D.last.options : [{ go: "alone", label: "Go up to the wall", hint: "There's nobody out there to call" }] } as Raw, { N: lastForce(s), H: atHome(s) })); return; }
+    if (w === WAR - 1) { R.last = true; R.fronts = []; R.lastN = lastForce(s); R.lastStorm = s.storm; R.lastSum = list(lastParts(s).map((x) => `${x.label.replace(/^Half/, "half").replace(/^Most/, "most")} ${x.n}`)); s.scenes.push(mk(s, "last", { ...D.last, options: abroad(s).length ? D.last.options : [{ go: "alone", label: "Go up to the wall", hint: "There's nobody out there to call" }] } as Raw, { N: lastForce(s), H: atHome(s) })); return; }
     aim(s);
     if (w === 1) s.scenes.push(mk(s, "desert", D.war[1] as Raw, {}));
     if (w === 2) { // he only asks for a man he couldn't buy: the others he can have for nothing
@@ -400,7 +405,7 @@ function income(s: State) {
 // ---------- what the page says ----------
 function news(s: State) {
   const R = realm(s), rel = s.t - R.from;
-  if (R.last) return [{ title: "The last season", text: `${G.foe(s)} is coming to Syracuse with ${lastForce(s)}: ${list(lastParts(s).map((x) => `${x.label.replace(/^Half/, "half")} ${x.n}`))}. You have ${atHome(s) + summoned(s)}. Your walls count, and the War of the man in that seat${summoned(s) ? ", and the men who came home" : ""}. If you hold, he sails.` }];
+  if (R.last) return [{ title: "The last season", text: `${G.foe(s)} is coming to Syracuse with ${lastForce(s)}: ${R.lastSum ?? "most of what he has left"}${since(s) ? `, and ${Math.abs(since(s))} ${since(s) > 0 ? "more" : "fewer"} since he set out` : ""}. You have ${atHome(s) + summoned(s)}. Your walls count, and the War of the man in that seat${summoned(s) ? ", and the men who came home" : ""}. If you hold, he sails.` }];
   if (R.war && s.t === R.land) return [{ title: `${G.foe(s)}'s way of war`, text: `Each season he goes to two of your towns: one by land with most of his army, and one by sea. You see which, and how strong. A town stands on its walls, its man's War and half his might. Your army can march to one of them. The other one has only the man you sent there. If that man isn't yours any more, the walls don't matter.` }];
   if (rel === 0) return [{ title: "Towns are seats", text: "Pick a man and click a town of yours. He leaves your table and goes to live there. The town pays more, and it has somebody to hold the gate. He can't guard you or join a plot at home. But you won't see him, and fear of you doesn't reach that far. Only debts, marriage, an oath or his son will hold him, so tie him before he goes." }];
   if (rel === 1 && R.letters.length) return [{ title: "Letters", text: "Your men write every season. What they say isn't always true. How they say it may tell you more, once you know how a man writes. If his silver stops, it may be the hail. The only way to be sure is to go and look, or send somebody." }];
@@ -410,7 +415,7 @@ function news(s: State) {
 function agenda(s: State): Need[] {
   const R = realm(s), out: Need[] = [], go = (t: string) => `spot|war:${t}`, sent = (t: string) => Object.keys(s.plan).find((x) => s.plan[x] === `hold:${t}`), c = counted(s).length;
   for (const f of R.fronts) if (held(s).includes(f.town)) { const n = total(s, f.town), g = govOf(s, f.town), gap = f.force - n; out.push({ what: gap > 0 ? `Save ${T(f.town)}: ${gap} short` : `${T(f.town)} can hold`, why: `${G.foe(s)}${f.by === "sea" ? "'s ships are" : " is"} coming with ${f.force}${f.all ? ", which is nearly everything he has" : ""}, and it has ${n}${g ? `, with ${n_(g.who)} at the gate` : ", with nobody of yours in it"}. ${gap > 0 ? `${f.by === "sea" ? "Your ships and your admiral's War count here. " : ""}Click it to march your army there${gap <= 5 && g ? `. If you don't, it will hang on ${n_(g.who)}` : ""}.` : g ? `That's if ${n_(g.who)} is still yours.` : ""}`, do: go(f.town), tone: gap > 0 ? "bad" : "may", face: g?.who, art: "army" }); }
-  if (R.last) { const n = atHome(s) + summoned(s), f = lastForce(s); out.push({ what: n < f ? `Hold Syracuse: ${f - n} short` : "Syracuse can hold", why: `${f} are coming and you have ${n}: walls ${s.walls}${s.posts.walls ? `, and the War of ${s.posts.walls === YOU ? "you" : n_(s.posts.walls)}` : ""}${summoned(s) ? `, and ${summoned(s)} from the men who came home` : ""}. Put your best soldier on the walls.`, do: "spot|post:walls", tone: n < f ? "bad" : "now", done: n >= f && !!s.posts.walls, art: "walls" }); }
+  if (R.last) { const n = atHome(s) + summoned(s), f = lastForce(s), up = loose(s), slim = n >= f && n < f + up; out.push({ what: n < f ? `Hold Syracuse: ${f - n} short` : slim ? "Syracuse can hold, but only just" : "Syracuse can hold", why: `${f} are coming and you have ${n}: walls ${s.walls}${s.posts.walls ? `, and the War of ${s.posts.walls === YOU ? "you" : n_(s.posts.walls)}` : ""}${summoned(s) ? `, and ${summoned(s)} from the men who came home` : ""}. ${up ? `If nobody goes to the ${s.matters.length > 1 ? "jobs" : "job"} below, he comes with ${f + up}${slim ? " and you lose" : ""}. ` : ""}Put your best soldier on the walls.`, do: "spot|post:walls", tone: n < f || slim ? "bad" : "now", done: n >= f && !slim && !!s.posts.walls, art: "walls" }); }
   for (const [t, id] of Object.entries(R.kings)) out.push({ what: `Take ${T(t)} back from ${n_(id)}`, why: `You sent him there and he kept it. It needs an army of ${need(s, t)}, with the general's War.`, do: go(t), tone: "may", done: Object.values(s.plan).includes(`war:${t}`), face: id });
   for (const t of Object.keys(R.govs)) { const g = R.govs[t]; if (gone(g) && g.seen?.bad && g.seen.by === "word") out.push({ what: `${n_(g.who)} won't give ${T(t)} back`, why: `He'll call himself its king before long. You can go there yourself: he'll have to let you in, and then you have him in front of you.`, do: go(t), tone: "bad", done: s.plan[YOU] === `look:${t}`, face: g.who }); }
   if (!R.last) { // the town that's slipping gets its own line; the others share one
