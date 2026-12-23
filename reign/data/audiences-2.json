@@ -2574,7 +2574,8 @@
    "title": "{A} wants to swear loyalty",
    "source": "Borrowed from Callippus, who swore it and then killed Dion: Plutarch, Dion 56",
    "A": {
-    "loveMax": 1
+    "loveMax": 1,
+    "unsworn": true
    },
    "prio": 6.4,
    "min": 2,
@@ -2853,7 +2854,8 @@
    "title": "Cut down the tallest",
    "source": "Borrowed from Corinth and Miletus: Aristotle, Politics 1311a; Herodotus 5.92",
    "A": {
-    "mightMin": 5
+    "mightMin": 5,
+    "tallest": true
    },
    "B": {
     "any": true

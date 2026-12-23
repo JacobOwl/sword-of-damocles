@@ -24,7 +24,7 @@ export function obituary(s: State): string[] {
   if (sacked.length) out.push(`The people of ${list(sacked)} were sold.`);
   const w = W.work(s); if (w && w.paid >= W.STAGES) out.push(`He built ${W.workDef(w.id).name.toLowerCase()}, and ${w.done === "yours" ? "had his own name cut on it" : w.done === "his" ? `let ${G.short(w.who)} put his name on it` : "put the people's name on it"}.`);
   else if (w) out.push(`He began ${W.workDef(w.id).name.toLowerCase()} and didn't live to finish it.`.replace("didn't live to finish", s.over?.won ? "never finished" : "didn't live to finish"));
-  const sons = men.filter((m) => m.hostage).length; if (sons) out.push(`${cap(num(sons))} of his friends had ${sons > 1 ? "sons" : "a son"} living under guard in his house.`);
+  const sons = men.filter((m) => m.hostage && m.status === "table").length; if (sons) out.push(`${cap(num(sons))} of his friends had ${sons > 1 ? "sons" : "a son"} living under guard in his house.`);
   const e = N.enemy(s); if (e && ["dead", "seated", "peace"].includes(e.status)) out.push(e.status === "dead" ? (s.flags.enemyKilled ? `He had ${e.name} put to death in the market.` : `He outlived ${e.name}.`) : e.status === "peace" ? `He made peace with ${e.name}, who had sworn to kill him.` : `He gave ${e.name}, who had sworn to kill him, a chair at his table.`);
   if (s.people >= 8) out.push("The people wept for him, and were surprised at themselves."); else if (s.people <= 2) out.push("The people had stopped saying his name.");
   return out;
