@@ -9,6 +9,7 @@ import * as R from "./rivals.ts";
 import * as P from "./sparta.ts";
 import * as A from "./asks.ts";
 import * as Gate from "./gate.ts";
+import * as Signs from "./signs.ts";
 import { shut } from "./clear.ts";
 import fatesJ from "../data/fates.json" with { type: "json" };
 import deeds1J from "../data/deeds.json" with { type: "json" };
@@ -119,6 +120,7 @@ export function guardParts(s: State): { label: string; n: number }[] {
   if (Y.holds(s, "equality") && s.people >= 6) out.push({ label: "You keep the people's laws", n: 3 });
   if (Y.holds(s, "friendSaying")) out.push({ label: "You go unsearched among friends", n: -2 });
   if (Y.holds(s, "oneBest") && postOf(s, YOU)) out.push({ label: "One man rules, and he's at his desk", n: 2 });
+  const w = s.flags.watchful; if (w?.t === s.t && w.n) out.push({ label: w.n < 0 ? "You sent your guard away" : "Your friends are sleeping in the porch", n: w.n });
   return out;
 }
 export const guardNow = (s: State) => guardParts(s).reduce((a, p) => a + p.n, 0);
@@ -268,6 +270,7 @@ export function fxText(s: State, fx: Fx[], r: Roles = {}): string[] {
     const n = a as number;
     if (["silver", "people", "dread", "walls", "ships", "army"].includes(k)) out.push(`${k[0].toUpperCase()}${k.slice(1)} ${sgn(n)}`);
     else if (k === "guard") out.push(`Guard ${sgn(n)}`);
+    else if (k === "watchful") out.push(`Guard ${sgn(n)} this season`);
     else if (k === "storm") out.push(`Himilcon ${sgn(n)}`);
     else if (k === "landing") out.push(n < 0 ? "Carthage comes a season sooner" : "Carthage comes a season later");
     else if (k === "plot" || k === "plotSilver") out.push(`The plot ${sgn(n)}`);
@@ -324,6 +327,7 @@ export function apply(s: State, fx: Fx[], r: Roles = {}, why = "you decided agai
     else if (k === "dread") s.dread = clamp(s.dread + n, 0, 10);
     else if (k === "walls" || k === "ships" || k === "army") s[k] = clamp(s[k] + n, 0, 20);
     else if (k === "guard") s.guard = clamp(s.guard + n, 1, 15);
+    else if (k === "watchful") s.flags.watchful = { t: s.t, n: (s.flags.watchful?.t === s.t ? s.flags.watchful.n : 0) + n };
     else if (k === "storm") s.storm = Math.max(4, s.storm + n);
     else if (k === "landing") { if (!s.landed) s.landing = Math.max(s.t + 2, s.landing + n); }
     else if (k === "plot" || k === "plotSilver") { if (s.plot) s.plot.silver += n; else s.flags.seed = (s.flags.seed ?? 0) + n; }
@@ -859,7 +863,7 @@ function openSeason(s: State) {
   if (!shut(s, "sayings")) Y.offer(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4 && !shut(s, "goal")) s.scenes.push(goalScene(s));
   // The long stories come first. But somebody new gets in to see you at least every third season, on top of them if the day is otherwise free.
-  const quiet = !s.scenes.length, big = Gate.open(s) ?? (A.due(s) ? A.open(s) : null) ?? R.open(s) ?? P.open(s) ?? A.open(s), arc = big ?? arcScene(s); if (arc) s.scenes.push(arc);
+  const quiet = !s.scenes.length, big = Gate.open(s) ?? (A.due(s) ? A.open(s) : null) ?? Signs.broom(s) ?? R.open(s) ?? P.open(s) ?? A.open(s), arc = big ?? (quiet ? Signs.open(s) : null) ?? arcScene(s); if (arc) s.scenes.push(arc);
   if (big?.kind === "ask" && quiet && big.id !== "postern") { const own = arcScene(s); if (own && own.A !== big.A) s.scenes.push(own); } // a man who wants something doesn't hold up anybody else's story
   if ((!arc && !(s.flags.staged && s.t < 4 && s.scenes.length)) || (!big && quiet && !shut(s, "sayings") && s.t >= 3 && s.t - (s.flags.lastAud ?? 0) >= 3)) { const a = audience(s); if (a) { s.scenes.push(a); s.flags.lastAud = s.t; } }
   if (!s.scenes.length) s.phase = "plan";
@@ -1012,7 +1016,7 @@ export function choose(s: State, i: number) {
   if (sc.kind === "fight") { battleMove(s, sc.fight, i); mirror(sc, sc.fight); if (s.over) s.scenes = [sc]; return; }
   sc.resultFx = fxText(s, o.fx, r);
   if (sc.kind === "fate") { const f = (["spared", "sacked", "settled", "moved"] as const)[i]; s.towns[sc.town!].fate = f; if (f === "moved") s.flags.newCitizens = (s.flags.newCitizens ?? 0) + 1; story(s, `You ${f === "spared" ? "spared" : f === "sacked" ? "sacked" : f === "moved" ? "brought to Syracuse the people of" : "settled your soldiers in"} ${TOWNS[sc.town!].name}.`); }
-  const dk = `${sc.id}#${o.arc ?? o.n ?? i}`, dd = o.deed ?? (sc.kind === "rival" ? undefined : deedsJ[dk]); apply(s, o.fx, r, dd ? N.fillE(s, fill(s, dd, r)) : "you gave him an answer that he hasn't forgotten", sc.kind === "ask" ? "you gave him what he asked for" : "you gave him an answer that he liked");
+  const dk = `${sc.id}#${o.arc ?? o.n ?? i}`, dd = o.deed ?? (sc.kind === "rival" ? undefined : deedsJ[dk]); apply(s, o.fx, r, dd ? N.fillE(s, fill(s, dd, r)) : "you gave him an answer that he hasn't forgotten", sc.kind === "ask" ? "you gave him what he asked for" : sc.kind === "sign" ? "you announced what he said about the sign" : "you gave him an answer that he liked");
   if (sc.id === "damocles" && i === 0) { s.scenes.splice(1, 0, feast(s)); }
   if (sc.kind === "sentence" && i === 3) story(s, `You forgave ${name(sc.who!)}, in public.`);
   if (sc.kind === "saying") Y.keep(s, sc, i);
@@ -1022,6 +1026,7 @@ export function choose(s: State, i: number) {
   sc.result = o.after ?? "";
   if (sc.kind === "rival") R.answer(s, sc, i);
   if (sc.kind === "guest") P.answer(s, sc, i);
+  if (sc.kind === "sign") Signs.answer(s, sc, i);
   if (sc.kind === "ask") { (sc.id === "postern" ? Gate : A).answer(s, sc, i); if (s.over) s.scenes = [sc]; }
 }
 export function next(s: State) { // close an answered scene

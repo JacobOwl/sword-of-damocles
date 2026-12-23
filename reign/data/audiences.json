@@ -887,44 +887,6 @@
    ]
   },
   {
-   "id": "oracle",
-   "kind": "invention",
-   "art": "omen",
-   "title": "The priest is afraid to speak",
-   "once": true,
-   "prio": 3,
-   "plot": true,
-   "text": "The priest looks at the liver, and asks for a second animal. \"The danger isn't from the sea,\" he says. He means someone here. He won't say more in front of so many.",
-   "options": [
-    {
-     "label": "Send everyone out and ask him",
-     "fx": [
-      [
-       "clue"
-      ],
-      [
-       "clue"
-      ]
-     ],
-     "after": "You sent the others out. He told you what he'd been hearing in the temple, and from whom."
-    },
-    {
-     "label": "Announce that the danger is Carthage",
-     "fx": [
-      [
-       "people",
-       1
-      ],
-      [
-       "army",
-       1
-      ]
-     ],
-     "after": "You announced a danger from the sea. Two hundred men had enlisted by evening."
-    }
-   ]
-  },
-  {
    "id": "insult",
    "kind": "invention",
    "art": "lyre",
