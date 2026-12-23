@@ -26,7 +26,7 @@ test("a sign: up to three men who don't agree, each named, and one answer of you
     const s = at(seed), sc = S.open(s)!; assert.ok(sc, "after eight seasons somebody has seen something");
     const men = sc.options.slice(0, -1).map((o) => o.tag); assert.ok(men.length >= 2 && men.length <= 3); assert.equal(new Set(men).size, men.length);
     assert.equal(new Set(sc.options.map((o) => o.label)).size, sc.options.length);
-    for (const m of men) assert.ok(sc.text.includes(m!.replace(":", ""))); assert.ok(!/\{\w\}/.test(JSON.stringify(sc)));
+    for (const id of [sc.A, sc.B, sc.X]) if (id) assert.ok(men.some((m) => m!.startsWith(G.short(id)))); assert.ok(!/\{\w\}/.test(JSON.stringify(sc)));
     assert.ok(!sc.options.some((o) => o.fx.some((f) => f[0] === "watchful")), "with no plot, nobody tells you to leave your guard at home");
     assert.equal(S.open(s), null, "one sign at a time");
   }

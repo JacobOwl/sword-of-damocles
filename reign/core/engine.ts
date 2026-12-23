@@ -863,9 +863,9 @@ export function openSeason(s: State) {
   if (!shut(s, "sayings")) Y.offer(s);
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4 && !shut(s, "goal")) s.scenes.push(goalScene(s));
   // The long stories come first. But somebody new gets in to see you at least every third season, on top of them if the day is otherwise free.
-  const quiet = !s.scenes.length, big = Gate.open(s) ?? (A.due(s) ? A.open(s) : null) ?? Signs.broom(s) ?? R.open(s) ?? P.open(s) ?? A.open(s), arc = big ?? (quiet ? Signs.open(s) : null) ?? arcScene(s); if (arc) s.scenes.push(arc);
+  const quiet = !s.scenes.length, big = Gate.open(s) ?? (A.due(s) ? A.open(s) : null) ?? Signs.broom(s) ?? R.open(s) ?? P.open(s) ?? A.open(s), arc = big ?? arcScene(s); if (arc) s.scenes.push(arc);
   if (big?.kind === "ask" && quiet && big.id !== "postern") { const own = arcScene(s); if (own && own.A !== big.A) s.scenes.push(own); } // a man who wants something doesn't hold up anybody else's story
-  if ((!arc && !(s.flags.staged && s.t < 4 && s.scenes.length)) || (!big && quiet && !shut(s, "sayings") && s.t >= 3 && s.t - (s.flags.lastAud ?? 0) >= 3)) { const a = audience(s); if (a) { s.scenes.push(a); s.flags.lastAud = s.t; } }
+  if ((!arc && !(s.flags.staged && s.t < 4 && s.scenes.length)) || (!big && quiet && !shut(s, "sayings") && s.t >= 3 && s.t - (s.flags.lastAud ?? 0) >= 3)) { const a = (quiet ? Signs.open(s) : null) ?? audience(s); if (a) { s.scenes.push(a); s.flags.lastAud = s.t; } }
   if (!s.scenes.length) s.phase = "plan";
 }
 function land(s: State) {

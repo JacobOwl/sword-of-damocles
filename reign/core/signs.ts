@@ -2,7 +2,7 @@
 // A man's nature decides what he sees in it. A man in a plot may tell you to go out without your guard, and once in a while an honest man says the same.
 // Also the woman with the broom, who is seen once a reign, when a plot is strong enough. The words are in ../data/signs.json.
 import D from "../data/signs.json" with { type: "json" };
-import { MEN } from "./data.ts";
+import { MEN, TRAITS } from "./data.ts";
 import * as G from "./engine.ts";
 import { shut } from "./clear.ts";
 import { holds } from "./sayings.ts";
@@ -20,6 +20,8 @@ export function voice(s: State, id: string): Voice {
   const h = (...ts: string[]) => ts.some((t) => G.has(s, id, t));
   return h("pious") ? "pious" : h("schemer", "gossip") ? "schemer" : h("coward") ? "timid" : h("brave", "cruel") || MEN[id].faction === "guard" ? "soldier" : s.men[id].want === "safety" && s.men[id].wantKnown ? "timid" : "plain";
 }
+/** His name, and the part of his nature that's speaking, if it has a name. */
+const signed = (s: State, id: string) => { const t = s.men[id].traits.find((x) => ({ pious: ["pious"], schemer: ["schemer", "gossip"], timid: ["coward"], soldier: ["brave", "cruel"], plain: [] as string[] })[voice(s, id)].includes(x)); return t ? `${G.short(id)}, ${TRAITS[t].name.toLowerCase()}` : G.short(id); };
 /** Three who don't agree, if the table has them. */
 function speakers(s: State, r: { rng: number }): { who: string; as: Said }[] {
   const all = G.table(s).filter((x) => !s.plot?.known.includes(x)).map((x) => [G.rnd(r), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]), out: { who: string; as: Said }[] = [];
@@ -37,24 +39,23 @@ const worst = (s: State, pious: string[], rival?: string): Fx[] => (pious.length
 export function open(s: State): Scene | null {
   if (shut(s, "signs") || s.t < 2 || s.landed) return null;
   const b = book(s), r = own(s, 1), gap = s.t - b.last;
-  if (gap < 3 || (gap < 5 && G.rnd(r) > 0.6)) return null;
+  if (gap < 3 || (gap < 5 && G.rnd(r) > 0.75)) return null;
   const left = D.signs.filter((x) => !b.seen.includes(x.id)); if (!left.length) return null;
   const said = speakers(s, r); if (said.length < 2) return null;
   const d = left[Math.floor(G.rnd(r) * left.length)]; b.last = s.t; b.seen.push(d.id); b.said = said;
-  const names = said.map((x) => G.short(x.who)), devout = G.table(s).filter((x) => voice(s, x) === "pious"), mine = (Object.keys(D.yours) as (keyof typeof D.yours)[]).find((k) => holds(s, k) && (k !== "menOfSense" || said.length === 3));
+  const devout = G.table(s).filter((x) => voice(s, x) === "pious"), mine = (Object.keys(D.yours) as (keyof typeof D.yours)[]).find((k) => holds(s, k) && (k !== "menOfSense" || said.length === 3));
   const options: Scene["options"] = said.map(({ who, as }) => {
     const [label, after] = d.say[as] as [string, string], cold = as === "schemer" || as === "plain" ? devout.filter((x) => x !== who) : [], rival = said.find((x) => x.who !== who && G.isRival(s, x.who, who))?.who;
     const fx: Fx[] = [...(D.fx[as] as Fx[]), ["loveId", who, 1], ["might", who, 1], ...worst(s, cold, rival)];
-    return { label, fx, tag: `${G.short(who)}:`, cost: as === "pious" ? 2 : undefined, after: fill(after, who), deed: cold.length ? D.deeds.pious : rival ? fill(D.deeds.rival, who) : undefined };
+    return { label, fx, tag: signed(s, who), cost: as === "pious" ? 2 : undefined, after: fill(after, who), deed: cold.length ? D.deeds.pious : rival ? fill(D.deeds.rival, who) : undefined };
   });
   const o = mine ? D.yours[mine] : D.nothing;
   options.push({ label: o.label, fx: [...(o.fx as Fx[]), ...(mine === "goddesses" ? devout.map((x) => ["loveId", x, 1] as Fx) : [])], after: o.after });
-  return { kind: "sign", id: `sign:${d.id}`, who: said[0].who, A: said[0].who, B: said[1].who, X: said[2]?.who, art: d.art, title: d.title, source: d.source, history: d.kind === "history", options,
-    text: `${d.text}\n\n${names.join(", ").replace(/, ([^,]*)$/, " and $1")} each tell you something different. Whoever you listen to will be thought wiser for it.` };
+  return { kind: "sign", id: `sign:${d.id}`, who: said[0].who, A: said[0].who, B: said[1].who, X: said[2]?.who, art: d.art, title: d.title, source: d.source, history: d.kind === "history", options, text: `${d.text}\n\n${said.length === 3 ? "Three" : "Two"} of your men say that they know what it means.` };
 }
 /** At most once a reign, when the plot against you is as strong as your guard. She doesn't always come. */
 export function broom(s: State): Scene | null {
-  const b = book(s), p = s.plot; if (b.broom !== undefined || !p || s.t - p.born < 1 || G.table(s).length < 2 || p.members.every((x) => p.known.includes(x)) || G.plotAll(s) < G.guardNow(s) || G.rnd(own(s, 2)) > 0.5) return null;
+  const b = book(s), p = s.plot; if (b.broom !== undefined || !p || s.t - p.born < 1 || G.table(s).length < 2 || p.members.every((x) => p.known.includes(x)) || G.plotAll(s) < G.guardNow(s) || G.rnd(own(s, 2)) > 0.35) return null;
   b.broom = s.t; const d = D.broom;
   return { kind: "sign", id: "sign:broom", art: d.art, title: d.title, text: d.text, source: d.source, history: true, options: [
     { label: d.stay.label, fx: d.stay.fx as Fx[], after: d.stay.after }, { label: d.tell.label, fx: [], hint: d.tell.hint, after: d.tell.after }, { label: d.hush.label, fx: [], hint: d.hush.hint, after: d.hush.after },

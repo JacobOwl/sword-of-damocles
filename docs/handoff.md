@@ -1,5 +1,17 @@
 # Handoff
 
+## 2026-12-22: signs from the gods, and the woman with the broom (thread 88)
+
+**Built.** Jacob picked both. Six signs, about once a year: three of your men each say what it means, by their nature, and you announce one (`reign/core/signs.ts`, `reign/data/signs.json`). The woman with the broom, at most once a reign, when a plot is as strong as your guard. Her picture: `scripts/look/make_broom.py`. Cards: `docs/research/signs.md`. Tests: `tests/reign-signs.test.ts`.
+
+**Changed.** The audience scenes `bees` and `oracle` are gone. Signs use the audience slot, and only on a day with nothing else waiting. Guard can now change for one season only (`watchful`).
+
+**Broke.** Nothing known.
+
+**Questions for the next design session.**
+1. Did you suspect the man who told you to leave your guard at home?
+2. Did the woman frighten you, or did you click past her?
+
 ## 2026-12-23: every scene rewritten to be clearer (thread 86)
 
 **Built.** New words for every audience, offer, job, personal story and battle in `reign/data/`. The title says who wants what, the options say what you do, and the line afterwards makes sense in the story log by itself. No rules, numbers or option orders changed.

@@ -23,10 +23,10 @@
    "say": {
     "pious": ["\"It's Demeter's gift. She should have something back for it.\"", "You had an altar put up on the rocks, and paid for it. By evening the water was salt again."],
     "schemer": ["\"The sea itself serves you now. Who else can say that?\"", "You had it announced from the wall. The people with the jars looked up, and then went home."],
-    "soldier": ["\"We could hold out here for years. Carthage should hear about it.\"", "The army was told that the citadel can't be made to go thirsty. The people asked what about the rest of the city."],
+    "soldier": ["\"We could hold out here for years. Carthage should hear about it.\"", "The army was told that the citadel can't be made to go thirsty. The people asked about the rest of the city."],
     "timid": ["\"There are a thousand people under your wall. Clear them off the rocks.\"", "The guard cleared the rocks before dark. A good many jars were broken."],
     "plain": ["\"There's a spring under there. Let them fill their jars.\"", "They filled their jars until the evening, and nobody was hurt."],
-    "trap": ["\"Bitter times are turning sweet. Go down and drink it with them, as one of them.\"", "You went down without your guard and drank out of somebody's jar. They made room for you on the rocks."]
+    "trap": ["\"Bitter times are turning sweet. Go down and drink it with them, without your guard.\"", "You went down without your guard and drank out of somebody's jar. They made room for you on the rocks."]
    }
   },
   {
@@ -108,7 +108,7 @@
   "stay": { "label": "Ask your friends to stay the night", "fx": [["watchful", 3], ["dread", -2]], "after": "They came with their blankets and slept in the porch. You told them what you'd seen, and they've told everyone else that you were shaking." },
   "tell": { "label": "Ask one man what she was", "hint": "You choose him. You'll learn what he feels.", "after": "You sent for one man." },
   "hush": { "label": "Tell nobody", "hint": "Nothing changes, but you've been warned.", "after": "You went in and had the lamps lit. In the morning the far end of the porch was very clean." },
-  "ask": { "title": "Who will you tell about her?", "text": "You want to see his face when you tell him." },
+  "ask": { "title": "You'll tell one man about her", "text": "You want to see his face when you tell him." },
   "answers": {
    "pious": "{S} went grey. He said that she sweeps out a house before a death, and he asked if you'd wronged any of your own family. He stayed and prayed with you.",
    "schemer": "{S} asked who else you'd told. When you said nobody, he told you to keep it that way.",
