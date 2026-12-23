@@ -65,3 +65,8 @@ test("whoever you drove out is the one who comes", () => {
 test("nobody marches from Syracuse in this reign", () => {
   const s = first(2); for (const t of Object.keys(s.towns)) assert.ok(!G.canMarch(s, t), t);
 });
+test("nobody comes back for an answer after years have gone by", () => {
+  let asked = 0; const block = (t: number) => (t < 8 ? 0 : t < 12 ? 1 : 2);
+  for (let i = 1; i <= 25; i++) { const from: Record<string, number> = {}; run(i, BOTS.find((b) => b.id === "careful")!, "learn", false, (s) => { const sc = s.phase === "scene" ? s.scenes[0] : null; if (sc?.kind !== "ask" || sc.id === "postern" || !sc.who) return; if (sc.id === "ask") { asked++; from[sc.who] = s.t; } else assert.equal(block(from[sc.who]), block(s.t), `${sc.who} asked in ${from[sc.who]} and came back in ${s.t}`); }); }
+  assert.ok(asked > 10, `${asked}`);
+});

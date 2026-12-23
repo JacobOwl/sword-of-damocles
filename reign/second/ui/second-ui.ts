@@ -46,6 +46,7 @@ function words(s: State, html: string): string {
   const r = (a: RegExp, b: string) => { x = x.replace(a, b); };
   r(/Himilcon/g, F);
   r(new RegExp(`\\b${F} joins ${F}`, "g"), `${F} will come back for you`); r(/ joins The exiles/g, " joins the exiles");
+  r(/taken ship for Carthage/g, "taken ship for Corinth"); r(/(went|gone|goes) over to Carthage/g, "$1 over to the exiles");
   r(/He went to Carthage\./g, "He went over the sea."); r(/it turned west, for Carthage/g, "it turned east, for Greece"); r(/He sailed to Carthage\./g, "He went into exile.");
   r(/general of Carthage/g, them ? "and whoever they find to lead them" : "who is coming for your city"); r(/When Carthage attacks/g, `When ${f} attack${them ? "" : "s"}`); r(/holds the walls when Carthage comes/g, "holds the walls in a siege");
   r(/Carthage comes (\d+) stronger/g, `${F} +$1`); r(/before Carthage lands/g, "before somebody comes to take the city from you"); r(/when Carthage lands/gi, "when the exiles land"); r(/threatens nobody but Carthage/g, "threatens nobody at your table"); r(/talks to Carthage|talking to Carthage/g, "writing to the exiles");

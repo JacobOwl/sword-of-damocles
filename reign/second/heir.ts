@@ -78,8 +78,9 @@ function dionHome(s: State) {
 }
 const FIRST = ["acragas", "gela"];
 function land(s: State) {
-  s.landed = true; s.landing = s.t; const L = leader(s); s.flags.leader = L; const F = NAMES[L];
-  const swing = s.people <= 3 ? 6 : s.people <= 5 ? 3 : s.people >= 8 ? -4 : 0; s.storm = Math.max(10, s.storm + swing);
+  s.landed = true; s.landing = s.t;
+  const L = leader(s); s.flags.leader = L; const F = NAMES[L];
+  const swing = s.people <= 3 ? 6 : s.people <= 5 ? 3 : s.people >= 8 ? -4 : 0; s.storm = Math.max(10, s.storm + swing); s.flags.landedWith = s.storm;
   const over = FIRST.filter((t) => ["you", "ally"].includes(s.towns[t].holder)); for (const t of over) s.towns[t] = { id: t, holder: "carthage" };
   const ex = Object.values(s.men).filter((m) => m.status === "exile" && m.id !== L).map((m) => G.short(m.id));
   G.story(s, `${F} landed, and marched on Syracuse, ${s.storm} strong.`, true);
@@ -139,8 +140,10 @@ function gives(s: State, d: { kind: string; who: string }): string[] {
   return ["bind", "oath", "hostage"].includes(d.kind) ? [`Your father's bond stays at ${n} for good`] : d.kind === "honour" && !paused(s, d.who) ? ["Your father's bond won't loosen this season"] : [];
 }
 /** On a first reign the parts of the game arrive one at a time. Tying a man comes first here, because it's what this reign is about. */
-const OPENS: Record<string, number> = { spies: 1, watch: 1, walls: 2, raise: 2, plot: 2, sayings: 3, plans: 4, strip: 3, kill: 3, try: 3, odds: 3, example: 4, feast: 4, hire: 4, goal: 4 };
-const shut = (s: State, key: string) => key === "work" || (key === "goal" && s.t < 4) || (!!s.flags.staged && s.t < (OPENS[key] ?? 0));
+const OPENS: Record<string, number> = { ask: 3, spies: 1, watch: 1, walls: 2, raise: 2, plot: 2, sayings: 3, plans: 4, strip: 3, kill: 3, try: 3, odds: 3, example: 4, feast: 4, hire: 4, goal: 4 };
+/** A man asks, and comes back two or three seasons later. Nobody asks when years would go by before he did. */
+const ASKS = [2, 3, 4, 8];
+const shut = (s: State, key: string) => key === "work" || (key === "ask" && !s.flags.asks?.live && !ASKS.includes(s.t)) || (key === "goal" && s.t < 4) || (!!s.flags.staged && s.t < (OPENS[key] ?? 0));
 
 function news(s: State): { title: string; text: string }[] {
   if (s.landed) return [];

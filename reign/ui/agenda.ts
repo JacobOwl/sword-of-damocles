@@ -1,6 +1,7 @@
 // What this season wants from you, worst first, each with its reason. It ticks itself off as you deal with things.
 import * as G from "../core/engine.ts";
 import * as C from "../core/clear.ts";
+import * as A from "../core/asks.ts";
 import { POSTS, TOWNS, YOU, matterDef } from "../core/data.ts";
 import type { State } from "../core/types.ts";
 import { act } from "../core/acts.ts";
@@ -45,6 +46,11 @@ export function agenda(s: State): Item[] {
     if (i.kind === "seat") { const p = POSTS.find((x) => x.id === i.post)!; if (C.shut(s, p.id)) continue; add({ what: `${n(w)} wants ${low(p.name)}`, why: "Give it to him and he likes you better for it (heart +2). Any other work will keep him quiet.", do: `man|${w}`, tone: "may", done: G.postOf(s, w) === p.id, face: w }); }
     if (i.kind === "feast") add({ what: `Stop ${n(w)}'s feast`, why: `He's feasting the soldiers, and his might will grow by 2. Send him out of the city${C.shut(s, "watch") ? "" : ", or have him watched,"} and it doesn't happen.`, do: `man|${w}`, tone: "may", done: G.away(s, w) || s.watch === w, face: w });
     if (i.kind === "quarrel") add({ what: `Keep ${n(w)} and ${n(i.other!)} apart`, why: "They're about to fall out for good, and both would blame you. Send one of them out of the city.", do: `man|${w}`, tone: "may", done: G.away(s, w) || G.away(s, i.other!), face: w });
+  }
+  const q = A.live(s); if (q && q.stage !== "asked" && s.men[q.who]?.status === "table" && !s.plot?.known.includes(q.who)) {
+    const k = C.risk(s, q.who).k, way = q.want === "glory" ? "Give him the army, or do him a favour," : "Do him a favour,";
+    if (q.stage === "refused") add({ what: `You refused ${n(q.who)}`, why: k === "held" ? "You hold him, so he has to live with it." : k === "says" ? "If he means what he says, he'll live with it. If he doesn't, he'll turn on you." : `He isn't held, so he'll turn on you soon. ${way} or bind him to you.`, do: `man|${q.who}`, tone: k === "held" || k === "says" ? "may" : "bad", done: k === "held", face: q.who });
+    else add({ what: `${n(q.who)} is waiting for an answer`, why: `He asked for ${A.WANTS[q.want].replace(/^you to move your soldiers/, "your soldiers to be moved").replace(/^to be named/, "the place")}. ${way} and that settles it. If not, he'll come back and demand it in front of the others.`.replace("the place second to you", "second place, after you"), do: `man|${q.who}`, tone: q.due - s.t <= 1 ? "now" : "may", face: q.who });
   }
   if (!s.landed && s.t >= 2 && !C.shut(s, "walls") && !s.cycle) {
     const need = Math.max(4, Math.round(s.storm * 0.6)), weak = (["walls", "ships", "army"] as const).map((on) => ({ on, have: G.defence(s, on).total })).sort((a, b) => a.have - b.have)[0], left = s.landing - s.t;

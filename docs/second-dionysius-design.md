@@ -22,11 +22,13 @@ Starting at the top and losing things may not be fun. So the season screen puts 
 
 | Player | First reign | Tyrant | Under the sword |
 |---|---|---|---|
-| Ties the right men, and watches | 69% (44% on the guided start) | 41% | 35% |
-| Swears a man every season | 49% (34%) | 25% | 21% |
-| Watches, but never ties men first | 25% (8%) | 4% | 3% |
-| A favour every season | 11% (2%) | 3% | 3% |
-| Same routine, clicks at random, does nothing | 0 to 3% | 0 to 1% | 0 to 1% |
+| Ties the right men, and watches | 55% | 27% | 17% |
+| Swears a man every season | 39% | 19% | 11% |
+| Watches, but never ties men first | 10% | 7% | 5% |
+| A favour every season | 6% | | |
+| Same routine, clicks at random, does nothing | 0 to 3% | 0% for doing nothing | 0% for doing nothing |
+
+These are with the first act's newer dangers in (men who ask, then demand, then act, and a last siege season with fresh men and a letter about the small gate). Before those, the first row was 69%, 41% and 35%. The guided start hasn't been counted since. Nobody asks for anything when years would pass before he came back for his answer.
 
 Counted to look for broken results, not tuned to history. The knife ends far more reigns than the siege does.
 

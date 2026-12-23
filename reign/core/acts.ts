@@ -36,7 +36,7 @@ export interface Act {
   shut?: (s: State, key: string) => boolean;
   land?: (s: State) => void;
   /** Where a man goes when you exile him. */
-  sent?: (s: State, id: string) => void;
+  sent?: (s: State, id: string, left?: boolean) => void;
   /** The last page, once the reign is over: its words can be changed here. */
   end?: (s: State) => void;
 }

@@ -976,6 +976,30 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - Letters are a weaker clue: some loyal men flatter and some leaving men complain. Why: the tester stopped reading once the rule was known.
 - **Six more faults, found by thread 74's playtest:** an ally is no longer offered as the year's goal; a town taken a second time has its own scene; nobody asks if a man who married into your house is single; an envoy isn't told that they'll open the gates; a story cut short doesn't start again; the last page names your allies.
 
+**2026-12-23: every scene rewritten (thread 86)**
+
+- **Why:** Jacob's "in general things are too obtuse". Clear about how things work; still uncertain about what a man feels.
+- **Rules for scene text from now on:** the title is a statement that says who wants what, never a question, because the story log puts a full stop after it. The first paragraph of the line afterwards says what you did, so it makes sense in the log alone. Job titles start with a verb and stay under about 25 letters, because the map labels are narrow. No clever last lines.
+- **Cut as repeats:** five audience scenes, listed in `docs/handoff.md`.
+- **Measured:** the text of a scene went from 33 words to 29 on average, and the longest from 71 to 46. All the text together is only about 6% shorter, so most of the gain is in clarity.
+- **Checked:** 402 tests pass; 100 seeds of the old game and 240 reigns of the new one ran without a crash or a hole in the text; every scene was opened at computer and phone size.
+
+## 2026-12-22 (gods and religion, thread 88)
+
+- **Jacob asked** for ways to add "some creative god/religion flavor or minor mechanic". Ideas only, nothing built: https://claude.ai/artifact/M6a7tm8Gty3u4Ks9UeGnsG.
+- **Our proposal, not yet Jacob's decision:** the men disagree about the gods, by trait, and the game never says who's right. No favour meter for each god.
+
+**2026-12-22, night: three more changes from the fun study (thread 66)**
+
+- **Asked for by Jacob only as "KEEP GOING MORE WORK".** Which changes to build was our pick (3, 4 and 5 of the study). Jacob hasn't played them.
+- **Early clues leave more than one man.** For a plot's first three seasons, a clue that would leave one man alone is held back, unless you earned it (a debt called in, a scene, a man watched). The plot box no longer says "You live": it says whether your guard is enough, and how to find out more.
+- **A man asks, then demands, then acts** (`reign/core/asks.ts`, `reign/data/asks.json`). One man at a time, from the fourth season. He asks for what he wants. Put him off or refuse him and he comes back to demand it in front of the others. Refuse that, and if you don't hold him he starts or joins a plot, or leaves for Carthage. Each answer says how he'd stand afterwards. The season list keeps count, and a favour or the seat he wanted settles it. A man who wants your chair now mostly starts a plot only after this, or when nothing holds him.
+- **The last season of the siege** (`reign/core/gate.ts`): fresh men come to Himilcon, he attacks walls, harbour and field at once, and somebody has offered to open the small gate. You trust the man in charge, watch it yourself, or pay to brick it up.
+- **Measured, 60 scripted first reigns each:** one suspect at the first clue fell from about a third to about a tenth. About a third of killers now have an asking behind them that you can look back on. A careful ruler wins about as often as before (35% then, 32% now); a generous one 60% then, 57% now. **Not achieved:** reigns already decided at the landing fell for the generous ruler (75% to 52%) but not for the careful one (42% to 48%).
+- **Cost we found and partly mended:** the askings crowded out the men's own stories. Both can now come in one season; there are still fewer stories than before (0.45 chapters a season against 0.63).
+- **Eight faults from the empire's newcomer test,** all in shared files: the favour card counts the might it gives him; a wounded man says so; "How they took it" is higher in the report; "Turn your honours down" shows its effect and the right number; the same breaking scene doesn't come for two men in a row; no tooltip opens until the mouse moves; an apology costs guard when there's no dread to pay with; picking a man and then a job sends him.
+- **The version before this** is commit e0f4179 on main (PR 183), and the built page is in the project files, `reign/before-suspects/`.
+
 ## 2026-12-22, late (thread 74: the second act after a newcomer played it)
 
 - Magon loses less in each scene, and one who has taken nothing by his third season goes for one town with nearly everything. Why: in the newcomer's game the war was settled by its second season, so his offer and the signal fires had nothing at stake.
@@ -989,3 +1013,10 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Decided:** Dion can stay. If he does, somebody else leads the exiles, weaker by 6.
 - **Counted:** 150 reigns each. Tying the right men wins 69% / 41% / 35% by setting; swearing a man every season 49% / 25% / 21%; doing nothing 0%.
 - **Open:** whether starting at the top is fun. No person has played it.
+
+## 2026-12-23, later (thread 87: the younger Dionysius takes the first act's new dangers)
+
+- Merged main at PR 187. Men ask, then demand, then act in this reign too, and the last siege season has fresh men, three attacks and the small gate. Why: it's meant to be the same game.
+- **Decided:** men only ask in seasons whose answer falls due in the same block of years.
+- **Counted:** 150 reigns each, tying the right men now wins 55% / 27% / 17%, swearing a man every season 39% / 19% / 11%.
+- **Open:** one count in `tests/reign-empire.test.ts` ("reading your men beats every fixed habit") fails once main and the empire branch are together: 14% against 15%. It's thread 74's to settle.

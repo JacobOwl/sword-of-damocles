@@ -78,7 +78,7 @@ function begin(s: State) {
   const opts: { r: Partial<Rival>; w: number }[] = [];
   for (const x of free) {
     const h = G.hold(s, x), j = dice(s, 11 + x.charCodeAt(0) + x.length) * 3;
-    if (!s.plot && !now.some((r) => r.aim === "chair") && !G.has(s, x, "coward") && !m[x].oath && h <= 6 && m[x].love < 3 && (m[x].want === "power" || (m[x].might >= 5 && (G.has(s, x, "proud") || m[x].love < 2)))) opts.push({ r: { who: x, aim: "chair" }, w: 4 + m[x].might / 2 - h / 2 + j });
+    if (!s.plot && !now.some((r) => r.aim === "chair") && !G.has(s, x, "coward") && !m[x].oath && h <= (s.flags.asks?.log[x]?.refused !== undefined || s.flags.asks?.log[x]?.given !== undefined ? 6 : 2) && m[x].love < 3 && (m[x].want === "power" || (m[x].might >= 5 && (G.has(s, x, "proud") || m[x].love < 2)))) opts.push({ r: { who: x, aim: "chair" }, w: 4 + m[x].might / 2 - h / 2 + j });
     if (!s.landed && near <= 5 && MEN[x].faction !== "family" && m[x].love <= 1 && !m[x].hostage && (m[x].want === "silver" || m[x].want === "safety" || m[x].love < 0) && !all(s).some((r) => r.aim === "gate")) opts.push({ r: { who: x, aim: "gate" }, w: 6 - m[x].love + j });
     if (!s.landed && !now.some((r) => r.aim === "ruin") && !["safety", "people"].includes(m[x].want) && !G.has(s, x, "modest")) {
       const big = G.table(s).filter((y) => y !== x && !G.isFriend(s, x, y) && !T.tied(s, x, y)).map((y) => [m[y].might + (G.isRival(s, x, y) ? 4 : 0) + (planOf(s, y) ? 3 : 0) + (G.postOf(s, y) && !G.postOf(s, x) ? 2 : 0) + dice(s, 40 + y.length + y.charCodeAt(1)) * 2, y] as [number, string]).sort((p, q) => q[0] - p[0])[0];
@@ -247,7 +247,7 @@ const roles = (r: Rival) => ({ A: r.who, B: r.target });
 /** Is there anything in it? Only if the man he accuses really is working against you. */
 const real = (s: State, id: string) => !!s.plot?.members.includes(id) || active(s).some((r) => r.who === id && r.aim !== "ruin");
 function letter(s: State, r: Rival): Scene {
-  const k = r.due!; r.due = undefined; const o = SPIES(s), hand = o && o !== r.who && o !== r.target && o !== G.YOU_ID, B = G.short(r.target!), A = G.short(r.who);
+  const k: "letter" | "letter2" = r.due === "letter2" && s.flags.dyer ? "letter" : r.due!; if (k === "letter2") s.flags.dyer = true; r.due = undefined; const o = SPIES(s), hand = o && o !== r.who && o !== r.target && o !== G.YOU_ID, B = G.short(r.target!), A = G.short(r.who);
   r.known = true; // he has walked in and shown you whose enemy he is
   note(s, r, k === "letter" ? `He brought you a letter in ${B}'s name. ${real(s, r.target!) ? "It was a true one." : "He'd had it written."}` : `He brought you a witness against ${B}.`);
   return { kind: "rival", id: k, who: r.who, ...roles(r), art: k === "letter" ? "letter" : "trial", title: fill(D.scenes[k].title, roles(r)), text: fill(D.scenes[k].text, roles(r)), options: [

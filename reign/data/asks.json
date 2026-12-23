@@ -1,0 +1,60 @@
+{
+ "kind": "invention",
+ "note": "What a man asks you for, by what he wants. First he asks. If he doesn't get it he comes back and demands it, in front of other people. {A} is the man, {B} the man who watches, {WHEN} the season he first asked, {SAID} what you told him then.",
+ "ask": {
+  "glory": [
+   { "title": "{A} asks for the army", "text": "{A} waited until the others had gone. He wants to command the army.\n\n\"I've carried another man's orders long enough,\" he said. \"Give me the soldiers and I'll give you something to put on a trophy.\"", "art": "arms" },
+   { "title": "{A} wants to lead the soldiers", "text": "{A} had been out with the recruits all morning and still had dust on him. He asks you for the army.\n\n\"They already look to me when they don't understand an order,\" he said. \"You may as well make it official.\"", "art": "camp" }
+  ],
+  "silver": [
+   { "title": "{A} asks for silver", "text": "{A} brought his accounts with him, and he'd clearly had them written out for the occasion. He owes money in three places. He asks you for 3 silver.\n\n\"I've never asked before,\" he said. That was true.", "art": "coins" },
+   { "title": "{A} wants his share", "text": "{A} has been reckoning what the city takes in now and what he used to get before you ruled it. He asks for 3 silver.\n\n\"I helped to fill that room,\" he said. \"I've never been shown inside it.\"", "art": "coins" }
+  ],
+  "respect": [
+   { "title": "{A} asks for a crown", "text": "{A} wants a gold crown, given to him in the theatre and read out by the herald, so that his father can hear it.\n\n\"It needn't be a heavy one,\" he said.", "art": "herald" },
+   { "title": "{A} wants to be thanked", "text": "At the last festival the herald read out the names of the city's benefactors, and {A}'s wasn't among them. He asks you to put it right with a gold crown in the theatre.\n\n\"My sons were sitting next to me,\" he said.", "art": "assembly" }
+  ],
+  "safety": [
+   { "title": "{A} asks you to move the soldiers", "text": "There are mercenaries quartered at the end of {A}'s street. He asks you to send them away.\n\n\"My wife counts them every night,\" he said. \"She thinks they're there for us. I tell her that they aren't.\" He looked at you for a while when he'd said it.", "art": "gate" },
+   { "title": "{A} can't sleep", "text": "{A} says that he hears boots outside his house at night, and in the morning there's nobody. He asks you to take your guards out of his part of the city.\n\n\"If I've done something, tell me,\" he said. \"If I haven't, let me sleep.\"", "art": "gate" }
+  ],
+  "people": [
+   { "title": "{A} asks for bread for the city", "text": "{A} took you to the window. There was a line of women at the public granary, and the door was shut. He asks you to buy grain and give it away.\n\n\"They stood up for you in the assembly,\" he said. \"Some of those same ones.\"", "art": "harvest" },
+   { "title": "{A} speaks for the lower city", "text": "Bread has gone up again. {A} has been going from house to house in the lower city, and he asks you to open the granary at your own cost.\n\n\"You don't have to go down there,\" he said. \"I'll say it was your idea.\"", "art": "harvest" }
+  ],
+  "power": [
+   { "title": "{A} asks to be second", "text": "{A} wants you to say, at your own table, that he comes after you and before everyone else.\n\n\"If you fell off a horse tomorrow, who would they go to?\" he said. \"I'm only asking you to say it while you're well.\"", "art": "feast" },
+   { "title": "{A} wants the place on your right", "text": "{A} asks for the couch on your right hand, and for the officers to be told that his word is as good as yours when you're away.\n\n\"It would save time,\" he said.", "art": "feast" }
+  ]
+ },
+ "demand": {
+  "glory": { "title": "{A} demands the army", "text": "{A} came to the hall in armour while the officers were there, and {B} with them. He'd asked for the army {WHEN}, and {SAID}.\n\n\"I won't ask a third time,\" he said. He wants the army, and he wants to choose its officers himself.", "art": "arms" },
+  "silver": { "title": "{A} demands his money", "text": "{A} stopped you on the steps, where people could hear, and {B} was one of them. He'd asked for silver {WHEN}, and {SAID}.\n\n\"It was three then,\" he said. \"It's five now. That's what waiting costs.\"", "art": "coins" },
+  "respect": { "title": "{A} demands his crown", "text": "{A} stood up at dinner and wouldn't sit down. He'd asked for a crown {WHEN}, and {SAID}.\n\n\"Then I'll ask in front of witnesses,\" he said. He wants the crown, and he wants the place at table that {B} has now.", "art": "feast" },
+  "safety": { "title": "{A} demands that you send the guard away", "text": "{A} has barred his house. He came to you with two of his cousins, and he spoke with {B} listening. He'd asked you to move the soldiers {WHEN}, and {SAID}.\n\n\"They're still there,\" he said. \"Send them out of the city, or tell me why you won't.\"", "art": "gate" },
+  "people": { "title": "{A} demands bread", "text": "{A} came up the hill with some two hundred people behind him, and {B} watched from the gate. He'd asked for bread for them {WHEN}, and {SAID}.\n\n\"I told them what you said,\" he told you. \"They wanted to hear it for themselves.\"", "art": "riot" },
+  "power": { "title": "{A} demands to be second", "text": "{A} sat down on your right hand without being asked. Everyone stopped talking, {B} too. He'd asked for that place {WHEN}, and {SAID}.\n\n\"Say it now,\" he said. \"They're all here.\"", "art": "feast" }
+ },
+ "give": {
+  "glory": { "label": "Give him the army", "after": "He thanked you and went straight down to the camp. You could hear the shouting from the wall." },
+  "silver": { "label": "Pay him", "after": "He counted it in front of you, and then he apologised for counting it." },
+  "respect": { "label": "Give him the crown", "after": "The herald read it out twice, because of the wind. His father stood up both times." },
+  "safety": { "label": "Move the soldiers", "after": "They marched out at noon with their pots on their backs. That evening his lamps were lit for the first time in a month." },
+  "people": { "label": "Open the granary", "after": "It took two days to give it all out. He stood at the door himself, with flour on his sleeves." },
+  "power": { "label": "Say it at your table", "after": "You said it, and he thanked you. The others drank to it. They looked at him more than they had before." }
+ },
+ "yield": {
+  "glory": { "label": "Give him the army and its officers", "after": "By evening three of your captains had been sent home, and three of his were in their tents." },
+  "silver": { "label": "Pay him the five", "after": "He took it there on the steps. By the afternoon the whole market knew the sum." },
+  "respect": { "label": "Give him the crown and the place", "after": "{B} got up and moved down without a word. {A} wore the crown until the lamps were put out." },
+  "safety": { "label": "Send them out of the city", "after": "They went out by the north gate. Several of them had been with you since the beginning, and they didn't look back." },
+  "people": { "label": "Open the granary to them", "after": "They cheered your name, and then they cheered his for longer." },
+  "power": { "label": "Say it, in front of them all", "after": "You said it. He put his hand on your shoulder, and he left it there a little too long." }
+ },
+ "wait": { "label": "Tell him: not yet", "hint": "He'll wait a while and then come back for it. Next time he won't be asking.", "after": "\"Not yet,\" he said, as if he were learning the words. He thanked you for your time.", "deed": "you told him \"not yet\"" },
+ "no": { "label": "Tell him no", "after": "He nodded. He asked if there was anything you needed from him, and there wasn't, so he went.", "deed": "he asked you for something and you said no" },
+ "pay": { "label": "Pay him to drop it", "after": "He took the silver. \"I hadn't come for this,\" he said, but he took it.", "deed": "you tried to pay him off in front of people" },
+ "refuse": { "label": "Refuse him, in front of them all", "after": "Nobody said anything. He looked round the room once, to see who was looking at him, and then he went home.", "deed": "you refused him in front of everybody" },
+ "wants": { "glory": "the army", "silver": "silver", "respect": "a crown", "safety": "you to move your soldiers", "people": "bread for the city", "power": "to be named second to you" },
+ "leaves": "{A}'s house was empty in the morning. He'd gone down to the harbour at night with his family and one chest, and taken ship for Carthage. You'd refused him, and he was too frightened to stay and wait."
+}
