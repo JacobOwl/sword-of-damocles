@@ -8,6 +8,7 @@ import type { Scene, State } from "../core/types.ts";
 import { sfx } from "../sound/sound.ts";
 import { field } from "./field.ts";
 import { esc } from "./tips.ts";
+import { actUi } from "./acts.ts";
 
 interface Kit { face: (id: string, cls?: string) => string; chips: (xs?: string[]) => string; paras: (x: string) => string; say: (x: string) => string; about: (id: string) => string; backs: Record<string, string> }
 const at = (line: number) => 50 + (line / LINE_MAX) * 47, sgn = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
@@ -27,7 +28,7 @@ const where = (b: Battle, foe: string) => (b.kind === "town" ? TOWNS[b.town!].na
 function heads(s: State, b: Battle, k: Kit): string {
   const m = b.moment, now = m?.who, fig = (id: string, role: string, cls = "") => `<figure class="${cls}${now && now === id ? " now" : now ? " dim" : ""}">${k.face(id)}<figcaption><b>${id === YOU ? "You" : esc(G.short(id))}</b><small>${role}</small></figcaption></figure>`, dead = (id: string | null) => !!id && id !== YOU && s.men[id]?.status !== "table";
   const ours = [b.lead ? fig(b.lead, b.lead === YOU ? "in command" : "commands", dead(b.lead) ? "gone" : "") : "", b.second && b.second !== b.lead ? fig(b.second, "second", `two${dead(b.second) ? " gone" : ""}`) : ""].join("");
-  const punic = b.kind !== "town" || s.towns[b.town!]?.holder === "carthage", foeId = ["himilcon", "magon"][s.cycle] ?? "hanno";
+  const punic = b.kind !== "town" || s.towns[b.town!]?.holder === "carthage", foeId = actUi(s)?.foeFace?.(s) ?? ["himilcon", "magon"][s.cycle] ?? "hanno";
   return `<div class="ours">${ours}</div>${punic ? `<div class="theirs"><figure>${k.face(foeId)}<figcaption><b>${esc(G.foe(s))}</b><small>Carthage</small></figcaption></figure></div>` : ""}`;
 }
 export function battleView(s: State, sc: Scene, k: Kit): string {

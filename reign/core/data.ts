@@ -38,7 +38,10 @@ export const YOU = "you";
 export const YOUR_SKILLS: Record<Skill, number> = { war: 3, silver: 2, tongue: 4, secrets: 2 };
 export const SEASONS = ["Spring", "Summer", "Autumn", "Winter"];
 export const TOTAL = 16;
+/** Another reign may count its years differently. Empty in the live game. */
+export const CALENDAR: { it: ((t: number) => string) | null } = { it: null };
 export const dateOf = (t: number) => {
+  if (CALENDAR.it) return CALENDAR.it(t);
   const y = 399 - Math.floor(t / 4);
   return t % 4 === 3 ? `Winter ${y}/${y - 1} BC` : `${SEASONS[t % 4]} ${y} BC`;
 };

@@ -12,7 +12,7 @@ export interface ActUi {
   pin: (s: State, town: string) => { who?: string; spot: string; mark?: string; cls?: string } | null;
   town: (s: State, town: string, k: Kit) => string | null;
   season: (s: State, k: Kit) => string;
-  lede: (s: State) => string;
+  lede: (s: State, k: Kit) => string;
   foe: (s: State) => string;
   about: (s: State, id: string) => string;
   tip: (s: State, key: string) => string | null;
@@ -26,6 +26,12 @@ export interface ActUi {
   start: (a: string) => State | null;
   goOn: (s: State) => { label: string; text: string } | null;
   begin: (s: State) => void;
+  // ---------- only for a reign of its own ----------
+  /** The last thing done to every piece of the page before it's shown: the first act's names for things, in this reign's words. */
+  words?: (s: State, html: string) => string;
+  foeFace?: (s: State) => string;
+  /** The top of your own panel. */
+  you?: (s: State) => { name: string; what: string; line: string };
 }
 export const UI: { it: ActUi | null } = { it: null };
 export const actUi = (s: State | null): ActUi | null => (s && UI.it?.on(s) ? UI.it : null);

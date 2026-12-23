@@ -1,0 +1,13 @@
+/* Your father's bonds, on the season screen. Everything else is the first act's. */
+.heir ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: 2px; }
+.heir li button { width: 100%; display: grid; grid-template-columns: 34px minmax(5.5em, auto) 1fr auto; align-items: center; gap: .55rem; padding: 3px .35rem; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; border-radius: 3px; }
+.heir li button:hover { background: rgba(120, 82, 30, .1); }
+.heir .face { width: 32px; height: 32px; }
+.heir .hold { display: inline-flex; gap: 3px; }
+.heir .hold i { width: 13px; height: 8px; border-radius: 5px; border: 2px solid #8a6a34; }
+.heir .fb-loose .hold i:last-child { border-style: dashed; border-color: #a2483a; }
+.heir .fb-kept .hold i { background: #b98f45; }
+.heir em { font-style: normal; font-size: .88em; color: #6b5a3c; }
+.heir .fb-loose em, .heir .fb-gone em { color: #8d2a22; }
+.heir .fb-kept em { color: #3a6b3f; }
+.heirtitle .kick { margin: .2rem 0 1rem; color: #e8cf97; }

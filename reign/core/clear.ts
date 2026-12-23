@@ -7,7 +7,7 @@ import { act } from "./acts.ts";
 // ---------- a first year that starts small ----------
 /** In a first reign some things are kept back until the season given here. Seats go by their id. */
 const OPENS: Record<string, number> = { spies: 1, watch: 1, walls: 2, ships: 2, raise: 2, plot: 2, bind: 3, oath: 3, try: 4, odds: 4, strip: 4, kill: 4, example: 4, hostage: 4, goal: 4, sayings: 4, feast: 5, plans: 5, work: 5, hire: 5 };
-export const shut = (s: State, key: string) => !!s.flags.staged && s.t < (OPENS[key] ?? 0);
+export const shut = (s: State, key: string) => act(s)?.shut?.(s, key) ?? (!!s.flags.staged && s.t < (OPENS[key] ?? 0));
 export const openPosts = (s: State) => POSTS.filter((p) => !shut(s, p.id));
 /** What the panel says is new, the season it opens. */
 export function news(s: State): { title: string; text: string }[] {

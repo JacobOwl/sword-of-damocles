@@ -3,8 +3,8 @@ import plainUrl from "./art/links/plain.webp"; import edgeUrl from "./art/links/
 import debt from "./art/links/debt.webp"; import marriage from "./art/links/marriage.webp"; import oath from "./art/links/oath.webp";
 import hostage from "./art/links/hostage.webp"; import seat from "./art/links/seat.webp"; import fear from "./art/links/fear.webp"; import goodwill from "./art/links/goodwill.webp";
 
-export type Bond = "debt" | "marriage" | "oath" | "hostage" | "seat" | "fear" | "goodwill";
-export const LINK_ART: Record<Bond | "plain" | "edge" | "snapped", string> = { debt, marriage, oath, hostage, seat, fear, goodwill, plain: plainUrl, edge: edgeUrl, snapped: snappedUrl };
+export type Bond = "debt" | "marriage" | "oath" | "hostage" | "seat" | "fear" | "goodwill" | "father";
+export const LINK_ART: Record<Bond | "plain" | "edge" | "snapped", string> = { debt, marriage, oath, hostage, seat, fear, goodwill, father: goodwill, plain: plainUrl, edge: edgeUrl, snapped: snappedUrl };
 const pics: Record<string, HTMLImageElement> = {};
 /** Load every link picture once. Await it before the first draw. */
 export const linksReady: Promise<unknown> = typeof Image === "undefined" ? Promise.resolve() : Promise.all(Object.entries(LINK_ART).map(([k, src]) => { const i = (pics[k] = new Image()); i.src = src; return i.decode().catch(() => 0); }));

@@ -54,4 +54,4 @@ export interface Trial { who: string; called: string[]; bought: string[] }
 export interface Vote { id: string; guilty: boolean; shown: "guilty" | "leaning" | "unknown" | "against"; why: string[]; fixed?: "called" | "bought" }
 export type Call = "truth" | "walk" | "small";
 /** One link of the chain that holds a man to you. */
-export interface Link { kind: "debt" | "marriage" | "oath" | "hostage" | "seat" | "fear"; n: number; name: string; why: string }
+export interface Link { kind: "debt" | "marriage" | "oath" | "hostage" | "seat" | "fear" | "father"; n: number; name: string; why: string }

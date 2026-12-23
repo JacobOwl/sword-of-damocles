@@ -36,6 +36,7 @@ import * as R from "../core/rivals.ts";
 import * as C from "../core/clear.ts";
 import { agenda, type Item } from "./agenda.ts";
 import { UI, actUi, type Kit } from "./acts.ts";
+import { own } from "../core/acts.ts";
 
 const ART = (window as any).__ART as { faces: Record<string, string>; scenes: Record<string, string>; paint: Record<string, string>; battle: Record<string, string>; old: string[] };
 const $ = (q: string, el: ParentNode = document) => el.querySelector<HTMLElement>(q)!;
@@ -75,11 +76,11 @@ const SPOT_ICON: Record<Skill, string> = { war: "war", silver: "silver", tongue:
 /** What you need to hear first in a season's report. */
 const weight = (x: Step) => (x.kind === "plot" ? 0 : x.kind === "siege" || x.kind === "snap" ? 1 : x.kind === "rival" || x.kind === "town" || x.kind === "war" || x.kind === "slack" ? 2 : x.kind === "goal" ? 3 : 4);
 const spotName = (sp: string) => { const mine = actUi(s)?.spotName(s!, sp); if (mine) return mine; const [k, a] = sp.split(":"); return k === "post" ? POSTS.find((p) => p.id === a)!.name : k === "matter" ? matterDef(s!.matters.find((m) => m.uid === a)!.id).title : k === "camp" ? `${G.foe(s!)}'s camp` : k === "war" ? `March on ${TOWNS[a].name}` : `Talk to ${TOWNS[a].name}`; };
-const LINK_NAME = { debt: "Debt", marriage: "Marriage", oath: "Oath", hostage: "His son", seat: "Seat", fear: "Fear" };
+const LINK_NAME = { debt: "Debt", marriage: "Marriage", oath: "Oath", hostage: "His son", seat: "Seat", fear: "Fear", father: "Your father's bond" };
 
 /** The links that hold a man, as small pictures under his name. None: a single hair. */
 function chainHtml(id: string) {
-  const ls = G.links(s!, id).flatMap((l) => Array.from({ length: l.kind === "debt" || l.kind === "fear" ? l.n : 1 }, () => l.kind));
+  const ls = G.links(s!, id).flatMap((l) => Array.from({ length: ["debt", "fear", "father"].includes(l.kind) ? l.n : 1 }, () => l.kind));
   return `<span class="links${ls.length ? "" : " none"}" data-do="man|${id}" ${T(`chain|${id}`)}>${ls.length ? ls.map((k) => `<img src="${LINK_ART[k]}" alt="">`).join("") : "no ties"}</span>`;
 }
 /** Draw the real chains, from you to each man, behind the heads. A man near the end of his chain pulls it tight. */
@@ -116,11 +117,11 @@ const asideBtn = () => (canPeek() ? `<button class="peek${ui.peek ? " on" : ""}"
 function top() {
   const st = s!, fc = st.phase === "plan" && !st.over && !settling() ? C.forecast(st) : null, go = (k: C.Counted) => { const n = fc?.[k].n ?? 0; return n ? `<em class="${(k === "dread" ? n > 0 : n < 0) ? "bad" : ""}">${G.sgn(n)}</em>` : ""; };
   const stat = (k: string, label: string, v: number | string, extra = "") => `<div class="stat ${k}" tabindex="0" ${T(k)}>${k === "dread" ? `<img class="emblem" src="${LINK_ART.fear}" alt="">` : emblem(k === "people" ? "bread" : k)}<div class="n"><b data-n="${k}">${typeof v === "number" ? climbing(k, v) : v}</b>${extra}</div><span>${label}</span></div>`;
-  const beads: string[] = [], from = Math.max(0, st.landing - 12), to = Math.max(G.endAt(st), st.t);
+  const beads: string[] = [], from = own(st) ? 0 : Math.max(0, st.landing - 12), to = Math.max(G.endAt(st), st.t);
   for (let t = from; t <= to; t++) beads.push(`<i style="background-image:url(${LINK_ART.plain})" class="${t < st.t ? "past" : t === st.t ? "now" : ""}${t === st.landing ? " landfall" : t > st.landing ? " siege" : ""}${t % 4 === 0 ? " year" : ""}" ${T(`season|${t}`)}></i>`);
   return `<div class="when"><strong>${dateOf(st.t)}</strong><div class="beads">${beads.join("")}</div></div>
 <div class="stats">${stat("silver", "Silver", st.silver - G.committed(st), go("silver"))}${stat("people", `People: ${G.PEOPLE(st.people).toLowerCase()}`, st.people, go("people"))}${stat("dread", `Dread: ${G.DREAD(st.dread).toLowerCase()}`, st.dread, go("dread"))}${C.shut(st, "walls") ? "" : stat("walls", "Walls", st.walls, go("walls")) + stat("ships", "Ships", st.ships, go("ships"))}${stat("army", "Army", st.army, go("army"))}</div>
-<div class="right">${asideBtn()}<div class="foe${st.landed ? " here" : ""}" tabindex="0" ${T("storm")}>${face(["himilcon", "magon", "hanno"][Math.min(2, st.cycle)])}<div><b data-n="storm">${st.storm}</b><span>${actUi(st)?.foe(st) ?? (st.landed ? `<i class="wide">${G.foe(st)}. </i>Breaches ${st.breaches} of 3` : `<i class="wide">${G.foe(st)} </i>lands in ${st.landing - st.t}`)}</span></div></div>
+<div class="right">${asideBtn()}<div class="foe${st.landed ? " here" : ""}" tabindex="0" ${T("storm")}>${face(actUi(st)?.foeFace?.(st) ?? ["himilcon", "magon", "hanno"][Math.min(2, st.cycle)])}<div><b data-n="storm">${st.storm}</b><span>${actUi(st)?.foe(st) ?? (st.landed ? `<i class="wide">${G.foe(st)}. </i>Breaches ${st.breaches} of 3` : `<i class="wide">${G.foe(st)} </i>lands in ${st.landing - st.t}`)}</span></div></div>
 <button class="round" data-do="log" ${T("text|Your reign so far")} aria-label="Your reign so far">${icon("court")}</button><button class="round" data-do="sound" ${T(`text|Sound is ${soundOn() ? "on" : "off"}`)} aria-label="Sound">${icon(soundOn() ? "lyre" : "mute")}</button></div>`;
 }
 /** How a man would do at a spot, for the badge on the map while he's picked. */
@@ -200,10 +201,10 @@ function season() {
   const news = C.news(st).map((x) => `<section class="new"><h3>New: ${esc(x.title.replace(/^(The|A|An) /, (q) => q.toLowerCase()))}</h3><p>${say(x.text)}</p></section>`).join("");
   const offers = offerRow("Hang a sword over his head", "The feast of the sword. Once in a reign, seat a man in your place, under a blade on a horsehair. Nobody lies there.", "Hold the feast", "feast", ui.feast) + workRow()
     + offerRow("Ships from Campania", `${st.flags.hired ? "They've come back, and they've told their cousins." : "There are men on them with their own shields, looking for a paymaster."} They'll want feeding.`, `${G.hireCost(st)} silver`, "hire", G.canHire(st), "Army +3.");
-  return `<header><h2>${dateOf(st.t)}</h2>${st.t === 0 ? `<p class="lede"><b>Stay alive for four years.</b> Carthage lands in three. Win if you still rule Syracuse when her ships go home, a year after that. Until then, the men at your own table are the danger.</p>` : actUi(st)?.lede(st) ?? ""}</header>
+  return `<header><h2>${dateOf(st.t)}</h2>${st.t === 0 && !own(st) ? `<p class="lede"><b>Stay alive for four years.</b> Carthage lands in three. Win if you still rule Syracuse when her ships go home, a year after that. Until then, the men at your own table are the danger.</p>` : actUi(st)?.lede(st, kit()) ?? ""}</header>
 ${news}<section class="todo"><h3>${st.t === 0 ? "What to do this season" : "This season"}</h3><ol class="needs">${left.filter((x) => x.tone !== "may").map((x) => needRow(x)).join("")}</ol>${left.some((x) => x.tone === "may") ? `<h4>If you like</h4><ol class="needs opt2">${left.filter((x) => x.tone === "may").map((x) => needRow(x)).join("")}</ol>` : ""}${done.length ? `<ol class="needs fin">${done.map((x) => needRow(x)).join("")}</ol>` : ""}</section>
 ${actUi(st)?.season(st, kit()) ?? ""}${st.plot ? plotBox() : st.flags.broken && st.flags.broken.t >= st.t - 1 ? `<section class="over"><h3>The plot is over</h3><p>${esc(nm(st.flags.broken.who))} was the last man in it, and he isn't any more. Nobody is planning to kill you this season, as far as anyone knows.</p></section>` : ""}${plansBox()}${enemyRow}${Sparta.standing(s!) ? `<section class="abroad"><h3>Sparta</h3><p>${esc(Sparta.standing(s!)!)}</p></section>` : ""}
-${!wk.length && !st.landed && st.t >= 1 && !C.shut(st, "walls") && !st.cycle ? siegeAhead() : ""}${wk.length && !actUi(st) ? `<section class="arms"><h3>Not ready for ${G.foe(st)}</h3><p ${T("text|Men in those chairs add to them every season, and a commander with War counts too.")}>${wk.map((x) => `Your ${x.on}: <b>${x.have}</b> against his <b>${x.need}</b>.`).join(" ")}</p></section>` : ""}
+${!wk.length && !st.landed && st.t >= 1 && !C.shut(st, "walls") && !st.cycle ? siegeAhead() : ""}${wk.length && (!actUi(st) || own(st)) ? `<section class="arms"><h3>Not ready for ${G.foe(st)}</h3><p ${T("text|Men in those chairs add to them every season, and a commander with War counts too.")}>${wk.map((x) => `Your ${x.on}: <b>${x.have}</b> against his <b>${x.need}</b>.`).join(" ")}</p></section>` : ""}
 ${offers ? `<section class="offers"><h3>If you want it</h3>${offers}</section>` : ""}
 <section class="heard"><h3>Overheard</h3><div class="said">${face("damocles")}<q>${esc(G.flattery(st).replace(/^"|"$/g, ""))}</q></div>${heard(st, t, tense ? 1 : 2)}</section>`;
 }
@@ -251,7 +252,7 @@ const jobSkill = new Map<string, string>();
 const skillsRow = (id: string) => `<div class="skills">${(["war", "silver", "tongue", "secrets"] as Skill[]).map((k) => `<div ${T(`skill|${k}`)}><span>${G.SKILL_NAME[k]}</span>${pips(G.skillIn(s!, id, k))}</div>`).join("")}</div>`;
 function order(kind: Decree["kind"], who: string, label: string, sub: string) {
   const st = s!, i = G.decreeInfo(st, { kind, who }), now = C.risk(st, who), then = i.ok ? C.after(st, { kind, who }) : null, key = `${kind}|${who}`, grave = ["kill", "example"].includes(kind);
-  return `<button class="order${grave ? " grave" : ""}" ${i.ok ? T(`text|${esc(i.gives.join(". "))}.`) : "disabled"} data-do="${grave && ui.sure !== key ? `sure|${key}` : `order|${key}`}"><b>${grave && ui.sure === key ? "Say it again, and it's done" : label}${i.cost ? `<small>${i.cost} silver</small>` : ""}</b><span>${i.ok ? sub : esc(i.why)}</span>${then ? `<span class="then">${then.k === now.k ? (now.k === "held" ? "You hold him already, so this can wait." : now.k === "says" ? "If he means what he says, you hold him already." : `Not enough by itself: he'd still be <i class="risk ${then.k}">${C.RISK[then.k].toLowerCase()}</i>`) : `<i class="risk ${now.k}">${C.RISK[now.k]}</i> becomes <i class="risk ${then.k}">${C.RISK[then.k]}</i>`}</span>` : ""}${i.ok ? chips(then ? i.gives.filter((x) => BAD.test(x) || /−|Dread/.test(x)) : i.gives) : ""}</button>`;
+  return `<button class="order${grave ? " grave" : ""}" ${i.ok ? T(`text|${esc(i.gives.join(". "))}.`) : "disabled"} data-do="${grave && ui.sure !== key ? `sure|${key}` : `order|${key}`}"><b>${grave && ui.sure === key ? "Say it again, and it's done" : label}${i.cost ? `<small>${i.cost} silver</small>` : ""}</b><span>${i.ok ? sub : esc(i.why)}</span>${then ? `<span class="then">${then.k === now.k ? (now.k === "held" ? (i.gives.some((x) => /^Your father/.test(x)) ? "You hold him, for now." : "You hold him already, so this can wait.") : now.k === "says" ? "If he means what he says, you hold him already." : `Not enough by itself: he'd still be <i class="risk ${then.k}">${C.RISK[then.k].toLowerCase()}</i>`) : `<i class="risk ${now.k}">${C.RISK[now.k]}</i> becomes <i class="risk ${then.k}">${C.RISK[then.k]}</i>`}</span>` : ""}${i.ok ? chips(then ? i.gives.filter((x) => BAD.test(x) || /−|Dread|^Your father/.test(x)) : i.gives) : ""}</button>`;
 }
 function manPanel(id: string): string {
   const st = s!, m = st.men[id], d = MEN[id]; if (!m || m.status !== "table") { ui.sel = null; return season(); }
@@ -280,7 +281,7 @@ function stand(id: string) {
   const st = s!, m = st.men[id], r = C.risk(st, id), l = G.reading(st, id).label, span2 = (a: number, b: number) => (a === b ? G.sgn(a) : `${G.sgn(a)} to ${G.sgn(b)}`);
   const says = r.k === "in" ? `You know it for certain. ${esc(G.between(st, id).join(" "))}`.trim() : m.mood === "vengeful" ? "He'll join any plot, whatever holds him." : r.k === "held" ? "He won't join a plot." : r.k === "says" ? "If he means it, he won't join a plot. One man at your table is a good liar." : r.k === "could" ? (r.masked ? "He's afraid of you, so you can't tell what he feels." : "He's close to the line.") : "He'd join a plot tomorrow.";
   const feels = r.masked ? "Hides what he feels" : ({ "Hates you": "Hates you", Bitter: "Bitter", Unsure: "Undecided about you", Loyal: "Loyal", Devoted: "Devoted" } as Record<string, string>)[l] ?? l;
-  return `<div class="stand ${r.k}" ${T(`risk|${id}`)}><b>${holdName(id)}</b><span>${says}${r.need > 2 && r.k !== "in" ? " He wants your chair, so he's harder to hold." : ""}</span><ul><li>${feels}<b>${span2(r.lo, r.hi)}</b></li>${G.links(st, id).map((x) => `<li ${T(`link|${x.kind}`)}><img src="${LINK_ART[x.kind]}" alt="">${esc(x.name)}<b>${G.sgn(x.n)}</b></li>`).join("")}<li class="tot">Hold<b>${r.lo === r.hi ? r.lo + r.chain : `${r.lo + r.chain} to ${r.hi + r.chain}`}</b><i>needs ${r.need}</i></li></ul></div>`;
+  return `<div class="stand ${r.k}" ${T(`risk|${id}`)}><b>${holdName(id)}</b><span>${says}${r.need > 2 && r.k !== "in" ? " He wants your chair, so he's harder to hold." : ""}</span><ul><li>${feels}<b>${span2(r.lo, r.hi)}</b></li>${G.links(st, id).map((x) => `<li ${T(`link|${x.kind}|${id}`)}><img src="${LINK_ART[x.kind]}" alt="">${esc(x.name)}<b>${G.sgn(x.n)}</b></li>`).join("")}<li class="tot">Hold<b>${r.lo === r.hi ? r.lo + r.chain : `${r.lo + r.chain} to ${r.hi + r.chain}`}</b><i>needs ${r.need}</i></li></ul></div>`;
 }
 /** How long he's had his seat, and what taking it away would do to him. */
 function seatNote(id: string) {
@@ -288,8 +289,8 @@ function seatNote(id: string) {
   return `<p class="ten3">${pips(Math.min(3, n), 3)} ${n >= 3 ? `He knows the work: ${p === "door" || p === "spies" ? "" : "+1 a season. "}Take it away and he resents it: heart −${c}.` : `${n} of 3 seasons. After three, ${p === "door" || p === "spies" ? "" : "he brings in 1 more, and "}his might grows by 1.${c ? ` Take it away and he likes you less: heart −${c}.` : ""}`}</p>`;
 }
 function youPanel() {
-  const st = s!, j = G.jobOf(st, YOU);
-  return `${close}<header class="mh">${face(YOU, "big free")}<div><h2>Dionysius</h2><p>${st.cycle ? "Tyrant of Syracuse" : "General with full powers. It was voted."}</p><p class="line">A clerk, once.</p></div></header><p class="traits">${st.traits.map((t) => `<span ${T(`yours|${t}`)}>${YOURS[t].name}</span>`).join("")}</p>${skillsRow(YOU)}
+  const st = s!, j = G.jobOf(st, YOU), me = actUi(st)?.you?.(st) ?? { name: "Dionysius", what: st.cycle ? "Tyrant of Syracuse" : "General with full powers. It was voted.", line: "A clerk, once." };
+  return `${close}<header class="mh">${face(YOU, "big free")}<div><h2>${me.name}</h2><p>${me.what}</p><p class="line">${me.line}</p></div></header><p class="traits">${st.traits.map((t) => `<span ${T(`yours|${t}`)}>${YOURS[t].name}</span>`).join("")}</p>${skillsRow(YOU)}
 ${held(st).length ? `<section class="creed"><h3>What you live by</h3>${held(st).map((x) => `<blockquote>“${esc(x.quote)}”<small>${esc(x.source)}</small></blockquote>${`<p class="fxs"><span class="fx good">${esc(x.gain)}</span><span class="fx bad">${esc(x.cost)}</span></p>`}`).join("")}</section>` : ""}
 <section><h3>Your guard tonight: ${G.guardNow(st)}</h3><ul class="sum">${G.guardParts(st).map((p) => `<li><span>${esc(p.label)}</span><b>${G.sgn(p.n)}</b></li>`).join("")}</ul></section>
 <p class="note">${j ? `This season: <b>${say(spotName(j))}</b>.` : "You're staying in the citadel."} You can take a seat, or go yourself. Leave the city and your guard drops by 3.${j ? ` <button class="mini" data-do="free|you">Stay home</button>` : ""}</p><p class="hint">Pick a seat, a town or a job on the map to go there.</p>`;
@@ -333,6 +334,7 @@ function spotPanel(sp0: string) {
   else {
     const t = TOWNS[arg], h = st.towns[arg], wooed = st.flags.courted?.town === arg, can = t.talk && (h.holder !== "ally" || wooed) && h.holder !== "you"; title = t.name; if (!can) ui.way = "war"; sp = `${ui.way}:${arg}`;
     text = { you: h.fate === "sacked" ? "Yours, and burnt. It pays nothing." : h.fate === "moved" ? "Yours, and empty. Its people live in Syracuse." : h.fate === "settled" ? "Yours. Your old soldiers live in the good houses." : "Yours, and grateful, on the whole.", ally: wooed ? "Your ally, for now. There's a Carthaginian staying with the chief magistrate, and he's paying for the festival. Send an envoy this season, or they'll go." : "Your ally. Pays a silver a season.", free: "Free, and hoping you're busy.", tribute: "Pays Carthage to be left alone.", carthage: st.landing - 1 >= st.t + 2 ? `Carthaginian. Take it and he comes a season sooner${t.blocks ? ", and weaker" : ""}.` : "Carthaginian.", exiles: t.note ?? "" }[h.holder];
+    if (own(st)) { const page = actUi(st)?.town(st, arg, kit()); if (page) return page; }
     if (h.holder === "you") { const own = actUi(st)?.town(st, arg, kit()); if (own) return own; return `${close}${panelHead(arg)}${bigCoin(arg, h.holder)}<header><h2>${t.name}</h2><p class="lede">${text}</p></header>${t.blocks ? `<p class="note">It stands in ${G.foe(st)}'s way. He'll land ${t.blocks} weaker if you still hold it.</p>` : ""}`; }
     if (can) extra = `<div class="tabs"><button aria-selected="${ui.way === "war"}" data-do="way|war">March on it</button><button aria-selected="${ui.way === "talk"}" data-do="way|talk">Send an envoy</button></div>`;
     need = ui.way === "war" ? `<p class="need" ${T("army")}>Army and general need <b>${G.townNeed(st, arg)}</b>. You have an army of ${st.army}.</p>` : `<p class="need" ${T("skill|tongue")}>An envoy needs <b>${G.talkNeed(st, arg)}</b>: his Speech, and ${Math.floor(st.people / 3)} for your good name.</p>`;
@@ -475,7 +477,7 @@ function ending() {
 ${o.won ? "" : `<section class="why"><h3>${o.how === "peace" ? "Why it wasn't enough" : "Why you fell"}</h3><ul>${why(st).map((x) => `<li>${x}</li>`).join("")}</ul>${(() => { const x = saved(st); return x.length ? `<h3>What would have saved you</h3><ul>${x.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>` : ""; })()}${ui.prev && st.mode === "learn" ? `<button class="go undo" data-do="undo">Play that season again</button>` : ""}</section>`}
 <div class="tabs"><button aria-selected="${ui.endTab === "hearts"}" data-do="etab|hearts">What they really felt</button>${R.verdicts(st).length ? `<button aria-selected="${ui.endTab === "plans"}" data-do="etab|plans">What they were after</button>` : ""}<button aria-selected="${ui.endTab === "story"}" data-do="etab|story">The story</button></div>
 ${ui.endTab === "hearts" ? `<ul class="hearts">${ids.map(row).join("")}</ul><p class="key">Each square is a season. <i style="background:${HEART[0]}"></i> hated you <i style="background:${HEART[5]}"></i> unsure <i style="background:${HEART[10]}"></i> devoted</p>` : ui.endTab === "plans" ? `<div class="aims">${R.verdicts(st).map((v) => `<section>${face(v.who)}<div><h3>${esc(nm(v.who))}</h3><p>${esc(v.aim)}</p><ul class="story">${v.lines.map((l) => `<li class="${l.turn ? "big" : ""}"><small>${dateOf(l.t)}</small> ${say(l.text)}</li>`).join("")}</ul></div></section>`).join("")}</div>` : `<ul class="story">${st.story.map((x) => `<li class="${x.big ? "big" : ""}"><small>${esc(x.at ?? dateOf(x.t))}</small> ${say(x.text)}</li>`).join("")}</ul>`}
-<div class="foot">${o.won && o.how !== "master" && o.how !== "peace" ? `<button class="go" data-do="ruleon"><b>${UI.it?.goOn(st)?.label ?? "Rule on"}</b><span>${UI.it?.goOn(st)?.text ?? "The next general is already sailing."}</span></button>` : ""}<button class="${o.won ? "" : "go"}" data-do="again">Another reign</button><button data-do="copy">Copy my game</button></div></div></div>`;
+<div class="foot">${o.won && o.how !== "master" && o.how !== "peace" && !own(st) ? `<button class="go" data-do="ruleon"><b>${UI.it?.goOn(st)?.label ?? "Rule on"}</b><span>${UI.it?.goOn(st)?.text ?? "The next general is already sailing."}</span></button>` : ""}<button class="${o.won ? "" : "go"}" data-do="again">Another reign</button><button data-do="copy">Copy my game</button></div></div></div>`;
 }
 /** What would have stopped them, from how things stood when you ended the season. */
 function saved(st: State): string[] {
@@ -503,7 +505,8 @@ function why(st: State): string[] {
 
 // ---------- drawing ----------
 const last: Record<string, string> = {};
-function put(id: string, html: string) { if (last[id] === html) return false; last[id] = html; $(`#${id}`).innerHTML = html; return true; }
+const words = (x: string) => (s && x ? actUi(s)?.words?.(s, x) ?? x : x);
+function put(id: string, raw: string) { const html = words(raw); if (last[id] === html) return false; last[id] = html; $(`#${id}`).innerHTML = html; return true; }
 const nums: Record<string, number> = {};
 function draw() {
   if (s && !$("#board")) { app.innerHTML = `<header id="top"></header><main><div id="map"><div id="board">${mapSvg(terrain)}<div id="pins"></div></div><div id="agenda"></div><div id="seats"></div><button id="sword" data-do="plot" data-tip="plot" aria-label="The plot against you"><i></i><img src="${swordArt}" alt="" draggable="false"></button></div><footer id="table"><canvas id="chains"></canvas><div class="plank lk-wood"></div><div id="men"></div><canvas id="embers"></canvas></footer><aside id="side"><div id="panel"></div><div id="endbar"></div></aside></main>`; for (const k in last) delete last[k]; embers($("#embers") as HTMLCanvasElement, () => Number(document.body.dataset.peril ?? 0) / 3); }
@@ -516,7 +519,7 @@ function draw() {
     document.body.classList.toggle("sheet", !!ui.sel); document.body.classList.toggle("sieged", s.landed); document.body.classList.toggle("feared", s.dread >= 7);
     app.querySelectorAll<HTMLElement>("[data-n]").forEach((el) => { const k = el.dataset.n!, n = Number(el.textContent); if (nums[k] !== undefined && nums[k] !== n) el.classList.add(n > nums[k] ? "rose" : "fell"); nums[k] = n; });
   } else { app.innerHTML = ""; for (const k in last) delete last[k]; }
-  const o = overlay(); if (last.over !== o) { last.over = o; over.innerHTML = o; over.querySelector(".screen")?.scrollTo(0, 0); if (s?.scenes[0]?.kind === "fight") mountBattle(over, s, s.scenes[0]); }
+  const o = words(overlay()); if (last.over !== o) { last.over = o; over.innerHTML = o; over.querySelector(".screen")?.scrollTo(0, 0); if (s?.scenes[0]?.kind === "fight") mountBattle(over, s, s.scenes[0]); }
   more();
   document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); { const m = app.querySelector<HTMLElement>("main"); if (m) m.inert = !!o; } document.body.classList.toggle("settling", settling()); bar();
   ambience(!s ? "sea" : s.over ? "" : s.landed || (actUi(s) && s.t >= s.landing) ? "siege" : "hall");
@@ -626,7 +629,8 @@ const OTHERS: Record<string, string> = { damocles: "Damocles, who admires you", 
 /** Point at any face and learn whose it is. If it sits on something with a note of its own, the name goes on top of that. */
 function whoTip(id: string, under: string) { const st = s, en = st ? E.enemy(st) : null, inner = under && !under.startsWith("man|") ? tipHtml(under) : ""; if (st && st.men[id]?.status === "table" && !inner) return manTip(id); const n = isYou(id) ? "You" : OTHERS[id] ?? (en?.face === id ? E.enemyFull(en) : MEN[id]?.name); return n && !inner.startsWith(`<h4>${esc(n)}`) ? `<h4>${esc(n)}</h4>${inner || (MEN[id] && !isYou(id) ? `<p>${esc(MEN[id].who)}.${st?.men[id]?.status === "dead" ? " Dead." : st?.men[id]?.status === "exile" ? " In exile." : ""}</p>` : "")}` : inner; }
 function manTip(id: string) { const st = s!, m = st.men[id], r = G.reading(st, id), k = C.risk(st, id).k, j = G.jobOf(st, id); return `<h4>${esc(MEN[id].name)}</h4><p>${esc(MEN[id].who)}. ${j ? `This season: ${say(spotName(j))}.` : "He has nothing to do."}</p><p><b class="risk ${k}">${holdName(id)}</b>. ${k === "says" ? "" : `${r.label}. `}Might ${m.might}. ${m.traits.map((t) => TRAITS[t].name).join(", ")}.</p>${st.barks[id] ? `<p><i>${esc(st.barks[id])}</i></p>` : ""}`; }
-const tipHtml = (key: string) => { const x: string = actUi(s)?.tip(s!, key) ?? (key.startsWith("who|") ? whoTip(key.split("|")[1], key.split("|").slice(2).join("|")) : key.startsWith("man|") ? manTip(key.slice(4)) : tip(s, key)); return s ? x.replace(/Himilcon/g, G.foe(s)) : x; };
+const tipHtml = (key: string) => words(plainTip(key));
+const plainTip = (key: string) => { const x: string = actUi(s)?.tip(s!, key) ?? (key.startsWith("who|") ? whoTip(key.split("|")[1], key.split("|").slice(2).join("|")) : key.startsWith("man|") ? manTip(key.slice(4)) : tip(s, key)); return s ? x.replace(/Himilcon/g, G.foe(s)) : x; };
 const TIPS = tips(tipEl, tipHtml, () => !!drag?.ghost), hideTip = () => TIPS.hide();
 /** Where rule words get their dotted lines. Never in the stories. */
 const RULES = ".hint, .need, .note, .lede, .opt small, .arms li, .year p, .works p, .job + small";
@@ -636,4 +640,4 @@ const hot = (window as any).claude?.hot;
 hot?.snapshot?.(() => ({ s, ui }));
 const boot = (d: any) => { if (d?.s?.men) { s = d.s; ui = { ...fresh(), ...d.ui }; } draw(); };
 hot?.ready ? Promise.resolve(hot.ready).then(boot, () => boot(null)) : boot((hot?.data) ?? null);
-(window as any).__reign = { get s() { return s; }, get ui() { return ui; }, G, draw, set(x: State) { s = x; ui = fresh(); draw(); } };
+(window as any).__reign = { get s() { return s; }, get ui() { return ui; }, tip: tipHtml, G, draw, set(x: State) { s = x; ui = fresh(); draw(); } };

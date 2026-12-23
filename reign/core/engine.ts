@@ -8,7 +8,7 @@ import * as W from "./works.ts";
 import * as R from "./rivals.ts";
 import * as P from "./sparta.ts";
 import { shut } from "./clear.ts";
-import { act } from "./acts.ts";
+import { act, own } from "./acts.ts";
 import fatesJ from "../data/fates.json" with { type: "json" };
 import deeds1J from "../data/deeds.json" with { type: "json" };
 import aud3J from "../data/audiences-3.json" with { type: "json" };
@@ -49,7 +49,7 @@ export const skillIn = (s: State, id: string, k: Skill): number => id === YOU
   ? (k === "tongue" && mine(s, "orator") ? 5 : k === "war" && mine(s, "soldier") ? 4 : k === "secrets" && mine(s, "ledger") ? 4 : YOUR_SKILLS[k]) + (k === "war" && Y.holds(s, "archytas") ? 2 : 0)
   : Math.max(0, (s.men[id]?.mood === "drunk" || s.men[id]?.mood === "bitter" ? -1 : 0) + Math.min(6, MEN[id].skills[k] + (k === "tongue" && has(s, id, "charming") ? 1 : 0)));
 const skillOf = (id: string, k: Skill) => MEN[id].skills[k]; // a man's own nature, for clues
-export const foe = (s: State) => (s.cycle === 0 ? "Himilcon" : s.cycle === 1 ? "Magon" : "Hanno");
+export const foe = (s: State) => act(s)?.foe?.(s) ?? (s.cycle === 0 ? "Himilcon" : s.cycle === 1 ? "Magon" : "Hanno");
 export const year = (s: State) => Math.floor(s.t / 4) + 1;
 export const endAt = (s: State) => s.landing + 4;
 export const isRival = (s: State, a: string, b: string) => s.rivals.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
@@ -79,6 +79,7 @@ export function links(s: State, id: string): Link[] {
   if (m.bound) out.push({ kind: "marriage", n: 2, name: "Marriage", why: "He married into your house." });
   if (m.oath) out.push({ kind: "oath", n: Y.holds(s, "goddesses") ? 3 : 2, name: "The great oath", why: "He swore by the goddesses, torch in hand." });
   if (m.hostage) out.push({ kind: "hostage", n: 2, name: "His son", why: "His boy lives at your court, with a guard on the door." });
+  out.push(...(act(s)?.links?.(s, id) ?? []));
   if (postOf(s, id)) out.push({ kind: "seat", n: 1, name: "His seat", why: "You gave it to him. You could take it back." });
   const f = Math.max(0, Math.floor(s.dread / 3) + (Y.holds(s, "mightIsRight") ? 1 : 0) - (m.traits.includes("brave") ? 1 : 0));
   if (f) out.push({ kind: "fear", n: f, name: "Fear", why: "It holds all of them, for as long as they think you're strong." });
@@ -174,7 +175,7 @@ const seatWork = (s: State, id: string, post: string) => {
   const y = 1 + (k >= 4 ? 1 : 0) + d + (has(s, id, "builder") && post !== "army" ? 1 : 0);
   return (s as any)[post] >= 14 ? Math.min(1, y) : (s as any)[post] >= 9 ? Math.min(2, y) : y;
 };
-export const canMarch = (s: State, town: string) => (TOWNS[town].near ?? []).some((n) => s.towns[n].holder === "you" || s.towns[n].holder === "ally");
+export const canMarch = (s: State, town: string) => !own(s) && (TOWNS[town].near ?? []).some((n) => s.towns[n].holder === "you" || s.towns[n].holder === "ally");
 /** Every town you take makes the next one readier: the walls are manned before you arrive. */
 export const wary = (s: State) => Math.max(0, Object.values(s.towns).filter((t) => t.holder === "you" && t.fate !== "moved" && t.id !== "syracuse").length);
 export const townNeed = (s: State, town: string) => act(s)?.need(s, town) ?? (TOWNS[town].need ?? 0) + Math.floor(s.t / 3) + wary(s);
@@ -406,7 +407,7 @@ export function exile(s: State, id: string) {
   if (!mine(s, "patient")) s.dread = clamp(s.dread + 1, 0, 10); s.storm += Math.ceil(m.might / 2); s.flags.harsh = true; s.flags.exiles = (s.flags.exiles ?? 0) + 1;
   for (const o of table(s)) feel(s, o, (isFriend(s, o, id) ? -2 : 0) - (s.men[o].want === "safety" ? 1 : 0) + (isRival(s, o, id) ? 1 : 0), `you exiled ${short(id)}`);
   T.harm(s, id, "exiled");
-  story(s, `You exiled ${name(id)}. He went to Carthage.`, true); N.sentAway(s, id);
+  story(s, `You exiled ${name(id)}. He went to Carthage.`, true); const to = act(s)?.sent; to ? to(s, id) : N.sentAway(s, id);
 }
 function bind(s: State, id: string) { const m = s.men[id]; m.bound = true; m.owes += 1; feel(s, id, 3, "he married into your house"); grow(s, id, 1); if (m.love >= 0) leavePlot(s, id); story(s, `${name(id)} married into your house.`); }
 export function recruit(s: State, id: string) {
@@ -601,7 +602,7 @@ export function decreeInfo(s: State, d: Decree): { ok: boolean; why?: string; co
     example: ["He dies, and his house with him", "Dread +3, people −2", "Any plot breaks. Nobody dares start one for a year", "Once in a reign", ...oath],
     kill: [`Dread +${dk}`, ...(m && m.traits.includes("beloved") ? ["People −3: they love him"] : []), "His kin will help the next plot (+1)", "If he's innocent, every heart sinks", ...oath], odds: ["They become enemies and can't plot together", "Both hearts −1"], raise: ["A new man, loyal for now"],
   };
-  return { ok: true, cost, gives: gives[k] };
+  return { ok: true, cost, gives: [...gives[k], ...(act(s)?.gives?.(s, d) ?? [])] };
 }
 export function decree(s: State, d: Decree): Step | null {
   const info = decreeInfo(s, d); if (!info.ok) return null;
@@ -766,7 +767,7 @@ function rollTraits(s: State, id: string): string[] {
   while (out.length < 2) { const k = pick(s, Object.keys(BORN)); if (!out.includes(k) && !clash.some(([a, b]) => (a === k && out.includes(b)) || (b === k && out.includes(a)))) out.push(k); }
   return out;
 }
-function makeMan(s: State, id: string): Man {
+export function makeMan(s: State, id: string): Man {
   const d = MEN[id], all: Want[] = ["glory", "silver", "respect", "safety", "people", "power"];
   const lean: Want = d.lean ? d.lean : d.faction === "guard" ? (rnd(s) < 0.5 ? "glory" : "silver") : d.faction === "citizens" ? "people" : d.faction === "rich" ? "respect" : "safety";
   return { id, might: d.might, love: clamp(d.love + int(s, -1, 1), -2, 4), want: rnd(s) < 0.4 ? lean : pick(s, all), wantKnown: rnd(s) < 0.45, seen: -9, liar: false, status: "table", bound: false, traits: rollTraits(s, id), tenure: 0, titles: [], scars: [], promise: null, owes: 0, oath: false, hostage: false, since: 0, hurt: 0, log: [], hist: [] };
@@ -813,7 +814,7 @@ export function ruleOn(s: State) {
 const asYou = (x: string) => x.split(/(?<=[.?!"]) (?=[A-Z{"])/).map((q) => (!q.includes("{A}") ? q : q.replace(/\{A\}'s/g, "your").replace(/\{A\} was\b/g, "you were").replace(/\{A\} says/g, "you say").replace(/\{A\}/g, "you").replace(/ half of his men/, " half of your men").replace(/half his own/, "half your own").replace(/his beard/, "your beard").replace(/cursed you by name, and he came/, "cursed you by name, and you came").replace(/^(["']?)([a-z])/, (_m, a, b) => a + b.toUpperCase()))).join(" ");
 
 // ---------- the start of a season ----------
-function openSeason(s: State) {
+export function openSeason(s: State) {
   const friends = Object.values(s.towns).filter((t) => t.holder === "ally").map((t) => t.id);
   if (!s.landed && friends.length >= 2 && s.t >= 3 && s.t - (s.flags.courtedAt ?? -9) >= 2) { const town = friends[(s.seed + s.t) % friends.length]; s.flags.courted = { town, t: s.t }; s.flags.courtedAt = s.t; }
   s.plan = {}; s.backing = {}; s.watch = null; s.decreeUsed = false; s.phase = "scene"; s.flags.start = { ...s.posts };
@@ -828,11 +829,11 @@ function openSeason(s: State) {
   const y = year(s), up = s.t >= 8 ? 1 : 0, yq = Math.min(y, 3);
   const okM = (m: any) => { const w = m.when ?? {}; return !(m.once && s.used.includes(m.id)) && !(P.met(s) && ["liberator", "s_spartan"].includes(m.id)) && !(s.flags[`m_${m.id}`] > s.t - 5) && (w.minYear ?? 0) <= y && (w.maxYear ?? 9) >= yq && (w.minSeason ?? 0) <= s.t && (w.maxSilver ?? 99) >= s.silver && (w.minShips ?? 0) <= s.ships && (!w.town || s.towns[w.town].holder === w.holder) && (!w.plot || !!s.plot) && (!w.siegeSeason || (s.landed && s.t - s.landing >= w.siegeSeason)); };
   const draw = (from: typeof MATTERS, n: number, siege = false) => { const bag = from.filter(okM); for (let i = 0; i < n && bag.length; i++) { const m = bag.splice(Math.floor(rnd(s) * bag.length), 1)[0]; s.used.push(m.id); s.flags[`m_${m.id}`] = s.t; s.matters.push({ uid: `${m.id}-${s.t}`, id: m.id, need: Math.min(6, m.need + (siege ? 0 : up)), siege }); } };
-  if (s.t >= s.landing && !s.landed && !act(s)) land(s);
+  if (s.t >= s.landing && !s.landed) { const a = act(s); a ? a.land?.(s) : land(s); }
   s.barks = barks(s);
   if (s.landed) { draw(SIEGE, 1, true); threaten(s); } else draw(MATTERS, s.t === 0 ? 1 : 2);
-  N.meet(s); N.escape(s); N.moves(s); N.gate(s);
-  if (s.landed && !s.plagued && s.t === s.landing + 2) plague(s);
+  if (!own(s)) { N.meet(s); N.escape(s); N.moves(s); N.gate(s); }
+  if (!own(s) && s.landed && !s.plagued && s.t === s.landing + 2) plague(s);
   intents(s);
   act(s)?.open(s);
   if (!shut(s, "sayings")) Y.offer(s);
@@ -1001,7 +1002,7 @@ export function choose(s: State, i: number) {
 export function next(s: State) { // close an answered scene
   if (s.scenes[0]?.result !== undefined) { s.inputs.push({ k: "next" }); s.scenes.shift(); }
   if (s.scenes.length) return;
-  if (!s.order.length) return seatTable(s);
+  if (!s.order.length) { const seat = act(s)?.seat; return seat ? seat(s) : seatTable(s); }
   if (s.flags.pending) { const p = s.flags.pending; s.flags.pending = null; p === "rest" ? rest(s) : turn(s); return; }
   s.phase = "plan";
   if (s.flags.midplan) s.flags.midplan = false; else s.flags.start = { ...s.posts };
@@ -1244,7 +1245,7 @@ function turn(s: State) {
   if (s.landed && s.t >= endAt(s)) { s.over = { won: true, how: "held", title: "The siege is over", text: `He was before the walls for four seasons. ${s.breaches ? `${s.breaches === 1 ? "One breach" : "Two breaches"} in the wall, and` : "Not one breach, and"} the city is still yours. ${s.cycle ? `${foe(s)} has gone home, and he'll have to answer to the Hundred and Four.` : "Himilcon went home in a slave's tunic. He walked through Carthage telling everyone that it was his fault, and then he shut his door and starved himself to death."}`, epithet: epithet(s, true) }; story(s, "Himilcon gave up the siege.", true); s.flags.advance = true; return finish(s); }
   openSeason(s);
 }
-function finish(s: State) { s.phase = "over"; s.scenes = []; for (const id of table(s)) s.men[id].hist[s.t] = s.men[id].love; }
+function finish(s: State) { act(s)?.end?.(s); s.phase = "over"; s.scenes = []; for (const id of table(s)) s.men[id].hist[s.t] = s.men[id].love; }
 export function epithet(s: State, won_: boolean, broke = false): string {
   const k = s.flags.kills ?? 0, inn = s.flags.innocents ?? 0, towns = Object.values(s.towns).filter((t) => t.holder === "you").length - 1;
   if (inn >= 2) return "the Butcher";

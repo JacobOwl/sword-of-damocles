@@ -5,14 +5,14 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { MEN } from "../reign/core/data.ts";
 
 const b64 = (f: string) => `data:image/webp;base64,${readFileSync(f).toString("base64")}`;
-/** Faces, scene pictures and the shaded map go in as one table the page reads before its own code runs. */
-export function art(): Plugin {
+/** `lent`: heads that stand in for people of another reign, by id. Faces, scene pictures and the shaded map go in as one table the page reads before its own code runs. */
+export function art(lent: Record<string, string> = {}): Plugin {
   return {
     name: "reign-art",
     transformIndexHtml() {
       const faces: Record<string, string> = {}, scenes: Record<string, string> = {}, paint: Record<string, string> = {}, old: string[] = [];
-      for (const id of [...Object.keys(MEN), "dionysius", "aristus", "himilcon", "magon", "hanno", "damocles"]) {
-        const f = [`ui/look/art/men/${id === "dionysius" ? "you" : id}.webp`, ...(id === "damocles" ? ["ui/art/portraits/doricus.webp"] : []), `ui/art/portraits/${id}.webp`, `ui/art/town-faces/${MEN[id]?.face}.webp`].find((x) => existsSync(x));
+      for (const id of [...Object.keys(MEN), "dionysius", "aristus", "himilcon", "magon", "hanno", "damocles", ...Object.keys(lent)]) {
+        const f = [...(lent[id] ? [`ui/look/art/men/${lent[id]}.webp`] : []), `ui/look/art/men/${id === "dionysius" ? "you" : id}.webp`, ...(id === "damocles" ? ["ui/art/portraits/doricus.webp"] : []), `ui/art/portraits/${id}.webp`, `ui/art/town-faces/${MEN[id]?.face}.webp`].find((x) => existsSync(x));
         const key = id === "dionysius" ? "you" : id;
         if (f) faces[key] = b64(f);
         if (!f?.startsWith("ui/look")) old.push(key); // still a mosaic: drawn as a round

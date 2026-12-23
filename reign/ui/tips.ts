@@ -15,6 +15,7 @@ const LINK: Record<Link["kind"], string> = {
   oath: "Two links. The great oath: down into the sanctuary of Demeter and Kore, in the goddess's purple, with a torch. A plotter may refuse. Or he may swear, and lie. Real: Callippus swore it to Dion's family, then killed Dion (Plutarch, Dion 56).",
   hostage: "Two links. His son lives at your court. Fast and sure, and he'll never forgive it. Real: Dionysius held towns this way (Diodorus 14.61.6).",
   seat: "One link. He has something to lose. After three seasons he's dug in: better at the work, bigger, and hurt if you move him.",
+  father: "What your father held him by, one link for each point. It loosens by 1 a season until you tie him yourself.",
   fear: "One link for every 3 dread, on every man at once. The brave feel one less. When dread fades, it lets go of everyone at once.",
 };
 const at = (n: number, cuts: number[]) => cuts.filter((c) => n >= c).length;
@@ -54,7 +55,7 @@ export function tip(s: State | null, key: string): string {
   if (k === "yours") return h(YOURS[a].name) + p(esc(YOURS[a].does)) + p("<i>You became this on the way up.</i>");
   if (k === "want") return h(`Wants: ${WANTS[a as "glory"].name.toLowerCase()}`) + p(`<b>Warms him:</b> ${WANTS[a as "glory"].good}`) + p(`<b>Turns him:</b> ${WANTS[a as "glory"].bad}`);
   if (k === "wantq") return h("Nobody knows what he wants") + p("Watch him, or call in a debt for the truth.");
-  if (k === "link") return h(({ debt: "A debt", marriage: "Marriage", oath: "The great oath", hostage: "His son", seat: "His seat", fear: "Fear" } as any)[a]) + p(LINK[a as "debt"]);
+  if (k === "link") return h(({ debt: "A debt", marriage: "Marriage", oath: "The great oath", hostage: "His son", seat: "His seat", fear: "Fear", father: "Your father's bond" } as any)[a]) + p(LINK[a as "debt"]);
   if (k === "source") return h(a === "history" ? "This one is real" : "Invented") + p(a === "history" ? `The story is in ${esc(b.replace(/\.$/, ""))}. Who plays the part here, and every number, is ours.` : "Made up for the game, in keeping with the time.");
   if (k === "text") return p(esc(a));
   if (k === "term" && TERM[a]) return h(TERM[a][0]) + p(TERM[a][1]);
