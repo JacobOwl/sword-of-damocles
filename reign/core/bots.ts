@@ -3,6 +3,7 @@ import * as W from "./works.ts";
 import { MEN, POSTS, TOWNS, YOU, matterDef } from "./data.ts";
 import * as G from "./engine.ts";
 import * as R from "./rivals.ts";
+import { risk } from "./clear.ts";
 import { fightBot } from "./battle.ts";
 import type { State } from "./types.ts";
 
@@ -60,6 +61,7 @@ export const attentive: Bot = {
     if (sc.kind === "sentence") return sc.options.length < 4 ? 0 : s.men[sc.who!].love >= -2 ? 3 : s.dread < 4 ? 0 : 2;
     if (sc.kind === "battle") return s.army >= 7 && !G.optionBlocked(s, sc.options[0]) ? 0 : sc.who !== YOU && G.skillIn(s, sc.who!, "war") >= 4 && s.men[sc.who!].might <= 4 ? 1 : ok.includes(0) && s.landed ? 0 : 2;
     if (sc.kind === "rival" && (s.flags.careful as boolean)) { if (sc.id === "letter" || sc.id === "letter2") return ok.includes(1) ? 1 : 2; if (sc.id === "sale") return 0; if (sc.id === "talk") return G.hold(s, sc.A!) >= 4 ? 2 : 1; }
+    if (sc.id === "postern") return risk(s, sc.A!).k === "held" ? 0 : ok.includes(2) && s.silver >= 5 ? 2 : 1;
     let best = ok[0], bv = -99;
     for (const i of ok) { let v = r() * 0.5; for (const f of sc.options[i].fx) { const [k, a, b] = f as any; v += k === "love" ? b * (s.men[(sc as any)[a] ?? a]?.love < 1 ? 1.2 : 0.7) : k === "kill" ? -6 : k === "exile" ? -5 : k === "dread" ? -a * 0.7 : k === "guard" ? a * 1.6 : k === "might" ? -b * 0.6 : k === "storm" ? -a * 0.5 : ["silver", "people", "walls", "ships", "army"].includes(k) ? a * 0.8 : k === "clue" || k === "reveal" ? 1 : k === "promise" ? 0.5 : k === "bind" ? 3 : k === "recruit" ? 3 : 0; } if (v > bv) { bv = v; best = i; } }
     return best;

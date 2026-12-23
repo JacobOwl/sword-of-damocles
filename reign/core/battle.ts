@@ -265,7 +265,7 @@ export function landing(s: State): Setup { const a = s.posts.ships, who = a && !
 /** A scripted player's answer: pull a bond when the line needs it, otherwise the cheapest thing that wins. */
 export function fightBot(s: State, r: () => number, careful = true): number {
   const b = (s.scenes[0] as any).fight as Battle, m = b.moment!, ok = m.choices.map((c, i) => ({ c, i })).filter((x) => !x.c.blocked); if (!careful) return ok[Math.floor(r() * ok.length)].i;
-  if (m.stage === "end") { const w = ["yours", "his", "men"].map((k) => b.raw.findIndex((o: any) => o.end === k)); const big = b.lead && b.lead !== YOU && s.men[b.lead].might >= 5; const i = b.won && b.kind === "town" ? (big ? w[2] : w[1]) : -1; return i >= 0 ? i : 0; }
+  if (m.stage === "end") { const w = ["yours", "his", "men"].map((k) => b.raw.findIndex((o: any) => o.end === k)); const big = b.lead && b.lead !== YOU && s.men[b.lead].might >= 5; const i = b.won && b.kind === "town" ? (big ? w[2] : w[1]) : -1; return i >= 0 && !m.choices[i].blocked ? i : ok[0].i; }
   const need = m.stage === "open" ? 1 - b.line : -b.line, val = (x: { c: Choice; i: number }) => {
     const o = b.raw[x.i], price = (x.c.cost ?? 0) * 0.5 + ((o.fx ?? []) as any[]).reduce((a: number, f: any) => a + ({ army: -f[1] * 0.7, ships: -f[1] * 0.6, people: -f[1] * 0.7, guard: -f[1], dread: f[1] * 0.8, love: -f[2] * 0.6, loveFaction: -f[2] * 0.8, storm: f[1] * 0.4, plot: f[1] * 0.4 } as any)[f[0]] || 0, 0);
     if (o.go === "stop") return b.line < -1 ? 1.5 : -1.5; const p = x.c.odds ? (x.c.odds.lo + x.c.odds.hi) / 12 : 1, wl = x.c.winLine ?? x.c.line ?? 0, ll = x.c.loseLine ?? wl;

@@ -53,8 +53,13 @@ export function tips(first: HTMLElement, html: (key: string) => string, busy: ()
     const lock = () => { l.locked = true; l.el.classList.add("locked"); };
     if (l.el.querySelector(".term")) { if (touch) lock(); else l.timer = window.setTimeout(lock, 750); }
   };
+  // After a click the page changes under a mouse that hasn't moved. Nothing opens until it has.
+  let still: { x: number; y: number } | null = null;
+  document.addEventListener("click", (e) => { still = { x: e.clientX, y: e.clientY }; hide(); }, true);
+  const moved = (e: PointerEvent) => !still || Math.hypot(e.clientX - still.x, e.clientY - still.y) > 6;
+  document.addEventListener("pointermove", (e) => { if (still && e.pointerType === "mouse" && moved(e)) { still = null; const el = pointed(e.target as HTMLElement); if (el && depth(e.target as Node) < 0 && !busy()) open = window.setTimeout(() => show(el, 0), 220); } });
   document.addEventListener("pointerover", (e) => {
-    if (e.pointerType !== "mouse" || busy()) return; const at = e.target as HTMLElement, d = depth(at), el = pointed(at);
+    if (e.pointerType !== "mouse" || busy() || !moved(e)) return; still = null; const at = e.target as HTMLElement, d = depth(at), el = pointed(at);
     clearTimeout(close); clearTimeout(open);
     if (d >= 0) { if (el && layers[d].el.contains(el)) { if (layers[d + 1]?.src !== el) open = window.setTimeout(() => show(el, d + 1), 200); } else close = window.setTimeout(() => hide(d + 1), 260); return; }
     if (el && el === layers[0].src) return;
