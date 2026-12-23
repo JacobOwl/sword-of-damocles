@@ -14,9 +14,14 @@ const plural = (s: State) => H.leader(s) === "exiles";
 
 /** The other half of the reign: how close Dion is to wanting your chair, and what can be done about it. */
 function dion(s: State, k: Kit): string {
-  const m = s.men.dion; if (m?.status !== "table") return "";
+  const m = s.men.dion;
+  if (m?.status === "exile" && !s.landed) {
+    const next = H.ABROAD.find((x) => x.t === s.t), id = H.target(s); if (!id) return "";
+    return `<p class="hint dion">${k.face("dion")}<span><b>Dion hasn't finished with you.</b> ${next?.aim === "man" || next?.aim === "debt" ? `This season he'll try the man you hold least. At present that's ${k.esc(G.short(id))}. If you hold a man, he'll bring you whatever Dion sends him.` : "He has friends here, and money. When he tries one of your men, it'll be the one you hold least."}</span></p>`;
+  }
+  if (m?.status !== "table") return "";
   const text = m.want !== "power" ? `Dion has might ${m.might}, and it grows by 1 every second season. <b>At ${H.turnsAt(s)} he'll want your chair${s.flags.dionWants === undefined ? "" : " again"}.</b>`
-    : m.might >= 5 ? `<b>Dion wants your chair.</b> It takes ${m.might >= 8 ? 6 : 3} to hold him now, and his heart falls by 1 every season. You can send him away, or seat him under the sword, which you can only do once in a reign.` : "Dion still wants your chair, but he isn't big enough to take it.";
+    : m.might >= 5 ? `<b>Dion wants your chair.</b> It takes ${m.might >= 8 ? 6 : 3} to hold him now, and his heart falls by 1 every season. You can seat him under the sword once in a reign, or put him on trial. If you win the trial you can exile him.${s.t < 6 ? " There may be another way to be rid of him later on." : ""}` : "Dion still wants your chair, but he isn't big enough to take it.";
   return text ? `<p class="hint dion">${k.face("dion")}<span>${text}</span></p>` : "";
 }
 /** At the start it comes first, with the rule in full. After that it's further down, with the rest of the season. */

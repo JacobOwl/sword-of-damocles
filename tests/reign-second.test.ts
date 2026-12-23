@@ -85,3 +85,22 @@ test("the season list never sends your one order to two different men", () => {
 test("a man who takes a choice badly or well can say which choice it was", () => {
   for (const d of story.scenes as any[]) for (const o of d.options) if ((o.fx ?? []).some((f: any[]) => /^love/.test(f[0]))) assert.match(o.deed ?? "", /^you /, `${d.id}: ${o.label}`);
 });
+test("nothing that Dion was waiting to say is said after he's gone", () => {
+  const s = H.newGame(4, "learn"); while (s.scenes.length && s.phase !== "plan") { G.choose(s, 0); G.next(s); }
+  s.flags.asks = { live: { who: "dion", want: "power", t: 1, due: 3, stage: "put off" }, last: 1, log: {}, when: {} };
+  s.scenes = [{ kind: "realm", id: "x", title: "", text: "", options: [] }, { kind: "ask", id: "demand", who: "dion", title: "", text: "", options: [] }] as any;
+  G.exile(s, "dion"); assert.equal(s.scenes.length, 1); assert.equal(s.flags.asks.live, null);
+});
+test("in exile Dion works on the man you hold least, and a man you hold brings you the letter", () => {
+  for (const held of [true, false]) {
+    const s = H.newGame(4, "learn"); while (s.scenes.length && s.phase !== "plan") { G.choose(s, 0); G.next(s); }
+    s.scenes = []; G.exile(s, "dion"); s.t = 7; for (const id of G.table(s)) { s.men[id].love = held ? 5 : -2; s.men[id].owes = 0; s.flags.father[id] = 0; s.men[id].mood = undefined; s.men[id].want = "respect"; s.men[id].seen = 7; }
+    s.guard = 99; G.endSeason(s); const x = s.steps.find((q) => q.kind === "abroad")!; assert.ok(x); assert.equal(!!x.good, held); assert.doesNotMatch(x.title + x.text, /[{}]/);
+  }
+});
+test("no scene speaks of a wife you sent away, a Plato you never sent for, or a dead Timocrates", () => {
+  const s = H.newGame(4, "learn"); while (s.scenes.length && s.phase !== "plan") { G.choose(s, 0); G.next(s); }
+  G.exile(s, "dion"); s.men.timocrates.status = "dead"; s.flags.did = { wifesent: 11 };
+  const show = (t: number) => { s.t = t; s.scenes = []; H.act.open!(s); const x = s.scenes[0]; return `${x.title} ${x.text} ${x.options.map((o) => `${o.label} ${o.after}`).join(" ")}`; };
+  assert.doesNotMatch(show(10), /Plato/); assert.doesNotMatch(show(11), /Timocrates/); assert.doesNotMatch(show(12), /his wife/); assert.doesNotMatch(show(14), /his wife and/);
+});

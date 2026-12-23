@@ -440,7 +440,7 @@ ${sc.source ? `<p class="src" ${T(`source|${sc.history ? "history" : "invention"
 /** Shows the grand moments that haven't been shown yet. */
 function big() { const st = s!; ui.queue = st.steps.slice(ui.told ?? 0).filter(grand); ui.told = st.steps.length; ui.moment = ui.queue.shift() ?? null; if (ui.moment) sfx(ui.moment.good ? "seal" : "snap"); }
 /** The few things in a season that deserve the whole screen. */
-const grand = (x: Step) => (x.kind === "war" && !!x.good) || (!x.good && !!x.art && (x.kind === "siege" || x.kind === "town")) || !!x.who && !!MEN[x.who] && (x.kind === "snap" || (x.kind === "plot" && !/keep it in/.test(x.title)));
+const grand = (x: Step) => x.kind === "abroad" || (x.kind === "war" && !!x.good) || (!x.good && !!x.art && (x.kind === "siege" || x.kind === "town")) || !!x.who && !!MEN[x.who] && (x.kind === "snap" || (x.kind === "plot" && !/keep it in/.test(x.title)));
 /** A season plays back as a few lines. The seats go into one line; everything else gets its own. */
 function stepView(steps: Step[], kind: "steps" | "moment") {
   const when = Math.max(0, s!.t - (s!.flags.pending || (s!.over && !s!.flags.advance) ? 0 : 1)); // the season just played, not the one that opens

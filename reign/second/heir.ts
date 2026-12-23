@@ -2,7 +2,7 @@
 // One thing is new. Every man at the table starts out held, but the bond was made with your father. It loosens by 1 a season until you tie him yourself.
 // No page code here. install() changes the shared content in place, so only a page or a script that plays this reign may call it.
 import * as G from "../core/engine.ts";
-import { loosest } from "../core/clear.ts";
+import { loosest, risk } from "../core/clear.ts";
 import * as T from "../core/ties.ts";
 import * as D from "../core/data.ts";
 import { ARCS } from "../arcs/arcs.ts";
@@ -73,9 +73,36 @@ export const NAMES: Record<string, string> = { dion: "Dion", heracleides: "Herac
 const foe = (s: State) => NAMES[leader(s)];
 
 function sent(s: State, id: string) {
+  // whatever he was coming to say this evening, he can't say it now
+  if (s.flags.asks?.live?.who === id) { s.flags.asks.live = null; s.flags.asks.last = s.t; }
+  s.scenes = s.scenes.filter((x, i) => !i || x.who !== id);
   if (id !== "dion") return;
   s.storm += DION_BRINGS; s.flags.dionAway = s.t;
   G.story(s, "Dion had friends in every city in Greece, and he went to all of them.", true);
+}
+/** What he does from Athens, by the season. The man he tries is always the one you hold least, so a man you've tied is safe from him. */
+export const ABROAD = S.abroad as { t: number; aim: "man" | "debt" | "people" | "town"; kind: string; source: string; title: string; text: string; heldTitle?: string; held?: string }[];
+export const target = (s: State) => loosest(s)[0]?.id;
+function abroad(s: State, add: (x: Step) => void) {
+  const d = ABROAD.find((x) => x.t === s.t); if (!d || !gone(s, "dion") || s.landed) return;
+  const id = target(s), town = ["acragas", "gela", "leontini"].find((x) => s.towns[x].holder === "you");
+  if ((d.aim === "man" || d.aim === "debt") && !id) return;
+  if (d.aim === "town" && !town) return;
+  if (d.aim === "people" && !s.flags.did?.plato) return; // it was during Plato's visit
+  const fill = (x: string) => x.replace(/\{A\}/g, id ? G.short(id) : "").replace(/\{T\}/g, town ? D.TOWNS[town].name : ""), delta: string[] = [];
+  let title = d.title, text = d.text, good = false;
+  if (d.aim === "people") { s.people = clamp(s.people - 1, 0, 10); delta.push("People −1"); }
+  else if (d.aim === "town") { s.towns[town!] = { id: town!, holder: "carthage" }; delta.push(`${D.TOWNS[town!].name} has gone over to Dion`, `Silver −${D.TOWNS[town!].silver ?? 0} a season`); }
+  else if (G.hold(s, id) >= risk(s, id).need) { title = d.heldTitle!; text = d.held!; good = true; delta.push("You hold him"); }
+  else {
+    const m = s.men[id];
+    if (d.aim === "debt" && m.owes > 0) { m.owes -= 1; delta.push(`${G.short(id)}: owes you 1 less`); }
+    else if (d.aim === "debt" && father(s, id)) { bonds(s)[id] -= 1; delta.push(`Your father's bond on ${G.short(id)}: ${father(s, id) + 1} to ${father(s, id)}`); }
+    const n = d.aim === "debt" ? 1 : 2; G.feel(s, id, -n, "Dion has been kind to him"); delta.push(`${G.short(id)}: heart −${n}`);
+  }
+  s.storm += 1; delta.push("Dion +1");
+  add({ kind: "abroad", who: "dion", art: d.aim === "town" ? "gate" : d.aim === "debt" ? "coins" : d.aim === "people" ? "assembly" : "letter", title: fill(title), text: fill(text), delta, good });
+  G.story(s, `${fill(title)}.`);
 }
 function dionHome(s: State) {
   const m = s.men.dion; if (!m || m.status !== "exile") return;
@@ -101,14 +128,14 @@ function land(s: State) {
 }
 
 // ---------- the story ----------
-interface Raw { id: string; t?: number; if?: Record<string, string>; kind?: string; art?: string; title: string; text: string; source?: string; who?: string; guest?: string; options: { label: string; fx?: any[]; do?: string[]; set?: string; deed?: string; if?: Record<string, string>; cost?: number; after?: string; hint?: string }[] }
+interface Raw { /** what to say instead, when something you did makes the text untrue */ alt?: { if: Record<string, string>; from: string; to: string }[]; id: string; t?: number; if?: Record<string, string>; kind?: string; art?: string; title: string; text: string; source?: string; who?: string; guest?: string; options: { label: string; fx?: any[]; do?: string[]; set?: string; deed?: string; if?: Record<string, string>; cost?: number; after?: string; hint?: string }[] }
 const NEEDS_HIM = new Set(["love", "might", "owe", "kill", "banish", "exile", "accident", "reveal", "bind"]);
 const fits = (s: State, c: Record<string, string> = {}) => Object.entries(c).every(([k, v]) =>
-  k === "flag" ? !!s.flags.did?.[v] : k === "herNot" ? !at(s, "heracleides") && gone(s, "heracleides") : ((id) => (v === "table" ? at(s, id) : v === "exile" ? gone(s, id) : v === "dead" ? s.men[id]?.status === "dead" : false))(({ dion: "dion", her: "heracleides", tim: "timocrates", phil: "philistus" } as Record<string, string>)[k]));
+  k === "flag" ? !!s.flags.did?.[v] : k === "flagNot" ? !s.flags.did?.[v] : k === "timNot" ? !at(s, "timocrates") : k === "herNot" ? !at(s, "heracleides") && gone(s, "heracleides") : ((id) => (v === "table" ? at(s, id) : v === "exile" ? gone(s, id) : v === "dead" ? s.men[id]?.status === "dead" : false))(({ dion: "dion", her: "heracleides", tim: "timocrates", phil: "philistus" } as Record<string, string>)[k]));
 function mk(s: State, d: Raw): Scene {
-  const F = (x?: string) => x?.replace(/\{F\}/g, foe(s)), W = [...G.table(s)].sort((a, b) => s.men[a].love - s.men[b].love)[0], guests = C.guests as Record<string, { name: string }>;
+  const alts = (d.alt ?? []).filter((a) => fits(s, a.if)), F = (x?: string) => (x === undefined ? x : alts.reduce((y, a) => y.replace(a.from, a.to), x).replace(/\{F\}/g, foe(s))), W = [...G.table(s)].sort((a, b) => s.men[a].love - s.men[b].love)[0], guests = C.guests as Record<string, { name: string }>;
   return { kind: "realm", id: d.id, art: d.art, W, ...(d.who ? { who: d.who, A: d.who } : {}), ...(d.guest ? { guest: { id: d.guest, name: guests[d.guest].name } } : {}), title: F(d.title)!, text: F(d.text)!, source: /^Our scene\.?$/.test(d.source ?? "") ? undefined : d.source, history: d.kind === "history",
-    options: d.options.filter((o) => fits(s, o.if)).map((o) => ({ label: o.label, cost: o.cost, after: F(o.after), hint: F(o.hint), do: o.do, set: o.set, deed: o.deed, fx: (o.fx ?? []).filter(([k, a]) => !NEEDS_HIM.has(k) || at(s, a)) as Fx[], ...(o.do?.includes("philistus") && G.table(s).length >= MAX_TABLE ? { blocked: "Seven chairs, all taken" } : {}) })) } as Scene;
+    options: d.options.filter((o) => fits(s, o.if)).map((o) => ({ label: F(o.label)!, cost: o.cost, after: F(o.after), hint: F(o.hint), do: o.do, set: o.set, deed: o.deed, fx: (o.fx ?? []).filter(([k, a]) => !NEEDS_HIM.has(k) || at(s, a)) as Fx[], ...(o.do?.includes("philistus") && G.table(s).length >= MAX_TABLE ? { blocked: "Seven chairs, all taken" } : {}) })) } as Scene;
 }
 export const SCENES = S.scenes as unknown as Raw[];
 export const sceneFor = (s: State) => SCENES.find((d) => d.t === s.t && fits(s, d.if));
@@ -138,7 +165,7 @@ function choose(s: State, sc: Scene, i: number) {
 
 // ---------- a season ----------
 function season(s: State, add: (x: Step) => void) {
-  loosen(s, add);
+  loosen(s, add); abroad(s, add);
   if (JUMPS[s.t]) years(s, add);
   const d = s.men.dion; if (!d || d.status !== "table") return;
   if (s.t % 2 && d.might < 12) { d.might += 1; add({ kind: "bond", who: "dion", title: "Dion is a bigger man", text: G.inTurn(s, "dion", ["The judges have begun to ask him what he thinks before they ask you.", "He settled a quarrel between two villages, and both of them have sent him a cheese.", "Some of the young men have given up wine, because he doesn't drink it.", "He walked across the market, and people got up from their benches."]), delta: ["Dion: might +1"], good: false }); }
