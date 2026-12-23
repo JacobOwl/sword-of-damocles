@@ -13,6 +13,14 @@
 **Questions for the next design session.**
 1. Is it fun to start at the top and hold on, or does it only feel like losing?
 2. Did you keep Dion or drive him out, and was it a hard choice?
+## 2026-12-22 (night): what the game says about a man has to be so (thread 66)
+
+**Changed.** The plot count drops as soon as a man leaves the plot, and the season list says who counted. A man's mood is a tag over his head, so "Ready to turn" always shows. The second accusation is about a witness, with its own answers. Tests: `tests/reign-truth.test.ts`.
+
+**Broke.** Nothing known.
+
+**Questions.** Did you trust your spymaster's count?
+
 ## 2026-12-22: signs from the gods, and the woman with the broom (thread 88)
 
 **Built.** Jacob picked both. Six signs, about once a year: three of your men each say what it means, by their nature, and you announce one (`reign/core/signs.ts`, `reign/data/signs.json`). The woman with the broom, at most once a reign, when a plot is as strong as your guard. Her picture: `scripts/look/make_broom.py`. Cards: `docs/research/signs.md`. Tests: `tests/reign-signs.test.ts`.

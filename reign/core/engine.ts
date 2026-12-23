@@ -322,7 +322,7 @@ export function apply(s: State, fx: Fx[], r: Roles = {}, why = "you decided agai
     if (k === "silver") s.silver = Math.max(0, s.silver + n);
     else if (k === "people") s.people = clamp(s.people + n, 0, 10);
     else if (k === "kinUp") s.kin += 1;
-    else if (k === "accident") { fall(s, id); story(s, `${name(id)} fell down his own stairs in the dark, and died.`, true); }
+    else if (k === "accident") { if (s.men[id].status === "dead") continue; fall(s, id); story(s, `${name(id)} fell down his own stairs in the dark, and died.`, true); }
     else if (k === "holds") { (s.flags.holds ??= {})[id] = b; s.flags[`s_${b}`] = s.t; }
     else if (k === "dropHold") delete s.flags.holds?.[id];
     else if (k === "loveAll") table(s).forEach((m) => feel(s, m, n, n < 0 ? why : good));
@@ -367,9 +367,13 @@ export function see(s: State, id: string) { const m = s.men[id]; if (!m) return;
 export function fall(s: State, id: string) { s.men[id].status = "dead"; vacate(s, id); leavePlot(s, id); }
 export function vacate(s: State, id: string) { const p = postOf(s, id); if (p) s.posts[p] = null; delete s.plan[id]; if (s.watch === id) s.watch = null; s.intents = s.intents.filter((i) => i.who !== id && i.other !== id); }
 export function leavePlot(s: State, id: string) {
-  if (!s.plot) return;
-  s.plot.members = s.plot.members.filter((x) => x !== id);
-  if (!s.plot.members.length) { s.plot = null; s.flags.quiet = s.t + 2; s.flags.broken = { t: s.t, who: id }; story(s, "The plot fell apart."); }
+  const p = s.plot; if (!p?.members.includes(id)) return;
+  const less = brings(s, id), open = p.known.includes(id) || s.men[id].status === "table", lied = s.posts.spies === id && !p.known.includes(id) && s.men[id].status === "table";
+  p.members = p.members.filter((x) => x !== id);
+  // you know that he's out of it, so the count drops at once, and you hear it if he was the one who counted
+  if (open) p.reported = Math.max(1, p.reported - less);
+  if (lied) p.grew = `${short(id)} was counting them for you, and he told you a smaller number than the true one.`;
+  if (!p.members.length) { s.plot = null; s.flags.quiet = s.t + 2; s.flags.broken = { t: s.t, who: id }; story(s, "The plot fell apart."); }
 }
 /** An oath has two ends. Harm a sworn man you can't show to be guilty, and every other man who swore is free of his. */
 export const oathsAtRisk = (s: State, id: string) => (s.men[id]?.oath && !s.plot?.known.includes(id) ? table(s).filter((x) => x !== id && s.men[x].oath) : []);
@@ -566,7 +570,7 @@ function theSword(s: State, add: (x: Step) => void) {
   story(s, `You were killed by ${names.map(name).join(" and ")}.`, true);
 }
 /** The same grievance in his own mouth: he becomes I. */
-export const mouth = (x: string) => x.replace(/\bhimself\b/g, "myself").replace(/\bhim\b/g, "me").replace(/\bhis\b/g, "my").replace(/\bhe's\b/g, "I'm").replace(/\bhe\b(?=('d|'ll)?)/g, "I").replace(/\bHe\b/g, "I").replace(/\bI has\b/g, "I have").replace(/\bI was\b/g, "I was");
+export const mouth = (x: string) => x.replace(/\bhimself\b/g, "myself").replace(/\bhim\b/g, "me").replace(/\bhis\b/g, "my").replace(/\bhe's\b/g, "I'm").replace(/\bhe\b(?=('d|'ll)?)/g, "I").replace(/\bHe\b/g, "I").replace(/\bI has\b/g, "I have").replace(/\bI hasn't\b/g, "I haven't").replace(/\bI doesn't\b/g, "I don't").replace(/\bI was\b/g, "I was");
 /** Why he came for you, in his own words where he has some. */
 export function cause(s: State, id: string): string {
   const asked = A.history(s, id), rest = asked && s.plot?.free !== id && s.men[id].want !== "power" && !s.plot?.drew?.[id] ? "" : cause0(s, id); return [asked, rest].filter(Boolean).join(" ");
@@ -977,7 +981,7 @@ function audience(s: State): Scene | null {
   if (s.t === 0) return null;
   const t = table(s), y = s.t;
   const exiles = Object.values(s.men).filter((m) => m.status === "exile").map((m) => m.id);
-  const manFit = (c: any, id: string) => !(c.id && c.id !== id) && !(c.faction && MEN[id].faction !== c.faction) && !(c.notFaction && MEN[id].faction === c.notFaction) && !(c.want && s.men[id].want !== c.want) && !(c.mightMin && s.men[id].might < c.mightMin) && !(c.loveMax !== undefined && s.men[id].love > c.loveMax) && !(c.post && s.posts[c.post] !== id) && !(c.idle && postOf(s, id)) && !(c.single && s.men[id].bound) && !(c.dug && !(dug(s, id) && postOf(s, id))) && !(c.flag && s.flags[c.flag] !== id) && !(c.best && bestSkill(id) !== c.best) && !(c.trait && !has(s, id, c.trait)) && !(c.not && has(s, id, c.not)) && !(c.holds && s.flags.holds?.[id] !== c.holds) && !(!c.holds && c.fresh && s.flags.holds?.[id]);
+  const manFit = (c: any, id: string) => !(c.id && c.id !== id) && !(c.faction && MEN[id].faction !== c.faction) && !(c.notFaction && MEN[id].faction === c.notFaction) && !(c.want && s.men[id].want !== c.want) && !(c.mightMin && s.men[id].might < c.mightMin) && !(c.loveMax !== undefined && s.men[id].love > c.loveMax) && !(c.post && s.posts[c.post] !== id) && !(c.idle && postOf(s, id)) && !(c.single && s.men[id].bound) && !(c.unsworn && s.men[id].oath) && !(c.tallest && t.some((x) => s.men[x].might > s.men[id].might)) && !(c.dug && !(dug(s, id) && postOf(s, id))) && !(c.flag && s.flags[c.flag] !== id) && !(c.best && bestSkill(id) !== c.best) && !(c.trait && !has(s, id, c.trait)) && !(c.not && has(s, id, c.not)) && !(c.holds && s.flags.holds?.[id] !== c.holds) && !(!c.holds && c.fresh && s.flags.holds?.[id]);
   const stale: string[] = s.flags.stale ?? []; // what you saw in your last two reigns waits its turn
   const cands: { a: (typeof AUDIENCES)[number]; r: Roles; w: number }[] = [];
   for (const a of AUDIENCES) {

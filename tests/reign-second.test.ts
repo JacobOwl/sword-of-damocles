@@ -82,3 +82,6 @@ test("while years go by, a man you've tied does well and the others forget you",
 test("the season list never sends your one order to two different men", () => {
   for (let i = 1; i <= 12; i++) run(i, BOTS.find((b) => b.id === "careful")!, "learn", false, (s) => { if (s.phase !== "plan" || s.decreeUsed) return; const a = H.act.agenda(s)[0]; if (a) assert.equal(a.face, C.loosest(s)[0].id); });
 });
+test("a man who takes a choice badly or well can say which choice it was", () => {
+  for (const d of story.scenes as any[]) for (const o of d.options) if ((o.fx ?? []).some((f: any[]) => /^love/.test(f[0]))) assert.match(o.deed ?? "", /^you /, `${d.id}: ${o.label}`);
+});

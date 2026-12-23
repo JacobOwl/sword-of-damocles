@@ -101,14 +101,14 @@ function land(s: State) {
 }
 
 // ---------- the story ----------
-interface Raw { id: string; t?: number; if?: Record<string, string>; kind?: string; art?: string; title: string; text: string; source?: string; who?: string; guest?: string; options: { label: string; fx?: any[]; do?: string[]; set?: string; if?: Record<string, string>; cost?: number; after?: string; hint?: string }[] }
+interface Raw { id: string; t?: number; if?: Record<string, string>; kind?: string; art?: string; title: string; text: string; source?: string; who?: string; guest?: string; options: { label: string; fx?: any[]; do?: string[]; set?: string; deed?: string; if?: Record<string, string>; cost?: number; after?: string; hint?: string }[] }
 const NEEDS_HIM = new Set(["love", "might", "owe", "kill", "banish", "exile", "accident", "reveal", "bind"]);
 const fits = (s: State, c: Record<string, string> = {}) => Object.entries(c).every(([k, v]) =>
   k === "flag" ? !!s.flags.did?.[v] : k === "herNot" ? !at(s, "heracleides") && gone(s, "heracleides") : ((id) => (v === "table" ? at(s, id) : v === "exile" ? gone(s, id) : v === "dead" ? s.men[id]?.status === "dead" : false))(({ dion: "dion", her: "heracleides", tim: "timocrates", phil: "philistus" } as Record<string, string>)[k]));
 function mk(s: State, d: Raw): Scene {
   const F = (x?: string) => x?.replace(/\{F\}/g, foe(s)), W = [...G.table(s)].sort((a, b) => s.men[a].love - s.men[b].love)[0], guests = C.guests as Record<string, { name: string }>;
   return { kind: "realm", id: d.id, art: d.art, W, ...(d.who ? { who: d.who, A: d.who } : {}), ...(d.guest ? { guest: { id: d.guest, name: guests[d.guest].name } } : {}), title: F(d.title)!, text: F(d.text)!, source: /^Our scene\.?$/.test(d.source ?? "") ? undefined : d.source, history: d.kind === "history",
-    options: d.options.filter((o) => fits(s, o.if)).map((o) => ({ label: o.label, cost: o.cost, after: F(o.after), hint: F(o.hint), do: o.do, set: o.set, fx: (o.fx ?? []).filter(([k, a]) => !NEEDS_HIM.has(k) || at(s, a)) as Fx[], ...(o.do?.includes("philistus") && G.table(s).length >= MAX_TABLE ? { blocked: "Seven chairs, all taken" } : {}) })) } as Scene;
+    options: d.options.filter((o) => fits(s, o.if)).map((o) => ({ label: o.label, cost: o.cost, after: F(o.after), hint: F(o.hint), do: o.do, set: o.set, deed: o.deed, fx: (o.fx ?? []).filter(([k, a]) => !NEEDS_HIM.has(k) || at(s, a)) as Fx[], ...(o.do?.includes("philistus") && G.table(s).length >= MAX_TABLE ? { blocked: "Seven chairs, all taken" } : {}) })) } as Scene;
 }
 export const SCENES = S.scenes as unknown as Raw[];
 export const sceneFor = (s: State) => SCENES.find((d) => d.t === s.t && fits(s, d.if));

@@ -1020,6 +1020,17 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - Checked: saves from the page before this one load. Saves stopped on scenes that have since been removed (troublemakers, the false bribe, harvest arms, bees, oracle) can be answered and played to the end. The bees and oracle saves were made by hand from the old scene data, because no scripted reign reached them.
 - Open: Jacob hasn't played it.
 
+## 2026-12-22 (night): what the game says about a man has to be so
+Found by thread 85's test of the younger Dionysius; these four were in this game too.
+- **The plot's count:** when you got a man out of a plot, the count still included him until the next season. It drops at once now. If he was your spymaster, the plot box says that he'd been counting low.
+- **"They won't come this season"** was stated as a fact, though a spymaster in the plot can lie. The list now says who counted, and "If that's right".
+- **The table:** a man's mood (Frank, Sullen, Vengeful) took the place of "Ready to turn". The mood is now a tag over his head. "Taking" is called "Stealing".
+- **A man's card:** a man you hold no longer reads as safe when everything you've heard about the plot fits him.
+- **Scenes:** the witness against a man is questioned or sent home, not compared or burned. "The tallest man at your table" is the mightiest. A man who has sworn doesn't offer to swear again. A dead man doesn't fall down the stairs.
+- **Last page:** it counts only the sons whose fathers are still at your table.
+- Not in this game: the raw {F} on the sundial, and the forgery line. They belong to the younger Dionysius.
+- Checked: `npm test`, 420 tests, all passing; 100-seed run without a crash; saves from the page before load.
+
 ## 2026-12-22, late (thread 74: the second act after a newcomer played it)
 
 - Magon loses less in each scene, and one who has taken nothing by his third season goes for one town with nearly everything. Why: in the newcomer's game the war was settled by its second season, so his offer and the signal fires had nothing at stake.
