@@ -70,3 +70,10 @@ test("a just man needs one vote fewer, and a house can be taken only once", () =
   const fine = () => { s.trial = { who: a, called: G.table(s).filter((x) => x !== a), bought: [] }; s.scenes = []; const had = s.silver; G.judge(s); G.choose(s, 2); return s.silver - had; };
   assert.equal(fine(), 6); assert.equal(fine(), 1);
 });
+test("a favour answers what a man asked for at once, and the list says when it won't hold him", () => {
+  const s = G.newGame(3, "learn", false, true); s.t = 6; s.phase = "plan"; s.plot = null; s.silver = 20; s.decreeUsed = false; const [a] = G.table(s), m = s.men[a];
+  m.want = "power"; m.wantKnown = true; m.might = 7; m.love = 0; m.owes = 0; m.oath = m.bound = m.hostage = false; m.seen = s.t; m.traits = [];
+  s.flags.asks = { last: 4, log: {}, live: { who: a, want: "power", asked: 4, due: 7, stage: "put off" } };
+  const row = () => agenda(s).find((x) => x.what.endsWith("is waiting for an answer"))!;
+  assert.match(row().why, /mightier for it/); assert.ok(!row().done); G.decree(s, { kind: "honour", who: a }); assert.ok(row().done);
+});
