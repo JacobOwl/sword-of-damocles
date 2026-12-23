@@ -13,7 +13,7 @@ export type Tone = "arrived" | "honest" | "stiff" | "sweet" | "excuse" | "luck" 
 export interface Letter { t: number; who: string; town: string; text: string; tone: Tone }
 /** One man in one town. `crown`: how far he has got towards being his own master, 0 to 5. You're never shown it. */
 export interface Gov { who: string; since: number; crown: number; met?: number; seen?: { t: number; by: string; text: string; bad: boolean }; more?: number; asked?: number; ship?: number }
-export interface Front { town: string; force: number; by: "land" | "sea" }
+export interface Front { town: string; force: number; by: "land" | "sea"; all?: boolean }
 export interface Realm {
   from: number; land: number; end: number; war: boolean; govs: Record<string, Gov>; letters: Letter[]; short: Record<string, "king" | "luck">; extra: Record<string, number>;
   fronts: Front[]; hit: Record<string, number>; kings: Record<string, string>; used: string[]; heard: Record<string, number>; courted?: string; courtedAt?: number; pick?: string; built?: number; walls?: Record<string, number>; last?: boolean; lastN?: number; fires?: string[]; stayed?: string[]; peace?: boolean; past: { who: string; town: string; from: number; to: number; end: string }[];
@@ -21,6 +21,8 @@ export interface Realm {
 /** Towns you must still hold when Magon goes home. */
 export const NEED_TOWNS = 5;
 export const PEACE = 8, WAR = 4;
+/** What a town that holds costs him. */
+export const HOLD = 3;
 /** Carthage counts your towns too. Each one past what you need brings more of an army. */
 export const feared = (s: State) => 2 * Math.max(0, counted(s).length - NEED_TOWNS);
 
@@ -179,7 +181,7 @@ function jobs(s: State, add: (x: Step) => void) {
       s.scenes.push(mk(s, "visit", { ...d, kind: "invention", source: D.visit.source, options: [
         { go: "stay", label: "Thank him, and go home", hint: `${say} Heart +2 for the visit`, after: (D.visit.ride as Record<string, string>)[town] },
         { go: "home", label: "Take him back with you", hint: free ? `He'll come: you have six guards with you and he's at breakfast. Nobody is left in ${T(town)}` : "", ...(free ? {} : { blocked: "There's no chair free for him" }), after: "You told him while his horse was being saddled. He looked back at the town once, from the bridge." },
-        ...(bad ? [{ go: "seize", label: "Have him killed at his own table", hint: `Dread +2. ${T(town)} stays yours, with nobody in it`, after: "Your six were quicker than his men were. The rest of them stood there, and then somebody began to clear the plates." }] : []),
+        ...(bad ? [{ go: "seize", label: "Have him killed at his own table", hint: `Dread +2. ${T(town)} stays yours, with nobody in it. ${((xs) => (xs.length ? `${list(xs.map(n_))} won't forgive it` : "The others will hear how it was done"))(G.table(s).filter((x) => G.isFriend(s, x, g.who)))}${ties(s, g.who).length ? ", and whatever tied him to you ends with him" : ""}`, after: "Your six were quicker than his men were. The rest of them stood there, and then somebody began to clear the plates." }] : []),
       ] }, { A: g.who, P: town })); continue; }
     const r = look(s, id, town); g.seen = { t: s.t, by: id, text: r.text, bad: r.bad }; add({ kind: "spies", who: g.who, other: id, title: `${n_(id)} has been to ${T(town)}`, text: r.text, delta: r.sure ? [r.bad ? `${n_(g.who)} isn't yours` : `${n_(g.who)} is yours`] : [], good: r.sure && !r.bad });
   }
@@ -201,7 +203,7 @@ function season(s: State, add: (x: Step) => void) {
     const [k, town] = s.plan[id].split(":"); if (k !== "hold" || s.men[id]?.status !== "table" || s.towns[town].holder !== "you") continue; const g = R.govs[town];
     if (g) {
       if (gone(g)) { g.crown = 4; g.seen = { t: s.t, by: "word", bad: true, text: `He wouldn't let ${n_(id)} in.` }; news({ kind: "town", who: g.who, other: id, title: `${n_(g.who)} won't open the gate`, text: fill(s, D.barred, { A: g.who, P: town, B: id }), delta: [`${n_(g.who)} isn't yours`], good: false }); continue; }
-      comeHome(s, g.who, town, "was relieved"); see(s, g.who); news({ kind: "town", who: g.who, title: `${n_(g.who)} is home from ${T(town)}`, text: `He handed the keys to ${n_(id)}, and told him about the drains.`, good: true });
+      comeHome(s, g.who, town, "was relieved"); see(s, g.who); news({ kind: "town", who: g.who, title: `${n_(g.who)} is home from ${T(town)}`, text: fill(s, G.inTurn(s, "relieved", D.relieved), { B: id, P: town }), good: true });
     }
     const word = depart(s, id, town); news({ kind: "town", who: id, title: `${n_(id)} has gone to ${T(town)}`, text: `His chair is empty. From now on you have his letters.${word}`, delta: [...(lastGone(s, id) ? [lastGone(s, id)!] : [])], good: true });
   }
@@ -259,8 +261,12 @@ function courting(s: State, news: (x: Step) => void) {
 const ROAD = ["motya", "panormus", "acragas", "gela", "messana", "catana", "aetna", "leontini"];
 export const landForce = (s: State) => Math.round(s.storm * 0.5), seaForce = (s: State) => Math.round(s.storm * 0.36);
 const his = (s: State) => Object.values(s.towns).filter((t) => t.holder === "carthage").map((t) => t.id), turned = (s: State) => [...new Set(realm(s).past.filter((p) => /king|opened|rode/.test(p.end) && ["exile", "gone"].includes(s.men[p.who].status)).map((p) => p.who))];
+/** The towns he has had from you. */
+export const took = (s: State) => his(s).filter((t) => t !== "motya" && t !== "panormus");
+/** With nothing to show for a year, he stops splitting his army. */
+export const allForce = (s: State) => Math.round(s.storm * 0.8);
 /** What he brings to Syracuse: half of what he has left, the towns he holds, and the men who left you. Every town you lose on the way comes back here. */
-export const lastParts = (s: State): { label: string; n: number }[] => [{ label: "Half of what he has left", n: Math.round(s.storm * 0.5) }, { label: `3 for each town he holds (${his(s).length})`, n: his(s).length * 3 }, ...turned(s).map((id) => ({ label: `${n_(id)}, who went over to him`, n: Math.floor(s.men[id].might / 2) }))].filter((x) => x.n);
+export const lastParts = (s: State): { label: string; n: number }[] => [took(s).length ? { label: "Half of what he has left", n: Math.round(s.storm * 0.5) } : { label: "Most of what he has left, since he has no town of yours to leave men in", n: Math.round(s.storm * 0.7) }, { label: `3 for each town he holds (${his(s).length})`, n: his(s).length * 3 }, ...turned(s).map((id) => ({ label: `${n_(id)}, who went over to him`, n: Math.floor(s.men[id].might / 2) }))].filter((x) => x.n);
 export const lastForce = (s: State) => realm(s).lastN ?? lastParts(s).reduce((a, x) => a + x.n, 0);
 export const atHome = (s: State) => { const w = s.posts.walls; return s.walls + (w && !G.away(s, w) ? G.skillIn(s, w, "war") : 0); };
 function aim(s: State) {
@@ -269,7 +275,7 @@ function aim(s: State) {
   const b = xs.slice(1).find((t) => t !== "aetna" && t !== "leontini") ?? undefined; if (b) R.fronts.push({ town: b, force: seaForce(s), by: "sea" });
 }
 function falls(s: State, f: Front, text: string, news: (x: Step) => void) { lose(s, f.town, "carthage"); s.storm += 1; news({ kind: "town", art: "sack", title: `${T(f.town)} is lost`, text, delta: [`Himilcon +1`], good: false }); G.story(s, `${G.foe(s)} took ${T(f.town)}.`, true); }
-function holds(s: State, f: Front, text: string, news: (x: Step) => void) { s.storm = Math.max(6, s.storm - 4); const g = govOf(s, f.town); if (g) { s.men[g.who].might = clamp(s.men[g.who].might + 1, 1, 12); G_LOVE(s, g.who, 1, `he held ${T(f.town)}`); g.seen = { t: s.t, by: "word", bad: false, text: `He held ${T(f.town)} against ${G.foe(s)}.` }; } news({ kind: "siege", who: g?.who, title: `${T(f.town)} held`, text, delta: [`Himilcon −4`, ...(g ? [`${n_(g.who)}: might +1`] : [])], good: true }); G.story(s, `${g ? G.name(g.who) : "Your army"} held ${T(f.town)} against ${G.foe(s)}.`, true); }
+function holds(s: State, f: Front, text: string, news: (x: Step) => void) { s.storm = Math.max(6, s.storm - HOLD); const g = govOf(s, f.town); if (g) { s.men[g.who].might = clamp(s.men[g.who].might + 1, 1, 12); G_LOVE(s, g.who, 1, `he held ${T(f.town)}`); g.seen = { t: s.t, by: "word", bad: false, text: `He held ${T(f.town)} against ${G.foe(s)}.` }; } news({ kind: "siege", who: g?.who, title: `${T(f.town)} held`, text, delta: [`Himilcon −${HOLD}`, ...(g ? [`${n_(g.who)}: might +1`] : [])], good: true }); G.story(s, `${g ? G.name(g.who) : "Your army"} held ${T(f.town)} against ${G.foe(s)}.`, true); }
 function fight(s: State, news: (x: Step) => void) {
   const R = realm(s), say = (k: keyof typeof D.gates, f: Front, A?: string) => fill(s, G.inTurn(s, `g_${k}`, D.gates[k] as string[]), { A, P: f.town });
   if (R.last) return stand(s, news);
@@ -280,7 +286,7 @@ function fight(s: State, news: (x: Step) => void) {
       s.steps.push({ kind: "town", who: id, art: "gate", title: `${n_(id)} has opened the gate of ${T(f.town)}`, text: `${say("opened", f, id)}${x.length ? `\n\n${x.join(" ")}` : ""}`, delta: ["You lose the town", `${n_(id)} joins Himilcon, with his men`, `Himilcon +${own}`], good: false }); G.story(s, `${G.name(id)} opened ${T(f.town)} to ${G.foe(s)}.`, true); continue;
     }
     if (!g && miss > 0) { falls(s, f, say("empty", f), news); continue; }
-    if (miss <= 0) { holds(s, f, g ? say("held", f, g.who) : "Your army was in the town before he was. He looked at it for a day, and went away.", news); continue; }
+    if (miss <= 0) { holds(s, f, g ? say("held", f, g.who) : say("alone", f), news); continue; }
     if (miss <= 5) { R.pick = f.town; s.scenes.push(mk(s, `thread:${f.town}`, D.thread as Raw, { A: g!.who, P: f.town, N: `${["one", "two", "three", "four", "five"][miss - 1]} hundred` })); continue; }
     const id = g!.who, brave = s.men[id].traits.includes("brave") || (s.men[id].love >= 4 && G.rnd(s) < 0.5);
     if (brave) { R.past.push({ who: id, town: f.town, from: g!.since, to: s.t, end: "died at the gate" }); delete R.govs[f.town]; s.men[id].status = "dead"; bookSays(s, id, "dead"); G.story(s, `${G.name(id)} died at the gate of ${T(f.town)}.`, true); falls(s, f, say("dead", f, id), news); }
@@ -317,10 +323,10 @@ function open(s: State) {
     aim(s);
     if (w === 1) s.scenes.push(mk(s, "desert", D.war[1] as Raw, {}));
     if (w === 2) { // he only asks for a man he couldn't buy: the others he can have for nothing
-      const g = Object.entries(R.govs).filter(([, x]) => x.crown === 0 && loyal(s, x.who)).sort((a, b) => s.men[b[1].who].might - s.men[a[1].who].might)[0]; if (g) s.scenes.push(mk(s, "offer", D.war[2] as Raw, { A: g[1].who, P: g[0] })); }
+      const g = Object.entries(R.govs).filter(([, x]) => x.crown === 0 && loyal(s, x.who)).sort((a, b) => s.men[b[1].who].might - s.men[a[1].who].might)[0]; if (g) s.scenes.push(mk(s, "offer", D.war[2] as Raw, { A: g[1].who, P: g[0], N: took(s).length ? landForce(s) : allForce(s), H: took(s).length ? "with most of his army" : "and this time he isn't splitting his army" })); if (g) { const by = R.fronts.find((f) => f.town === g[0])?.by; if (!took(s).length) R.fronts = [{ town: g[0], force: allForce(s), by: "land", all: true }]; else if (by !== "land") R.fronts = [{ town: g[0], force: landForce(s), by: "land" }, ...R.fronts.filter((f) => f.by === "sea" && f.town !== g[0])]; } else if (!took(s).length && R.fronts[0]) R.fronts = [{ ...R.fronts[0], force: allForce(s), all: true }]; }
     return;
   }
-  const gov = Object.entries(R.govs), far_ = D.abroad.find((x) => !R.used.includes(x.id) && x.at <= rel && x.at >= rel - 2 && (!x.town || govOf(s, x.town)) && (!(x as any).if || R.used.includes((x as any).if)) && (x.id !== "magon1" || gov.length > 0) && (x.id !== "athens" || true));
+  const gov = Object.entries(R.govs), far_ = D.abroad.find((x) => !R.used.includes(x.id) && x.at <= rel && x.at >= rel - 2 && (!x.town || govOf(s, x.town)) && (!(x as any).if || R.used.includes((x as any).if)) && (x.id !== "magon1" || gov.length > 1) && (x.id !== "athens" || true));
   if (far_ && rel > 0) {
     R.used.push(far_.id); const A = far_.town ? govOf(s, far_.town)!.who : far_.id === "athens" ? (["table", "abroad"].includes(s.men.leptines?.status) ? "leptines" : [...G.table(s), ...abroad(s)].sort((a, b) => s.men[b].might - s.men[a].might)[0]) : undefined;
     s.scenes.push(mk(s, far_.id, far_ as Raw, { A, P: far_.town }));
@@ -346,7 +352,7 @@ function choose(s: State, sc: Scene, i: number) {
   if (id === "sparta" && go === "move") delete R.extra.messana;
   if (id === "rhegium" && go === "back") R.extra.messana = (R.extra.messana ?? 0) - 3;
   if (id === "locri" && go === "bride") { s.flags.brides = (s.flags.brides ?? 0) + 1; fx.push("One more girl to marry off"); }
-  if (id === "desert" && go === "fight") { if (s.army >= 10) { s.storm = Math.max(6, s.storm - 7); s.army -= 1; say("It was over by noon. They were standing in their own dust and couldn't see you until you were close. Eight hundred of them didn't get back to the camp."); fx.push(`Himilcon −7`, "Army −1"); } else { s.army = Math.max(0, s.army - 4); say("There weren't enough of you. They let you come all the way up the hill, and then they came down it."); fx.push("Army −4"); } }
+  if (id === "desert" && go === "fight") { if (s.army >= 10) { s.storm = Math.max(6, s.storm - 4); s.army -= 1; say("It was over by noon. They were standing in their own dust and couldn't see you until you were close. Eight hundred of them didn't get back to the camp."); fx.push(`Himilcon −4`, "Army −1"); } else { s.army = Math.max(0, s.army - 4); say("There weren't enough of you. They let you come all the way up the hill, and then they came down it."); fx.push("Army −4"); } }
   if (id === "desert") aimAgain(s);
   if (id === "agyris") aimAgain(s);
   if (id === "offer" && go === "sell") { const g = govOf(s, P!); if (g) { R.past.push({ who: A!, town: P!, from: g.since, to: s.t, end: `was sold to ${G.foe(s)}` }); delete R.govs[P!]; } s.men[A!].status = "gone"; s.men[A!].trueDeath = undefined; bookSays(s, A!, "gone"); lose(s, P!, "carthage"); R.peace = true; R.fronts = []; for (const x of [...G.table(s)]) if (G.isFriend(s, x, A!)) G.feel(s, x, -2, `you sold ${n_(A!)}`); fx.push(`You lose ${T(P!)}`, `${n_(A!)} is gone`, "Peace at the end of the season"); G.story(s, `You sold ${G.name(A!)} to ${G.foe(s)}, with the town he was holding.`, true); }
@@ -397,7 +403,7 @@ function news(s: State) {
 }
 function agenda(s: State): Need[] {
   const R = realm(s), out: Need[] = [], go = (t: string) => `spot|war:${t}`, sent = (t: string) => Object.keys(s.plan).find((x) => s.plan[x] === `hold:${t}`), c = counted(s).length;
-  for (const f of R.fronts) if (held(s).includes(f.town)) { const n = total(s, f.town), g = govOf(s, f.town), gap = f.force - n; out.push({ what: gap > 0 ? `Save ${T(f.town)}: ${gap} short` : `${T(f.town)} can hold`, why: `${G.foe(s)}${f.by === "sea" ? "'s ships are" : " is"} coming with ${f.force}, and it has ${n}${g ? `, with ${n_(g.who)} at the gate` : ", with nobody of yours in it"}. ${gap > 0 ? `${f.by === "sea" ? "Your ships and your admiral's War count here. " : ""}Click it to march your army there${gap <= 5 && g ? `. If you don't, it will hang on ${n_(g.who)}` : ""}.` : g ? `That's if ${n_(g.who)} is still yours.` : ""}`, do: go(f.town), tone: gap > 0 ? "bad" : "may", face: g?.who, art: "army" }); }
+  for (const f of R.fronts) if (held(s).includes(f.town)) { const n = total(s, f.town), g = govOf(s, f.town), gap = f.force - n; out.push({ what: gap > 0 ? `Save ${T(f.town)}: ${gap} short` : `${T(f.town)} can hold`, why: `${G.foe(s)}${f.by === "sea" ? "'s ships are" : " is"} coming with ${f.force}${f.all ? ", which is nearly everything he has" : ""}, and it has ${n}${g ? `, with ${n_(g.who)} at the gate` : ", with nobody of yours in it"}. ${gap > 0 ? `${f.by === "sea" ? "Your ships and your admiral's War count here. " : ""}Click it to march your army there${gap <= 5 && g ? `. If you don't, it will hang on ${n_(g.who)}` : ""}.` : g ? `That's if ${n_(g.who)} is still yours.` : ""}`, do: go(f.town), tone: gap > 0 ? "bad" : "may", face: g?.who, art: "army" }); }
   if (R.last) { const n = atHome(s) + summoned(s), f = lastForce(s); out.push({ what: n < f ? `Hold Syracuse: ${f - n} short` : "Syracuse can hold", why: `${f} are coming and you have ${n}: walls ${s.walls}${s.posts.walls ? `, and the War of ${s.posts.walls === YOU ? "you" : n_(s.posts.walls)}` : ""}${summoned(s) ? `, and ${summoned(s)} from the men who came home` : ""}. Put your best soldier on the walls.`, do: "spot|post:walls", tone: n < f ? "bad" : "now", done: n >= f && !!s.posts.walls, art: "walls" }); }
   for (const [t, id] of Object.entries(R.kings)) out.push({ what: `Take ${T(t)} back from ${n_(id)}`, why: `You sent him there and he kept it. It needs an army of ${need(s, t)}, with the general's War.`, do: go(t), tone: "may", done: Object.values(s.plan).includes(`war:${t}`), face: id });
   for (const t of Object.keys(R.govs)) { const g = R.govs[t]; if (gone(g) && g.seen?.bad && g.seen.by === "word") out.push({ what: `${n_(g.who)} won't give ${T(t)} back`, why: `He'll call himself its king before long. You can go there yourself: he'll have to let you in, and then you have him in front of you.`, do: go(t), tone: "bad", done: s.plan[YOU] === `look:${t}`, face: g.who }); }
@@ -408,7 +414,7 @@ function agenda(s: State): Need[] {
     for (const t of gone_) out.push({ what: `${n_(sent(t)!)} is going to ${T(t)}`, why: "He leaves at the end of the season.", do: go(t), tone: "now", done: true, face: sent(t) });
   }
   if (!R.war) for (const [t, g] of Object.entries(R.govs)) if (s.t - g.since >= 4 && s.t - Math.max(g.seen?.t ?? -9, g.met ?? -9) >= 4) { out.push({ what: `See how ${n_(g.who)} is`, why: `Nobody has been to ${T(t)} for a year. Send somebody with Spying, or go yourself.`, do: go(t), tone: "may", done: Object.values(s.plan).includes(`look:${t}`), face: g.who }); break; }
-  if (c < NEED_TOWNS && !R.war) out.push({ what: `Win ${NEED_TOWNS - c} more ${NEED_TOWNS - c > 1 ? "towns" : "town"}`, why: `You need ${NEED_TOWNS} when ${G.foe(s)} goes home, and you have ${c}. He'll take some, so have more than you need. March on one, or send an envoy: an ally counts.`, do: `goto|.realm`, tone: "now", done: Object.values(s.plan).some((x) => /^(war|talk):/.test(x)), art: "war" });
+  if (c < NEED_TOWNS && !R.war) out.push({ what: `Win ${NEED_TOWNS - c} more ${NEED_TOWNS - c > 1 ? "towns" : "town"}`, why: `You need ${NEED_TOWNS} when ${G.foe(s)} goes home, and you have ${c}. He'll take some, so have one or two to spare, but each one past ${NEED_TOWNS} when he lands brings 2 more men with him. March on one, or send an envoy. An ally counts, and so does a sacked town. An emptied one doesn't.`, do: `goto|.realm`, tone: "now", done: Object.values(s.plan).some((x) => /^(war|talk):/.test(x)), art: "war" });
   return out;
 }
 /** What to say about a man out there, from what you know. */

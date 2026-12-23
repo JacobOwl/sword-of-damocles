@@ -22,6 +22,16 @@
 1. In the mock-up, was there a moment you didn't know what to do next?
 2. Does a button that names the next thing help, or does it play the game for you?
 
+## 2026-12-22, late: the second act after a newcomer played it (thread 74)
+
+**Built.** What the newcomer found in the act itself (report in the project files, `playtests/2026-12-22-empire-newcomer/report.md`), on its own page only.
+
+**Changed.** Magon loses less: 3 for a town that holds (was 4), and 3 or 4 from the two big scenes (was 5 to 7). If he has taken nothing by his third season he stops splitting his army and sends nearly all of it at the town he asked to buy. If he has still taken nothing, he brings most of what's left to Syracuse. The soldiers' pay scene has a choice you can afford. Killing a man at his own table says who won't forgive it. More versions of a town holding, falling and changing hands. The list says that towns past five bring more men, and that sacked towns count and emptied ones don't.
+
+**Broke.** Nothing known. All 419 tests pass. 150 won first acts: attention to the men 25%, swearing everybody 17%, sending nobody 8%.
+
+**Not done.** Eight faults in the shared code (the favour card that says "Held", a wounded man shown as free, and others) are with thread 66. Merge main when they're in, then rebuild.
+
 ## 2026-12-22, night: the second act after its playtest (thread 74)
 
 **Built.** The faults from the third playtest of the act (report in the project files, `playtests/2026-12-22-empire-act-3/report.md`), on its own page only.

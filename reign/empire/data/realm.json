@@ -82,6 +82,22 @@
      "cost": 5,
      "hint": "They stay, and Leontini stays as it is",
      "after": "It took two days to count it out. They cheered you by the wrong name, which was their last employer's."
+    },
+    {
+     "go": "wait",
+     "label": "Tell them they'll have it after the harvest",
+     "fx": [
+      [
+       "army",
+       -4
+      ],
+      [
+       "guard",
+       -1
+      ]
+     ],
+     "hint": "It costs no silver. Some of them won't wait",
+     "after": "They went back to camp to talk about it. By the morning there were gaps in the lines, and somebody had taken the bronze off the courtyard door."
     }
    ]
   }
@@ -174,7 +190,7 @@
    "art": "warship",
    "title": "Rhegium complains about {A}",
    "source": "Diodorus 14.87.2: Rhegium saw Messana as a fort aimed at itself, took in his exiles and attacked. The complaint is ours",
-   "text": "Rhegium lies across the strait from Messana, so close that you can hear its dogs. Its council has written to you.\n\n{A} has stopped eleven of their grain ships since the spring. He lets them go again when they've paid him. They don't know if you know about this, and they'd be glad to be told.",
+   "text": "Rhegium lies across the strait from Messana, so close that you can hear its dogs. Its council has written to you.\n\n{A} has stopped eleven of their grain ships since he got there. He lets them go again when they've paid him. They don't know if you know about this, and they'd be glad to be told.",
    "options": [
     {
      "go": "back",
@@ -336,7 +352,7 @@
       ],
       [
        "storm",
-       -6
+       -4
       ]
      ],
      "hint": "He respects a man who does that. Your own guard thinks you're mad",
@@ -352,7 +368,7 @@
       ],
       [
        "storm",
-       -5
+       -4
       ]
      ],
      "cost": 5,
@@ -380,7 +396,7 @@
      "go": "fight",
      "label": "Give them their battle",
      "fx": [],
-     "hint": "An army of 10 or more wins it, and {F} loses 7. A smaller one loses 4 of its own",
+     "hint": "An army of 10 or more wins it, and {F} loses 4. A smaller one loses 4 of its own",
      "after": ""
     },
     {
@@ -393,7 +409,7 @@
       ],
       [
        "storm",
-       -5
+       -3
       ]
      ],
      "after": "They went home. A week later you could see the smoke from his camp thinning, a little more each morning, as they ran out of things to cook."
@@ -428,7 +444,7 @@
    "art": "carthage",
    "title": "{F} wants {A}",
    "source": "Our scene. The peace of 392 BC was really made by envoys: Diodorus 14.96.3 to 14.96.4",
-   "text": "He's come himself, with one interpreter, whom he doesn't need. He's tired, he says, and his men have had fever since the spring. He'd go home at the end of the season if he had something to show for it.\n\nHe'd like {P}, and he'd like {A} with it. He's written to {A} twice, offering him a good deal, and had both letters back unopened. He says that he'd sleep better at Carthage if a man like that weren't in Sicily. You needn't do anything. You'd only have to not send help.",
+   "text": "He's come himself, with one interpreter, whom he doesn't need. His men have had fever since the spring. He'd go home at the end of the season if he had something to show for it.\n\nHe'd like {P}, and he'd like {A} with it. He's written to {A} twice, offering him a good deal, and had both letters back unopened. If you'd only not send help, he'd call it a peace. Otherwise he's going there anyway, {H}.",
    "options": [
     {
      "go": "sell",
@@ -457,7 +473,7 @@
        3
       ]
      ],
-     "hint": "{A} will hear about it: heart +3. The war goes on",
+     "hint": "{A} will hear about it: heart +3. {F} comes to {P} with {N}",
      "after": "He nodded, and finished his wine. You wrote to {A} that night, and left out what he'd been offered."
     }
    ]
@@ -473,18 +489,28 @@
   "held": [
    "They came at the walls of {P} for nine days. {A} walked along the top of them every evening where they could see him, with a cup in his hand. On the tenth day they'd gone.",
    "{A} let them put their ladders up at {P}, and then had the gutters emptied. They tried it twice more.",
-   "{F}'s herald asked for {P}, and {A} asked him to say it again, louder, because of the wind. This went on until the reinforcements were in."
+   "{F}'s herald asked for {P}, and {A} asked him to say it again, louder, because of the wind. This went on until the reinforcements were in.",
+   "{A} hung {F}'s offer over the gate of {P}, with the spelling corrected. After that there was a good deal of shouting, and eleven days of ladders.",
+   "They filled in the ditch at {P} with brushwood, and {A} set fire to it. He says that the wind was luck.",
+   "{F} sent men to dig under the wall at {P}. {A} had bowls of water put along it, and listened, and dug a shorter one."
   ],
   "fell": [
    "They were over the wall of {P} on the third night, at the place where the old stones meet the new ones. {A} got out through the fishponds.",
-   "{P} held for a week. {A} is on the road home with forty men. He's carrying somebody's child."
+   "{P} held for a week. {A} is on the road home with forty men. He's carrying somebody's child.",
+   "A man in {P} let a rope down for them on the fifth night. It wasn't {A}, who came out through the drain, and has asked that you don't tell anybody that."
   ],
   "dead": [
    "They were over the wall of {P} on the third night. {A} was at the gate with the last of them. {F} had him buried with his helmet, and wrote to you to say so."
   ],
   "empty": [
    "Nobody of yours was in {P}. {F} rode in at noon, and was given lunch.",
-   "They'd shut the gate of {P}, and then they couldn't agree on who should tell him to go away. In the end they opened it."
+   "They'd shut the gate of {P}, and then they couldn't agree on who should tell him to go away. In the end they opened it.",
+   "Nobody in {P} knew whose orders to take. They sent out three old men with branches, and {F} thanked each of them by name."
+  ],
+  "alone": [
+   "Your army was in {P} before he was. He looked at it for a day, and went away.",
+   "The people of {P} shut the gate themselves, and threw roof tiles. The old men did most of the throwing. He gave it a week.",
+   "He'd been told that {P} had nobody in it. He came close enough to see the spears, and sent somebody back to ask who'd told him so."
   ]
  },
  "thread": {
@@ -868,5 +894,11 @@
    "title": "Syracuse falls",
    "text": "They came over the north wall at the place where the great gate was going to be. Somebody had left the scaffolding up. You could see the fires in the other towns from the roof. They were cooking fires."
   }
- }
+ },
+ "relieved": [
+  "He handed the keys to {B}, and told him about the drains.",
+  "He left {B} a list. It says who can be trusted in {P}, and it's short.",
+  "He and {B} had one dinner together. He was packed before it was over.",
+  "He showed {B} which stair creaks, and then he left."
+ ]
 }
