@@ -5,14 +5,14 @@
    "id": "tenthousand",
    "kind": "history",
    "star": true,
-   "title": "Ten thousand men, unpaid",
+   "title": "Hire the Ten Thousand",
    "at": [
     784,
     205
    ],
    "skill": "silver",
    "need": 4,
-   "text": "Ten thousand Greeks marched home out of the heart of Persia, and now nobody will feed them. If you don't hire some of them the Spartans will.",
+   "text": "Ten thousand Greeks have fought their way home out of Persia, and nobody will feed them. Hire some, or the Spartans will.",
    "win": [
     [
      "army",
@@ -67,22 +67,22 @@
      "say": "They know whose purse it came out of."
     }
    ],
-   "done": "{A} signed on three thousand of them. They run into battle singing, and your own soldiers don't like it.",
+   "done": "{A} signed on three thousand. They run into battle singing, and your own soldiers don't like it.",
    "missed": "Sparta got there first. {A} spent the money on the journey.",
-   "left": "You made them no offer. They've gone to the Spartans, and they're singing about it."
+   "left": "You made them no offer. They've gone to the Spartans."
   },
   {
    "id": "rhegiummarch",
    "kind": "history",
    "star": true,
-   "title": "Messana is marching",
+   "title": "Turn back Messana's army",
    "at": [
     770,
     108
    ],
    "skill": "tongue",
    "need": 4,
-   "text": "Rhegium has talked the generals of Messana into marching against you. They didn't ask the people of Messana.",
+   "text": "The generals of Messana are marching on you because Rhegium talked them into it. Their soldiers were never asked, and might go home if somebody tells them so.",
    "win": [
     [
      "people",
@@ -125,21 +125,21 @@
      "say": "He talked an army home. He keeps thinking about that."
     }
    ],
-   "done": "{A} stood up in their camp and asked the soldiers who had voted for this war. They went home.",
+   "done": "{A} asked the soldiers who had voted for this war. They went home.",
    "missed": "They wouldn't let {A} speak.",
    "left": "Nobody met them. They burned what they could reach, and went home when they were tired."
   },
   {
    "id": "barleyharvest",
    "kind": "history",
-   "title": "While they cut the barley",
+   "title": "Take the citizens' weapons",
    "at": [
     706,
     322
    ],
    "skill": "secrets",
    "need": 4,
-   "text": "The citizens are out cutting the barley. Their houses are empty, and their spears and shields are inside.",
+   "text": "The citizens are out cutting the barley, and their spears are in their empty houses. Take them now, and nobody can rise against you.",
    "win": [
     [
      "guard",
@@ -185,21 +185,21 @@
      "say": "You made him rob his own street."
     }
    ],
-   "done": "{A} went from house to house with carts. When they came back from the fields it was done.",
+   "done": "{A} went from house to house with carts. It was done before they came home.",
    "missed": "A boy ran and told them. {A} was in the street with the first cart when they came.",
-   "left": "You left the houses alone. A clerk had talked about the plan, and every man took his spear with him to the fields."
+   "left": "You left the houses alone, but a clerk had talked about the plan. Every man takes his spear to the fields now."
   },
   {
    "id": "horsemengraves",
    "kind": "history",
-   "title": "A funeral for rebels",
+   "title": "Bury the dead rebels",
    "at": [
     628,
     262
    ],
    "skill": "tongue",
    "need": 3,
-   "text": "If the dead horsemen are buried with honour some of their families may come home. The others say that they'd be glad to bury you as well.",
+   "text": "Horsemen who fought against you lie unburied. Give them an honourable funeral, and some of their families may forgive you.",
    "win": [
     [
      "kin",
@@ -250,14 +250,14 @@
    "id": "aetnapines",
    "kind": "history",
    "star": true,
-   "title": "The pines under Aetna",
+   "title": "Cut timber under Aetna",
    "at": [
     676,
     196
    ],
    "skill": "war",
    "need": 4,
-   "text": "The best fir in Sicily grows on the slopes under Aetna, where your enemies live. The woodcutters won't go without soldiers.",
+   "text": "The best ship timber in Sicily grows below Aetna, where your enemies live. The woodcutters won't go without a soldier to protect them.",
    "win": [
     [
      "ships",
@@ -314,14 +314,14 @@
    "id": "liberator",
    "kind": "history",
    "star": true,
-   "title": "The liberator from Sparta",
+   "title": "Use the Spartan liberator",
    "at": [
     752,
     322
    ],
    "skill": "secrets",
    "need": 4,
-   "text": "A Spartan has come to help the citizens get their freedom. He came to see you first. He'll let them confide in him a little longer.",
+   "text": "A Spartan has come to help the people who want you gone. He came to see you first. He'll let them trust him, and pass on what they say.",
    "win": [
     [
      "plot",
@@ -362,21 +362,21 @@
      "say": "He heard their oaths and then he heard yours."
     }
    ],
-   "done": "{A} wrote down what they told the Spartan. The man they trusted most is dead, and they don't understand how.",
+   "done": "{A} wrote down what they told him. The man they trusted most is dead, and they don't understand how.",
    "missed": "He's changed his mind about which of you to help.",
-   "left": "Nobody went near him. He's had three weeks with the citizens, and he's changed his mind about which of you to help."
+   "left": "Nobody went near him. After three weeks with the citizens, he's changed his mind about which of you to help."
   },
   {
    "id": "libyaplague",
    "kind": "history",
-   "title": "Carthage is burying her dead",
+   "title": "Feed Carthage",
    "at": [
     44,
     404
    ],
    "skill": "silver",
    "need": 4,
-   "text": "There's plague in Libya, and nobody there has ploughed. They'll pay whatever you ask for grain. It'll keep them alive to fight you.",
+   "text": "There's plague in Libya and nobody has ploughed. Carthage will pay any price for grain. It'll make you rich, and keep them alive to fight you.",
    "win": [
     [
      "silver",
@@ -419,20 +419,20 @@
    ],
    "done": "{A} sold them grain at five times the price.",
    "missed": "Our people saw the grain being loaded for Carthage, and they've asked {A} about it.",
-   "left": "The grain sat on the quay for a month where everybody could see it."
+   "left": "The grain sat on the quay for a month, where everybody could see who it was for."
   },
   {
    "id": "heraldletter",
    "kind": "history",
    "star": true,
-   "title": "A letter for their senate",
+   "title": "Defy Carthage",
    "at": [
     86,
     474
    ],
    "skill": "tongue",
    "need": 5,
-   "text": "\"Free the Greek cities, or have war.\" It has to be read out in the senate at Carthage. They aren't ready for a war, and after this they'll hurry.",
+   "text": "\"Free the Greek cities, or have war.\" Read out in their senate now, it will catch them before they're ready. They'll hurry to fight you.",
    "win": [
     [
      "people",
@@ -485,14 +485,14 @@
   {
    "id": "agyrium",
    "kind": "history",
-   "title": "The lord of Agyrium",
+   "title": "Make friends with a murderer",
    "at": [
     572,
     206
    ],
    "skill": "tongue",
    "need": 4,
-   "text": "The lord of Agyrium murdered his richest citizens and took their money. He'd like to be your friend.",
+   "text": "The lord of Agyrium murdered his richest citizens for their money. He has spearmen, and he'd like to be your ally.",
    "win": [
     [
      "army",
@@ -535,14 +535,14 @@
   {
    "id": "entella",
    "kind": "history",
-   "title": "The guests at Entella",
+   "title": "Hire the killers of Entella",
    "at": [
     277,
     190
    ],
    "skill": "silver",
    "need": 4,
-   "text": "These are Campanians you once paid off. The town of Entella took them in. That night they killed all the men, and married the women. They're for hire again.",
+   "text": "The town of Entella took in some Campanian soldiers. That night they killed the men and married the women. They're for hire again, to you or to Himilcon.",
    "win": [
     [
      "army",
@@ -578,21 +578,21 @@
     }
    ],
    "done": "{A} hired them. They've brought their wives.",
-   "missed": "Himilcon hired them.",
-   "left": "Himilcon hired them."
+   "missed": "{A} offered too little. Himilcon hired them.",
+   "left": "You made no offer. Himilcon hired them."
   },
   {
    "id": "ennatyrant",
    "kind": "invention",
    "star": true,
-   "title": "Another tyrant for Enna",
+   "title": "Betray another tyrant at Enna",
    "at": [
     521,
     245
    ],
    "skill": "secrets",
    "need": 4,
-   "text": "You once helped a man to make himself tyrant of Enna, and then you gave him to the crowd and were praised for it. There's another man there who'd like your help.",
+   "text": "You once helped a man to become tyrant of Enna, then handed him to the crowd, and they praised you for it. Another man there wants your help now.",
    "win": [
     [
      "people",
@@ -642,14 +642,14 @@
   {
    "id": "palici",
    "kind": "invention",
-   "title": "The boiling pools",
+   "title": "Bring back the runaway slaves",
    "at": [
     606,
     300
    ],
    "skill": "tongue",
    "need": 4,
-   "text": "At the pools of the Palici no master can touch a runaway slave until he's sworn to treat him kindly, and the gods there blind men who swear falsely. There are two hundred slaves there now, and your friends own them.",
+   "text": "Two hundred slaves have fled to a temple where no master may touch them until he swears to treat them kindly. Your friends own them, and don't want to swear.",
    "win": [
     [
      "people",
@@ -697,21 +697,21 @@
      "say": "He swore, and he kept it. He slept well."
     }
    ],
-   "done": "{A} made the masters swear, and led the slaves home. None of the masters has gone blind yet.",
+   "done": "{A} made the masters swear, and led the slaves home.",
    "missed": "The masters wouldn't swear, and they sent {A} the bill.",
    "left": "You left it to the masters. They sent you the bill for what they'd lost."
   },
   {
    "id": "goldbowl",
    "kind": "history",
-   "title": "Delphi's gold bowl",
+   "title": "Steal Rome's gold bowl",
    "at": [
     676,
     18
    ],
    "skill": "war",
    "need": 4,
-   "text": "The Romans are sending a gold bowl to Apollo at Delphi, and pirates from Lipara have caught the ship. Their chief is a pious man, and he wants to let it go.",
+   "text": "Pirates have caught a ship carrying a gold bowl from Rome to Apollo at Delphi. Their chief is pious, and he wants to let it go. You could get there first.",
    "win": [
     [
      "silver",
@@ -769,21 +769,21 @@
     }
    ],
    "done": "{A} got there before the chief had made up his mind. It's a very large bowl.",
-   "missed": "The chief gave the Romans back their bowl, and gave them an escort. They're all speaking well of him.",
-   "left": "The chief gave the Romans back their bowl, and gave them an escort. They're all speaking well of him."
+   "missed": "The chief gave the Romans back their bowl, and an escort. They're all speaking well of him.",
+   "left": "You sent nobody. The chief gave the Romans back their bowl, and an escort."
   },
   {
    "id": "solusgate",
    "kind": "history",
    "star": true,
-   "title": "A gate in Solus",
+   "title": "Buy a gate in Solus",
    "at": [
     372,
     104
    ],
    "skill": "secrets",
    "need": 5,
-   "text": "Solus is one of the last five towns loyal to Carthage. There's a man inside who'd open a gate for money.",
+   "text": "Solus is loyal to Carthage. A man inside will open a gate to you for money.",
    "win": [
     [
      "storm",
@@ -830,14 +830,14 @@
   {
    "id": "selinusstone",
    "kind": "invention",
-   "title": "The stones of Selinus",
+   "title": "Take the ruins of Selinus",
    "at": [
     218,
     240
    ],
    "skill": "silver",
    "need": 3,
-   "text": "Carthage destroyed Selinus, and its temples are lying on the ground. There's enough cut stone there to finish your wall. The people who are left still pray in it.",
+   "text": "Carthage destroyed Selinus, and its fallen temples would finish your wall. The people who are left still pray in them.",
    "win": [
     [
      "walls",
@@ -871,21 +871,21 @@
      "say": "He knows what a taken city looks like."
     }
    ],
-   "done": "{A} brought it by sea. There are blocks in your wall with pieces of gods on them.",
+   "done": "{A} brought the stone by sea. There are blocks in your wall with pieces of gods on them.",
    "missed": "They sat down on the stones, and {A} came home without any.",
-   "left": "The stones are lying where they were. The masons have gone home for want of any."
+   "left": "Nobody went for the stone. The masons have gone home for want of any."
   },
   {
    "id": "herarobe",
    "kind": "history",
-   "title": "A robe worth a fleet",
+   "title": "Steal Hera's robe",
    "at": [
     786,
     44
    ],
    "skill": "silver",
    "need": 5,
-   "text": "There's a robe at Hera's temple in Italy, dyed purple, fifteen cubits long, with all the gods woven into it. Carthage would pay a hundred and twenty talents for it.",
+   "text": "A temple in Italy has a purple robe with all the gods woven into it. Carthage would pay a hundred and twenty talents for it.",
    "win": [
     [
      "silver",
@@ -934,14 +934,14 @@
    "id": "olympia",
    "kind": "history",
    "star": true,
-   "title": "Your verses at Olympia",
+   "title": "Take your poems to Olympia",
    "at": [
     785,
     262
    ],
    "skill": "tongue",
    "need": 5,
-   "text": "You're sending golden tents to Olympia, and four-horse chariots, and actors to recite your poems before all the Greeks. The horses are very good.",
+   "text": "You're sending gold tents, chariots, and actors to recite your poems before all the Greeks. Somebody has to win the crowd over.",
    "win": [
     [
      "people",
@@ -1000,19 +1000,19 @@
    ],
    "done": "The Greeks came to see the tents, and stayed for some of the poems.",
    "missed": "They laughed, and then they tore the tents down. The chariots ran into each other.",
-   "left": "The horses arrived without anyone in charge of them. They ran into each other at the first turn."
+   "left": "Nobody took charge. The horses ran into each other at the first turn."
   },
   {
    "id": "brandedmen",
    "kind": "invention",
-   "title": "Men with a horse on the brow",
+   "title": "Send the Athenians home",
    "at": [
     692,
     410
    ],
    "skill": "tongue",
    "need": 4,
-   "text": "There are still Athenians here from the great siege, with a horse branded on their foreheads. If you sent them home Athens would thank you. Their owners paid for them.",
+   "text": "Athenians captured in the great siege are still slaves here, with a horse branded on their foreheads. Athens would thank you for them. Their owners would not.",
    "win": [
     [
      "ships",
@@ -1061,14 +1061,14 @@
    "id": "zeusroof",
    "kind": "invention",
    "star": true,
-   "title": "The temple with no roof",
+   "title": "Finish the temple of Acragas",
    "at": [
     384,
     322
    ],
    "skill": "silver",
    "need": 4,
-   "text": "The people of Acragas began the largest temple in Sicily, and Carthage came before the roof was on. They'd love the man who finished it. Your masons are all at work on the wall.",
+   "text": "Carthage came before the largest temple in Sicily had a roof. The people of Acragas would love the man who finished it. But your masons are needed on your own wall.",
    "win": [
     [
      "people",
@@ -1118,7 +1118,7 @@
      "say": "His name is carved on the first beam. Yours is on the second."
     }
    ],
-   "done": "There's a roof on it, on the east end anyway. {A} saw old men standing under it, looking up.",
+   "done": "There's a roof on the east end, anyway. {A} saw old men standing under it, looking up.",
    "missed": "The first beam came down. {A} says that nobody was under it.",
    "left": "You left it without a roof. The people of Acragas had already sacrificed to you for it."
   },
@@ -1126,14 +1126,14 @@
    "id": "phoeniciaships",
    "kind": "history",
    "star": true,
-   "title": "Three hundred ships, for whom?",
+   "title": "Learn who the ships are for",
    "at": [
     784,
     446
    ],
    "skill": "secrets",
    "need": 4,
-   "text": "A Syracusan sailor counted three hundred warships being fitted out in Phoenicia, and he took the first boat home. If they aren't meant for you Sparta will want to know.",
+   "text": "A sailor counted three hundred warships being built in Phoenicia. If they're coming here, the city should know. If they're meant for Sparta, Sparta would be grateful for the news.",
    "win": [
     [
      "army",
@@ -1177,14 +1177,14 @@
    "id": "paychests",
    "kind": "history",
    "star": true,
-   "title": "The hiring party",
+   "title": "Rob Carthage's paymasters",
    "at": [
     640,
     24
    ],
    "skill": "secrets",
    "need": 4,
-   "text": "Senators from Carthage are travelling through Spain with chests of money, to hire soldiers. The roads there are bad.",
+   "text": "Men from Carthage are crossing Spain with chests of money, to hire soldiers against you. The roads there are bad.",
    "win": [
     [
      "silver",
@@ -1224,21 +1224,21 @@
     }
    ],
    "done": "{A} met them at a bridge. They walked home.",
-   "missed": "They had more soldiers with them than {A} had been told.",
-   "left": "The chests got through, and there are twenty thousand Iberians marching to the sea."
+   "missed": "They had more guards than {A} had been told.",
+   "left": "The chests got through. Twenty thousand Iberians are marching to the sea."
   },
   {
    "id": "sardiniagrain",
    "kind": "invention",
    "star": true,
-   "title": "Sardinian grain",
+   "title": "Capture Carthage's grain",
    "at": [
     56,
     44
    ],
    "skill": "war",
    "need": 5,
-   "text": "Carthage feeds her armies from Sardinia. If you take the convoy they'll come hungry, and they'll come sooner.",
+   "text": "Carthage feeds her armies from Sardinia. Take the grain ships, and Himilcon will come hungry. He'll also come sooner.",
    "win": [
     [
      "storm",
@@ -1282,20 +1282,20 @@
    ],
    "done": "{A} took fifty ships full of wheat.",
    "missed": "There were warships behind the grain. {A} got away with half his own.",
-   "left": "The convoy went past you in the night. Two of your ships followed it to see where it went, and they haven't come back."
+   "left": "The grain ships went past you in the night. Two of your ships followed them, and haven't come back."
   },
   {
    "id": "pyrgi",
    "kind": "history",
    "star": true,
-   "title": "A goddess with a thousand talents",
+   "title": "Rob a temple in Italy",
    "at": [
     560,
     18
    ],
    "skill": "war",
    "need": 5,
-   "text": "There's a temple on the Etruscan shore with a thousand talents in it, and only a few guards. You'd give out that you were hunting pirates.",
+   "text": "A temple on the Etruscan shore holds a thousand talents, and has few guards. You'd say that you were hunting pirates.",
    "win": [
     [
      "silver",
@@ -1356,20 +1356,20 @@
    ],
    "done": "{A} landed there at night. There weren't any pirates.",
    "missed": "The Etruscans came down to the beach, and {A} left ships behind there.",
-   "left": "Your ships lay off the coast waiting for orders until the Etruscans came down to look at them."
+   "left": "Your ships waited for orders off the coast until the Etruscans came down to look at them."
   },
   {
    "id": "taurosnow",
    "kind": "history",
    "star": true,
-   "title": "Snow on the Bull",
+   "title": "Climb the Bull in the snow",
    "at": [
     728,
     160
    ],
    "skill": "war",
    "need": 5,
-   "text": "The Sikels to whom you gave the fields of Naxos have fortified the peak above it, because Himilcon asked them to. It would have to be climbed at night, in the snow.",
+   "text": "Hill men paid by Himilcon have fortified the mountain called the Bull. It has to be taken before they finish, at night, in the snow.",
    "win": [
     [
      "storm",
@@ -1424,19 +1424,19 @@
    ],
    "done": "{A} came over the top in the dark, with ice in his beard.",
    "missed": "They were waiting at the top with stones. Six hundred fell.",
-   "left": "Nobody climbed it. They've finished their wall up there, and they light a fire every night to show you."
+   "left": "Nobody climbed it. They've finished their wall, and they light a fire every night to show you."
   },
   {
    "id": "italianleague",
    "kind": "invention",
-   "title": "The Italians form a league",
+   "title": "Break up the Italian league",
    "at": [
     775,
     20
    ],
    "skill": "secrets",
    "need": 4,
-   "text": "The Greeks of Italy have sworn to help each other against you. The Lucanians in the hills would burn their farms if somebody paid them a little.",
+   "text": "The Greeks of Italy have sworn to help each other against you. The Lucanians in the hills would burn their farms for a little money, and then the league would need you.",
    "win": [
     [
      "ships",
@@ -1482,14 +1482,14 @@
    "id": "s2_gelon",
    "kind": "history",
    "star": true,
-   "title": "Gelon's bones",
+   "title": "Save Gelon's bones",
    "at": [
     712,
     378
    ],
    "skill": "war",
    "need": 5,
-   "text": "Himilcon is building the wall of his camp out of our tombs. Today they broke up the tomb of Gelon, who beat Carthage in your grandfathers' time.",
+   "text": "Himilcon is building his camp wall out of your city's tombs. Today it's the tomb of Gelon, who beat Carthage in your grandfathers' time.",
    "win": [
     [
      "people",
@@ -1531,14 +1531,14 @@
   {
    "id": "s2_withoutyou",
    "kind": "history",
-   "title": "They didn't wait for you",
+   "title": "Lead the citizens' five boats",
    "at": [
     768,
     372
    ],
    "skill": "war",
    "need": 4,
-   "text": "A grain ship has been seen, and there are citizens in five boats who want to go out for it now. If they win they'll notice that they did it without you.",
+   "text": "Five boatloads of citizens are going out to take an enemy grain ship, without your orders. Somebody should lead them. If they win, they'll notice that they did it without you.",
    "win": [
     [
      "storm",
@@ -1590,20 +1590,20 @@
     }
    ],
    "done": "They took the ship, and then they beat forty Carthaginians. {A} was with them.",
-   "missed": "They went without orders and most of them were drowned. People say that you let them go.",
-   "left": "They went without orders, and most of them were drowned. People say that you let them go."
+   "missed": "They went without orders, and most of them were drowned. People say that you let them go.",
+   "left": "Nobody led them, and most of them were drowned. People say that you let them go."
   },
   {
    "id": "s2_cyane",
    "kind": "history",
-   "title": "A thousand men you don't need",
+   "title": "Betray your mercenaries",
    "at": [
     718,
     362
    ],
    "skill": "secrets",
    "need": 5,
-   "text": "There are a thousand mercenaries who give more trouble than the enemy. They're to attack first, by the temple of Cyane, and the cavalry has orders to leave them there.",
+   "text": "A thousand of your mercenaries hate you. They can be sent to attack first, by the temple of Cyane, and the cavalry told to leave them there. Nobody must find out.",
    "win": [
     [
      "storm",
@@ -1651,21 +1651,21 @@
      "say": "He counted who came back. It didn't take long."
     }
    ],
-   "done": "Nobody was sent for them. {A} took the fort beyond while it was happening.",
+   "done": "Nobody was sent to help them. {A} took the fort beyond while it was happening.",
    "missed": "Some of them got back, and they've told the rest of the guard.",
-   "left": "You did nothing about them. They heard what had been proposed, and they've told the rest of the guard."
+   "left": "You did nothing. But they heard what had been proposed, and they've told the rest of the guard."
   },
   {
    "id": "s2_ferries",
    "kind": "history",
-   "title": "Grandfathers in ferry boats",
+   "title": "Loot the burning ships",
    "at": [
     744,
     390
    ],
    "skill": "silver",
    "need": 4,
-   "text": "His ships are burning at Dascon. Boys and old men are rowing out in ferry boats to get what they can from them.",
+   "text": "Himilcon's ships are burning at Dascon. Boys and old men are rowing out in ferries to see what they can take, and nobody is in charge.",
    "win": [
     [
      "silver",
@@ -1726,14 +1726,14 @@
    "id": "s2_wind",
    "kind": "invention",
    "star": true,
-   "title": "The wind from his camp",
+   "title": "Keep out the plague",
    "at": [
     722,
     388
    ],
    "skill": "silver",
    "need": 5,
-   "text": "They've stopped burying their dead in Himilcon's camp, and tonight the wind is from there.",
+   "text": "There's plague in Himilcon's camp, and they've stopped burying their dead. Tonight the wind blows from there to here. The city needs fires on the wall and clean water.",
    "win": [
     [
      "people",
@@ -1799,14 +1799,14 @@
    "id": "s2_noises",
    "kind": "history",
    "star": true,
-   "title": "Noises in the dark",
+   "title": "Frighten his camp at night",
    "at": [
     700,
     376
    ],
    "skill": "secrets",
    "need": 5,
-   "text": "The men in his camp wake up every night and arm themselves against nobody. It would be kind to send somebody.",
+   "text": "Himilcon's men wake every night and arm themselves against nobody. Send somebody in among them in the dark, and they may kill each other.",
    "win": [
     [
      "storm",
@@ -1844,7 +1844,7 @@
      "say": "Nobody asks him what he did in there."
     }
    ],
-   "done": "{A} went in among them in the dark. Most of the dead in the morning had been killed by their friends.",
+   "done": "{A} went in among them. Most of the dead in the morning had been killed by their friends.",
    "missed": "They'd been told to expect it, and {A} was lucky to get out.",
    "left": "You left them to it. They've stopped being afraid, and they sleep now."
   }
