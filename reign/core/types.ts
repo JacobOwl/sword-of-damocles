@@ -12,7 +12,7 @@ export interface Man {
   id: string; might: number; love: number; want: Want; wantKnown: boolean; seen: number; // last season his heart was read
   liar: boolean; // the best liar at the table: shows Loyal whatever he feels
   status: "table" | "dead" | "exile" | "gone"; bound: boolean; traits: string[]; tenure: number;
-  titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
+  titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; /** he swore the great oath and broke it */ forsworn?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
   log: { t: number; love: number; why: string }[]; hist: number[]; // true feeling, season by season (shown only at the end)
   trueDeath?: "guilty" | "innocent"; tried?: boolean;
   caught?: number; // the last season you learned for certain that he'd plotted against you
@@ -22,7 +22,7 @@ export interface Man {
 export interface Matter { uid: string; id: string; need: number; siege?: boolean }
 export interface Intent { who: string; kind: "seat" | "feast" | "quarrel"; post?: string; other?: string }
 export interface Clue { t: number; text: string; test: string; lie?: boolean }
-export interface Plot { free?: string; drew?: Record<string, { by: string; kind: string }>; members: string[]; silver: number; born: number; clues: Clue[]; reported: number; known: string[]; /** what it was made of when you last heard, and why it has grown since */ was?: { all: number; n: number; silver: number; kin: number }; grew?: string }
+export interface Plot { free?: string; drew?: Record<string, { by: string; kind: string }>; members: string[]; silver: number; born: number; clues: Clue[]; reported: number; known: string[]; /** men who left it and told you so, and when */ out?: Record<string, number>; /** what it was made of when you last heard, and why it has grown since */ was?: { all: number; n: number; silver: number; kin: number }; grew?: string }
 export interface Town { id: string; holder: "you" | "ally" | "free" | "tribute" | "carthage" | "exiles"; fate?: "spared" | "sacked" | "settled" | "moved" }
 export interface Attack { on: "walls" | "ships" | "army"; force: number }
 export interface Goal { id: string; name: string; text: string; reward: string; by: number; done?: boolean; base?: number; arg?: string }

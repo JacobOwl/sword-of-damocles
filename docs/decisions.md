@@ -1024,3 +1024,12 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - **Phone:** the map scrolls to the west, and the commander's name shows in a battle with two men.
 - **The number the siege shows:** checked in 1,567 attacks by scripted players, and the number that came was the number shown every time. The empire act's fault isn't here.
 - Checked: 427 tests, 100-seed run without a crash, saves load. Scripted reigns on the first level: generous 55%, attentive 38%, as before.
+
+## 2026-12-23 (night): the second phone reign, "Tyrant", lost in season 14
+- **The horsemen's leader** is taken alive the fourth time he's beaten. He used to be taken on the second, so he was dead by season 5 in every reign and nobody met him at the gate. His panel says "Beaten 1 of 4". Scripted players now take him in about season 8.
+- **A seat isn't lost to a stand-in with a grudge.** A man who's out on a job you gave him doesn't resent somebody sitting in for him, though the seat is the other man's afterwards. The seat's panel says so. He used to lose 2 heart for doing what the list asked.
+- **A man who left the plot and told you so** isn't counted as a suspect for a year, and nobody asks him back in that time.
+- **A great oath once broken** can't be sworn again by the same man.
+- **"Calm the people"** says what else helps when somebody is on the market already: a better man, and what takes from the people this season.
+- Smaller: "Plot +1", or "The next plot starts stronger" when there's none; "Three links" with the goddesses' saying; one line for might in a report; your own lines when you're the envoy; a man who hung back isn't surrounded for going too far forward; the crowd's fourth choice shows guard −3; "Why you fell" names silver and the people.
+- Checked: 432 tests, 100-seed run without a crash, saves from the page before load. Scripted reigns on the first level, 60 each: generous 62%, attentive 47%, warpath 0%.

@@ -1,5 +1,13 @@
 # Handoff
 
+## 2026-12-23 (night): the second phone reign (thread 66)
+
+**Changed.** The horsemen's leader is taken the fourth time he's beaten, not the second. A man out on your work keeps no grudge about a stand-in. A man who left the plot isn't suspected of it. A broken oath can't be sworn again. The list says what else calms the people. Report: project files, playtests/2026-12-23-main-game-phone/report-2-tyrant.md.
+
+**Broke.** Nothing known.
+
+**Questions.** Did you meet the horsemen's leader at the gate?
+
 ## 2026-12-23 (night): the main game on a phone (thread 66)
 
 **Changed.** Phone layout: list, men, seats, map. Taps on numbers explain them. The list shows every effect of a job. His camp needs 5 more in the season he lands. The report is in the project files, playtests/2026-12-23-main-game-phone.

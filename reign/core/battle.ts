@@ -140,6 +140,7 @@ function crisis(s: State, b: Battle): any {
       if (c.loveMax !== undefined && !(m.love <= c.loveMax || (c.orPlot && plots))) continue;
       if (c.loveMin !== undefined && (m.love < c.loveMin || plots)) continue;
       if (c.mightMin && m.might < c.mightMin) continue;
+      if (raw.id === "cutoff" && w === b.lead && G.hold(s, w) < 0) continue; // he hung back, so he isn't surrounded
       if ((c.traits || c.ids || c.wants) && !(c.traits?.some((t: string) => m.traits.includes(t)) || c.ids?.includes(w) || c.wants?.includes(m.want))) continue;
       if (raw.id === "still" && m.want === "power" && !plots && m.love > -2) continue;
       out.push({ raw, w, o: other(w), n: n0 + (raw.id === "cutoff" ? (m.might >= 7 ? 2 : 0) : 0) });
@@ -201,7 +202,7 @@ export function battleMove(s: State, b: Battle, i: number): void {
     if (o.fx) run({ fx: o.fx }); part = ok ? o.win : o.lose; run(part);
     if (o.roll.k === "heart") { const w = ({ L: b.lead, S: b.second, W: b.who, O: b.other } as any)[o.roll.of]; if (w && w !== YOU && alive(s, w)) G.see(s, w); }
   } else {
-    if (o.link === "oath" && s.men[b.who!].falseOath) { s.men[b.who!].oath = false; s.men[b.who!].falseOath = false; G.see(s, b.who!); beat.chips.push("The oath was false"); part = { line: 0, say: o.false }; }
+    if (o.link === "oath" && s.men[b.who!].falseOath) { s.men[b.who!].oath = false; s.men[b.who!].falseOath = false; s.men[b.who!].forsworn = true; G.see(s, b.who!); beat.chips.push("The oath was false"); part = { line: 0, say: o.false }; }
     run(part);
   }
   if (o.sends) { b.lead = o.sends; b.who = null; }
