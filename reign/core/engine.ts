@@ -860,6 +860,7 @@ function openSeason(s: State) {
   if (s.t % 4 === 0 && !s.landed && s.landing - s.t >= 4 && !shut(s, "goal")) s.scenes.push(goalScene(s));
   // The long stories come first. But somebody new gets in to see you at least every third season, on top of them if the day is otherwise free.
   const quiet = !s.scenes.length, big = Gate.open(s) ?? (A.due(s) ? A.open(s) : null) ?? R.open(s) ?? P.open(s) ?? A.open(s), arc = big ?? arcScene(s); if (arc) s.scenes.push(arc);
+  if (big?.kind === "ask" && quiet && big.id !== "postern") { const own = arcScene(s); if (own && own.A !== big.A) s.scenes.push(own); } // a man who wants something doesn't hold up anybody else's story
   if ((!arc && !(s.flags.staged && s.t < 4 && s.scenes.length)) || (!big && quiet && !shut(s, "sayings") && s.t >= 3 && s.t - (s.flags.lastAud ?? 0) >= 3)) { const a = audience(s); if (a) { s.scenes.push(a); s.flags.lastAud = s.t; } }
   if (!s.scenes.length) s.phase = "plan";
 }
@@ -884,9 +885,9 @@ function plague(s: State) {
 }
 function threaten(s: State) {
   // fresh men come to him for the last season, so that a siege which has gone well can still be lost
-  if (s.t === endAt(s) - 1 && s.flags.landedWith) s.storm = Math.max(s.storm, Math.round(s.flags.landedWith * (s.mode === "learn" ? 0.55 : 0.65)));
+  if (s.t === endAt(s) - 1 && s.flags.landedWith) s.storm = Math.max(s.storm, Math.round(s.flags.landedWith * 0.55));
   const on = (["walls", "ships", "army"] as const).map((x) => [rnd(s), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-  s.attacks = [{ on: on[0], force: Math.max(4, Math.round(s.storm * (s.t === endAt(s) - 1 && s.mode !== "learn" ? 0.75 : 0.66)) + int(s, -1, 2)) }, { on: on[1], force: Math.max(3, Math.round(s.storm * (s.t === endAt(s) - 1 && s.mode !== "learn" ? 0.65 : 0.5)) + int(s, -1, 2)) }];
+  s.attacks = [{ on: on[0], force: Math.max(4, Math.round(s.storm * 0.66) + int(s, -1, 2)) }, { on: on[1], force: Math.max(3, Math.round(s.storm * 0.5) + int(s, -1, 2)) }];
   // in his last season he comes at everything at once
   if (s.t === endAt(s) - 1) s.attacks.push({ on: on[2], force: Math.max(3, Math.round(s.storm * 0.5) + int(s, -1, 2)) });
 }

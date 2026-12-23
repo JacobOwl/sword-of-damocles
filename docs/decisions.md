@@ -956,3 +956,14 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 
 - **Jacob asked** for ways to add "some creative god/religion flavor or minor mechanic". Ideas only, nothing built: https://claude.ai/artifact/M6a7tm8Gty3u4Ks9UeGnsG.
 - **Our proposal, not yet Jacob's decision:** the men disagree about the gods, by trait, and the game never says who's right. No favour meter for each god.
+
+**2026-12-22, night: three more changes from the fun study (thread 66)**
+
+- **Asked for by Jacob only as "KEEP GOING MORE WORK".** Which changes to build was our pick (3, 4 and 5 of the study). Jacob hasn't played them.
+- **Early clues leave more than one man.** For a plot's first three seasons, a clue that would leave one man alone is held back, unless you earned it (a debt called in, a scene, a man watched). The plot box no longer says "You live": it says whether your guard is enough, and how to find out more.
+- **A man asks, then demands, then acts** (`reign/core/asks.ts`, `reign/data/asks.json`). One man at a time, from the fourth season. He asks for what he wants. Put him off or refuse him and he comes back to demand it in front of the others. Refuse that, and if you don't hold him he starts or joins a plot, or leaves for Carthage. Each answer says how he'd stand afterwards. The season list keeps count, and a favour or the seat he wanted settles it. A man who wants your chair now mostly starts a plot only after this, or when nothing holds him.
+- **The last season of the siege** (`reign/core/gate.ts`): fresh men come to Himilcon, he attacks walls, harbour and field at once, and somebody has offered to open the small gate. You trust the man in charge, watch it yourself, or pay to brick it up.
+- **Measured, 60 scripted first reigns each:** one suspect at the first clue fell from about a third to about a tenth. About a third of killers now have an asking behind them that you can look back on. A careful ruler wins about as often as before (35% then, 32% now); a generous one 60% then, 57% now. **Not achieved:** reigns already decided at the landing fell for the generous ruler (75% to 52%) but not for the careful one (42% to 48%).
+- **Cost we found and partly mended:** the askings crowded out the men's own stories. Both can now come in one season; there are still fewer stories than before (0.45 chapters a season against 0.63).
+- **Eight faults from the empire's newcomer test,** all in shared files: the favour card counts the might it gives him; a wounded man says so; "How they took it" is higher in the report; "Turn your honours down" shows its effect and the right number; the same breaking scene doesn't come for two men in a row; no tooltip opens until the mouse moves; an apology costs guard when there's no dread to pay with; picking a man and then a job sends him.
+- **The version before this** is commit e0f4179 on main (PR 183), and the built page is in the project files, `reign/before-suspects/`.
