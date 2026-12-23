@@ -982,3 +982,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Jacob's decision:** "Signs and the woman with the broom", from four ideas. The debt to Demeter and the festival plot stay parked.
 - **How a sign works:** the man you listen to likes you more and grows by 1 might. A devout man minds it when you explain a sign away. While there's a plot, one man may tell you to go out without your guard. It's usually a plotter, but sometimes an honest man, so it's a clue and not proof. Three sayings give you an answer of your own.
 - **The game never says if a sign is true.**
+
+## 2026-12-22 (night): the signs go live
+- Done: thread 88's signs and the woman with the broom checked in play and put on the live page. All four answers to a sign now fit on a short laptop screen (1366 by 768) without scrolling.
+- Checked: saves from the page before this one load. Saves stopped on scenes that have since been removed (troublemakers, the false bribe, harvest arms, bees, oracle) can be answered and played to the end. The bees and oracle saves were made by hand from the old scene data, because no scripted reign reached them.
+- Open: Jacob hasn't played it.
