@@ -48,7 +48,7 @@ function demand(s: State, a: Ask): Scene {
 /** How he'd stand once you'd given that answer, from what you can see. */
 function after(s: State, id: string, fx: Fx[]): string {
   const sum = (k: string) => fx.filter((f) => f[0] === k && f[1] === "A").reduce((n, f) => n + +f[2], 0), k = C.risk(s, id, sum("love"), 0, sum("might")).k;
-  return k === "held" ? "After this you'd hold him." : k === "says" ? "After this you'd hold him, if he means what he says." : k === "could" ? "After this you couldn't be sure of him." : "After this he'd be ready to turn.";
+  const n = G.short(id); return k === "held" ? `After this you'd hold ${n}.` : k === "says" ? `After this you'd hold ${n}, if he means what he says.` : k === "could" ? `After this you couldn't be sure of ${n}.` : `After this ${n} would be ready to turn.`;
 }
 const score = (s: State, x: string) => s.men[x].might + (["respect", "glory", "power"].includes(s.men[x].want) ? 4 : 0);
 const fill = (x: string, a: string, b?: string) => x.replace(/\{A\}/g, G.short(a)).replace(/\{B\}/g, b ? G.short(b) : "the porter");
