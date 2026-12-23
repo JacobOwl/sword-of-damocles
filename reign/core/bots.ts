@@ -39,6 +39,12 @@ function routine(s: State, careful: boolean, avoid: string[] = []) {
   } else { const id = best((x) => G.skillIn(s, x, "war")); if (id && ["sure"].includes(G.preview(s, id, "camp").result)) send(id, "camp"); }
   // the seats that will be attacked
   for (const a of s.attacks) { const id = s.landed ? best((x) => G.skillIn(s, x, "war")) : undefined; if (id && !used.has(id)) send(id, `post:${a.on}`); }
+  // soldiers from the field for whatever they can save
+  if (careful && s.landed && s.attacks.length) {
+    const short = (on: "walls" | "ships" | "army") => { const a = s.attacks.find((x) => x.on === on); return a ? a.force + 1 - G.defence(s, on).total : -99; };
+    for (const on of (["walls", "ships"] as const).slice().sort((a, b) => short(a) - short(b))) { const n = short(on); if (n > 0 && G.field(s) - n >= 0 && (short("army") + n <= 0 || n < 99 && s.attacks.every((a) => a.on !== "army"))) G.lend(s, on, n); }
+    if (G.canHire(s) && s.attacks.some((a) => short(a.on) > 0)) G.hire(s);
+  }
   // jobs on the map
   for (const m of s.matters) { const d = matterDef(m.id), spot = `matter:${m.uid}`; const id = best((x) => G.skillIn(s, x, d.skill) - (hold(x) ? 0.5 : 0) + (careful && d.star && x === YOU ? 1 : 0)); if (id && G.skillIn(s, id, d.skill) + (s.silver > 5 ? 1 : 0) >= m.need) { if (G.skillIn(s, id, d.skill) < m.need) G.setBacking(s, spot, 1); send(id, spot); } }
   // the remaining seats

@@ -10,6 +10,7 @@ export const shut = (s: State, key: string) => !!s.flags.staged && s.t < (OPENS[
 export const openPosts = (s: State) => POSTS.filter((p) => !shut(s, p.id));
 /** What the panel says is new, the season it opens. */
 export function news(s: State): { title: string; text: string }[] {
+  if (s.flags.staged && s.landed && s.t === s.landing) return [{ title: `${G.foe(s)} is at the walls`, text: "Each season he strikes the weakest of your three places, and one other. You can move soldiers from the field to the walls or the harbour, for that season only. You may not be able to hold everything. Three breaches and the city falls." }];
   if (!s.flags.staged || s.landed) return [];
   if (s.t === 1) return [
     { title: "The spies", text: "A man you don't hold well enough may plot to kill you. Whoever is on the spies brings you clues about who it is. He can also follow one man and tell you what that man feels." }];

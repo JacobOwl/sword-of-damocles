@@ -215,9 +215,9 @@ export function preview(s: State, id: string, spot: string): Preview {
     const need = kind === "camp" ? campNeed(s) : townNeed(s, arg);
     if (kind === "war" && !canMarch(s, arg)) return { ok: false, why: "You need to hold a town next to it first.", result: "fail", gives: [] };
     if (kind === "war" && s.landed) return { ok: false, why: "Himilcon is between you and it.", result: "fail", gives: [] };
-    const k = skillIn(s, id, "war") + (id === YOU && mine(s, "relentless") ? 1 : 0), weary = kind === "war" ? tired(s) : 0, total = s.army + k + back - weary;
+    const k = skillIn(s, id, "war") + (id === YOU && mine(s, "relentless") ? 1 : 0), weary = kind === "war" ? tired(s) : 0, total = field(s) + k + back - weary;
     const result = isFight(kind, total - need) ? "close" : total >= need ? "sure" : "fail";
-    return { ok: true, total, need, result, parts: `Army ${s.army} + War ${k}${back ? ` + ${back} silver` : ""}${weary ? ` − ${weary} tired` : ""}`, gives: result === "fail" ? ["Army −3"] : kind === "camp" ? ["Breaks the siege. You win."] : [`${TOWNS[arg].name} is yours`, "Army −1", ...(TOWNS[arg].holder === "tribute" && s.towns[arg].holder !== "carthage" ? ["Breaks the treaty: Himilcon +1"] : [])], note: result === "close" ? closeNote(s, id) : undefined };
+    return { ok: true, total, need, result, parts: `Army ${field(s)} + War ${k}${back ? ` + ${back} silver` : ""}${weary ? ` − ${weary} tired` : ""}`, gives: result === "fail" ? ["Army −3"] : kind === "camp" ? ["Breaks the siege. You win."] : [`${TOWNS[arg].name} is yours`, "Army −1", ...(TOWNS[arg].holder === "tribute" && s.towns[arg].holder !== "carthage" ? ["Breaks the treaty: Himilcon +1"] : [])], note: result === "close" ? closeNote(s, id) : undefined };
   }
   if (kind === "talk") {
     if (!canMarch(s, arg)) return { ok: false, why: "You need a town next to it first.", result: "fail", gives: [] };
@@ -835,10 +835,10 @@ export function ruleOn(s: State) {
 const asYou = (x: string) => x.split(/(?<=[.?!"]) (?=[A-Z{"])/).map((q) => (!q.includes("{A}") ? q : q.replace(/\{A\}'s/g, "your").replace(/\{A\} was\b/g, "you were").replace(/\{A\} says/g, "you say").replace(/\{A\}/g, "you").replace(/ half of his men/, " half of your men").replace(/half his own/, "half your own").replace(/his beard/, "your beard").replace(/cursed you by name, and he came/, "cursed you by name, and you came").replace(/^(["']?)([a-z])/, (_m, a, b) => a + b.toUpperCase()))).join(" ");
 
 // ---------- the start of a season ----------
-function openSeason(s: State) {
+export function openSeason(s: State) {
   const friends = Object.values(s.towns).filter((t) => t.holder === "ally").map((t) => t.id);
   if (!s.landed && friends.length >= 2 && s.t >= 3 && s.t - (s.flags.courtedAt ?? -9) >= 2) { const town = friends[(s.seed + s.t) % friends.length]; s.flags.courted = { town, t: s.t }; s.flags.courtedAt = s.t; }
-  s.plan = {}; s.backing = {}; s.watch = null; s.decreeUsed = false; s.phase = "scene"; s.flags.start = { ...s.posts };
+  s.plan = {}; s.backing = {}; s.watch = null; s.flags.lent = undefined; s.decreeUsed = false; s.phase = "scene"; s.flags.start = { ...s.posts };
   s.flags.cands = [...s.pool].map((x) => [rnd(s), x] as [number, string]).sort((a, b) => a[0] - b[0]).slice(0, 3).map((x) => x[1]);
   if (s.plot) {
     const p = s.plot, all = plotAll(s), w = p.was, q = plotGuess(s), blind = !q.by || (q.by !== YOU_ID && p.members.includes(q.by));
@@ -883,21 +883,35 @@ function plague(s: State) {
   story(s, "Plague broke out in the Carthaginian camp.", true);
   s.scenes.push({ kind: "plague", art: "sickness", history: true, source: "Diodorus 14.70.4 to 14.71", title: "Plague in his camp", text: `He'd camped on low ground by the marsh, and it's been the hottest summer anyone remembers. First they buried their dead. Now there are too many, and the men who nurse them fall sick as well. Himilcon falls from ${before} to ${s.storm}.\n\nIf you mean to attack his camp, he'll never be weaker.`, options: [{ label: "Look at the map", fx: [] }] });
 }
+/** How much of his strength he throws at one place. A tyrant's Himilcon lands with far more men. */
+const share = (s: State) => (s.mode === "learn" ? 0.8 : 0.6);
+export const blow = (s: State) => Math.max(4, Math.round(s.storm * share(s)));
 function threaten(s: State) {
   // fresh men come to him for the last season, so that a siege which has gone well can still be lost
-  if (s.t === endAt(s) - 1 && s.flags.landedWith) s.storm = Math.max(s.storm, Math.round(s.flags.landedWith * 0.55));
+  if (s.t === endAt(s) - 1 && s.flags.landedWith) s.storm = Math.max(s.storm, Math.round(s.flags.landedWith * 0.65));
   const on = (["walls", "ships", "army"] as const).map((x) => [rnd(s), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-  s.attacks = [{ on: on[0], force: Math.max(4, Math.round(s.storm * 0.66) + int(s, -1, 2)) }, { on: on[1], force: Math.max(3, Math.round(s.storm * 0.5) + int(s, -1, 2)) }];
+  // he has eyes too: the first blow falls on the weakest place, and the second where he likes
+  const soft = [...on].sort((a, b) => defence(s, a).total - defence(s, b).total)[0]; on.sort((a, b) => +(b === soft) - +(a === soft));
+  const hard = share(s);
+  s.attacks = [{ on: on[0], force: Math.max(4, Math.round(s.storm * hard) + int(s, -1, 2)) }, { on: on[1], force: Math.max(3, Math.round(s.storm * hard * 0.77) + int(s, -1, 2)) }];
   // in his last season he comes at everything at once
   if (s.t === endAt(s) - 1) s.attacks.push({ on: on[2], force: Math.max(3, Math.round(s.storm * 0.5) + int(s, -1, 2)) });
 }
-export const defence = (s: State, on: "walls" | "ships" | "army") => { const h = s.posts[on]; const who = h && !away(s, h) ? h : null; return { total: s[on] + (who ? skillIn(s, who, "war") : 0) + ((on === "walls" && W.built(s, "catapults")) || (on === "ships" && W.built(s, "fives")) ? 3 : 0), who }; };
+/** Soldiers taken out of the field for this season, to stand on the walls or along the harbour. */
+export const lent = (s: State): number => (s.flags.lent?.walls ?? 0) + (s.flags.lent?.ships ?? 0);
+export const field = (s: State) => s.army - lent(s);
+/** Moves two soldiers' worth at a time, there or back. They're all in the field again next season. */
+export function lend(s: State, on: "walls" | "ships", n: number) {
+  if (s.phase !== "plan" || !s.landed || s.trial) return; const l = { walls: 0, ships: 0, ...s.flags.lent }, to = Math.max(0, Math.min(l[on] + n, l[on] + field(s))); if (to === l[on]) return;
+  s.inputs.push({ k: "lend", on, n }); s.flags.lent = { ...l, [on]: to };
+}
+export const defence = (s: State, on: "walls" | "ships" | "army") => { const h = s.posts[on]; const who = h && !away(s, h) ? h : null; return { total: (on === "army" ? field(s) : s[on] + (s.flags.lent?.[on] ?? 0)) + (who ? skillIn(s, who, "war") : 0) + ((on === "walls" && W.built(s, "catapults")) || (on === "ships" && W.built(s, "fives")) ? 3 : 0), who }; };
 /** What the man in that chair will add this season before the blow comes. */
 export const readied = (s: State, on: "walls" | "ships" | "army") => { const h = s.posts[on]; return h && !away(s, h) && s.silver - committed(s) >= workCost(s, on) ? Math.min(20 - s[on], postYield(s, h, on)) : 0; };
 /** The year before he lands, which arms couldn't stand his usual blow. */
 export function weakArms(s: State) {
   if (s.landed || s.landing - s.t > 4) return [];
-  const need = Math.max(4, Math.round(s.storm * 0.6));
+  const need = blow(s);
   return (["walls", "ships", "army"] as const).map((on) => ({ on, have: defence(s, on).total, need })).filter((x) => x.have < x.need - 1);
 }
 /** Soldiers for hire, once a season, for a ruler with more silver than he can use. Diodorus 14.8.6 and 14.9.2: Campanians in Dionysius' pay. */
