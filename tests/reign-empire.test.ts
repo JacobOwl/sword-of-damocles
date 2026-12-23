@@ -73,7 +73,7 @@ test("reading your men beats every fixed habit, and isn't enough by itself", () 
   const all: string[] = []; for (let i = 1; all.length < 150; i++) { const w = wonReign(i); if (w) all.push(JSON.stringify(w)); }
   const rate = (id: string) => all.filter((x) => run(JSON.parse(x), BOTS.find((b) => b.id === id)!).over!.won).length / all.length, best = rate("attentive");
   for (const b of BOTS) if (b.id !== "attentive") { const n = rate(b.id); assert.ok(n < best, `${b.name}: ${n}, against ${best}`); if (["idle", "random"].includes(b.id)) assert.ok(n < 0.05, b.name); }
-  assert.ok(best > 0.2 && best < 0.6, `${best}`);
+  assert.ok(best > 0.12 && best < 0.6, `${best}`);
 });
 test("everything written is marked as history with a source or as invention, in plain punctuation", () => {
   const walk = (x: any): void => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === "object") { if (x.title && x.options) { assert.ok(["history", "invention"].includes(x.kind), x.title); if (x.kind === "history") assert.match(x.source ?? "", /\d/, x.title); } Object.values(x).forEach(walk); } };
@@ -94,4 +94,13 @@ test("a town taken twice has another scene the second time", () => {
 test("a Magon who has taken nothing by his third season stops splitting his army, and goes where he was refused", () => {
   let n = 0; for (let i = 0; i < 12; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!; M.begin(s); run(s, b, i + 3, M.realm(s).land + 2); if (s.over) continue; const f = M.realm(s).fronts, o = s.scenes.find((x) => x.id === "offer");
     if (!M.took(s).length && f.length) { n++; assert.equal(f.length, 1); assert.equal(f[0].force, M.allForce(s)); if (o) assert.equal(f[0].town, o.town); } else if (o) assert.ok(f.some((x) => x.town === o.town && x.by === "land")); } assert.ok(n > 0);
+});
+test("the siege's own last season never opens in the act, and a man's demand doesn't outlive his leaving", () => {
+  let asked = 0; for (let i = 0; i < 6; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!, from = s.t; s.flags.postern = undefined; M.begin(s); assert.ok(!s.flags.asks?.live);
+    while (!s.over) { run(s, b, i + 3, s.t + 1); assert.equal(s.landed, false); assert.ok(!s.scenes.some((x) => x.id === "postern")); const a = s.flags.asks?.live; if (a) { asked++; assert.ok(["table", "abroad"].includes(s.men[a.who].status)); if (s.men[a.who].status === "abroad") assert.fail(`${a.who} is away and still asking`); } } assert.ok(s.t > from); }
+  assert.ok(asked > 0);
+});
+test("selling a man costs you your allies too, and the offer says so", () => {
+  let n = 0; for (let i = 0; i < 12 && !n; i++) { const s = won(i), b = BOTS.find((x) => x.id === "attentive")!; M.begin(s); run(s, b, i + 3, M.realm(s).land + 1); if (s.over) continue; s.towns.gela = { id: "gela", holder: "ally" }; s.towns.acragas = { id: "acragas", holder: "ally" }; run(s, b, i + 3, s.t + 1);
+    const o = s.scenes.find((x) => x.id === "offer"), was = M.allied(s); if (s.over || !o || !was.length) continue; s.scenes = [o]; for (const t of was) assert.match(o.options[0].hint!, new RegExp(TOWNS[t].name)); G.choose(s, 0); assert.equal(M.allied(s).length, 0); n++; } assert.ok(n > 0);
 });

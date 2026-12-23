@@ -17,6 +17,8 @@ const okay = (s: State, id: string, sp: string) => G.preview(s, id, sp).ok;
 function plan(s: State, b: EBot, r: R) {
   if (s.phase !== "plan") return; const R_ = M.realm(s), out = () => M.abroad(s).length + Object.values(s.plan).filter((x) => x.startsWith("hold:")).length;
   if (b.ties && !s.decreeUsed) for (const x of G.table(s)) { if (G.decree(s, { kind: "oath", who: x })) break; }
+  // a man who might go out there is sworn first, if he can be
+  if (b.reads && !s.decreeUsed) for (const x of [...ready(s)].sort((p, q) => fair(s, q) - fair(s, p)).slice(0, 3)) if (M.sound(s, x) !== "yes" && !s.men[x].oath && G.decree(s, { kind: "oath", who: x })) break;
   // the letters
   if (b.reads) for (const [t, g] of Object.entries(R_.govs)) {
     const l = M.lettersOf(s, t), last = l[l.length - 1], odd = !!last && (last.tone === "sweet" || last.tone === "excuse"), old = s.t - Math.max(g.since, g.seen?.t ?? -9) >= 4, sure = g.seen?.bad && s.t - g.seen.t <= 3, ship = g.ship !== undefined && !!s.posts.spies && s.t - g.ship <= 2;
@@ -25,8 +27,8 @@ function plan(s: State, b: EBot, r: R) {
     if ((odd || ship || old) && !Object.values(s.plan).includes(`look:${t}`) && !(g.seen && s.t - g.seen.t <= 1)) { const w = top(ready(s).filter((x) => G.skillIn(s, x, "secrets") * 2 >= s.men[g.who].might && !G.isFriend(s, x, g.who)), (x) => G.skillIn(s, x, "secrets") - (G.postOf(s, x) === "door" ? 3 : 0)); if (w) G.place(s, w, `look:${t}`); else if (okay(s, YOU, `look:${t}`) && G.guardNow(s) - 3 > G.plotGuess(s).hi) G.place(s, YOU, `look:${t}`); }
   }
   // empty towns, the one in danger first
-  for (const t of M.bare(s).sort((a, c) => +(R_.courted === c) - +(R_.courted === a) || (TOWNS[c].need ?? 0) - (TOWNS[a].need ?? 0))) { if (out() >= b.most || R_.last || G.table(s).length <= 3) break; const w = b.sends(s, r); if (w && okay(s, w, `hold:${t}`)) G.place(s, w, `hold:${t}`); }
-  if (b.home !== nothing && b.home !== clicks && s.silver >= 9) { const t = M.held(s).filter((x) => !M.wallBlocked(s, x)).sort((x, y) => +!!M.govOf(s, y) - +!!M.govOf(s, x) || M.total(s, x) - M.total(s, y))[0]; if (t) M.wall(s, t); }
+  for (const t of M.bare(s).sort((a, c) => +(R_.courted === c) - +(R_.courted === a) || (TOWNS[c].need ?? 0) - (TOWNS[a].need ?? 0))) { if (out() >= b.most || R_.last || G.table(s).length <= (b.reads ? 4 : 3)) break; const w = b.sends(s, r); if (w && okay(s, w, `hold:${t}`)) G.place(s, w, `hold:${t}`); }
+  if (b.home !== nothing && b.home !== clicks && s.silver >= (b.reads ? 6 : 9)) { const t = M.held(s).filter((x) => !M.wallBlocked(s, x)).sort((x, y) => +!!M.govOf(s, y) - +!!M.govOf(s, x) || M.total(s, x) - M.total(s, y))[0]; if (t) M.wall(s, t); }
   // Magon
   if (b.helps && R_.fronts.length) { const f = R_.fronts.map((x) => ({ x, gap: x.force - M.total(s, x.town) })).filter((x) => x.gap > 0 && M.held(s).includes(x.x.town)).sort((p, q) => p.gap - q.gap)[0]; if (f) { const w = top([...ready(s), ...(s.hurt > s.t ? [] : [YOU])].filter((x) => okay(s, x, `war-relief:${f.x.town}`)), (x) => G.skillIn(s, x, "war") - (x === YOU ? 1 : 0)); if (w && G.preview(s, w, `war-relief:${f.x.town}`).result === "sure") G.place(s, w, `war-relief:${f.x.town}`); } }
   if (R_.last) { const w = top(ready(s), (x) => G.skillIn(s, x, "war")); if (w) G.place(s, w, "post:walls"); }
@@ -39,7 +41,7 @@ function answer(s: State, b: EBot, r: R): number {
   const try_ = (...xs: string[]) => xs.map(at).find((i) => i >= 0) ?? ok[0], A = sc.A!, bad = A ? M.govOf(s, sc.town ?? "")?.seen?.bad : false;
   if (sc.id === "visit") return try_(bad ? "home" : "stay", "seize", "stay");
   if (sc.id?.startsWith("thread:")) return try_("buy", s.men[A].oath ? "stand" : "out");
-  if (sc.id === "last") return M.atHome(s) >= M.lastForce(s) ? try_("alone") : try_("fires", "alone");
+  if (sc.id === "offer") return M.counted(s).length - 1 - M.allied(s).length >= M.NEED_TOWNS ? try_("sell") : try_("refuse"); if (sc.id === "last") return M.atHome(s) >= M.lastForce(s) ? try_("alone") : try_("fires", "alone");
   if (sc.id === "desert") return s.army >= 10 ? try_("fight") : try_("wait"); if (sc.id === "agyris") return try_("gifts", "visit");
   return try_("land", "repay", "aloud", "keep", "both", "bride", "refuse", "gift", "ask", "war");
 }
@@ -58,7 +60,7 @@ export const BOTS: EBot[] = [
   { id: "big", name: "Sends the biggest man, reads nothing", home: steady, sends: (s) => top(ready(s), (x) => s.men[x].might), reads: false, helps: true, most: 9 },
   { id: "oaths", name: "Swears everybody, reads nothing", home: steady, sends: (s) => top(ready(s).filter((x) => s.men[x].oath), (x) => G.skillIn(s, x, "war")), reads: false, helps: true, ties: true, most: 9 },
   { id: "soldier", name: "Sends the best soldiers, reads nothing", home: steady, sends: (s) => top(ready(s), (x) => G.skillIn(s, x, "war")), reads: false, helps: true, most: 9 },
-  { id: "attentive", name: "Pays attention to the men", home: steady, sends: (s) => { const w = top(ready(s), (x) => fair(s, x)); return w && fair(s, w) > 0 ? w : null; }, reads: true, helps: true, most: 4 },
+  { id: "attentive", name: "Pays attention to the men", home: steady, sends: (s) => { const w = top(ready(s), (x) => fair(s, x)); return w && fair(s, w) > 0 ? w : null; }, reads: true, helps: true, ties: true, most: 4 },
 ];
 /** A first act that was won, by the scripted player who pays attention. */
 export function wonReign(seed: number): State | null { const s = play(seed, actOne, "tyrant"); return s.over?.won && s.over.how !== "master" ? s : null; }

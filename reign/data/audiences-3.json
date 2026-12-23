@@ -5,7 +5,7 @@
    "id": "twentydays",
    "kind": "invention",
    "art": "assembly",
-   "title": "\"In twenty days\"",
+   "title": "{B} says he'd win in twenty days",
    "source": "Borrowed from Athens: Nicias hands his command to Cleon, Thucydides 4.27 to 4.28",
    "once": true,
    "A": {
@@ -15,10 +15,10 @@
     "idle": true
    },
    "prio": 8,
-   "text": "{A} has told the assembly that the war will be slow. {B} stands up. If the generals were men, he says, it would be over, and he could do it himself in twenty days.\n\n{A} looks at him for a while. Then he says that {B} may have the command, and that he'd be glad to see it done.",
+   "text": "{A}, your general, has told the assembly that the war will be slow. {B} calls him a coward, and says he could finish it himself in twenty days. {A} offers him the command.",
    "options": [
     {
-     "label": "\"Then let him go\"",
+     "label": "Give {B} the command",
      "fx": [
       [
        "might",
@@ -40,7 +40,7 @@
        3
       ]
      ],
-     "after": "He tried to get out of it, and the more he backed away the louder they shouted for him to sail. Sensible people were pleased, since they'd be rid of the enemy or of {B}. He was home on the nineteenth day with a ship full of prisoners."
+     "after": "You gave him the command. He tried to get out of it, but the crowd shouted for him to sail. He was home on the nineteenth day with a ship full of prisoners."
     },
     {
      "label": "Tell {B} to sit down",
@@ -56,10 +56,10 @@
        -2
       ]
      ],
-     "after": "He sat down. He's told several people since that he'd have done it in fifteen."
+     "after": "You told {B} to sit down. He's told several people since that he'd have done it in fifteen."
     },
     {
-     "label": "Send them together",
+     "label": "Send them both",
      "fx": [
       [
        "army",
@@ -76,10 +76,10 @@
        -1
       ]
      ],
-     "after": "They didn't speak on the march. Each of them drilled his half of the army until dark, so as to be better than the other half."
+     "after": "You sent them both. They didn't speak on the march. Each drilled his half of the army until dark, to be better than the other half."
     },
     {
-     "label": "Ask {B} to tell everyone his plan",
+     "label": "Ask {B} to explain his plan",
      "ifYou": "orator",
      "fx": [
       [
@@ -92,7 +92,7 @@
        1
       ]
      ],
-     "after": "He talked for an hour. A fisherman asked him where the boats would come from, and he said that he'd thought of that, and sat down."
+     "after": "You asked {B} to explain his plan. A fisherman asked where the boats would come from. He said that he'd thought of that, and sat down."
     }
    ]
   },
@@ -100,7 +100,7 @@
    "id": "samecup",
    "kind": "invention",
    "art": "feast",
-   "title": "Gold on every table",
+   "title": "Egesta says that it can pay",
    "source": "Borrowed from Egesta in Sicily, which fooled the envoys from Athens this way: Thucydides 6.46",
    "once": true,
    "A": {
@@ -110,10 +110,10 @@
     "any": true
    },
    "prio": 7,
-   "text": "Egesta wants you for an ally, and says that it can pay for the war. {A} went to see the money. He dined at nine houses, and there was gold on every table.\n\n{B} went with him. He says that one of the cups had a dent in the rim, and that he drank from it nine times.",
+   "text": "Egesta wants your soldiers, and says that it can pay. {A} dined at nine houses there and saw gold on every table. {B} says it was the same gold, carried from house to house. One cup had a dent, and he drank from it nine times.",
    "options": [
     {
-     "label": "Trust {A}. Send the soldiers",
+     "label": "Trust {A}, and send soldiers",
      "fx": [
       [
        "silver",
@@ -134,10 +134,10 @@
        -1
       ]
      ],
-     "after": "They paid for the first month in good silver. When you asked for the second they showed your men the temple treasure, which was mostly plate."
+     "after": "You sent soldiers. They paid for the first month in good silver. After that they had nothing."
     },
     {
-     "label": "Write and ask for the loan of that cup",
+     "label": "Ask Egesta to lend you that cup",
      "fx": [
       [
        "love",
@@ -154,10 +154,10 @@
        1
       ]
      ],
-     "after": "It came by the next ship, wrapped in wool, with a letter about the friendship of cities. {A} has asked you not to use it when he's at dinner."
+     "after": "You asked them for the loan of that cup, and it came by the next ship. {A} has asked you not to use it when he's at dinner."
     },
     {
-     "label": "Be their ally, and pay them",
+     "label": "Help them anyway, and pay them",
      "cost": 3,
      "fx": [
       [
@@ -169,7 +169,7 @@
        -3
       ]
      ],
-     "after": "They'd expected to be found out, and you sent them silver. Himilcon's recruiters came to Egesta that summer, and the people shut the gate and said that nobody was at home."
+     "after": "You helped them, and sent them silver. When Himilcon's recruiters came that summer, Egesta shut its gate."
     }
    ]
   },
@@ -177,7 +177,7 @@
    "id": "fivesons",
    "kind": "invention",
    "art": "arms",
-   "title": "He has five sons",
+   "title": "{A} asks for one son back",
    "source": "Borrowed from Lydia: Pythius and Xerxes, Herodotus 7.27 to 7.29 and 7.38 to 7.39",
    "once": true,
    "A": {
@@ -185,10 +185,10 @@
    },
    "prio": 7.5,
    "min": 2,
-   "text": "{A} came to you before the others and offered his own silver for the war. Today he wants a small thing in return. He has five sons, and all five are in the army. He'd like to keep the eldest at home, to look after him when he's old.",
+   "text": "{A} gave you his own silver for the war. All five of his sons are in your army. He asks to keep the eldest at home, to look after him when he's old.",
    "options": [
     {
-     "label": "Let him keep the eldest",
+     "label": "Let the eldest stay home",
      "fx": [
       [
        "silver",
@@ -204,10 +204,10 @@
        -2
       ]
      ],
-     "after": "The boy went home that night. Within the week you'd heard from eleven other fathers, every one of them with silver to offer and an eldest son."
+     "after": "You let the eldest stay home. Within the week eleven other fathers came, each with silver to offer and an eldest son."
     },
     {
-     "label": "Give him his silver back. All five march",
+     "label": "Return his silver, and take all five",
      "fx": [
       [
        "people",
@@ -223,7 +223,7 @@
        -2
       ]
      ],
-     "after": "Four men carried it through the streets to his door, in daylight. The people who have sons and no silver came out to watch it go by."
+     "after": "You returned his silver. Four men carried it to his door in daylight, and people who have sons and no silver came out to watch."
     },
     {
      "label": "Put the eldest in the front rank",
@@ -246,7 +246,7 @@
        -4
       ]
      ],
-     "after": "You kept the silver. The eldest was put where the whole army could see him, and he was killed at a ford in the first week. Nobody has asked you to excuse a son since then."
+     "after": "You kept the silver, and put the eldest in the front rank. He was killed in the first week. Nobody has asked you to excuse a son since."
     }
    ]
   },
@@ -254,12 +254,12 @@
    "id": "onebrother",
    "kind": "invention",
    "art": "gate",
-   "title": "One of them",
+   "title": "She can save only one",
    "source": "Borrowed from Persia: the wife of Intaphrenes and King Darius, Herodotus 3.118 to 3.119",
    "once": true,
    "recentKill": true,
    "prio": 9,
-   "text": "When {K} died you locked up some of his family. A woman has stood at your gate for six days about it. You have her husband, her two boys and her brother.\n\nYou sent to tell her that she could have one of them. She's asked for the brother.",
+   "text": "After {K} died you locked up some of his family. A woman has begged at your gate for six days. You hold her husband, her two boys and her brother. You offered her one of them, and she chose her brother.",
    "options": [
     {
      "label": "Ask her why",
@@ -277,10 +277,10 @@
        -1
       ]
      ],
-     "after": "She said that she might have another husband, and other children by him, but her mother and father were dead and she couldn't get another brother. You gave her the brother, and the elder boy as well. The husband has asked what she said."
+     "after": "You asked her why. She could marry again and have more children, she said, but her parents were dead and she'd never have another brother. You gave her the elder boy as well."
     },
     {
-     "label": "Give her the brother. Keep the rest",
+     "label": "Give her the brother, and keep the rest",
      "fx": [
       [
        "dread",
@@ -295,7 +295,7 @@
        -1
       ]
      ],
-     "after": "He came out with his hand over his eyes, because of the light. She took his arm and they went down the hill. She hasn't been back."
+     "after": "You gave her the brother. He came out with his hand over his eyes, because of the light. She hasn't been back."
     },
     {
      "label": "Let them all go",
@@ -313,7 +313,7 @@
        -2
       ]
      ],
-     "after": "They walked home together, and nobody in the street knew whether to speak to them. The husband has bought a sword. He says that it's for the farm."
+     "after": "You let them all go. They walked home together. The husband has bought a sword. He says that it's for the farm."
     },
     {
      "label": "Send her away",
@@ -326,7 +326,7 @@
        "kinUp"
       ]
      ],
-     "after": "She stood there another three days. Then she wasn't there, and your guards were uneasy about it, and looked for her."
+     "after": "You sent her away. She stood there another three days. Then she wasn't there, and your guards went to look for her."
     }
    ]
   },
@@ -334,17 +334,17 @@
    "id": "whosewasit",
    "kind": "invention",
    "art": "hilltown",
-   "title": "Whose was it?",
+   "title": "A murderer wants your friendship",
    "source": "Borrowed from Aeolis, 399 BC: Dercylidas and Meidias, Xenophon, Hellenica 3.1.14 to 3.1.28",
    "once": true,
    "A": {
     "best": "silver"
    },
    "prio": 7,
-   "text": "A man from the hills has strangled his wife's mother, who ruled the town up there, and he's taken her treasure. Now he's afraid of the townspeople. He's sitting at your table, asking on what terms he can be your friend.\n\n{A} asks him whom the old woman paid her taxes to. To Carthage, he says.",
+   "text": "A man from the hills has murdered his wife's mother, who ruled their town, and stolen her treasure. He's afraid of the townspeople, and wants you to protect him. {A} points out that the old woman paid tax to Carthage.",
    "options": [
     {
-     "label": "\"Then it's Carthage's money, and Carthage is my enemy\"",
+     "label": "Seize it all as enemy money",
      "fx": [
       [
        "silver",
@@ -355,10 +355,10 @@
        2
       ]
      ],
-     "after": "He agreed with each step of it, and then your men went to seal the doors. He asked where he was to live. In his father's house, you told him, which was the proper place for a man. The other hill towns heard about it, and wrote to Himilcon."
+     "after": "You seized the treasure, because it was Carthage's money. The other hill towns heard about it, and wrote to Himilcon."
     },
     {
-     "label": "Be his friend, for half",
+     "label": "Protect him, for half",
      "fx": [
       [
        "silver",
@@ -373,10 +373,10 @@
        -2
       ]
      ],
-     "after": "He sent the half, and two hundred men who were glad to leave. In Syracuse the women make a sign with their fingers when he rides by."
+     "after": "You took him in. He sent the half, and two hundred men. In Syracuse the women make a sign with their fingers when he rides by."
     },
     {
-     "label": "Send him home to the townspeople",
+     "label": "Hand him to the townspeople",
      "fx": [
       [
        "people",
@@ -392,7 +392,7 @@
        -1
       ]
      ],
-     "after": "They were waiting for him at the gate. They've sent you a crown of oak leaves and a list of what he'd spent. {A} says that you might at least have asked for the treasure first."
+     "after": "You handed him over. They were waiting at the gate. They've sent you a crown of oak leaves. {A} says that you might have asked for the treasure first."
     }
    ]
   },
@@ -400,7 +400,7 @@
    "id": "hatesyoutoo",
    "kind": "invention",
    "art": "grainship",
-   "title": "\"Say what you like about me\"",
+   "title": "A trick to bring back {X}",
    "source": "Borrowed from the stage: Odysseus' plan to fetch the man he'd abandoned, Sophocles, Philoctetes 54 to 111",
    "once": true,
    "A": {
@@ -408,10 +408,10 @@
    },
    "exiles": true,
    "prio": 7,
-   "text": "You need {X} back, and he won't open a letter from you. {A} has thought of a way. He'll sail over and tell {X} that you've robbed him too, and that he's running from you. {X} will come aboard to comfort him.\n\n\"I'd have to say some hard things about you,\" says {A}.",
+   "text": "You need {X} home, and he won't open your letters. {A} offers to go to him, pretend that you've wronged him too, and get him on board. \"I'd have to say some hard things about you,\" says {A}.",
    "options": [
     {
-     "label": "\"Say what you like about me\"",
+     "label": "Let {A} trick him",
      "fx": [
       [
        "recall"
@@ -426,10 +426,10 @@
        "A"
       ]
      ],
-     "after": "{X} wept for him, and shared his bread, and came aboard. They told him when the land was out of sight. The captain says that {A} spoke against you for most of an afternoon, and never had to stop and think."
+     "after": "You let {A} trick him. {X} wept for him and came aboard. The captain says that {A} spoke against you all afternoon, and never had to stop and think."
     },
     {
-     "label": "Go over yourself, and ask him",
+     "label": "Go yourself, and ask him",
      "fx": [
       [
        "recall"
@@ -444,7 +444,7 @@
        -2
       ]
      ],
-     "after": "You found him mending a net. He let you stand there until he'd finished the row. People in Syracuse were surprised to hear that you'd left the city, and some of them made plans, and then you were back."
+     "after": "You went yourself. He was mending a net, and let you stand there until he'd finished the row. In Syracuse some men made plans while you were away."
     },
     {
      "label": "Leave him where he is",
@@ -459,7 +459,7 @@
        -1
       ]
      ],
-     "after": "{A} said that it was a pity. He'd already thought of some of the things he was going to say."
+     "after": "You left him where he was. {A} said that it was a pity. He'd already thought of some of the things he was going to say."
     }
    ]
   },
@@ -467,7 +467,7 @@
    "id": "weddinglaw",
    "kind": "invention",
    "art": "wedding",
-   "title": "The wine for your table",
+   "title": "{A} means to poison you",
    "source": "Borrowed from Carthage: Hanno's daughter's wedding and the law the senate passed, Justin 21.4",
    "once": true,
    "A": {
@@ -475,10 +475,10 @@
     "loveMax": 0
    },
    "prio": 9,
-   "text": "{A}'s daughter is to be married, and the whole city is invited. There's a separate table for you and your friends. Last night his steward came to tell you what's in the wine for that table.\n\nYou'd have trouble accusing him. Everyone in Syracuse likes {A}, and he's giving them all dinner.",
+   "text": "{A}'s daughter is getting married, and all the city is invited. His steward warns you that the wine for your table is poisoned. {A} is well liked, and people won't believe you easily.",
    "options": [
     {
-     "label": "Pass a law on what a wedding may cost",
+     "label": "Pass a law against big weddings",
      "fx": [
       [
        "might",
@@ -494,10 +494,10 @@
        -1
       ]
      ],
-     "after": "It allows thirty guests and one kind of wine. It doesn't mention anybody. {A} spoke in favour of it in the assembly, and praised the old simplicity. The wedding was very small."
+     "after": "You passed a law: thirty guests, and one kind of wine. {A} spoke in favour of it. The wedding was very small."
     },
     {
-     "label": "Go, and ask him to change cups with you",
+     "label": "Go, and ask him to swap cups",
      "fx": [
       [
        "reveal",
@@ -513,10 +513,10 @@
        -1
       ]
      ],
-     "after": "He said that he'd be honoured. A servant tripped then, and both cups went over, and the servant was thanked for it later by somebody. You watched {A}'s face the whole time."
+     "after": "You asked him to swap cups. He said that he'd be honoured. Then a servant tripped, and both cups went over. You watched {A}'s face the whole time."
     },
     {
-     "label": "Accuse him, and call the steward",
+     "label": "Accuse him in public",
      "fx": [
       [
        "might",
@@ -533,10 +533,10 @@
        -2
       ]
      ],
-     "after": "The steward said his piece. Half the city had already been told what there would be to eat, and they shouted him down. {A} has fewer friends among the careful people now, and you have fewer among the others."
+     "after": "You accused him. The steward said his piece, and half the city shouted him down. But the careful people keep away from {A} now."
     },
     {
-     "label": "Drink, and fall off the couch",
+     "label": "Pretend to drink, and fall down",
      "ifYou": "actor",
      "fx": [
       [
@@ -551,7 +551,7 @@
        -1
       ]
      ],
-     "after": "You'd poured it into the cushions. You lay on the floor with your eyes a little open. Everyone was running about and calling for a doctor except {W}, who went on eating."
+     "after": "You fell off your couch as if you were dying. Everyone was running about and calling for a doctor except {W}, who went on eating."
     }
    ]
   },
@@ -559,7 +559,7 @@
    "id": "wrongship",
    "kind": "invention",
    "art": "warship",
-   "title": "The ship he sank",
+   "title": "{A} sank one of your ships",
    "source": "Borrowed from Salamis: Artemisia rams a ship of her own side, and Xerxes admires it, Herodotus 8.87 to 8.88",
    "once": true,
    "A": {
@@ -570,7 +570,7 @@
    },
    "siege": true,
    "prio": 9,
-   "text": "You're watching the battle from the wall. {A}'s ship has rammed another and sunk it, and everybody near you cheers. There were three Carthaginians behind him, and now they've turned away, because they take him for one of theirs.\n\nThe ship that he sank was yours. {B}'s nephew was on it. {B} is standing beside you, and he cheered as well.",
+   "text": "{A}'s ship was chased by three enemies, so he rammed one of yours. They took him for a friend and turned away. {B}'s nephew was on the ship he sank. {B} is beside you, cheering, because he thinks it was an enemy.",
    "options": [
     {
      "label": "Crown {A} for it",
@@ -594,10 +594,10 @@
        1
       ]
      ],
-     "after": "He wore the crown for one evening. Nobody came out of that ship to say anything about it. {B} proposed his health."
+     "after": "You crowned him for it. Nobody came out of that ship to say anything about it. {B} proposed his health."
     },
     {
-     "label": "Tell {B}",
+     "label": "Tell {B} the truth",
      "fx": [
       [
        "ships",
@@ -619,10 +619,10 @@
        "B"
       ]
      ],
-     "after": "He asked you whether you were certain. Then he asked which of the bodies on the beach had been looked at yet, and went down to see."
+     "after": "You told {B} whose ship it was. He asked you if you were certain. Then he went down to look at the bodies on the beach."
     },
     {
-     "label": "Ask {A} about it, alone",
+     "label": "Ask {A} about it alone",
      "fx": [
       [
        "ships",
@@ -638,7 +638,7 @@
        1
       ]
      ],
-     "after": "He said that he'd taken it for an enemy. After some time he said that he'd known it by the eye painted on the bow, and that there were three behind him and only one in front."
+     "after": "You asked him about it alone. He said that he'd taken it for an enemy. After some time he said that he'd known it by the eye painted on the bow."
     }
    ]
   },
@@ -646,16 +646,16 @@
    "id": "calledout",
    "kind": "invention",
    "art": "siege",
-   "title": "He's called his enemy out",
+   "title": "Two enemies bring you a warning",
    "source": "Borrowed from Salamis: Aristides comes by night to Themistocles, Herodotus 8.79 to 8.81",
    "once": true,
    "rivals": true,
    "siege": true,
    "prio": 10,
-   "text": "{B} has come to {A}'s house in the middle of the night and called him out into the street. They hate each other, and the servants fetched sticks.\n\nThey can go on with that afterwards, says {B}. He's been down in a small boat, and Himilcon's ships have closed the mouth of the harbour. He wants {A} to be the one to tell you, because he thinks that you'd believe {A}.",
+   "text": "{B} hates {A}, but he's woken him in the night. Himilcon's ships have closed the mouth of the harbour. {B} saw it himself, and wants {A} to tell you, because he thinks you'd believe {A}.",
    "options": [
     {
-     "label": "Give the two of them the harbour",
+     "label": "Let them break out together",
      "fx": [
       [
        "ships",
@@ -676,7 +676,7 @@
        -2
       ]
      ],
-     "after": "They broke out before dawn at the place where the ships were anchored too far apart. They still don't greet each other. Your guards don't like to see them come up the stairs together."
+     "after": "You let them break out together. They got through before dawn, where the ships were too far apart. They still don't greet each other."
     },
     {
      "label": "Thank {B}, and send {A} home",
@@ -696,10 +696,10 @@
        -1
       ]
      ],
-     "after": "{B} took the guard-boats out and cut a dozen cables. {A} said that he'd brought the news just as he was asked, and that he'd remember to stay in bed."
+     "after": "You thanked {B}, and sent {A} home. {B} took boats out and cut a dozen anchor cables. {A} said that he'd remember to stay in bed."
     },
     {
-     "label": "\"Why did you think I wouldn't believe you?\"",
+     "label": "Ask {B} why you wouldn't believe him",
      "fx": [
       [
        "reveal",
@@ -710,7 +710,7 @@
        1
       ]
      ],
-     "after": "{B} thought about it. He gave you an honest answer, and it took him some time. Behind him the men were already dragging a chain down to the water."
+     "after": "You asked {B} why you wouldn't have believed him. He gave you an honest answer, and it took him some time. Behind him the men were already dragging a chain down to the water."
     }
    ]
   },
@@ -718,7 +718,7 @@
    "id": "greekletter",
    "kind": "history",
    "art": "letter",
-   "title": "A letter in good Greek",
+   "title": "A traitor writes from Carthage",
    "source": "Justin 20.5: Suniatus wrote to Dionysius from hatred of the general; the letter was caught, and Carthage forbade its people to learn Greek. The general was Hanno, years later; here it's Himilcon",
    "once": true,
    "A": {
@@ -727,7 +727,7 @@
    "min": 3,
    "max": 9,
    "prio": 7,
-   "text": "A letter has come from Carthage. It's from Suniatus, who's the most powerful man in that city, and he hates Himilcon. He tells you when the fleet will be ready, and that Himilcon is slow.\n\nIt's written in very good Greek. {A} thinks that you ought to answer it.",
+   "text": "Suniatus is the most powerful man in Carthage, and he hates Himilcon. He writes to tell you when their fleet will be ready. {A} thinks that you ought to answer.",
    "options": [
     {
      "label": "Thank him, and send a present",
@@ -742,7 +742,7 @@
        -3
       ]
      ],
-     "after": "Your answer was found in the messenger's shoe. They condemned Suniatus for treason. Their senate has decreed that nobody in Carthage is to learn Greek any more, so that no one can talk to you without an interpreter."
+     "after": "You sent thanks and a present. Your answer was found in the messenger's shoe, and Suniatus was condemned. Nobody in Carthage may learn Greek any more."
     },
     {
      "label": "Send his letter to Himilcon",
@@ -756,10 +756,10 @@
        -1
       ]
      ],
-     "after": "Himilcon's friends and Suniatus' friends fought in the streets until the sailing season was half gone. Your own friends have stopped writing things down."
+     "after": "You sent the letter to Himilcon. Their friends fought in the streets until half the sailing season was gone. Your own friends have stopped writing things down."
     },
     {
-     "label": "Say nothing, and use what he told you",
+     "label": "Use what he says, and don't answer",
      "fx": [
       [
        "walls",
@@ -771,7 +771,7 @@
        -1
       ]
      ],
-     "after": "You had the masons work on the seaward side, and gave no reason. {A} still brings up the letter. He says that it's rude not to answer."
+     "after": "You didn't answer. The masons worked on the seaward side. {A} still says that it was rude."
     }
    ]
   },
@@ -779,7 +779,7 @@
    "id": "nonecameback",
    "kind": "invention",
    "art": "letter",
-   "title": "None of them came back",
+   "title": "{A} is sending secret letters",
    "source": "Borrowed from Sparta: Pausanias and the man from Argilus, Thucydides 1.132 to 1.133",
    "once": true,
    "A": {
@@ -787,10 +787,10 @@
     "loveMax": 1
    },
    "prio": 8,
-   "text": "{A} gave a letter to one of his servants to take across the strait. The man had noticed that none of the others who carried letters there ever came back, and so he opened it. The last line asks for the bearer to be killed.\n\nHe's in your kitchen. He'd like to know what he ought to do.",
+   "text": "{A} gave a servant a letter to take across the strait. None of the others who carried one had come back, so the man opened it. The last line says to kill the bearer. He's brought it to you.",
    "options": [
     {
-     "label": "Have {A} meet him, and stand behind the screen",
+     "label": "Hide, and listen to them talk",
      "fx": [
       [
        "reveal",
@@ -804,10 +804,10 @@
        -1
       ]
      ],
-     "after": "The servant asked {A} what he'd done to deserve it. {A} told him not to mind what was past, and to be quick about the journey. He talked about you as well, and you heard it, standing in the dark with your nose against a curtain. The servant has told the other servants."
+     "after": "You hid, and listened to them talk. The servant asked {A} what he'd done to deserve it. {A} told him to be quick about the journey. He talked about you as well."
     },
     {
-     "label": "Seal it again, and send another man",
+     "label": "Change the letter, and send another man",
      "fx": [
       [
        "storm",
@@ -818,10 +818,10 @@
        -1
       ]
      ],
-     "after": "The other man hasn't come back. But you'd changed a few of the figures in the letter, and across the strait they've been waiting on the wrong beach."
+     "after": "You changed the letter, and sent another man. He hasn't come back. But across the strait they've been waiting on the wrong beach."
     },
     {
-     "label": "Lay it beside {A}'s plate at dinner",
+     "label": "Put it beside {A}'s plate at dinner",
      "fx": [
       [
        "might",
@@ -838,7 +838,7 @@
        1
       ]
      ],
-     "after": "He read it to the end, as if somebody else had written it, and asked for the salt. He's dismissed most of his household."
+     "after": "You laid the letter beside his plate at dinner. He read it to the end, as if somebody else had written it, and asked for the salt."
     }
    ]
   }

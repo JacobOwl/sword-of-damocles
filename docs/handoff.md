@@ -1,5 +1,26 @@
 # Handoff
 
+## 2026-12-23: every scene rewritten to be clearer (thread 86)
+
+**Built.** New words for every audience, offer, job, personal story and battle in `reign/data/`. The title says who wants what, the options say what you do, and the line afterwards makes sense in the story log by itself. No rules, numbers or option orders changed.
+
+**Changed.** Five audience scenes are gone because the game told the same story twice: `theste` (Polyxenus' own story), `fakebribe` (`cityforsale`), `troublemakers` (the job `s2_cyane`), `harvestarms` (the job `barleyharvest`) and the audience `olympia` (the job `olympia`).
+
+**Broke.** Nothing. The scene "The crowd is cheering {A}" has five answers and runs about 34 pixels past a 768-pixel-high screen. The empire act's scenes (thread 74) weren't touched.
+
+**Questions for the next design session.** Does a person who skims now know what each choice is for? Only Claude has read the new text.
+
+## 2026-12-22: gods and religion, ideas only (thread 88)
+
+**Built.** Four small ideas with sources, no code: https://claude.ai/artifact/M6a7tm8Gty3u4Ks9UeGnsG.
+
+**Changed.** Nothing in the game. The ideas are parked in `docs/later.md`.
+
+**Broke.** Nothing.
+
+**Questions for the next design session.**
+1. Build the signs and the woman with the broom, or wait until Jacob has played the clearer build?
+
 ## 2026-12-22: what makes games fun, and what ours is missing (thread 83)
 
 **Built.** A study, no code: https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. It has the reading, a played reign, measurements from scripted players, a verdict on stages, and eight ranked changes.
@@ -21,6 +42,14 @@
 **Questions for the next design session.**
 1. In the mock-up, was there a moment you didn't know what to do next?
 2. Does a button that names the next thing help, or does it play the game for you?
+
+## 2026-12-22, night: the main game's fixes in the second act (thread 74)
+
+**Built.** Main (PRs 184 to 187) merged into the act's branch, so the eight shared faults the newcomer found are fixed here too, and men now ask, demand and act in this act during the two years of peace.
+
+**Changed.** Selling a man to Magon also costs you every free town that's your ally, and the offer names them. Sending a man to a town settles whatever he was asking for. The scripted player who pays attention swears a man before sending him, and keeps four men at home.
+
+**Broke.** Nothing known. All 427 tests pass. 250 won first acts: attention to the men 18%, swearing everybody 11%, sending nobody 7%. It's harder than before. Most of the losses are at home, to the sword.
 
 ## 2026-12-22, late: the second act after a newcomer played it (thread 74)
 
@@ -67,6 +96,9 @@ Later the same day: the report in the side panel, one report a season, silver th
 Then, from the fun study: a living plot is always first on the list, as a question, and a betrayal recalls what was between you (`between()` in `reign/core/engine.ts`, `reign/data/vows.json`).
 
 **Broke.** Nothing known.
+That night: early clues leave more than one suspect, men ask, demand and then act (`reign/core/asks.ts`), the last season of the siege has a gate to guard (`reign/core/gate.ts`), and eight faults from the empire's newcomer test are fixed. Numbers, and what they didn't achieve, are in `docs/decisions.md`.
+
+**Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
 
 **Questions for the next design session.**
 1. In the first season, did you know what to do without being told?

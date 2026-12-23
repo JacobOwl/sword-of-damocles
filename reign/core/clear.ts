@@ -6,7 +6,7 @@ import { act } from "./acts.ts";
 
 // ---------- a first year that starts small ----------
 /** In a first reign some things are kept back until the season given here. Seats go by their id. */
-const OPENS: Record<string, number> = { spies: 1, watch: 1, walls: 2, ships: 2, raise: 2, plot: 2, bind: 3, oath: 3, try: 4, odds: 4, strip: 4, kill: 4, example: 4, hostage: 4, goal: 4, sayings: 4, feast: 5, plans: 5, work: 5, hire: 5 };
+const OPENS: Record<string, number> = { ask: 3, spies: 1, watch: 1, walls: 2, ships: 2, raise: 2, plot: 2, bind: 3, oath: 3, try: 4, odds: 4, strip: 4, kill: 4, example: 4, hostage: 4, goal: 4, sayings: 4, feast: 5, plans: 5, work: 5, hire: 5 };
 export const shut = (s: State, key: string) => !!s.flags.staged && s.t < (OPENS[key] ?? 0);
 export const openPosts = (s: State) => POSTS.filter((p) => !shut(s, p.id));
 /** What the panel says is new, the season it opens. */
@@ -17,7 +17,7 @@ export function news(s: State): { title: string; text: string }[] {
     { title: "The spies", text: "A man you don't hold well enough may plot to kill you. Whoever is on the spies brings you clues about who it is. He can also follow one man and tell you what that man feels." }];
   if (s.t === 2) return [
     { title: "The walls and the ships", text: `Carthage lands in ${s.landing - s.t} seasons. She'll attack your walls, your harbour or your army, and you won't know which, so all three have to be ready. You're short of men now: click the empty chair to raise a new one.` }];
-  if (s.t === 3) return [{ title: "Marriage and the oath", text: "Two stronger ways to hold a man. Click any man to see them." }];
+  if (s.t === 3) return [{ title: "Marriage and the oath", text: "Two stronger ways to hold a man. Click any man to see them." }, { title: "Men who want something", text: "From now on a man may come and ask you for something. If he doesn't get it, he'll be back to demand it in front of the others. A man you refuse then, and don't hold, will turn on you." }];
   if (s.t === 4) return [{ title: "Getting rid of a man", text: "For a man you can't win back: a trial, his honours taken away, or the knife. You may also take his son as a hostage. Everybody else will be watching how you do it." }];
   if (s.t === 5) return [{ title: "Men with schemes of their own", text: "From now on, one of them may be working at something without telling you. You'll see signs of it here before you know who it is." }];
   return [];
@@ -27,9 +27,9 @@ export function news(s: State): { title: string; text: string }[] {
 export interface Risk { k: "held" | "says" | "could" | "would" | "in"; lo: number; hi: number; chain: number; need: number; masked: boolean }
 const RANGE: Record<string, [number, number]> = { "Hates you": [-5, -3], Bitter: [-2, -1], Unsure: [0, 1], Loyal: [2, 3], Devoted: [4, 5], "Too afraid to say": [-5, 1] };
 /** Only from what you can see: how he seems, what ties him, and what you know he wants. Two or more holds him; a man who wants your chair takes more. */
-export function risk(s: State, id: string, love = 0, chain = 0): Risk {
+export function risk(s: State, id: string, love = 0, chain = 0, might = 0): Risk {
   const m = s.men[id], r = G.reading(s, id), [a, b] = RANGE[r.label] ?? [-5, 5], c = G.chain(s, id) + chain, cl = (n: number) => Math.max(-5, Math.min(5, n + love));
-  const need = m.wantKnown && m.want === "power" && m.might >= 5 ? (m.might >= 8 ? 6 : 3) : 2, lo = cl(a), hi = cl(b);
+  const big = Math.min(12, m.might + might), need = m.wantKnown && m.want === "power" && big >= 5 ? (big >= 8 ? 6 : 3) : 2, lo = cl(a), hi = cl(b);
   const k = s.plot?.known.includes(id) ? "in" : m.mood === "vengeful" || hi + c < need ? "would" : lo + c >= need ? "held" : r.label === "Says he's loyal" && 2 + love + c >= need ? "says" : "could";
   return { k, lo, hi, chain: c, need, masked: r.tone === "mask" };
 }
@@ -37,7 +37,8 @@ export const RISK = { held: "Held", says: "Says he's loyal", could: "Could turn"
 /** How he'd stand once an order was carried out, if it's one that ties him. */
 export function after(s: State, d: Decree): Risk | null {
   const y = s.flags.sayings?.includes("goddesses"), hon = +(/\d+/.exec(G.decreeInfo(s, d).gives[0] ?? "")?.[0] ?? 2);
-  const by = { honour: [hon, s.men[d.who]?.owes >= 3 ? 0 : 1], bind: [3, 3], oath: [y ? 0 : -1, y ? 3 : 2], hostage: [-2, 2] }[d.kind as string]; return by ? risk(s, d.who, by[0], by[1]) : null;
+  const up = +(/Might \+(\d)/.exec(G.decreeInfo(s, d).gives.join(" "))?.[1] ?? 0), mod = (n: number) => (n > 1 && G.has(s, d.who, "modest") ? n - 1 : n);
+  const by = { honour: [hon, s.men[d.who]?.owes >= 3 ? 0 : 1, mod(up)], bind: [3, 3, 1], oath: [y ? 0 : -1, y ? 3 : 2, 0], hostage: [-2, 2, 0] }[d.kind as string]; return by ? risk(s, d.who, by[0], by[1], by[2]) : null;
 }
 /** Those you hold least, worst first. */
 export const loosest = (s: State) => { const o = { in: 0, would: 1, could: 2, says: 3, held: 4 }; return G.table(s).map((id) => ({ id, r: risk(s, id) })).sort((a, b) => o[a.r.k] - o[b.r.k] || a.r.lo + a.r.chain - b.r.lo - b.r.chain || s.men[b.id].might - s.men[a.id].might); };

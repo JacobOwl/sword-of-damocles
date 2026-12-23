@@ -7,6 +7,8 @@ For `reign/data/audiences-2.json` (thread 68, 2026-12-21). One row per scene.
 - Speech inside the scenes is our own wording, not quotation, even where it follows a source closely.
 - `history` means the source tells the story of Dionysius I or his city. Who plays the part, the options and all numbers are ours. `invention` with a source is a story borrowed from somewhere else, or a real person in an invented scene.
 
+- **Cut on 2026-12-23** because the game tells the same story elsewhere: `fakebribe`, `harvestarms`, `troublemakers`, `olympia` (its story is now only a job). Their rows stay here as research. Scene titles were rewritten the same day, so go by the id.
+
 | Scene | Kind | Source given | How checked |
 |---|---|---|---|
 | A traitor for sale (`fakebribe`) | history | Pseudo-Aristotle, Economics 2.2.20 | Saved: `sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt` |

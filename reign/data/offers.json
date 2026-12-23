@@ -5,8 +5,8 @@
    "id": "stairs",
    "kind": "invention",
    "art": "dagger",
-   "title": "The stairs at {B}'s house",
-   "text": "{A} has stayed behind after the others. He says that {B} has grown very great, and that it would be a pity to have a trial. \"There's a stair at his house with a loose stone in it,\" he says. \"He goes down it every night, to see to his dogs.\"\n\nHe isn't asking you for anything.",
+   "title": "{A} offers to murder {B}",
+   "text": "{B} has grown very powerful, says {A}, and a trial would be a pity. \"There's a loose stone on his stairs. He goes down them every night to see to his dogs.\" It would look like an accident.",
    "A": {
     "not": "beloved"
    },
@@ -15,7 +15,7 @@
    "source": "Invention. Tyrants' quiet killings are a common charge in Aristotle, Politics 5",
    "options": [
     {
-     "label": "\"Somebody should see to that stone\"",
+     "label": "Let him do it",
      "fx": [
       [
        "accident",
@@ -43,10 +43,10 @@
        1
       ]
      ],
-     "after": "He said that he'd only been worried about the stairs. {B} is in good health, and has more callers than ever."
+     "after": "You said that you hadn't heard him. He said that he'd only been worried about the stairs. {B} is in good health, and has more callers than ever."
     },
     {
-     "label": "Tell {B} to have it mended",
+     "label": "Warn {B}",
      "fx": [
       [
        "love",
@@ -62,7 +62,7 @@
        "enemies"
       ]
      ],
-     "after": "{B} thanked you, and asked who'd noticed it. You told him."
+     "after": "You warned {B}. He thanked you, and asked who'd noticed the stone. You told him."
     }
    ],
    "B": {
@@ -73,8 +73,8 @@
    "id": "stairsBack",
    "kind": "invention",
    "art": "letter",
-   "title": "{A} remembers the stairs",
-   "text": "{A} has come about his son, who'd like to be given a command. The boy is sixteen. You say that he's rather young.\n\n\"The mason came to see me,\" says {A}. \"The one who did the stairs. He's getting old, and he talks. I've told him that you and I would look after him.\"",
+   "title": "{A} wants payment for the murder",
+   "text": "{A} wants an army command for his son, who's sixteen. \"The mason who did the stairs is getting old,\" he adds, \"and he talks. I've told him that you and I would look after him.\"",
    "A": {
     "holds": "stairs"
    },
@@ -102,17 +102,17 @@
        1
       ]
      ],
-     "after": "The boy lost forty men in his first week, and wrote home about it very proudly."
+     "after": "You gave the boy his command. He lost forty men in his first week, and wrote home about it very proudly."
     },
     {
-     "label": "Pay for the mason's old age. And {A}'s",
+     "label": "Pay the mason and {A}",
      "fx": [
       [
        "silver",
        -4
       ]
      ],
-     "after": "The mason has bought a vineyard. {A} says that he's never seen a man so contented.",
+     "after": "You paid them both. The mason has bought a vineyard. {A} says that he's never seen a man so contented.",
      "cost": 4
     },
     {
@@ -131,10 +131,10 @@
        "A"
       ]
      ],
-     "after": "He told them. At dinner the others went down your stairs one at a time, holding on to the wall."
+     "after": "You told him to tell whom he liked, and he did. At dinner the others went down your stairs one at a time, holding on to the wall."
     },
     {
-     "label": "The mason should be careful. So should {A}",
+     "label": "Kill {A} and the mason",
      "fx": [
       [
        "kill",
@@ -145,7 +145,7 @@
        "A"
       ]
      ],
-     "after": "The mason fell from a scaffold on the same day."
+     "after": "You had them both killed. The mason fell from a scaffold on the same day."
     }
    ]
   },
@@ -153,8 +153,8 @@
    "id": "corn",
    "kind": "invention",
    "art": "harvest",
-   "title": "A dear winter",
-   "text": "{A} has been through the granary books. There's grain in your storehouse for a year. The harvest was poor everywhere else. If the doors were kept shut until the new moon, he says, the price would double, and nobody need know that there had been any grain.",
+   "title": "{A} offers to starve the poor",
+   "text": "You have a year's grain, and the harvest was bad everywhere else. If you hid it until the new moon, says {A}, the price would double. The poor would go hungry, and nobody would know why.",
    "A": {
     "best": "silver"
    },
@@ -163,7 +163,7 @@
    "source": "Invention, on the grain-hoarding tricks in the Aristotelian Oeconomica, book 2",
    "options": [
     {
-     "label": "Keep the doors shut",
+     "label": "Hide the grain, and sell it dear",
      "fx": [
       [
        "silver",
@@ -179,10 +179,10 @@
        "corn"
       ]
      ],
-     "after": "The price doubled, and then it doubled again. You sold it at the top. {A} had written it all down, in case you wanted to see it."
+     "after": "You hid the grain. The price doubled twice, and you sold at the top. {A} had written it all down, in case you wanted to see it."
     },
     {
-     "label": "Open them",
+     "label": "Sell it now, cheaply",
      "fx": [
       [
        "people",
@@ -198,10 +198,10 @@
        -1
       ]
      ],
-     "after": "Bread was cheaper in Syracuse than in any city in Sicily. {A} worked out for you what it had cost."
+     "after": "You sold it now. Bread was cheaper here than anywhere in Sicily. {A} worked out for you what it had cost."
     },
     {
-     "label": "Open them, and say it was {A}'s idea to shut them",
+     "label": "Sell it, and tell the city {A}'s plan",
      "fx": [
       [
        "people",
@@ -213,7 +213,7 @@
        -3
       ]
      ],
-     "after": "They broke his windows. He's asked you what he'd done, apart from what you asked him to."
+     "after": "You told the city that hiding it was {A}'s idea, and they broke his windows. He's asked you what he'd done, apart from what you asked him to."
     }
    ]
   },
@@ -221,8 +221,8 @@
    "id": "cornBack",
    "kind": "invention",
    "art": "riot",
-   "title": "A list of names",
-   "text": "A baker's widow has gone round the lower town and made a list. There are two hundred and six people on it who died in the dear winter. She wants to read it in the assembly.\n\n{A} has the granary book, with your seal on every page. He's keeping it safe for you. He thinks that he'd keep it better in a larger house.",
+   "title": "A list of the starved",
+   "text": "A baker's widow has listed two hundred and six people who died in the dear winter, and wants to read it in the assembly. {A} has the grain book, with your seal on every page. He'd keep it safer, he says, in a larger house.",
    "A": {
     "holds": "corn"
    },
@@ -233,7 +233,7 @@
    "source": "What you agreed to earlier in this reign",
    "options": [
     {
-     "label": "Give him the house",
+     "label": "Give {A} the house",
      "fx": [
       [
        "silver",
@@ -249,11 +249,11 @@
        -1
       ]
      ],
-     "after": "The widow read out her list. Nobody could prove anything, and {A} spoke very well about the weather.",
+     "after": "You gave {A} the house. The widow read out her list. Nobody could prove anything, and {A} spoke very well about the weather.",
      "cost": 3
     },
     {
-     "label": "Read the list out yourself, and say that you did it",
+     "label": "Read out the list, and say you did it",
      "fx": [
       [
        "people",
@@ -272,10 +272,10 @@
        "A"
       ]
      ],
-     "after": "You read all two hundred and six. It took a long time. When you'd finished nobody threw anything, and nobody shouted for you either."
+     "after": "You read out the list, and said that you'd done it. Nobody threw anything, and nobody shouted for you either."
     },
     {
-     "label": "Put {A} on the list",
+     "label": "Blame {A}, and execute him",
      "fx": [
       [
        "execute",
@@ -290,10 +290,10 @@
        "A"
       ]
      ],
-     "after": "He was condemned for hoarding on the evidence of his own book. He pointed at your seal, and the clerk said that it wasn't clear."
+     "after": "You blamed {A}. He was condemned by his own book. He pointed at your seal, and the clerk said that it wasn't clear."
     },
     {
-     "label": "Burn the book tonight, and his house round it",
+     "label": "Burn the book, and {A}'s house with it",
      "fx": [
       [
        "dread",
@@ -309,7 +309,7 @@
        "A"
       ]
      ],
-     "after": "It burned until morning. He stood in the street in his nightshirt, and he watched you watching."
+     "after": "You burned the book, and {A}'s house with it. He stood in the street in his nightshirt, and he watched you watching."
     }
    ]
   },
@@ -317,8 +317,8 @@
    "id": "letter",
    "kind": "invention",
    "art": "letter",
-   "title": "A letter from Himilcon",
-   "text": "{A} has brought you a letter in Himilcon's hand, thanking four of the richest men in Syracuse for their help. It has Himilcon's seal on it. The wax is still a little soft.\n\n\"I could find it tomorrow,\" says {A}, \"in front of witnesses.\"",
+   "title": "{A} has forged a letter",
+   "text": "It seems to be from Himilcon, thanking four of the richest men in Syracuse for their help. The wax is still soft. \"I could find it tomorrow,\" says {A}, \"in front of witnesses.\" The four would die, and you'd get their estates.",
    "A": {
     "best": "secrets"
    },
@@ -327,7 +327,7 @@
    "source": "Invention. Dionysius's charges against the rich and the generals: Diodorus 13.91 to 13.96",
    "options": [
     {
-     "label": "\"Then find it\"",
+     "label": "Use it",
      "fx": [
       [
        "silver",
@@ -348,10 +348,10 @@
        "letter"
       ]
      ],
-     "after": "It was found, and read, and the four of them were condemned before supper. Their estates came to more than you'd thought."
+     "after": "You had it read out in public. The four were condemned before supper. Their estates came to more than you'd thought."
     },
     {
-     "label": "Put it in the fire",
+     "label": "Burn it",
      "fx": [
       [
        "love",
@@ -363,7 +363,7 @@
        1
       ]
      ],
-     "after": "It burned slowly, because of the wax. {A} said that he'd made it only as a specimen."
+     "after": "You burned it. {A} said that he'd made it only as a specimen."
     },
     {
      "label": "Have it found in {A}'s own house",
@@ -383,7 +383,7 @@
        1
       ]
      ],
-     "after": "He was very surprised. You let him explain it to the court for an hour, and then you forgave him."
+     "after": "It was found in {A}'s own house. You let him explain it to the court for an hour, and then you forgave him."
     }
    ]
   },
@@ -391,8 +391,8 @@
    "id": "letterBack",
    "kind": "invention",
    "art": "trial",
-   "title": "The same handwriting",
-   "text": "A friend of one of the four dead men has been comparing letters. He's found that Himilcon makes his alphas just as {A} does. He's told {A} first, because he's frightened.\n\n{A} would like to marry into your house. He thinks that it would calm everyone.",
+   "title": "Someone knows it was forged",
+   "text": "A friend of one of the four dead men has seen that Himilcon writes just as {A} does. {A} says that a marriage into your house would calm everyone.",
    "A": {
     "holds": "letter"
    },
@@ -403,7 +403,7 @@
    "source": "What you agreed to earlier in this reign",
    "options": [
     {
-     "label": "Let there be a wedding",
+     "label": "Give {A} a bride from your family",
      "fx": [
       [
        "bind",
@@ -415,21 +415,21 @@
        -1
       ]
      ],
-     "after": "The friend was invited, and he was given a good couch. He's left off comparing letters."
+     "after": "You gave {A} a bride. The friend was invited, and given a good couch. He's stopped comparing letters."
     },
     {
-     "label": "Buy the friend",
+     "label": "Pay the friend to leave",
      "fx": [
       [
        "silver",
        -4
       ]
      ],
-     "after": "He took it. He's gone to live at Athens, where they pay men for that kind of thing too.",
+     "after": "You paid the friend to leave. He's gone to live at Athens, where they pay men for that kind of thing too.",
      "cost": 4
     },
     {
-     "label": "Clear the four, and give the estates back",
+     "label": "Clear the four, and return the estates",
      "fx": [
       [
        "silver",
@@ -449,10 +449,10 @@
        "A"
       ]
      ],
-     "after": "Their names were read out as innocent men. Their sons came for the keys, and they didn't thank you."
+     "after": "You cleared the four men, and gave back their estates. Their sons came for the keys, and they didn't thank you."
     },
     {
-     "label": "\"He forged it. I was deceived\"",
+     "label": "Blame {A}, and execute him",
      "fx": [
       [
        "execute",
@@ -467,7 +467,7 @@
        "A"
       ]
      ],
-     "after": "{A} died saying that you'd asked him for it. People said that he would say that."
+     "after": "You said that {A} had forged it. He died saying that you'd asked him for it. People said that he would say that."
     }
    ]
   },
@@ -475,15 +475,15 @@
    "id": "spring",
    "kind": "invention",
    "art": "omen",
-   "title": "The spring at Dascon",
-   "text": "Carthage will camp where the Athenians camped, by the marsh. There's only one good spring there. {A} has spoken to a woman who gathers roots. She'd put something in the water that would sleep in the mud for a year.\n\nThe farmers at Dascon drink from it as well.",
+   "title": "{A} offers to poison a spring",
+   "text": "Carthage will camp by the marsh at Dascon, where there's only one good spring. {A} knows a woman who could poison it, and it would last a year. The farmers at Dascon drink from it as well.",
    "A": {},
    "once": true,
    "prio": 7,
    "source": "Invention, on the marsh and the plague: Diodorus 14.70",
    "options": [
     {
-     "label": "Let her do it",
+     "label": "Poison it",
      "fx": [
       [
        "storm",
@@ -495,10 +495,10 @@
        "spring"
       ]
      ],
-     "after": "She did it by night, and came back with mud to her knees. {A} paid her, and she counted it."
+     "after": "The woman poisoned it by night, and came back with mud to her knees. {A} paid her, and she counted it."
     },
     {
-     "label": "No. The nymph Cyane lives there",
+     "label": "Refuse",
      "fx": [
       [
        "people",
@@ -510,10 +510,10 @@
        -1
       ]
      ],
-     "after": "{A} said that the nymph hadn't stopped the Athenians from drinking there."
+     "after": "You said that a nymph lived there. She hadn't stopped the Athenians, said {A}."
     },
     {
-     "label": "Move the farmers first, and then do it",
+     "label": "Move the farmers first, then poison it",
      "fx": [
       [
        "silver",
@@ -533,7 +533,7 @@
        "spring"
       ]
      ],
-     "after": "They were moved in a day, and weren't told why. One old man went back for his goat."
+     "after": "You moved the farmers, and had it poisoned. They weren't told why. One old man went back for his goat."
     }
    ],
    "min": 2,
@@ -543,8 +543,8 @@
    "id": "springBack",
    "kind": "invention",
    "art": "sickness",
-   "title": "The children at Dascon",
-   "text": "There are eleven children dead at Dascon. The doctor says that it's a fever. The root-woman has told {A} that it isn't.\n\nHe's sent her away. He tells you so kindly, and he says that he'd like you to think well of him when you're choosing your next general.",
+   "title": "The spring has killed children",
+   "text": "Eleven children are dead at Dascon. The doctor calls it a fever. {A} knows that it was your poison, and he's kept it quiet. He'd like you to think of him when you choose your next general.",
    "A": {
     "holds": "spring"
    },
@@ -555,7 +555,7 @@
    "source": "What you agreed to earlier in this reign",
    "options": [
     {
-     "label": "He'll have an army",
+     "label": "Give {A} an army",
      "fx": [
       [
        "might",
@@ -568,10 +568,10 @@
        1
       ]
      ],
-     "after": "He thanked you. You sent a doctor to Dascon, and bread, and told them that it was for the festival."
+     "after": "You gave {A} an army. You sent Dascon a doctor and bread, and told them that it was for the festival."
     },
     {
-     "label": "Go to Dascon",
+     "label": "Go to Dascon and confess",
      "fx": [
       [
        "guard",
@@ -590,10 +590,10 @@
        "A"
       ]
      ],
-     "after": "You sat with them for a night. In the morning you told the fathers what had been put in the water, and by whom. They didn't touch you. You'd half expected them to."
+     "after": "You sat with them for a night, and told the fathers in the morning what you'd done. They didn't touch you. You'd half expected them to."
     },
     {
-     "label": "The root-woman poisoned it. Hang her",
+     "label": "Hang the woman for it",
      "fx": [
       [
        "dread",
@@ -604,10 +604,10 @@
        1
       ]
      ],
-     "after": "She was brought back and hanged by the spring. She said your name, but there was a good deal of noise."
+     "after": "You hanged the woman. She said your name, but there was a good deal of noise."
     },
     {
-     "label": "Send {A} to drink there",
+     "label": "Make {A} drink from the spring",
      "fx": [
       [
        "kill",
@@ -618,7 +618,7 @@
        "A"
       ]
      ],
-     "after": "You asked him to show the people that the water was good. He looked at the cup for a long time."
+     "after": "You asked {A} to show the people that the water was good. He looked at the cup for a long time."
     }
    ]
   },
@@ -626,15 +626,15 @@
    "id": "boy",
    "kind": "invention",
    "art": "horse",
-   "title": "{E}'s son",
-   "text": "{A} has found out where {E} keeps his son. The boy's eight years old. He's at school in Gela under another name, and he walks home alone.\n\n\"I could have him here by the festival,\" says {A}. \"We'd be kind to him.\"",
+   "title": "{A} offers to kidnap a child",
+   "text": "{A} has found {E}'s son. He's eight, he's at school in Gela under another name, and he walks home alone. \"I could have him here by the festival,\" says {A}. With his son here, {E} would have to be careful.",
    "A": {},
    "once": true,
    "prio": 7,
    "source": "Invention. Dionysius did hold hostages: Diodorus 14.61.6",
    "options": [
     {
-     "label": "Bring him here",
+     "label": "Take the boy",
      "fx": [
       [
        "enemy",
@@ -650,10 +650,10 @@
        "boy"
       ]
      ],
-     "after": "He came in a covered cart. He asked whether you were the king. You gave him a room over the sea, and a pony. {E} has stopped raiding."
+     "after": "You took the boy, and he asked whether you were the king. You gave him a room over the sea, and a pony. {E} has stopped raiding."
     },
     {
-     "label": "Leave him at school",
+     "label": "Leave him, and warn {E}",
      "fx": [
       [
        "love",
@@ -665,10 +665,10 @@
        -1
       ]
      ],
-     "after": "You wrote to {E}, and told him that the boy should change his road home. He didn't answer. He burned no farms that month."
+     "after": "You left him, and told {E} that the boy should change his road home. He didn't answer. He burned no farms that month."
     },
     {
-     "label": "Pay the boy's teacher to write to you",
+     "label": "Pay the boy's teacher to spy",
      "fx": [
       [
        "silver",
@@ -682,7 +682,7 @@
        -1
       ]
      ],
-     "after": "He writes every month. The boy talks about his father's friends, and some of them are yours.",
+     "after": "You paid his teacher to write to you. The boy talks about his father's friends, and some of them are yours.",
      "cost": 1
     }
    ],
@@ -692,8 +692,8 @@
    "id": "boyBack",
    "kind": "invention",
    "art": "isle",
-   "title": "The boy asks a question",
-   "text": "{E}'s son has been with you for some time. He's learned to ride, and he beats you at draughts. Today he asked you whether his father was dead.\n\n{A} says that he's getting older, and that a boy who's fond of you now won't be at fifteen. He'd see to it. He's seen to things for you before.",
+   "title": "What to do with {E}'s son",
+   "text": "The boy has lived with you for some time. He beats you at draughts, and today he asked you if his father was dead. {A} says that he'll be dangerous when he's grown, and offers to kill him quietly.",
    "A": {
     "holds": "boy"
    },
@@ -704,7 +704,7 @@
    "source": "What you agreed to earlier in this reign",
    "options": [
     {
-     "label": "Send the boy home to his father",
+     "label": "Send him home to his father",
      "fx": [
       [
        "people",
@@ -727,10 +727,10 @@
        "A"
       ]
      ],
-     "after": "You put him on the pony with a letter. {E} came down to the ford to meet him. He looked across at you for some time, and then he raised his hand."
+     "after": "You sent him home on the pony, with a letter. {E} looked at you across the ford for some time, and then he raised his hand."
     },
     {
-     "label": "\"He stays. He's mine now\"",
+     "label": "Keep him as your own",
      "fx": [
       [
        "guard",
@@ -746,10 +746,10 @@
        2
       ]
      ],
-     "after": "You told the boy that his father had sold him. He believed you, and he's stopped asking."
+     "after": "You kept him, and told him that his father had sold him. He believed you, and he's stopped asking."
     },
     {
-     "label": "Let {A} see to it",
+     "label": "Let {A} kill him",
      "fx": [
       [
        "dread",
@@ -768,7 +768,7 @@
        5
       ]
      ],
-     "after": "You didn't ask how. The pony's been given to your nephew. {E} has cut off his hair, and he's had it sent to you."
+     "after": "You let {A} do it, and didn't ask how. You didn't ask how. The pony's been given to your nephew. {E} has cut off his hair, and had it sent to you."
     }
    ]
   }
