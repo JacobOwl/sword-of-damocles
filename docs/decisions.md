@@ -976,3 +976,9 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **He strikes harder on the first level** (0.8 of his strength at one place, not 0.66) and a little less hard on the others (0.6). Fresh men in the last season bring him to at least 65% of what he landed with.
 - **Measured the same way, first level, 60 careful reigns:** careful play now wins about 53%, the same routine about 19%, clicking at random about 22%. In 39 of 44 landings the end depends on how it's played.
 - **Still true:** on "Tyrant", about half of the careful reigns that reach the landing are lost whatever is done.
+
+**2026-12-22, evening: signs and the woman with the broom (thread 88)**
+
+- **Jacob's decision:** "Signs and the woman with the broom", from four ideas. The debt to Demeter and the festival plot stay parked.
+- **How a sign works:** the man you listen to likes you more and grows by 1 might. A devout man minds it when you explain a sign away. While there's a plot, one man may tell you to go out without your guard. It's usually a plotter, but sometimes an honest man, so it's a clue and not proof. Three sayings give you an answer of your own.
+- **The game never says if a sign is true.**

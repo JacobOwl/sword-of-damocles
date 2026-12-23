@@ -1,0 +1,120 @@
+{
+ "note": "Signs from the gods, and what three of your men make of them. The signs are told by Plutarch and Cicero; what your men say, and every effect, is invention. The game never says whether a sign means anything. {S} is the man who speaks. The cards are in docs/research/signs.md.",
+ "signs": [
+  {
+   "id": "pigs", "kind": "invention", "art": "harvest", "title": "Nine pigs were born without ears",
+   "source": "Told of his son's reign, about 357 BC: Plutarch, Dion 24",
+   "text": "A sow on your farm has had nine piglets, and none of them has ears. The farmer brought them to the gate in a basket, and half the city has seen them.",
+   "story": "Nine pigs were born without ears.",
+   "say": {
+    "pious": ["\"The people will stop listening to you. Give the temple some of its gold back.\"", "You sent the gold up by daylight. {S} walked in front of the cart."],
+    "schemer": ["\"You'll hear no more complaints. Say it that way, and look at them while you say it.\"", "You announced that there'd be no more complaints. For some days there weren't any."],
+    "soldier": ["\"They won't hear the enemy's trumpets. Tell the army that.\"", "The soldiers cheered it. The farmers asked who would feed them all."],
+    "timid": ["\"Somebody will disobey you. I'd lock the gates until we know who.\"", "You had the gates locked for a week. The market stayed empty."],
+    "plain": ["\"It's a bad boar. Eat them and get another.\"", "You had them roasted for the crowd at the gate. There was enough for about forty people."],
+    "trap": ["\"The people want to be heard. Go down and listen to them, and leave your guard at home.\"", "You sat on a step in the market until dark. They were shy at first, and then they weren't."]
+   }
+  },
+  {
+   "id": "sweetsea", "kind": "invention", "art": "isle", "title": "The sea is sweet under the citadel",
+   "source": "Told of his son's reign, about 357 BC: Plutarch, Dion 24",
+   "text": "The sea under the citadel wall can be drunk today. Everybody who has tasted it says so, and people are coming down to the rocks with jars.",
+   "story": "For a day the sea under the citadel was fit to drink.",
+   "say": {
+    "pious": ["\"It's Demeter's gift. She should have something back for it.\"", "You had an altar put up on the rocks, and paid for it. By evening the water was salt again."],
+    "schemer": ["\"The sea itself serves you now. Who else can say that?\"", "You had it announced from the wall. The people with the jars looked up, and then went home."],
+    "soldier": ["\"We could hold out here for years. Carthage should hear about it.\"", "The army was told that the citadel can't be made to go thirsty. The people asked about the rest of the city."],
+    "timid": ["\"There are a thousand people under your wall. Clear them off the rocks.\"", "The guard cleared the rocks before dark. A good many jars were broken."],
+    "plain": ["\"There's a spring under there. Let them fill their jars.\"", "They filled their jars until the evening, and nobody was hurt."],
+    "trap": ["\"Bitter times are turning sweet. Go down and drink it with them, without your guard.\"", "You went down without your guard and drank out of somebody's jar. They made room for you on the rocks."]
+   }
+  },
+  {
+   "id": "eagle", "kind": "invention", "art": "storm", "title": "An eagle has taken a guard's spear",
+   "source": "Told of his son's reign, about 357 BC: Plutarch, Dion 24",
+   "text": "An eagle came down on the parade ground, pulled the spear out of a guard's hand, and dropped it in the sea. The eagle belongs to Zeus. The whole guard saw it.",
+   "story": "An eagle took a spear from one of your guards and dropped it in the sea.",
+   "say": {
+    "pious": ["\"Zeus has taken your spear away. Give him a better one, in gold.\"", "You hung a gold spear in the temple of Zeus. {S} chose the place for it."],
+    "schemer": ["\"Zeus is arming himself against your enemies. He borrowed it.\"", "You announced that Zeus had armed himself on your side. Nobody asked against whom."],
+    "soldier": ["\"He threw it towards Carthage. Every man on the parade ground saw that.\"", "The army has talked of nothing else since. The people would rather that it hadn't been towards the sea."],
+    "timid": ["\"Your guard couldn't keep hold of a spear. Double it, and shut the citadel.\"", "You doubled the watch and shut the citadel. Anyone with business there waits outside."],
+    "plain": ["\"He had fish on his hands. Birds do that.\"", "The guard said that yes, he'd been eating. It's become a joke, and he doesn't mind."],
+    "trap": ["\"He's telling you to put your spears down. Do it for one season, where they can see.\"", "You sent your spearmen away from the steps. People came up them who hadn't for years."]
+   }
+  },
+  {
+   "id": "bees", "kind": "invention", "art": "horse", "title": "There are bees in your horse's mane",
+   "source": "A sign told of Dionysius before he took power: Cicero, On Divination 1.73",
+   "text": "You left your horse for dead in a river near Leontini. Now it has come up behind you with a swarm of bees in its mane, and the whole army wants to know what it means.",
+   "story": "Your lost horse came back with bees in its mane.",
+   "say": {
+    "pious": ["\"The gods gave him back to you. You owe them for a horse.\"", "You paid the temple the price of a horse. {S} had asked what it was worth."],
+    "schemer": ["\"Bees have one ruler, and they'd die for him. Say that.\"", "You said it to the whole army. The men at the back repeated it to the men behind them."],
+    "soldier": ["\"They swarmed to you. So will soldiers.\"", "Three hundred men had enlisted by the end of the month. Their mothers blame the bees."],
+    "timid": ["\"Something that looks dead can still sting you. I'd stay indoors.\"", "You stayed indoors, with a guard on every door. The petitioners were sent away."],
+    "plain": ["\"It means honey.\"", "You had it gathered, and sent it round the camp. The horse was stung twice."],
+    "trap": ["\"They came to you gently, and nobody was guarding you. The people would do the same.\"", "You rode home through the villages with no guard. A woman gave the horse an apple."]
+   }
+  },
+  {
+   "id": "moon", "kind": "invention", "art": "omen", "title": "The moon went dark last night",
+   "source": "An eclipse, and a seer who explained it to an army: Plutarch, Dion 24",
+   "text": "The full moon went dark last night, in a clear sky. The women beat on pans until it came back. This morning the city is waiting to be told what it was.",
+   "story": "The moon went dark over the city.",
+   "say": {
+    "pious": ["\"Something bright is going to be put out. Sacrifice before it's you.\"", "You gave twelve black oxen, and stood through all of it. {S} held the bowl."],
+    "schemer": ["\"Something bright will be put out. Let every great house wonder if it's theirs.\"", "You announced that somebody proud would be brought low. The great houses put out their lamps early."],
+    "soldier": ["\"The moon is Carthage's goddess. She's the one who went dark.\"", "The army liked that very much. The people heard only that there would be a war."],
+    "timid": ["\"It's a night for murder. Nobody should be in the streets after dark.\"", "Nobody has been out after dark since. The wine sellers have sent you a petition."],
+    "plain": ["\"It's the earth's shadow. A man from Athens explained it to me with three apples.\"", "You had it explained in the market, with apples. Most of them stayed to the end."],
+    "trap": ["\"It frightened them. Walk through the streets tonight, alone, with a lamp.\"", "You walked down to the harbour with a lamp and no guard. People opened their doors to look."]
+   }
+  },
+  {
+   "id": "ox", "kind": "invention", "art": "assembly", "title": "An ox broke into the assembly",
+   "source": "From the election of the generals at Syracuse in 356 BC: Plutarch, Dion 38",
+   "text": "An ox broke loose from its cart and ran through the theatre in the middle of the assembly. It's used to crowds, and nobody had touched it. The people ran, and the vote wasn't taken.",
+   "story": "An ox broke its yoke and ran through the assembly.",
+   "say": {
+    "pious": ["\"It was running to be sacrificed. Buy it, and let the god have it.\"", "You bought the ox and gave it to Zeus. It walked up to the altar by itself, {S} says."],
+    "schemer": ["\"It shows what happens to a vote that you haven't asked for.\"", "You told the next assembly what the ox had meant. It was a short assembly."],
+    "soldier": ["\"One ox scattered four thousand citizens. They need soldiers.\"", "They voted for more soldiers. Those who'd run fastest didn't like the speech."],
+    "timid": ["\"Next time it won't be an ox. Let nobody near you in the theatre.\"", "There's a rope across the front of the theatre now, and guards behind it."],
+    "plain": ["\"A wasp stung it. I'd have run too.\"", "You asked who'd been the first over the wall, and somebody put his hand up. They laughed for some time."],
+    "trap": ["\"It broke its yoke. Give them one day in the theatre with no soldiers there.\"", "You sat in the front row with nobody behind you. They made long speeches, and thanked you in most of them."]
+   }
+  }
+ ],
+ "fx": {
+  "pious": [["silver", -2], ["people", 2]],
+  "schemer": [["dread", 1], ["guard", 1]],
+  "soldier": [["army", 1], ["people", -1]],
+  "timid": [["guard", 2], ["people", -2]],
+  "plain": [["dread", -1], ["people", 1]],
+  "trap": [["people", 2], ["watchful", -3]]
+ },
+ "nothing": { "label": "Say that it means nothing", "fx": [["people", -1]], "after": "You said that it meant nothing. They'd come a long way to hear that." },
+ "yours": {
+  "goddesses": { "label": "Go up to the temple yourself, and pray", "fx": [["people", 2], ["dread", -1], ["guard", -1]], "after": "You stayed there the whole night. The priestess told people that you hadn't asked for anything." },
+  "mightIsRight": { "label": "\"It means what I say it means.\"", "fx": [["dread", 2], ["guard", 1]], "after": "You told them so, and then you told them what it meant. They wrote it down." },
+  "menOfSense": { "label": "Ask each of the three alone", "fx": [["people", -1], ["reveal", "A"], ["reveal", "B"], ["reveal", "X"]], "after": "You asked them one at a time, in a small room, and you weren't asking about the sign. The people never got an answer." }
+ },
+ "deeds": { "pious": "you made light of a sign from the gods", "rival": "you let {S} speak for the gods, and not me" },
+ "broom": {
+  "kind": "history", "art": "broom", "title": "A woman is sweeping your house",
+  "source": "Dion saw her in this city while a friend was plotting to kill him: Plutarch, Dion 55",
+  "text": "You were sitting alone in the porch at dusk, and you heard a noise at the far end. A woman was sweeping the floor there, with a broom. She was taller than the door, and dressed like a Fury in a play.\n\nWhen you stood up there was nobody. The porter saw nothing. You know that somebody is planning to kill you, and it must be soon.",
+  "stay": { "label": "Ask your friends to stay the night", "fx": [["watchful", 3], ["dread", -2]], "after": "They came with their blankets and slept in the porch. You told them what you'd seen, and they've told everyone else that you were shaking." },
+  "tell": { "label": "Ask one man what she was", "hint": "You choose him. You'll learn what he feels.", "after": "You sent for one man." },
+  "hush": { "label": "Tell nobody", "hint": "Nothing changes, but you've been warned.", "after": "You went in and had the lamps lit. In the morning the far end of the porch was very clean." },
+  "ask": { "title": "You'll tell one man about her", "text": "You want to see his face when you tell him." },
+  "answers": {
+   "pious": "{S} went grey. He said that she sweeps out a house before a death, and he asked if you'd wronged any of your own family. He stayed and prayed with you.",
+   "schemer": "{S} asked who else you'd told. When you said nobody, he told you to keep it that way.",
+   "soldier": "{S} went and looked for her, with a sword, in every room. He seemed sorry not to find her.",
+   "timid": "{S} wouldn't sit with his back to the porch. He left early, and asked for two men to walk him home.",
+   "plain": "{S} said that you'd been working too hard. He said that his mother used to see things like that when she was tired, and she lived to be eighty."
+  }
+ }
+}
