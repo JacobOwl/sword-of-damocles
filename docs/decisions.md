@@ -967,3 +967,12 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **Cost we found and partly mended:** the askings crowded out the men's own stories. Both can now come in one season; there are still fewer stories than before (0.45 chapters a season against 0.63).
 - **Eight faults from the empire's newcomer test,** all in shared files: the favour card counts the might it gives him; a wounded man says so; "How they took it" is higher in the report; "Turn your honours down" shows its effect and the right number; the same breaking scene doesn't come for two men in a row; no tooltip opens until the mouse moves; an apology costs guard when there's no dread to pay with; picking a man and then a job sends him.
 - **The version before this** is commit e0f4179 on main (PR 183), and the built page is in the project files, `reign/before-suspects/`.
+
+**2026-12-22, later that night: the siege is played, not only prepared (thread 66)**
+
+- **What was wrong:** we took each scripted careful reign at the landing and let five kinds of player finish it. Once Carthage had landed, playing with care won 46% of the time, and doing the same thing every season won 50%. How you played the siege didn't matter.
+- **He strikes your weakest place first,** and one other. The season list already said he would, but it was drawn by lot.
+- **Soldiers can go from the field to the walls or the harbour,** for one season at a time ("Where your soldiers stand", `lend()` in the engine). They don't fight in both places, so you may have to choose what to lose.
+- **He strikes harder on the first level** (0.8 of his strength at one place, not 0.66) and a little less hard on the others (0.6). Fresh men in the last season bring him to at least 65% of what he landed with.
+- **Measured the same way, first level, 60 careful reigns:** careful play now wins about 53%, the same routine about 19%, clicking at random about 22%. In 39 of 44 landings the end depends on how it's played.
+- **Still true:** on "Tyrant", about half of the careful reigns that reach the landing are lost whatever is done.
