@@ -23,6 +23,8 @@ export const NEED_TOWNS = 5;
 export const PEACE = 8, WAR = 4;
 /** What a town that holds costs him. */
 export const HOLD = 3;
+/** How much of what's left comes to Syracuse when he has no town to leave men in. */
+export const LASTING = 0.7;
 /** Carthage counts your towns too. Each one past what you need brings more of an army. */
 export const feared = (s: State) => 2 * Math.max(0, counted(s).length - NEED_TOWNS);
 
@@ -84,6 +86,7 @@ export function begin(s: State) {
   if (!canBegin(s)) return;
   G.ruleOn(s); // the first act's own way of going on: the same table, the next general, and a season of its own
   // the first season has one new thing in it, and nothing else
+  if (s.flags.asks) s.flags.asks.live = null; // what he was about to ask for belongs to the siege
   s.scenes = []; s.matters = []; s.intents = []; s.phase = "scene"; delete s.flags.staged; s.goals = s.goals.filter((g) => g.done !== undefined);
   s.flags.realm = { from: s.t, land: s.t + PEACE, end: s.t + PEACE + WAR, war: false, govs: {}, letters: [], short: {}, extra: {}, fronts: [], hit: {}, kings: {}, used: [], heard: {}, past: [] } as Realm;
   s.landing = s.t + PEACE;
@@ -110,6 +113,7 @@ const bookSays = (s: State, id: string, status: string) => { const b = s.flags.a
 function depart(s: State, id: string, town: string) {
   const m = s.men[id], was = !!s.plot?.members.includes(id);
   const p = P_.planOf(s, id), told = !!p?.traces.length; if (p) p.over = "sent"; // he takes his scheme with him
+  const ask = s.flags.asks; if (ask?.live?.who === id) { ask.live = null; ask.last = s.t; } // whatever he was asking for, this is his answer
   G.vacate(s, id); if (was) G.leavePlot(s, id);
   m.status = "abroad"; m.tenure = 0; m.promise = null; m.seen = -9; bookSays(s, id, "abroad");
   realm(s).govs[town] = { who: id, since: s.t, crown: was || p?.aim === "gate" ? 2 : p?.aim === "chair" ? 1 : 0 };
@@ -261,12 +265,14 @@ function courting(s: State, news: (x: Step) => void) {
 const ROAD = ["motya", "panormus", "acragas", "gela", "messana", "catana", "aetna", "leontini"];
 export const landForce = (s: State) => Math.round(s.storm * 0.5), seaForce = (s: State) => Math.round(s.storm * 0.36);
 const his = (s: State) => Object.values(s.towns).filter((t) => t.holder === "carthage").map((t) => t.id), turned = (s: State) => [...new Set(realm(s).past.filter((p) => /king|opened|rode/.test(p.end) && ["exile", "gone"].includes(s.men[p.who].status)).map((p) => p.who))];
+/** Free towns that call you a friend. They won't, once you've sold one. */
+export const allied = (s: State) => Object.values(s.towns).filter((t) => t.holder === "ally").map((t) => t.id);
 /** The towns he has had from you. */
 export const took = (s: State) => his(s).filter((t) => t !== "motya" && t !== "panormus");
 /** With nothing to show for a year, he stops splitting his army. */
 export const allForce = (s: State) => Math.round(s.storm * 0.8);
 /** What he brings to Syracuse: half of what he has left, the towns he holds, and the men who left you. Every town you lose on the way comes back here. */
-export const lastParts = (s: State): { label: string; n: number }[] => [took(s).length ? { label: "Half of what he has left", n: Math.round(s.storm * 0.5) } : { label: "Most of what he has left, since he has no town of yours to leave men in", n: Math.round(s.storm * 0.7) }, { label: `3 for each town he holds (${his(s).length})`, n: his(s).length * 3 }, ...turned(s).map((id) => ({ label: `${n_(id)}, who went over to him`, n: Math.floor(s.men[id].might / 2) }))].filter((x) => x.n);
+export const lastParts = (s: State): { label: string; n: number }[] => [took(s).length ? { label: "Half of what he has left", n: Math.round(s.storm * 0.5) } : { label: "Most of what he has left, since he has no town of yours to leave men in", n: Math.round(s.storm * LASTING) }, { label: `3 for each town he holds (${his(s).length})`, n: his(s).length * 3 }, ...turned(s).map((id) => ({ label: `${n_(id)}, who went over to him`, n: Math.floor(s.men[id].might / 2) }))].filter((x) => x.n);
 export const lastForce = (s: State) => realm(s).lastN ?? lastParts(s).reduce((a, x) => a + x.n, 0);
 export const atHome = (s: State) => { const w = s.posts.walls; return s.walls + (w && !G.away(s, w) ? G.skillIn(s, w, "war") : 0); };
 function aim(s: State) {
@@ -323,7 +329,7 @@ function open(s: State) {
     aim(s);
     if (w === 1) s.scenes.push(mk(s, "desert", D.war[1] as Raw, {}));
     if (w === 2) { // he only asks for a man he couldn't buy: the others he can have for nothing
-      const g = Object.entries(R.govs).filter(([, x]) => x.crown === 0 && loyal(s, x.who)).sort((a, b) => s.men[b[1].who].might - s.men[a[1].who].might)[0]; if (g) s.scenes.push(mk(s, "offer", D.war[2] as Raw, { A: g[1].who, P: g[0], N: took(s).length ? landForce(s) : allForce(s), H: took(s).length ? "with most of his army" : "and this time he isn't splitting his army" })); if (g) { const by = R.fronts.find((f) => f.town === g[0])?.by; if (!took(s).length) R.fronts = [{ town: g[0], force: allForce(s), by: "land", all: true }]; else if (by !== "land") R.fronts = [{ town: g[0], force: landForce(s), by: "land" }, ...R.fronts.filter((f) => f.by === "sea" && f.town !== g[0])]; } else if (!took(s).length && R.fronts[0]) R.fronts = [{ ...R.fronts[0], force: allForce(s), all: true }]; }
+      const g = Object.entries(R.govs).filter(([, x]) => x.crown === 0 && loyal(s, x.who)).sort((a, b) => s.men[b[1].who].might - s.men[a[1].who].might)[0]; if (g) s.scenes.push(mk(s, "offer", D.war[2] as Raw, { A: g[1].who, P: g[0], N: took(s).length ? landForce(s) : allForce(s), H: took(s).length ? "with most of his army" : "and this time he isn't splitting his army" })); if (g && allied(s).length) { const o = s.scenes[s.scenes.length - 1].options[0]; o.hint += `. ${list(allied(s).map(T))} won't stay the ally of a man who sells his own`; } if (g) { const by = R.fronts.find((f) => f.town === g[0])?.by; if (!took(s).length) R.fronts = [{ town: g[0], force: allForce(s), by: "land", all: true }]; else if (by !== "land") R.fronts = [{ town: g[0], force: landForce(s), by: "land" }, ...R.fronts.filter((f) => f.by === "sea" && f.town !== g[0])]; } else if (!took(s).length && R.fronts[0]) R.fronts = [{ ...R.fronts[0], force: allForce(s), all: true }]; }
     return;
   }
   const gov = Object.entries(R.govs), far_ = D.abroad.find((x) => !R.used.includes(x.id) && x.at <= rel && x.at >= rel - 2 && (!x.town || govOf(s, x.town)) && (!(x as any).if || R.used.includes((x as any).if)) && (x.id !== "magon1" || gov.length > 1) && (x.id !== "athens" || true));
@@ -355,7 +361,7 @@ function choose(s: State, sc: Scene, i: number) {
   if (id === "desert" && go === "fight") { if (s.army >= 10) { s.storm = Math.max(6, s.storm - 4); s.army -= 1; say("It was over by noon. They were standing in their own dust and couldn't see you until you were close. Eight hundred of them didn't get back to the camp."); fx.push(`Himilcon −4`, "Army −1"); } else { s.army = Math.max(0, s.army - 4); say("There weren't enough of you. They let you come all the way up the hill, and then they came down it."); fx.push("Army −4"); } }
   if (id === "desert") aimAgain(s);
   if (id === "agyris") aimAgain(s);
-  if (id === "offer" && go === "sell") { const g = govOf(s, P!); if (g) { R.past.push({ who: A!, town: P!, from: g.since, to: s.t, end: `was sold to ${G.foe(s)}` }); delete R.govs[P!]; } s.men[A!].status = "gone"; s.men[A!].trueDeath = undefined; bookSays(s, A!, "gone"); lose(s, P!, "carthage"); R.peace = true; R.fronts = []; for (const x of [...G.table(s)]) if (G.isFriend(s, x, A!)) G.feel(s, x, -2, `you sold ${n_(A!)}`); fx.push(`You lose ${T(P!)}`, `${n_(A!)} is gone`, "Peace at the end of the season"); G.story(s, `You sold ${G.name(A!)} to ${G.foe(s)}, with the town he was holding.`, true); }
+  if (id === "offer" && go === "sell") { const g = govOf(s, P!); if (g) { R.past.push({ who: A!, town: P!, from: g.since, to: s.t, end: `was sold to ${G.foe(s)}` }); delete R.govs[P!]; } s.men[A!].status = "gone"; s.men[A!].trueDeath = undefined; bookSays(s, A!, "gone"); lose(s, P!, "carthage"); R.peace = true; R.fronts = []; for (const x of [...G.table(s)]) if (G.isFriend(s, x, A!)) G.feel(s, x, -2, `you sold ${n_(A!)}`); const left = allied(s); for (const t of left) s.towns[t] = { id: t, holder: "free" }; fx.push(`You lose ${T(P!)}`, ...left.map((t) => `${T(t)} isn't your ally any more`), `${n_(A!)} is gone`, "Peace at the end of the season"); G.story(s, `You sold ${G.name(A!)} to ${G.foe(s)}, with the town he was holding.`, true); }
   if (id === "visit") { const g = govOf(s, P!)!; if (go === "home") { comeHome(s, A!, P!, "was brought home"); see(s, A!); } if (go === "seize") { R.past.push({ who: A!, town: P!, from: g.since, to: s.t, end: "was killed at his own table" }); delete R.govs[P!]; s.men[A!].status = "table"; G.kill(s, A!); s.men[A!].trueDeath = "guilty"; bookSays(s, A!, "dead"); fx.push(`${n_(A!)} dies`, "Dread +2"); } }
   if (id.startsWith("ask:")) { const g = govOf(s, P!); if (go === "yes") { comeHome(s, A!, P!, "came home"); see(s, A!); fx.push(`${n_(A!)} is home`); } if (go === "send") { R.extra[P!] = (R.extra[P!] ?? 0) + 3; } if (go === "ask" && g && g.crown >= 3) fx.push("He doesn't sound frightened"); }
   if (id === "king") {

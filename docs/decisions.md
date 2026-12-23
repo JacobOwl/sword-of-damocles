@@ -1019,4 +1019,8 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - Merged main at PR 187. Men ask, then demand, then act in this reign too, and the last siege season has fresh men, three attacks and the small gate. Why: it's meant to be the same game.
 - **Decided:** men only ask in seasons whose answer falls due in the same block of years.
 - **Counted:** 150 reigns each, tying the right men now wins 55% / 27% / 17%, swearing a man every season 39% / 19% / 11%.
-- **Open:** one count in `tests/reign-empire.test.ts` ("reading your men beats every fixed habit") fails once main and the empire branch are together: 14% against 15%. It's thread 74's to settle.
+- One count in `tests/reign-empire.test.ts` failed once main and the empire branch were together. Thread 74 settled it (the price of selling a man).
+
+## 2026-12-22, night (thread 74: the price of selling a man)
+
+- Selling a man to Magon also loses you your allies. Why: scripted players who only swore everybody were winning mostly by taking the deal, as often as the ones who read their men. With the price they win 11% against 18%.

@@ -56,6 +56,14 @@
 1. In the mock-up, was there a moment you didn't know what to do next?
 2. Does a button that names the next thing help, or does it play the game for you?
 
+## 2026-12-22, night: the main game's fixes in the second act (thread 74)
+
+**Built.** Main (PRs 184 to 187) merged into the act's branch, so the eight shared faults the newcomer found are fixed here too, and men now ask, demand and act in this act during the two years of peace.
+
+**Changed.** Selling a man to Magon also costs you every free town that's your ally, and the offer names them. Sending a man to a town settles whatever he was asking for. The scripted player who pays attention swears a man before sending him, and keeps four men at home.
+
+**Broke.** Nothing known. All 427 tests pass. 250 won first acts: attention to the men 18%, swearing everybody 11%, sending nobody 7%. It's harder than before. Most of the losses are at home, to the sword.
+
 ## 2026-12-22, late: the second act after a newcomer played it (thread 74)
 
 **Built.** What the newcomer found in the act itself (report in the project files, `playtests/2026-12-22-empire-newcomer/report.md`), on its own page only.
