@@ -57,6 +57,8 @@ Then, from the fun study: a living plot is always first on the list, as a questi
 
 That night: early clues leave more than one suspect, men ask, demand and then act (`reign/core/asks.ts`), the last season of the siege has a gate to guard (`reign/core/gate.ts`), and eight faults from the empire's newcomer test are fixed. Numbers, and what they didn't achieve, are in `docs/decisions.md`.
 
+Then the siege: he strikes the weakest place, and soldiers can be moved to it (`lend()`, `threaten()` in `reign/core/engine.ts`).
+
 **Broke.** Nothing known. `reign/empire/switch-on.patch` (thread 74) no longer fits `reign/ui/main.ts` and has to be redone before the empire act goes in.
 
 **Questions for the next design session.**
