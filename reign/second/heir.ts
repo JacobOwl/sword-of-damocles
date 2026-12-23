@@ -73,9 +73,6 @@ export const NAMES: Record<string, string> = { dion: "Dion", heracleides: "Herac
 const foe = (s: State) => NAMES[leader(s)];
 
 function sent(s: State, id: string) {
-  // whatever he was coming to say this evening, he can't say it now
-  if (s.flags.asks?.live?.who === id) { s.flags.asks.live = null; s.flags.asks.last = s.t; }
-  s.scenes = s.scenes.filter((x, i) => !i || x.who !== id);
   if (id !== "dion") return;
   s.storm += DION_BRINGS; s.flags.dionAway = s.t;
   G.story(s, "Dion had friends in every city in Greece, and he went to all of them.", true);
@@ -92,15 +89,15 @@ function abroad(s: State, add: (x: Step) => void) {
   const fill = (x: string) => x.replace(/\{A\}/g, id ? G.short(id) : "").replace(/\{T\}/g, town ? D.TOWNS[town].name : ""), delta: string[] = [];
   let title = d.title, text = d.text, good = false;
   if (d.aim === "people") { s.people = clamp(s.people - 1, 0, 10); delta.push("People −1"); }
-  else if (d.aim === "town") { s.towns[town!] = { id: town!, holder: "carthage" }; delta.push(`${D.TOWNS[town!].name} has gone over to Dion`, `Silver −${D.TOWNS[town!].silver ?? 0} a season`); }
+  else if (d.aim === "town") { s.towns[town!] = { id: town!, holder: "carthage" }; delta.push(`You lose ${D.TOWNS[town!].name}`, `Silver −${D.TOWNS[town!].silver ?? 0} a season`); }
   else if (G.hold(s, id) >= risk(s, id).need) { title = d.heldTitle!; text = d.held!; good = true; delta.push("You hold him"); }
   else {
     const m = s.men[id];
-    if (d.aim === "debt" && m.owes > 0) { m.owes -= 1; delta.push(`${G.short(id)}: owes you 1 less`); }
+    if (d.aim === "debt" && m.owes > 0) { m.owes -= 1; delta.push(`${G.short(id)}: debt −1`); }
     else if (d.aim === "debt" && father(s, id)) { bonds(s)[id] -= 1; delta.push(`Your father's bond on ${G.short(id)}: ${father(s, id) + 1} to ${father(s, id)}`); }
     const n = d.aim === "debt" ? 1 : 2; G.feel(s, id, -n, "Dion has been kind to him"); delta.push(`${G.short(id)}: heart −${n}`);
   }
-  s.storm += 1; delta.push("Dion +1");
+  s.storm += 1; delta.push("Himilcon +1"); // the page puts Dion's name there, and shows it as bad news
   add({ kind: "abroad", who: "dion", art: d.aim === "town" ? "gate" : d.aim === "debt" ? "coins" : d.aim === "people" ? "assembly" : "letter", title: fill(title), text: fill(text), delta, good });
   G.story(s, `${fill(title)}.`);
 }

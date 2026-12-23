@@ -15,6 +15,8 @@ export interface Man {
   titles: string[]; scars: string[]; saved?: boolean; owes: number; oath: boolean; falseOath?: boolean; hostage: boolean; promise: number | null; since: number; hurt: number;
   log: { t: number; love: number; why: string }[]; hist: number[]; // true feeling, season by season (shown only at the end)
   trueDeath?: "guilty" | "innocent"; tried?: boolean;
+  caught?: number; // the last season you learned for certain that he'd plotted against you
+  found?: { t: number; label: string }; fined?: number; // what you last knew for certain that he felt, and how often you've fined him
   mood?: string; broke?: number; // how he broke, and when
 }
 export interface Matter { uid: string; id: string; need: number; siege?: boolean }

@@ -8,7 +8,9 @@
 
 **Broke.** Nothing known.
 
-**Not done.** No person or tester has played it. It has no sound or pictures of its own; the heads and paintings are borrowed from the first act. Some visitors are borrowed too.
+**Changed again, the same night.** A tester drove Dion out, and he faded to a number. Now he acts five times from Athens (`abroad` in `story.json`), on the man you hold least, and the ways to weaken him cost more. Scenes check what you did (`alt` in `story.json`).
+
+**Not done.** No person has played it. A tester has, twice, on the first level: once keeping Dion and once driving him out, before these last changes. Nobody has tested a phone or the harder levels. It has no sound or pictures of its own; the heads and paintings are borrowed from the first act. Some visitors are borrowed too.
 
 **Questions for the next design session.**
 1. Is it fun to start at the top and hold on, or does it only feel like losing?
@@ -16,6 +18,8 @@
 ## 2026-12-22 (night): what the game says about a man has to be so (thread 66)
 
 **Changed.** The plot count drops as soon as a man leaves the plot, and the season list says who counted. A man's mood is a tag over his head, so "Ready to turn" always shows. The second accusation is about a witness, with its own answers. Tests: `tests/reign-truth.test.ts`.
+
+Later the same night: men who struck and failed count as guilty when you kill them, a card says "Seems loyal" unless you know, a house can be fined away only once, and an exile's waiting demand goes with him.
 
 **Broke.** Nothing known.
 

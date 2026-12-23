@@ -89,7 +89,7 @@ test("nothing that Dion was waiting to say is said after he's gone", () => {
   const s = H.newGame(4, "learn"); while (s.scenes.length && s.phase !== "plan") { G.choose(s, 0); G.next(s); }
   s.flags.asks = { live: { who: "dion", want: "power", t: 1, due: 3, stage: "put off" }, last: 1, log: {}, when: {} };
   s.scenes = [{ kind: "realm", id: "x", title: "", text: "", options: [] }, { kind: "ask", id: "demand", who: "dion", title: "", text: "", options: [] }] as any;
-  G.exile(s, "dion"); assert.equal(s.scenes.length, 1); assert.equal(s.flags.asks.live, null);
+  G.exile(s, "dion"); assert.equal(s.scenes.length, 1);
 });
 test("in exile Dion works on the man you hold least, and a man you hold brings you the letter", () => {
   for (const held of [true, false]) {

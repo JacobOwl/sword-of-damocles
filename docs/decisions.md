@@ -1031,6 +1031,15 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - Not in this game: the raw {F} on the sundial, and the forgery line. They belong to the younger Dionysius.
 - Checked: `npm test`, 420 tests, all passing; 100-seed run without a crash; saves from the page before load.
 
+## 2026-12-22 (night): men who came to kill you are guilty (from thread 85's second test)
+- **The worst fault:** when a plot struck and failed, the plot was gone before you chose what to do with the men. Killing them counted as killing innocent men: people −1, every heart −1, other men's oaths broken, and "He was innocent". They count as guilty now, for that season and the next. The last page remembers anyone you caught plotting.
+- **Trials:** a man you caught and let live can be tried for it for a year (evidence 2 of 4). "The just man is blessed" really takes one vote fewer. A man's house can be taken once; a second fine brings 1 silver. A fine costs heart 3, not 2.
+- **What you know about a man:** a card says "Seems loyal" unless you know. If you found out within five seasons that he was against you, a loyal face reads "Says he's loyal", and the card tells you when you last knew for certain.
+- **A man who's gone** no longer comes in with a demand he was waiting to make.
+- **The plot's count** also drops when you kill or exile a plotter you hadn't known about, and it tells you that he was one of them.
+- Checked: 424 tests pass, saves from the page before load, scripted reigns end as before (60 each).
+- Not changed: "You moved him out of the treasury" as a reason. The game names his two biggest reasons, added up over the reign.
+
 ## 2026-12-22, late (thread 74: the second act after a newcomer played it)
 
 - Magon loses less in each scene, and one who has taken nothing by his third season goes for one town with nearly everything. Why: in the newcomer's game the war was settled by its second season, so his offer and the signal fires had nothing at stake.
@@ -1072,3 +1081,13 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - **The bonds list says what each bond depends on,** not "yours for good". Why: one broke and the tester couldn't see why.
 - **The people help whoever lands at 4 or less, not 5.** Why: at 5 the screen says that they're with you.
 - **Counted:** 150 reigns each. Tying the right men wins 33% / 21% / 17%, swearing a man every season 17% / 11% / 9%.
+
+## 2026-12-22, late night (thread 87: Dion in exile, after a second tester drove him out)
+
+- **In exile Dion does five things you can see and can't cancel.** He writes to a man, pays a man's debts, has the market sounded out, wins over a town, and makes a man an offer. Why: he'd turned into a number that you could make smaller.
+- **He always tries the man you hold least, and a man you hold brings you what Dion sent.** Why: it makes the rule of this reign (tie them yourself) the answer to Dion too.
+- **The ways to weaken him cost more or do less.** Why: 37 strong had become 20 before the first fight.
+- **Plato's scenes only come if you sent for him,** and scenes about Arete and Timocrates check whether they're still there. A new scene about your chairs fills the season when Plato isn't in the city.
+- **There's no order to exile a man.** The panel said that there was. It now says that a trial can end in exile. Why: an order would make it too easy to be rid of him.
+- **Counted:** 150 reigns each. Tying the right men wins 33% / 22% / 17%. The same player who drives Dion out wins 17% / 15% / 12%, and the citadel falls two to four times as often as it does if he stays.
+- **Open:** is driving him out too costly now? Play it before changing it.
