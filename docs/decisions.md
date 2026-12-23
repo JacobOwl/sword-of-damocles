@@ -1052,3 +1052,12 @@ Dated log: decision, why. Newest at the bottom. If a chat and this file disagree
 - **A sign can take the place of an ordinary visitor** even though this reign has a story scene every season. Without that it would almost never have come.
 - **Counted:** 150 reigns each, tying the right men wins 37% / 27% / 24%, swearing a man every season 18% / 15% / 12%. Not tuned.
 - **Open:** is the first level too hard now? The best scripted player loses about six in ten, mostly to the knife.
+
+## 2026-12-22, night (thread 87: the younger Dionysius after a newcomer played it)
+
+- **Dion can't be married in** (he's already your sister's husband), and at might 9 he wants your chair. Why: the tester solved him with the first click, and keeping him was better in every way.
+- **Driving Dion out costs 3 less than it did.** Why: the exiles had 40 against 28, so there was no choice to make.
+- **When years go by, tied men gain might and the others lose heart.** Why: all the bonds were settled by season 8 and the rule had nothing left to do.
+- **The bonds list says what each bond depends on,** not "yours for good". Why: one broke and the tester couldn't see why.
+- **The people help whoever lands at 4 or less, not 5.** Why: at 5 the screen says that they're with you.
+- **Counted:** 150 reigns each. Tying the right men wins 33% / 21% / 17%, swearing a man every season 17% / 11% / 9%.

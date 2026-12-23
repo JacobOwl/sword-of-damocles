@@ -51,7 +51,7 @@ const years = (t: number) => (t < 8 ? Math.max(1, Math.round(t / 4)) : t < 12 ? 
 function words(s: State, html: string): string {
   const F = G.foe(s), them = plural(s), f = them ? "the exiles" : F; let x = html;
   const r = (a: RegExp, b: string) => { x = x.replace(a, b); };
-  r(/Himilcon/g, F);
+  r(/Himilcon|\{F\}/g, F);
   r(new RegExp(`\\b${F} joins ${F}`, "g"), `${F} will come back for you`); r(/ joins The exiles/g, " joins the exiles");
   r(/taken ship for Carthage/g, "taken ship for Corinth"); r(/(went|gone|goes) over to Carthage/g, "$1 over to the exiles");
   r(/He went to Carthage\./g, "He went over the sea."); r(/it turned west, for Carthage/g, "it turned east, for Greece"); r(/He sailed to Carthage\./g, "He went into exile.");
