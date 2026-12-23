@@ -1,5 +1,15 @@
 # Handoff
 
+## 2026-12-23: every scene rewritten to be clearer (thread 86)
+
+**Built.** New words for every audience, offer, job, personal story and battle in `reign/data/`. The title says who wants what, the options say what you do, and the line afterwards makes sense in the story log by itself. No rules, numbers or option orders changed.
+
+**Changed.** Five audience scenes are gone because the game told the same story twice: `theste` (Polyxenus' own story), `fakebribe` (`cityforsale`), `troublemakers` (the job `s2_cyane`), `harvestarms` (the job `barleyharvest`) and the audience `olympia` (the job `olympia`).
+
+**Broke.** Nothing. The scene "The crowd is cheering {A}" has five answers and runs about 34 pixels past a 768-pixel-high screen. The empire act's scenes (thread 74) weren't touched.
+
+**Questions for the next design session.** Does a person who skims now know what each choice is for? Only Claude has read the new text.
+
 ## 2026-12-22: what makes games fun, and what ours is missing (thread 83)
 
 **Built.** A study, no code: https://claude.ai/artifact/6Yb7Dvg2SKrhwSoeArtSEr. It has the reading, a played reign, measurements from scripted players, a verdict on stages, and eight ranked changes.
