@@ -998,3 +998,12 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - **Last page:** it counts only the sons whose fathers are still at your table.
 - Not in this game: the raw {F} on the sundial, and the forgery line. They belong to the younger Dionysius.
 - Checked: `npm test`, 420 tests, all passing; 100-seed run without a crash; saves from the page before load.
+
+## 2026-12-22 (night): men who came to kill you are guilty (from thread 85's second test)
+- **The worst fault:** when a plot struck and failed, the plot was gone before you chose what to do with the men. Killing them counted as killing innocent men: people −1, every heart −1, other men's oaths broken, and "He was innocent". They count as guilty now, for that season and the next. The last page remembers anyone you caught plotting.
+- **Trials:** a man you caught and let live can be tried for it for a year (evidence 2 of 4). "The just man is blessed" really takes one vote fewer. A man's house can be taken once; a second fine brings 1 silver. A fine costs heart 3, not 2.
+- **What you know about a man:** a card says "Seems loyal" unless you know. If you found out within five seasons that he was against you, a loyal face reads "Says he's loyal", and the card tells you when you last knew for certain.
+- **A man who's gone** no longer comes in with a demand he was waiting to make.
+- **The plot's count** also drops when you kill or exile a plotter you hadn't known about, and it tells you that he was one of them.
+- Checked: 424 tests pass, saves from the page before load, scripted reigns end as before (60 each).
+- Not changed: "You moved him out of the treasury" as a reason. The game names his two biggest reasons, added up over the reign.

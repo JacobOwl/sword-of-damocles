@@ -4,6 +4,8 @@
 
 **Changed.** The plot count drops as soon as a man leaves the plot, and the season list says who counted. A man's mood is a tag over his head, so "Ready to turn" always shows. The second accusation is about a witness, with its own answers. Tests: `tests/reign-truth.test.ts`.
 
+Later the same night: men who struck and failed count as guilty when you kill them, a card says "Seems loyal" unless you know, a house can be fined away only once, and an exile's waiting demand goes with him.
+
 **Broke.** Nothing known.
 
 **Questions.** Did you trust your spymaster's count?
