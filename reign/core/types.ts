@@ -47,7 +47,7 @@ export interface State {
   plot: Plot | null; plan: Record<string, string>; backing: Record<string, number>; watch: string | null; decree: Decree | null; decreeUsed: boolean;
   posts: Record<string, string | null>; rivals: [string, string][]; friends: [string, string][];
   used: string[]; flags: Record<string, any>; goals: Goal[]; hurt: number; // season until which you can't act
-  trial: Trial | null; scenes: Scene[]; steps: Step[]; over: Ending | null; story: { t: number; text: string; big?: boolean; at?: string }[]; inputs: any[];
+  trial: Trial | null; scenes: Scene[]; steps: Step[]; over: Ending | null; story: { t: number; text: string; big?: boolean; at?: string; /** what kind of line it is, where the wording changes from reign to reign */ k?: string }[]; inputs: any[];
 }
 export type Mode = "learn" | "tyrant" | "damocles";
 export interface Decree { kind: "honour" | "bind" | "oath" | "hostage" | "strip" | "try" | "example" | "kill" | "odds" | "raise"; who: string; other?: string }

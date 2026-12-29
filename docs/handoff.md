@@ -1,5 +1,17 @@
 # Handoff
 
+## 2026-12-29: words of the time, and story lines that go round (Duet build round)
+
+**Built.** "Words of the time": 47 real places, peoples and things in the reign game's scenes (Carthage, Achradina, the horsemen, the assembly, Demeter and Kore, the Quarries and others) get a quiet dotted underline the first time they show on a screen. The tip says what it was and gives one line from an ancient writer, and a few add a second from Plato, Aristotle or Xenophon. A page lists them all, from the title screen and from "Your reign so far". Data: `reign/data/words.json`; code: `reign/ui/words.ts`; tests: `tests/reign-words.test.ts`, which checks every quote against its saved text.
+
+**Changed.** Thirteen story lines that came back two or three times a reign now go round four or five wordings each (`reign/data/lines.json`, from `tieWed` on): weddings and debts between the men, a plot beginning and ending, holding or losing the walls, the harbour or the field, a man marrying into your house or taking a chair, a man who outgrows you, a town lost or won by talk, and what the assembly asks each year. The dinner of sayings now says "Two things" when only two were said, and has three openings. A plot's first line is found by its kind, not its words. No rule, number or option changed: 630 scripted reigns end exactly as before.
+
+**Broke.** Nothing known. The page was walked in a stand-in browser (jsdom), not a real one: the underlines and the words page appear, but nobody has seen them on a screen.
+
+**Questions for the next design session.**
+1. Are the underlines too many, or too faint? Each word is underlined once a screen.
+2. Is there a word you expected that isn't there?
+
 ## 2026-12-23 (night): the second phone reign (thread 66)
 
 **Changed.** The horsemen's leader is taken the fourth time he's beaten, not the second. A man out on your work keeps no grudge about a stand-in. A man who left the plot isn't suspected of it. A broken oath can't be sworn again. The list says what else calms the people. Report: project files, playtests/2026-12-23-main-game-phone/report-2-tyrant.md.

@@ -59,7 +59,10 @@ export const isFriend = (s: State, a: string, b: string) => s.friends.some(([x, 
 export const postOf = (s: State, id: string) => Object.keys(s.posts).find((p) => s.posts[p] === id) ?? null;
 export const jobOf = (s: State, id: string) => s.plan[id] ?? (postOf(s, id) ? `post:${postOf(s, id)}` : null);
 export const dug = (s: State, id: string) => id !== YOU && s.men[id].tenure >= 3;
-export const story = (s: State, text: string, big = false, at?: string) => { s.story.push({ t: s.t, text, big, ...(at ? { at } : {}) }); };
+export const story = (s: State, text: string, big = false, at?: string, k?: string) => { s.story.push({ t: s.t, text, big, ...(at ? { at } : {}), ...(k ? { k } : {}) }); };
+/** A line from lines.json that goes round, with its names filled in: {A} {B} men, {T} a town, {W} {Wc} a front, {F} the general. */
+export const lineOf = (s: State, k: Exclude<keyof typeof linesJ, "note" | "his">, fill: Record<string, string>) => line(s, k).replace(/\{(\w+)\}/g, (m, x: string) => fill[x] ?? m);
+export const tagged = (s: State, k: string) => s.story.filter((x) => x.k === k);
 const bestSkill = (id: string): Skill => (["war", "silver", "tongue", "secrets"] as Skill[]).reduce((a, b) => (skillOf(id, b) > skillOf(id, a) ? b : a));
 export const SKILL_NAME: Record<Skill, string> = { war: "War", silver: "Money", tongue: "Speech", secrets: "Spying" };
 export const FACTION_NAME: Record<Faction, string> = { family: "Your family", rich: "The rich families", citizens: "The citizens", guard: "The mercenaries" };
@@ -382,7 +385,7 @@ export function leavePlot(s: State, id: string) {
   if (!p.known.includes(id) && s.men[id].status !== "table") p.grew = `It's weaker without ${short(id)}. He was one of them.`;
   p.reported = Math.max(1, p.reported - less);
   if (lied) p.grew = `${short(id)} was counting them for you, and he told you a smaller number than the true one.`;
-  if (!p.members.length) { s.plot = null; s.flags.quiet = s.t + 2; s.flags.broken = { t: s.t, who: id }; story(s, "The plot fell apart."); }
+  if (!p.members.length) { s.plot = null; s.flags.quiet = s.t + 2; s.flags.broken = { t: s.t, who: id }; story(s, lineOf(s, "plotEnded", {}), false, undefined, "plotEnded"); }
 }
 /** An oath has two ends. Harm a sworn man you can't show to be guilty, and every other man who swore is free of his. */
 export const oathsAtRisk = (s: State, id: string) => (s.men[id]?.oath && !s.plot?.known.includes(id) && !(s.men[id].caught !== undefined && guilty(s, id) && !s.plot?.members.includes(id)) ? table(s).filter((x) => x !== id && s.men[x].oath) : []);
@@ -432,13 +435,13 @@ export function exile(s: State, id: string) {
 export function defect(s: State, id: string) {
   const m = s.men[id]; silence(s, id); m.status = "exile"; vacate(s, id); leavePlot(s, id); s.storm += Math.ceil(m.might / 2); N.sentAway(s, id, true);
 }
-function bind(s: State, id: string) { const m = s.men[id]; m.bound = true; m.owes += 1; feel(s, id, 3, "he married into your house"); grow(s, id, 1); if (m.love >= 0) leavePlot(s, id); story(s, `${name(id)} married into your house.`); }
+function bind(s: State, id: string) { const m = s.men[id]; m.bound = true; m.owes += 1; feel(s, id, 3, "he married into your house"); grow(s, id, 1); if (m.love >= 0) leavePlot(s, id); story(s, lineOf(s, "wed", { A: name(id) })); }
 export function recruit(s: State, id: string) {
   s.pool = s.pool.filter((x) => x !== id);
   if (!s.men[id]) { s.men[id] = makeMan(s, id); s.order.push(id); }
   const m = s.men[id]; m.status = "table"; m.love = Y.holds(s, "menOfSense") ? 0 : 2; m.since = s.t; m.might = Math.min(m.might, 2);
   m.owes = 1; m.log.push({ t: s.t, love: 0, why: "you gave him a chair" });
-  story(s, `${name(id)} took a chair at your table.`);
+  story(s, lineOf(s, "seated", { A: name(id) }));
 }
 
 // ---------- the plot ----------
@@ -510,7 +513,7 @@ function begin(s: State, lead: string, add: (x: Step) => void) {
   s.plot = { members: [lead], silver: (s.mode === "learn" ? 2 : 3) + Math.min(4, year(s)) + (s.flags.seed ?? 0), born: s.t, clues: [], reported: 0, known: [] }; s.plot.reported = plotAll(s); s.flags.seed = 0;
   s.flags.lastPlot = s.t; giveClue(s, true);
   add({ kind: "plot", title: "They have begun to meet", text: `A man at your table has been asking, at night, who would stand with him if you were dead. ${s.plot.clues[0]?.text ?? ""}`.trim(), good: false });
-  story(s, "A plot began at your own table.");
+  story(s, lineOf(s, "plotBegan", {}), false, undefined, "plotBegan");
 }
 /** A man you refused, and didn't hold. False if he has to wait for a better season. */
 export function turnsOnYou(s: State, id: string, add: (x: Step) => void): boolean {
@@ -533,7 +536,7 @@ function stepPlot(s: State, add: (x: Step) => void) {
     if (just) {
       s.flags.freeman = just; s.flags.lastPlot = s.t; s.plot = { members: [just], free: just, silver: 5 + Math.min(4, year(s)), born: s.t, known: [], clues: [{ t: s.t, test: "fond:yes", text: "Whoever leads them doesn't hate you. His heart is Loyal or better." }], reported: 0 }; s.plot.reported = plotAll(s); giveClue(s, true);
       add({ kind: "plot", title: "Somebody has said the word \"tyrant\"", text: "A slave at one of the good houses heard men talking after dinner about Harmodius and Aristogeiton. One of them wept. He said that he'd never had anything from you but kindness, and that it made no difference.", good: false });
-      story(s, "A plot began at your own table, and it was not for hatred.");
+      story(s, "A plot began at your own table, and it was not for hatred.", false, undefined, "plotBegan");
       return;
     }
     if (sour.length && s.t >= 1 && (s.flags.quiet ?? -1) < s.t) {
@@ -978,7 +981,7 @@ export function goalScene(s: State): Scene {
   g("rich", "The full strongroom", "End the year with 12 silver.", "Army +4");
   const chosen = [opts[0], ...opts.slice(1).map((o) => [rnd(s), o] as [number, Goal]).sort((a, b) => a[0] - b[0]).map((x) => x[1])].slice(0, 3);
   s.flags.goalOpts = chosen;
-  return { kind: "goal", art: "temple", title: `Year ${(["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][year(s) - 1] ?? String(year(s)))}: what is it for?`, text: s.t === 0 ? `You've made peace with Carthage, and nobody on either side believes in it. You have about three years.\n\nThe assembly has asked what you mean to do with this one. Tell them, and keep your word.` : `${s.landing - s.t} seasons are left before Carthage lands. The assembly has asked what you mean to do with this year.`, options: chosen.map((o) => ({ label: o.name, fx: [], after: "", hint: `${o.text} Reward: ${o.reward}.` })) };
+  return { kind: "goal", art: "temple", title: `Year ${(["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][year(s) - 1] ?? String(year(s)))}: what is it for?`, text: s.t === 0 ? `You've made peace with Carthage, and nobody on either side believes in it. You have about three years.\n\nThe assembly has asked what you mean to do with this one. Tell them, and keep your word.` : `${s.landing - s.t} seasons are left before Carthage lands. ${line(s, "yearAsks")}`, options: chosen.map((o) => ({ label: o.name, fx: [], after: "", hint: `${o.text} Reward: ${o.reward}.` })) };
 }
 function checkGoals(s: State, add: (x: Step) => void) {
   for (const g of s.goals) {
@@ -1124,7 +1127,7 @@ export function endSeason(s: State) {
   // words and war
   for (const id of Object.keys(s.plan)) {
     const [k, town] = s.plan[id].split(":");
-    if (k === "talk") { const pv = preview(s, id, s.plan[id]); if (agreed.has(id)) pv.result = "sure"; if (pv.result === "sure" && s.flags.courted?.town === town) { delete s.flags.courted; add({ kind: "town", who: id, title: `${TOWNS[town].name} stays with you`, text: line(s, id === YOU ? "courtedYou" : "courtedStay"), delta: ["Still your ally"], good: true }); story(s, `${name(id)} sent the Carthaginians away from ${TOWNS[town].name}.`); if (id !== YOU) feel(s, id, 1, `he kept ${TOWNS[town].name} for you`); } else if (pv.result === "sure") { s.towns[town].holder = "ally"; delete s.towns[town].fate; add({ kind: "town", who: id, title: `${TOWNS[town].name} opens its gates`, text: line(s, id === YOU ? "talkedYou" : "talked"), delta: ["An ally", "Silver +1 a season"], good: true }); story(s, `${name(id)} talked ${TOWNS[town].name} into an alliance.`, true); if (id !== YOU) feel(s, id, 1, `he won ${TOWNS[town].name}`); } else { s.silver = Math.max(0, s.silver - 1); add({ kind: "town", who: id, title: `${TOWNS[town].name} says no`, text: "They gave him dinner, and a cloak for the journey, and no answer.", delta: ["Silver −1"], good: false }); } }
+    if (k === "talk") { const pv = preview(s, id, s.plan[id]); if (agreed.has(id)) pv.result = "sure"; if (pv.result === "sure" && s.flags.courted?.town === town) { delete s.flags.courted; add({ kind: "town", who: id, title: `${TOWNS[town].name} stays with you`, text: line(s, id === YOU ? "courtedYou" : "courtedStay"), delta: ["Still your ally"], good: true }); story(s, `${name(id)} sent the Carthaginians away from ${TOWNS[town].name}.`); if (id !== YOU) feel(s, id, 1, `he kept ${TOWNS[town].name} for you`); } else if (pv.result === "sure") { s.towns[town].holder = "ally"; delete s.towns[town].fate; add({ kind: "town", who: id, title: `${TOWNS[town].name} opens its gates`, text: line(s, id === YOU ? "talkedYou" : "talked"), delta: ["An ally", "Silver +1 a season"], good: true }); story(s, lineOf(s, "townTalked", { A: name(id), T: TOWNS[town].name }), true); if (id !== YOU) feel(s, id, 1, `he won ${TOWNS[town].name}`); } else { s.silver = Math.max(0, s.silver - 1); add({ kind: "town", who: id, title: `${TOWNS[town].name} says no`, text: "They gave him dinner, and a cloak for the journey, and no answer.", delta: ["Silver −1"], good: false }); } }
     if (k === "war" || k === "camp") {
       if (k === "war") s.flags.marching = true;
       const pv = preview(s, id, s.plan[id]);
@@ -1202,7 +1205,7 @@ function court(s: State, add: (x: Step) => void) {
   const c = s.flags.courted as { town: string; t: number } | undefined;
   if (c && s.towns[c.town].holder === "ally" && !s.landed) {
     const town = c.town, was = TOWNS[town].holder; s.towns[town] = { id: town, holder: was === "tribute" ? "tribute" : "free" };
-    add({ kind: "town", title: `${TOWNS[town].name} has changed its mind`, art: "gate", text: line(s, "courtedGone"), delta: ["You lose an ally", "Silver −1 a season"], good: false }); story(s, `${TOWNS[town].name} left you for Carthage's silver.`, true);
+    add({ kind: "town", title: `${TOWNS[town].name} has changed its mind`, art: "gate", text: line(s, "courtedGone"), delta: ["You lose an ally", "Silver −1 a season"], good: false }); story(s, lineOf(s, "townLost", { T: TOWNS[town].name }), true);
   }
   delete s.flags.courted;
 }
@@ -1245,8 +1248,8 @@ function siege(s: State, add: (x: Step) => void) {
     if (s.breaches >= 3) break;
     const d = defence(s, a.on), f = s.flags.fought?.on === a.on && s.flags.fought.t === s.t ? s.flags.fought : null, what = a.on === "walls" ? "the walls" : a.on === "ships" ? "the harbour" : "the field";
     if (f) d.who = f.who; // fought as a scene: already decided
-    if (f ? f.held : d.total >= a.force) { s.storm = Math.max(3, s.storm - 1); s[a.on] = Math.max(0, s[a.on] - 1); if (d.who && d.who !== YOU) grow(s, d.who, 1); else if (d.who) s.guard = clamp(s.guard + 1, 1, 15); add({ kind: "siege", who: d.who ?? undefined, title: `Held: ${what}`, text: f ? f.text : `${a.force} came. ${d.total} were waiting.`, delta: ["Himilcon −1", `${a.on[0].toUpperCase()}${a.on.slice(1)} −1`, ...(d.who && d.who !== YOU ? [`${short(d.who)}: might +1`] : [])], good: true }); story(s, `You held ${what}.`); }
-    else { s.breaches += 1; s[a.on] = Math.max(0, s[a.on] - 2); s.people = clamp(s.people - 1, 0, 10); add({ kind: "siege", who: d.who ?? undefined, title: `Breach: ${what}`, ...(f ? {} : { art: a.on === "ships" ? "warship" : a.on === "army" ? "battle" : "sack" }), text: f ? f.text : `${a.force} came. Only ${d.total} were waiting.${d.who ? "" : " Nobody was in command."}`, delta: [`Breach ${Math.min(3, s.breaches)} of 3`, "People −1"], good: false }); story(s, `Himilcon broke through ${what}.`, true); }
+    if (f ? f.held : d.total >= a.force) { s.storm = Math.max(3, s.storm - 1); s[a.on] = Math.max(0, s[a.on] - 1); if (d.who && d.who !== YOU) grow(s, d.who, 1); else if (d.who) s.guard = clamp(s.guard + 1, 1, 15); add({ kind: "siege", who: d.who ?? undefined, title: `Held: ${what}`, text: f ? f.text : `${a.force} came. ${d.total} were waiting.`, delta: ["Himilcon −1", `${a.on[0].toUpperCase()}${a.on.slice(1)} −1`, ...(d.who && d.who !== YOU ? [`${short(d.who)}: might +1`] : [])], good: true }); story(s, lineOf(s, "held", { W: what, Wc: what[0].toUpperCase() + what.slice(1) })); }
+    else { s.breaches += 1; s[a.on] = Math.max(0, s[a.on] - 2); s.people = clamp(s.people - 1, 0, 10); add({ kind: "siege", who: d.who ?? undefined, title: `Breach: ${what}`, ...(f ? {} : { art: a.on === "ships" ? "warship" : a.on === "army" ? "battle" : "sack" }), text: f ? f.text : `${a.force} came. Only ${d.total} were waiting.${d.who ? "" : " Nobody was in command."}`, delta: [`Breach ${Math.min(3, s.breaches)} of 3`, "People −1"], good: false }); story(s, lineOf(s, "breach", { W: what, Wc: what[0].toUpperCase() + what.slice(1), F: foe(s) }), true); }
   }
   // he takes the outer towns one at a time
   const outer = ["panormus", "motya", "acragas", "gela", "messana", "catana"].find((t) => s.towns[t].holder === "you" || s.towns[t].holder === "ally"); if (outer) { s.towns[outer] = { id: outer, holder: "carthage" }; add({ kind: "town", title: `${TOWNS[outer].name} is lost`, art: "sack", text: inTurn(s, "outer", ["Himilcon's horsemen came to the gate in the evening, and somebody opened it. They have it now, and whatever it paid you.", "They sent you a messenger, to say that they had no choice. He'd been told to be back before dark.", "Your garrison was let out with one cloak each. They're coming in along the coast road by twos and threes."]), good: false }); }
@@ -1277,7 +1280,7 @@ function hearts(s: State, add: (x: Step) => void) {
     if (m.want !== "power" && m.might >= 8 && s.t >= 4 && !m.hostage && !m.oath && !has(s, id, "modest") && !s.flags.outgrown?.includes(id) && (s.flags.outgrown?.length ?? 0) < 2 && s.t - (s.flags.outgrownAt ?? -9) >= 4 && rnd(s) < 0.4) {
       m.want = "power"; m.wantKnown = true; (s.flags.outgrown ??= []).push(id); s.flags.outgrownAt = s.t; feel(s, id, -1, "he thinks he could do it himself");
       add({ kind: "note", who: id, title: s.flags.outgrown.length > 1 ? `${short(id)} has stopped getting up when you come in` : `${short(id)} has been sitting in your chair`, text: line(s, "outgrown").replace(/\{A\}/g, short(id)), delta: ["He wants your chair now", `Might ${m.might}`], good: false });
-      story(s, `${name(id)} had grown great, and he began to want your chair.`, true);
+      story(s, lineOf(s, "outgrownStory", { A: name(id) }), true);
     }
     if (m.promise !== null && s.t >= m.promise) { if (p || out) feel(s, id, 1, "you kept your promise"); else feel(s, id, -3, "you promised him a seat and lied"); m.promise = null; }
     if (s.t % 2 && m.love > 1 && !m.bound && !has(s, id, "steadfast")) feel(s, id, -1, "gratitude fades");

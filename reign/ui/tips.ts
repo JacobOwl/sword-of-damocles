@@ -3,6 +3,7 @@ import * as G from "../core/engine.ts";
 import { MEN, POSTS, TRAITS, WANTS, YOURS, YOU, TOWNS, MOODS, dateOf } from "../core/data.ts";
 import * as C from "../core/clear.ts";
 import type { State, Skill, Link } from "../core/types.ts";
+import { wordTip } from "./words.ts";
 
 export const esc = (x: unknown) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const p = (x: string) => `<p>${x}</p>`;
@@ -57,6 +58,7 @@ export function tip(s: State | null, key: string): string {
   if (k === "link") return h(({ debt: "A debt", marriage: "Marriage", oath: "The great oath", hostage: "His son", seat: "His seat", fear: "Fear" } as any)[a]) + p(LINK[a as "debt"]);
   if (k === "source") return h(a === "history" ? "This one is real" : "Invented") + p(a === "history" ? `The story is in ${esc(b.replace(/\.$/, ""))}. Who plays the part here, and every number, is ours.` : "Made up for the game, in keeping with the time.");
   if (k === "text") return p(esc(a));
+  if (k === "word") return wordTip(a);
   if (k === "term" && TERM[a]) return h(TERM[a][0]) + p(TERM[a][1]);
   if (!s) return "";
   const guard = G.guardNow(s);

@@ -8,12 +8,21 @@ export const SAYINGS = sayJ.sayings as Saying[];
 export const holds = (s: State, id: string) => !!s.flags.sayings?.includes(id);
 export const held = (s: State) => ((s.flags.sayings ?? []) as string[]).map((id) => SAYINGS.find((x) => x.id === id)!);
 
+/** What the dinner scene says, by how many sayings you hold already and how many were heard tonight. */
+const said = (kept: number, n: number) => {
+  const things = n === 2 ? "Two things" : "Three things";
+  return [
+    `${things} were said tonight that you haven't been able to put out of your mind. You could live by one of them. Whichever you keep, you keep for good.`,
+    `There were learned men at dinner again, and they argued until the lamps were refilled. ${things} that were said have stayed with you. You could live by one of them, and if you do, it's for good.`,
+    `The guests have gone home, and the slaves are clearing the couches. ${things} that were said are still with you. You could take one of them for your own, for the rest of your life.`,
+  ][Math.min(2, kept)];
+};
 export function offer(s: State) {
   if (s.t % 4 !== 2 || s.landed || held(s).length >= 3) return;
   const fit: Record<string, boolean> = { harsh: s.dread >= 4 || !!s.flags.harsh, people: s.people >= 6, rich: s.silver >= 10, plot: !!s.plot || s.t > 5, war: s.army >= 7, loved: G.table(s).filter((x) => s.men[x].love >= 3).length >= 2, any: true };
   const seen: string[] = (s.flags.said ??= []), left = SAYINGS.filter((x) => !seen.includes(x.id) && !holds(s, x.id)).map((x) => [G.rnd(s) + (x.likes !== "any" && fit[x.likes] ? 0.6 : 0), x] as [number, Saying]).sort((a, b) => b[0] - a[0]).map((x) => x[1]).slice(0, 3);
   if (left.length < 2) return; seen.push(...left.map((x) => x.id)); s.flags.sayOffer = left.map((x) => x.id);
-  s.scenes.push({ kind: "saying", art: "feast", history: true, source: left.map((x) => x.source).join("; "), title: ["What was said at dinner", "Another year, another philosopher", "Late, after the guests have gone"][Math.min(2, held(s).length)], text: "Three things were said tonight that you haven't been able to put out of your mind. You could live by one of them. Whichever you keep, you keep for good.", options: [...left.map((x) => ({ label: `“${x.quote}”`, tag: x.name, fx: [], after: `${x.who}. You had it cut over the door of your own room, where nobody else would read it.`, hint: x.gain, cost2: x.cost } as any)), { label: "Send for more wine, and forget all three", fx: [], after: "In the morning you couldn't have said who sat where." }] });
+  s.scenes.push({ kind: "saying", art: "feast", history: true, source: left.map((x) => x.source).join("; "), title: ["What was said at dinner", "Another year, another philosopher", "Late, after the guests have gone"][Math.min(2, held(s).length)], text: said(held(s).length, left.length), options: [...left.map((x) => ({ label: `“${x.quote}”`, tag: x.name, fx: [], after: `${x.who}. You had it cut over the door of your own room, where nobody else would read it.`, hint: x.gain, cost2: x.cost } as any)), { label: "Send for more wine, and forget all three", fx: [], after: "In the morning you couldn't have said who sat where." }] });
 }
 export function keep(s: State, sc: Scene, i: number) {
   const id = s.flags.sayOffer?.[i]; if (!id) return; (s.flags.sayings ??= []).push(id); const x = SAYINGS.find((y) => y.id === id)!;

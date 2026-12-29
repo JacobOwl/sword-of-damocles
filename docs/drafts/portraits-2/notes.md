@@ -1,5 +1,7 @@
 # Draft portraits, round two: the Carthage cast and the town casts
 
+**2026-12-29:** the 44 town faces went into the older game in PR 162 (`ui/art/town-faces/`). Every man in the reign game already has a painted face in `ui/look/art/men/`, so none of these is needed there. The Carthage cast and the Camarina, Himera, Naxos and Selinus faces aren't used anywhere yet.
+
 Draft only, for Jacob's review. Nothing outside this folder changed: no game code, data, `ui/art/`, editor or scripts. **Every look is invention**: no source describes any of these faces. Same tile settings and coin form as `ui/art/portrait-looks.json`; all face left.
 
 - **76 new faces:** 15 from `docs/drafts/carthage-cast.json` (the five who already have one are left alone: Himilcon, Magon, Hanno the elder, Bomilcar, and Magon's son from round one) and all 61 from `docs/drafts/town-casts.json`. Unnamed people ("Himilcon's son", "the leader of the Libyan rising", "a headman of the Sikels") got faces too, since the game shows them.

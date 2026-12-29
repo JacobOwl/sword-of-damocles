@@ -194,7 +194,7 @@ function strike(s: State, r: Rival, add: (x: Step) => void) {
   s.plot.reported = G.plotAll(s); const c = G.giveClue(s, true), w = weigh(s, r);
   note(s, r, `He counted his men and your guards, ${w.force} against ${w.guard}, and called his friends together.`, true);
   add({ kind: "plot", who: r.known ? r.who : undefined, title: r.known ? `${G.short(r.who)} has called his friends together` : "They have begun to meet", text: `The man who wanted your chair thinks that he can take it now. ${men.length ? `He has ${men.length === 1 ? "one other" : `${men.length} others`} with him.` : "He's alone in it, so far."} ${c?.text ?? ""}`, good: false });
-  G.story(s, "A plot began at your own table.");
+  G.story(s, G.lineOf(s, "plotBegan", {}), false, undefined, "plotBegan");
 }
 function ruin(s: State, r: Rival, add: (x: Step) => void) {
   const B = r.target!; if (r.due || s.landed) return;

@@ -1033,3 +1033,11 @@ Found by thread 85's test of the younger Dionysius; these four were in this game
 - **"Calm the people"** says what else helps when somebody is on the market already: a better man, and what takes from the people this season.
 - Smaller: "Plot +1", or "The next plot starts stronger" when there's none; "Three links" with the goddesses' saying; one line for might in a report; your own lines when you're the envoy; a man who hung back isn't surrounded for going too far forward; the crowd's fourth choice shows guard −3; "Why you fell" names silver and the people.
 - Checked: 432 tests, 100-seed run without a crash, saves from the page before load. Scripted reigns on the first level, 60 each: generous 62%, attentive 47%, warpath 0%.
+
+## 2026-12-29: the merged drafts in the reign game (Duet build round, Jacob's pick)
+- **Why the reign game:** the drafts of 18 to 19 December (PRs 152, 153, 154) were written for the older game. Since 21 December the reign game is the one being built (`docs/scope.md`), so they went there.
+- **Glossary (PR 153):** 47 of its history words are in, rewritten for the reign game. Its 25 words for the game's own rules describe the older game and weren't taken. Quotes are checked against the saved texts by a test; the ones in the Phoenician-Punic World repo are checked when that repo sits next to this one.
+- **Wordings (PR 154):** written for log lines the reign game doesn't have. Taken instead: its voice (period and politics, Jacob, 2026-12-18) for thirteen reign story lines that repeated.
+- **Faces (PR 152):** nothing to wire. The town faces went into the older game in PR 162, and every man in the reign game has a painted face.
+- **Checked:** the test suite, the 100-seed run, the reign page builds, and 630 scripted reigns end exactly as before (same fingerprint of every number at the end).
+
