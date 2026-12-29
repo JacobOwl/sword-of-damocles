@@ -1,0 +1,5235 @@
+{
+ "meta": {
+  "scale": 1,
+  "games": 20160
+ },
+ "totals": {
+  "games": 20160,
+  "steps": 1298253,
+  "seasons": 182124,
+  "ends": {
+   "lost: breach": 4148,
+   "lost: sword": 15927,
+   "won: held": 18,
+   "unfinished": 54,
+   "crashed": 12,
+   "cut off": 1
+  },
+  "bySpec": {
+   "tyrant:rise:full:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 65
+   },
+   "tyrant:rise:staged:idle": {
+    "games": 140,
+    "broken": 138,
+    "rules": 23
+   },
+   "tyrant:norise:full:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 60
+   },
+   "tyrant:norise:staged:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 30
+   },
+   "learn:rise:full:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 66
+   },
+   "learn:rise:staged:idle": {
+    "games": 140,
+    "broken": 138,
+    "rules": 38
+   },
+   "learn:norise:full:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 64
+   },
+   "learn:norise:staged:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 33
+   },
+   "damocles:rise:full:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 65
+   },
+   "damocles:rise:staged:idle": {
+    "games": 140,
+    "broken": 138,
+    "rules": 23
+   },
+   "damocles:norise:full:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 60
+   },
+   "damocles:norise:staged:idle": {
+    "games": 140,
+    "broken": 140,
+    "rules": 30
+   },
+   "tyrant:rise:full:random": {
+    "games": 140,
+    "broken": 138,
+    "rules": 45
+   },
+   "tyrant:rise:staged:random": {
+    "games": 140,
+    "broken": 129,
+    "rules": 23
+   },
+   "tyrant:norise:full:random": {
+    "games": 140,
+    "broken": 140,
+    "rules": 54
+   },
+   "tyrant:norise:staged:random": {
+    "games": 140,
+    "broken": 134,
+    "rules": 25
+   },
+   "learn:rise:full:random": {
+    "games": 140,
+    "broken": 138,
+    "rules": 42
+   },
+   "learn:rise:staged:random": {
+    "games": 140,
+    "broken": 131,
+    "rules": 29
+   },
+   "learn:norise:full:random": {
+    "games": 140,
+    "broken": 140,
+    "rules": 53
+   },
+   "learn:norise:staged:random": {
+    "games": 140,
+    "broken": 135,
+    "rules": 31
+   },
+   "damocles:rise:full:random": {
+    "games": 140,
+    "broken": 138,
+    "rules": 45
+   },
+   "damocles:rise:staged:random": {
+    "games": 140,
+    "broken": 129,
+    "rules": 23
+   },
+   "damocles:norise:full:random": {
+    "games": 140,
+    "broken": 140,
+    "rules": 54
+   },
+   "damocles:norise:staged:random": {
+    "games": 140,
+    "broken": 134,
+    "rules": 25
+   },
+   "tyrant:rise:full:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 46
+   },
+   "tyrant:rise:staged:autopilot": {
+    "games": 140,
+    "broken": 136,
+    "rules": 35
+   },
+   "tyrant:norise:full:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 48
+   },
+   "tyrant:norise:staged:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 41
+   },
+   "learn:rise:full:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 45
+   },
+   "learn:rise:staged:autopilot": {
+    "games": 140,
+    "broken": 138,
+    "rules": 45
+   },
+   "learn:norise:full:autopilot": {
+    "games": 140,
+    "broken": 139,
+    "rules": 44
+   },
+   "learn:norise:staged:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 45
+   },
+   "damocles:rise:full:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 47
+   },
+   "damocles:rise:staged:autopilot": {
+    "games": 140,
+    "broken": 136,
+    "rules": 35
+   },
+   "damocles:norise:full:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 48
+   },
+   "damocles:norise:staged:autopilot": {
+    "games": 140,
+    "broken": 140,
+    "rules": 42
+   },
+   "tyrant:rise:full:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 58
+   },
+   "tyrant:rise:staged:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 42
+   },
+   "tyrant:norise:full:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 44
+   },
+   "tyrant:norise:staged:warpath": {
+    "games": 140,
+    "broken": 139,
+    "rules": 34
+   },
+   "learn:rise:full:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 58
+   },
+   "learn:rise:staged:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 40
+   },
+   "learn:norise:full:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 45
+   },
+   "learn:norise:staged:warpath": {
+    "games": 140,
+    "broken": 139,
+    "rules": 43
+   },
+   "damocles:rise:full:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 58
+   },
+   "damocles:rise:staged:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 42
+   },
+   "damocles:norise:full:warpath": {
+    "games": 140,
+    "broken": 140,
+    "rules": 44
+   },
+   "damocles:norise:staged:warpath": {
+    "games": 140,
+    "broken": 139,
+    "rules": 34
+   },
+   "tyrant:rise:full:generous": {
+    "games": 140,
+    "broken": 140,
+    "rules": 53
+   },
+   "tyrant:rise:staged:generous": {
+    "games": 140,
+    "broken": 139,
+    "rules": 32
+   },
+   "tyrant:norise:full:generous": {
+    "games": 140,
+    "broken": 140,
+    "rules": 54
+   },
+   "tyrant:norise:staged:generous": {
+    "games": 140,
+    "broken": 139,
+    "rules": 29
+   },
+   "learn:rise:full:generous": {
+    "games": 140,
+    "broken": 140,
+    "rules": 48
+   },
+   "learn:rise:staged:generous": {
+    "games": 140,
+    "broken": 140,
+    "rules": 27
+   },
+   "learn:norise:full:generous": {
+    "games": 140,
+    "broken": 140,
+    "rules": 49
+   },
+   "learn:norise:staged:generous": {
+    "games": 140,
+    "broken": 139,
+    "rules": 29
+   },
+   "damocles:rise:full:generous": {
+    "games": 140,
+    "broken": 140,
+    "rules": 51
+   },
+   "damocles:rise:staged:generous": {
+    "games": 140,
+    "broken": 139,
+    "rules": 32
+   },
+   "damocles:norise:full:generous": {
+    "games": 140,
+    "broken": 140,
+    "rules": 54
+   },
+   "damocles:norise:staged:generous": {
+    "games": 140,
+    "broken": 139,
+    "rules": 32
+   },
+   "tyrant:rise:full:attentive": {
+    "games": 140,
+    "broken": 140,
+    "rules": 59
+   },
+   "tyrant:rise:staged:attentive": {
+    "games": 140,
+    "broken": 138,
+    "rules": 36
+   },
+   "tyrant:norise:full:attentive": {
+    "games": 140,
+    "broken": 139,
+    "rules": 47
+   },
+   "tyrant:norise:staged:attentive": {
+    "games": 140,
+    "broken": 139,
+    "rules": 42
+   },
+   "learn:rise:full:attentive": {
+    "games": 140,
+    "broken": 140,
+    "rules": 51
+   },
+   "learn:rise:staged:attentive": {
+    "games": 140,
+    "broken": 139,
+    "rules": 34
+   },
+   "learn:norise:full:attentive": {
+    "games": 140,
+    "broken": 139,
+    "rules": 46
+   },
+   "learn:norise:staged:attentive": {
+    "games": 140,
+    "broken": 139,
+    "rules": 36
+   },
+   "damocles:rise:full:attentive": {
+    "games": 140,
+    "broken": 140,
+    "rules": 60
+   },
+   "damocles:rise:staged:attentive": {
+    "games": 140,
+    "broken": 138,
+    "rules": 37
+   },
+   "damocles:norise:full:attentive": {
+    "games": 140,
+    "broken": 139,
+    "rules": 49
+   },
+   "damocles:norise:staged:attentive": {
+    "games": 140,
+    "broken": 139,
+    "rules": 44
+   },
+   "tyrant:rise:full:watchful": {
+    "games": 140,
+    "broken": 140,
+    "rules": 52
+   },
+   "tyrant:rise:staged:watchful": {
+    "games": 140,
+    "broken": 138,
+    "rules": 38
+   },
+   "tyrant:norise:full:watchful": {
+    "games": 140,
+    "broken": 139,
+    "rules": 49
+   },
+   "tyrant:norise:staged:watchful": {
+    "games": 140,
+    "broken": 139,
+    "rules": 34
+   },
+   "learn:rise:full:watchful": {
+    "games": 140,
+    "broken": 140,
+    "rules": 50
+   },
+   "learn:rise:staged:watchful": {
+    "games": 140,
+    "broken": 139,
+    "rules": 34
+   },
+   "learn:norise:full:watchful": {
+    "games": 140,
+    "broken": 140,
+    "rules": 43
+   },
+   "learn:norise:staged:watchful": {
+    "games": 140,
+    "broken": 139,
+    "rules": 34
+   },
+   "damocles:rise:full:watchful": {
+    "games": 140,
+    "broken": 140,
+    "rules": 55
+   },
+   "damocles:rise:staged:watchful": {
+    "games": 140,
+    "broken": 138,
+    "rules": 41
+   },
+   "damocles:norise:full:watchful": {
+    "games": 140,
+    "broken": 139,
+    "rules": 52
+   },
+   "damocles:norise:staged:watchful": {
+    "games": 140,
+    "broken": 139,
+    "rules": 39
+   },
+   "tyrant:rise:full:chaos": {
+    "games": 140,
+    "broken": 137,
+    "rules": 46
+   },
+   "tyrant:rise:staged:chaos": {
+    "games": 140,
+    "broken": 136,
+    "rules": 28
+   },
+   "tyrant:norise:full:chaos": {
+    "games": 140,
+    "broken": 140,
+    "rules": 51
+   },
+   "tyrant:norise:staged:chaos": {
+    "games": 140,
+    "broken": 135,
+    "rules": 29
+   },
+   "learn:rise:full:chaos": {
+    "games": 140,
+    "broken": 137,
+    "rules": 48
+   },
+   "learn:rise:staged:chaos": {
+    "games": 140,
+    "broken": 136,
+    "rules": 35
+   },
+   "learn:norise:full:chaos": {
+    "games": 140,
+    "broken": 140,
+    "rules": 53
+   },
+   "learn:norise:staged:chaos": {
+    "games": 140,
+    "broken": 136,
+    "rules": 36
+   },
+   "damocles:rise:full:chaos": {
+    "games": 140,
+    "broken": 137,
+    "rules": 46
+   },
+   "damocles:rise:staged:chaos": {
+    "games": 140,
+    "broken": 136,
+    "rules": 28
+   },
+   "damocles:norise:full:chaos": {
+    "games": 140,
+    "broken": 140,
+    "rules": 51
+   },
+   "damocles:norise:staged:chaos": {
+    "games": 140,
+    "broken": 135,
+    "rules": 29
+   },
+   "tyrant:rise:full:same": {
+    "games": 140,
+    "broken": 140,
+    "rules": 75
+   },
+   "tyrant:rise:staged:same": {
+    "games": 140,
+    "broken": 137,
+    "rules": 25
+   },
+   "tyrant:norise:full:same": {
+    "games": 140,
+    "broken": 139,
+    "rules": 70
+   },
+   "tyrant:norise:staged:same": {
+    "games": 140,
+    "broken": 138,
+    "rules": 31
+   },
+   "learn:rise:full:same": {
+    "games": 140,
+    "broken": 140,
+    "rules": 75
+   },
+   "learn:rise:staged:same": {
+    "games": 140,
+    "broken": 137,
+    "rules": 41
+   },
+   "learn:norise:full:same": {
+    "games": 140,
+    "broken": 139,
+    "rules": 71
+   },
+   "learn:norise:staged:same": {
+    "games": 140,
+    "broken": 138,
+    "rules": 33
+   },
+   "damocles:rise:full:same": {
+    "games": 140,
+    "broken": 140,
+    "rules": 75
+   },
+   "damocles:rise:staged:same": {
+    "games": 140,
+    "broken": 137,
+    "rules": 25
+   },
+   "damocles:norise:full:same": {
+    "games": 140,
+    "broken": 139,
+    "rules": 70
+   },
+   "damocles:norise:staged:same": {
+    "games": 140,
+    "broken": 138,
+    "rules": 31
+   },
+   "tyrant:rise:full:last": {
+    "games": 140,
+    "broken": 100,
+    "rules": 27
+   },
+   "tyrant:rise:staged:last": {
+    "games": 140,
+    "broken": 79,
+    "rules": 23
+   },
+   "tyrant:norise:full:last": {
+    "games": 140,
+    "broken": 136,
+    "rules": 24
+   },
+   "tyrant:norise:staged:last": {
+    "games": 140,
+    "broken": 134,
+    "rules": 11
+   },
+   "learn:rise:full:last": {
+    "games": 140,
+    "broken": 102,
+    "rules": 26
+   },
+   "learn:rise:staged:last": {
+    "games": 140,
+    "broken": 80,
+    "rules": 23
+   },
+   "learn:norise:full:last": {
+    "games": 140,
+    "broken": 136,
+    "rules": 23
+   },
+   "learn:norise:staged:last": {
+    "games": 140,
+    "broken": 134,
+    "rules": 11
+   },
+   "damocles:rise:full:last": {
+    "games": 140,
+    "broken": 100,
+    "rules": 27
+   },
+   "damocles:rise:staged:last": {
+    "games": 140,
+    "broken": 79,
+    "rules": 23
+   },
+   "damocles:norise:full:last": {
+    "games": 140,
+    "broken": 136,
+    "rules": 24
+   },
+   "damocles:norise:staged:last": {
+    "games": 140,
+    "broken": 134,
+    "rules": 11
+   },
+   "tyrant:rise:full:first": {
+    "games": 140,
+    "broken": 140,
+    "rules": 47
+   },
+   "tyrant:rise:staged:first": {
+    "games": 140,
+    "broken": 139,
+    "rules": 27
+   },
+   "tyrant:norise:full:first": {
+    "games": 140,
+    "broken": 139,
+    "rules": 51
+   },
+   "tyrant:norise:staged:first": {
+    "games": 140,
+    "broken": 140,
+    "rules": 31
+   },
+   "learn:rise:full:first": {
+    "games": 140,
+    "broken": 140,
+    "rules": 46
+   },
+   "learn:rise:staged:first": {
+    "games": 140,
+    "broken": 139,
+    "rules": 36
+   },
+   "learn:norise:full:first": {
+    "games": 140,
+    "broken": 140,
+    "rules": 60
+   },
+   "learn:norise:staged:first": {
+    "games": 140,
+    "broken": 140,
+    "rules": 43
+   },
+   "damocles:rise:full:first": {
+    "games": 140,
+    "broken": 140,
+    "rules": 47
+   },
+   "damocles:rise:staged:first": {
+    "games": 140,
+    "broken": 139,
+    "rules": 27
+   },
+   "damocles:norise:full:first": {
+    "games": 140,
+    "broken": 139,
+    "rules": 51
+   },
+   "damocles:norise:staged:first": {
+    "games": 140,
+    "broken": 140,
+    "rules": 31
+   },
+   "tyrant:rise:full:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 43
+   },
+   "tyrant:rise:staged:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 28
+   },
+   "tyrant:norise:full:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 51
+   },
+   "tyrant:norise:staged:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 29
+   },
+   "learn:rise:full:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 46
+   },
+   "learn:rise:staged:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 35
+   },
+   "learn:norise:full:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 53
+   },
+   "learn:norise:staged:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 35
+   },
+   "damocles:rise:full:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 43
+   },
+   "damocles:rise:staged:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 28
+   },
+   "damocles:norise:full:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 51
+   },
+   "damocles:norise:staged:masher": {
+    "games": 140,
+    "broken": 140,
+    "rules": 29
+   }
+  },
+  "longest": [
+   {
+    "spec": "learn:norise:full:last",
+    "seed": 17,
+    "seasons": 13,
+    "steps": 900,
+    "cycles": 0,
+    "clean": false
+   },
+   {
+    "spec": "learn:rise:staged:attentive",
+    "seed": 38,
+    "seasons": 35,
+    "steps": 253,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:full:watchful",
+    "seed": 46,
+    "seasons": 35,
+    "steps": 250,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:staged:watchful",
+    "seed": 130,
+    "seasons": 34,
+    "steps": 242,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:norise:full:watchful",
+    "seed": 19,
+    "seasons": 36,
+    "steps": 236,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "learn:norise:full:attentive",
+    "seed": 87,
+    "seasons": 32,
+    "steps": 235,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:full:generous",
+    "seed": 5,
+    "seasons": 35,
+    "steps": 230,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:full:attentive",
+    "seed": 70,
+    "seasons": 36,
+    "steps": 229,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:staged:watchful",
+    "seed": 119,
+    "seasons": 37,
+    "steps": 229,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:staged:watchful",
+    "seed": 28,
+    "seasons": 35,
+    "steps": 228,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "learn:rise:full:watchful",
+    "seed": 111,
+    "seasons": 33,
+    "steps": 226,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:norise:staged:watchful",
+    "seed": 123,
+    "seasons": 35,
+    "steps": 226,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:norise:staged:watchful",
+    "seed": 47,
+    "seasons": 34,
+    "steps": 225,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "learn:norise:full:attentive",
+    "seed": 130,
+    "seasons": 37,
+    "steps": 224,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "learn:rise:staged:watchful",
+    "seed": 138,
+    "seasons": 36,
+    "steps": 224,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:staged:watchful",
+    "seed": 81,
+    "seasons": 34,
+    "steps": 224,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:full:generous",
+    "seed": 103,
+    "seasons": 37,
+    "steps": 223,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "learn:rise:staged:watchful",
+    "seed": 90,
+    "seasons": 37,
+    "steps": 222,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:staged:attentive",
+    "seed": 124,
+    "seasons": 35,
+    "steps": 222,
+    "cycles": 2,
+    "clean": false
+   },
+   {
+    "spec": "tyrant:rise:staged:watchful",
+    "seed": 126,
+    "seasons": 37,
+    "steps": 222,
+    "cycles": 2,
+    "clean": false
+   }
+  ],
+  "cycles": 2062
+ },
+ "findings": {
+  "player-facing text shows a double space (in a job's note)": {
+   "kind": "player-facing text shows a double space (in a job's note)",
+   "games": 19213,
+   "hits": 36432,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  Nobody will tell you if he'll hold.\" [.  N]",
+     "where": "a job's note"
+    },
+    {
+     "spec": "tyrant:rise:staged:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  He may be slow to risk his men.\" [.  H]",
+     "where": "a job's note"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  He may hang back.\" [.  H]",
+     "where": "a job's note"
+    },
+    {
+     "spec": "tyrant:norise:staged:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  He may hang back.\" [.  H]",
+     "where": "a job's note"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  Nobody will tell you if he'll hold.\" [.  N]",
+     "where": "a job's note"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  He may be slow to risk his men.\" [.  H]",
+     "where": "a job's note"
+    },
+    {
+     "spec": "learn:norise:full:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  He may hang back.\" [.  H]",
+     "where": "a job's note"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 1,
+     "t": 0,
+     "text": "\"This one will be fought out, and can be lost.  He may hang back.\" [.  H]",
+     "where": "a job's note"
+    }
+   ],
+   "byPlayer": {
+    "idle": 1674,
+    "random": 1547,
+    "autopilot": 1636,
+    "warpath": 1668,
+    "generous": 1665,
+    "attentive": 1657,
+    "watchful": 1658,
+    "chaos": 1597,
+    "same": 1657,
+    "last": 1191,
+    "first": 1666,
+    "masher": 1597
+   },
+   "byMode": {
+    "tyrant": 6398,
+    "learn": 6417,
+    "damocles": 6398
+   },
+   "byRise": {
+    "rise": 9378,
+    "norise": 9835
+   },
+   "byStaged": {
+    "full": 9701,
+    "staged": 9512
+   }
+  },
+  "a man's plan is still aimed at a fallen man (ruin, dead)": {
+   "kind": "a man's plan is still aimed at a fallen man (ruin, dead)",
+   "games": 1130,
+   "hits": 1168,
+   "firstT": 2,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 1,
+     "t": 2,
+     "text": "leptines against zoippus",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 5,
+     "t": 6,
+     "text": "damon against leptines",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:staged:idle",
+     "seed": 35,
+     "t": 7,
+     "text": "philistus against archylus",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 1,
+     "t": 2,
+     "text": "leptines against zoippus",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 32,
+     "t": 6,
+     "text": "archylus against leptines",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:full:idle",
+     "seed": 9,
+     "t": 6,
+     "text": "damon against leptines",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 3,
+     "t": 9,
+     "text": "damon against archylus",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "damocles:rise:full:idle",
+     "seed": 1,
+     "t": 2,
+     "text": "leptines against zoippus",
+     "where": "answering a scene (audience)"
+    }
+   ],
+   "byPlayer": {
+    "idle": 211,
+    "random": 42,
+    "autopilot": 114,
+    "warpath": 132,
+    "generous": 67,
+    "attentive": 64,
+    "watchful": 38,
+    "chaos": 35,
+    "same": 238,
+    "last": 2,
+    "first": 152,
+    "masher": 35
+   },
+   "byMode": {
+    "tyrant": 386,
+    "learn": 358,
+    "damocles": 386
+   },
+   "byRise": {
+    "rise": 611,
+    "norise": 519
+   },
+   "byStaged": {
+    "full": 900,
+    "staged": 230
+   }
+  },
+  "a fallen man has a live ask (dead, refused)": {
+   "kind": "a fallen man has a live ask (dead, refused)",
+   "games": 153,
+   "hits": 153,
+   "firstT": 6,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 1,
+     "t": 8,
+     "text": "{\"who\":\"leptines\",\"want\":\"respect\",\"t\":4,\"due\":9,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"archylus\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 114,
+     "t": 11,
+     "text": "{\"who\":\"philistus\",\"want\":\"silver\",\"t\":7,\"due\":11,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"dexippus\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:staged:idle",
+     "seed": 15,
+     "t": 13,
+     "text": "{\"who\":\"archylus\",\"want\":\"silver\",\"t\":9,\"due\":13,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"leptines\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 1,
+     "t": 8,
+     "text": "{\"who\":\"leptines\",\"want\":\"respect\",\"t\":4,\"due\":9,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"archylus\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:full:idle",
+     "seed": 87,
+     "t": 10,
+     "text": "{\"who\":\"philistus\",\"want\":\"people\",\"t\":6,\"due\":10,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"biton\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 15,
+     "t": 13,
+     "text": "{\"who\":\"archylus\",\"want\":\"silver\",\"t\":9,\"due\":13,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"leptines\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "damocles:rise:full:idle",
+     "seed": 1,
+     "t": 8,
+     "text": "{\"who\":\"leptines\",\"want\":\"respect\",\"t\":4,\"due\":9,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"archylus\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "damocles:norise:full:idle",
+     "seed": 114,
+     "t": 11,
+     "text": "{\"who\":\"philistus\",\"want\":\"silver\",\"t\":7,\"due\":11,\"stage\":\"refused\",\"said\":\"wait\",\"watcher\":\"dexippus\"}",
+     "where": "answering a scene (audience)"
+    }
+   ],
+   "byPlayer": {
+    "idle": 33,
+    "random": 12,
+    "autopilot": 1,
+    "warpath": 14,
+    "attentive": 7,
+    "watchful": 4,
+    "chaos": 15,
+    "same": 36,
+    "first": 16,
+    "masher": 15
+   },
+   "byMode": {
+    "tyrant": 44,
+    "learn": 65,
+    "damocles": 44
+   },
+   "byRise": {
+    "rise": 88,
+    "norise": 65
+   },
+   "byStaged": {
+    "full": 116,
+    "staged": 37
+   }
+  },
+  "a fallen man has a live ask (dead, put off)": {
+   "kind": "a fallen man has a live ask (dead, put off)",
+   "games": 726,
+   "hits": 756,
+   "firstT": 3,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 1,
+     "t": 11,
+     "text": "{\"who\":\"archylus\",\"want\":\"silver\",\"t\":10,\"due\":13,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:rise:staged:idle",
+     "seed": 67,
+     "t": 9,
+     "text": "{\"who\":\"dexippus\",\"want\":\"silver\",\"t\":7,\"due\":10,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 9,
+     "t": 9,
+     "text": "{\"who\":\"damon\",\"want\":\"respect\",\"t\":8,\"due\":11,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:staged:idle",
+     "seed": 114,
+     "t": 10,
+     "text": "{\"who\":\"philistus\",\"want\":\"silver\",\"t\":7,\"due\":10,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 14,
+     "t": 8,
+     "text": "{\"who\":\"philistus\",\"want\":\"silver\",\"t\":7,\"due\":10,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 5,
+     "t": 9,
+     "text": "{\"who\":\"leptines\",\"want\":\"people\",\"t\":7,\"due\":10,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:full:idle",
+     "seed": 4,
+     "t": 13,
+     "text": "{\"who\":\"damon\",\"want\":\"people\",\"t\":10,\"due\":13,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 8,
+     "t": 12,
+     "text": "{\"who\":\"dexippus\",\"want\":\"respect\",\"t\":10,\"due\":13,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    }
+   ],
+   "byPlayer": {
+    "idle": 109,
+    "random": 60,
+    "autopilot": 1,
+    "warpath": 53,
+    "generous": 17,
+    "attentive": 9,
+    "watchful": 19,
+    "chaos": 102,
+    "same": 125,
+    "first": 129,
+    "masher": 102
+   },
+   "byMode": {
+    "tyrant": 221,
+    "learn": 287,
+    "damocles": 218
+   },
+   "byRise": {
+    "rise": 403,
+    "norise": 323
+   },
+   "byStaged": {
+    "full": 540,
+    "staged": 186
+   }
+  },
+  "player-facing text shows a change of zero (+0 or −0) (in the season report (seat), its changes)": {
+   "kind": "player-facing text shows a change of zero (+0 or −0) (in the season report (seat), its changes)",
+   "games": 3014,
+   "hits": 3323,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 5,
+     "t": 1,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    },
+    {
+     "spec": "tyrant:rise:staged:idle",
+     "seed": 5,
+     "t": 1,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 5,
+     "t": 1,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 5,
+     "t": 1,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    },
+    {
+     "spec": "damocles:rise:full:idle",
+     "seed": 5,
+     "t": 1,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    },
+    {
+     "spec": "damocles:rise:staged:idle",
+     "seed": 5,
+     "t": 1,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    },
+    {
+     "spec": "tyrant:rise:full:random",
+     "seed": 1,
+     "t": 8,
+     "text": "\"People +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    },
+    {
+     "spec": "tyrant:rise:staged:random",
+     "seed": 7,
+     "t": 9,
+     "text": "\"People +0\" [ +0]",
+     "where": "the season report (seat), its changes"
+    }
+   ],
+   "byPlayer": {
+    "idle": 6,
+    "random": 406,
+    "autopilot": 132,
+    "warpath": 160,
+    "generous": 174,
+    "attentive": 203,
+    "watchful": 217,
+    "chaos": 307,
+    "same": 6,
+    "last": 67,
+    "first": 1029,
+    "masher": 307
+   },
+   "byMode": {
+    "tyrant": 974,
+    "learn": 1071,
+    "damocles": 969
+   },
+   "byRise": {
+    "rise": 1512,
+    "norise": 1502
+   },
+   "byStaged": {
+    "full": 1888,
+    "staged": 1126
+   }
+  },
+  "player-facing text shows a change of zero (+0 or −0) (in what a job gives)": {
+   "kind": "player-facing text shows a change of zero (+0 or −0) (in what a job gives)",
+   "games": 1712,
+   "hits": 1712,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 5,
+     "t": 6,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    },
+    {
+     "spec": "tyrant:rise:staged:idle",
+     "seed": 68,
+     "t": 0,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 3,
+     "t": 0,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    },
+    {
+     "spec": "tyrant:norise:staged:idle",
+     "seed": 3,
+     "t": 0,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 5,
+     "t": 6,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 68,
+     "t": 0,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    },
+    {
+     "spec": "learn:norise:full:idle",
+     "seed": 3,
+     "t": 0,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 3,
+     "t": 0,
+     "text": "\"Silver +0\" [ +0]",
+     "where": "what a job gives"
+    }
+   ],
+   "byPlayer": {
+    "idle": 67,
+    "random": 144,
+    "autopilot": 62,
+    "warpath": 142,
+    "generous": 223,
+    "attentive": 195,
+    "watchful": 204,
+    "chaos": 154,
+    "same": 90,
+    "last": 157,
+    "first": 120,
+    "masher": 154
+   },
+   "byMode": {
+    "tyrant": 561,
+    "learn": 603,
+    "damocles": 548
+   },
+   "byRise": {
+    "rise": 936,
+    "norise": 776
+   },
+   "byStaged": {
+    "full": 845,
+    "staged": 867
+   }
+  },
+  "after a reload, the year's goal and its copy among the year's choices are no longer the same object (no effect on play)": {
+   "kind": "after a reload, the year's goal and its copy among the year's choices are no longer the same object (no effect on play)",
+   "games": 2271,
+   "hits": 2271,
+   "firstT": 3,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 6,
+     "t": 7,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    },
+    {
+     "spec": "tyrant:rise:staged:idle",
+     "seed": 40,
+     "t": 7,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 1,
+     "t": 3,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    },
+    {
+     "spec": "tyrant:norise:staged:idle",
+     "seed": 17,
+     "t": 13,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 6,
+     "t": 7,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 17,
+     "t": 13,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    },
+    {
+     "spec": "learn:norise:full:idle",
+     "seed": 7,
+     "t": 11,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 8,
+     "t": 13,
+     "text": "s.flags.goalOpts.0.done: false against undefined",
+     "where": "replay"
+    }
+   ],
+   "byPlayer": {
+    "idle": 129,
+    "random": 152,
+    "autopilot": 275,
+    "warpath": 206,
+    "generous": 238,
+    "attentive": 310,
+    "watchful": 300,
+    "chaos": 146,
+    "same": 153,
+    "last": 55,
+    "first": 161,
+    "masher": 146
+   },
+   "byMode": {
+    "tyrant": 738,
+    "learn": 763,
+    "damocles": 770
+   },
+   "byRise": {
+    "rise": 1098,
+    "norise": 1173
+   },
+   "byStaged": {
+    "full": 1471,
+    "staged": 800
+   }
+  },
+  "a man offered as a new man to raise is not among those who could be raised": {
+   "kind": "a man offered as a new man to raise is not among those who could be raised",
+   "games": 2555,
+   "hits": 14762,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 7,
+     "t": 1,
+     "text": "antisthenes (he is the enemy at Aetna)",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:rise:staged:idle",
+     "seed": 17,
+     "t": 1,
+     "text": "dexippus (he is the enemy at Aetna)",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 7,
+     "t": 1,
+     "text": "antisthenes (he is the enemy at Aetna)",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:norise:staged:idle",
+     "seed": 9,
+     "t": 1,
+     "text": "zoippus (he is the enemy at Aetna)",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 7,
+     "t": 1,
+     "text": "antisthenes (he is the enemy at Aetna)",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 12,
+     "t": 12,
+     "text": "magius",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:full:idle",
+     "seed": 7,
+     "t": 1,
+     "text": "antisthenes (he is the enemy at Aetna)",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 9,
+     "t": 1,
+     "text": "zoippus (he is the enemy at Aetna)",
+     "where": "the plan"
+    }
+   ],
+   "byPlayer": {
+    "idle": 220,
+    "random": 195,
+    "autopilot": 196,
+    "warpath": 216,
+    "generous": 222,
+    "attentive": 222,
+    "watchful": 222,
+    "chaos": 225,
+    "same": 219,
+    "last": 201,
+    "first": 192,
+    "masher": 225
+   },
+   "byMode": {
+    "tyrant": 850,
+    "learn": 856,
+    "damocles": 849
+   },
+   "byRise": {
+    "rise": 1243,
+    "norise": 1312
+   },
+   "byStaged": {
+    "full": 1325,
+    "staged": 1230
+   }
+  },
+  "a man at the table is offered as a new man to raise, while an order can still be given": {
+   "kind": "a man at the table is offered as a new man to raise, while an order can still be given",
+   "games": 71,
+   "hits": 187,
+   "firstT": 4,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:idle",
+     "seed": 93,
+     "t": 10,
+     "text": "pharacidas",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:rise:staged:idle",
+     "seed": 50,
+     "t": 10,
+     "text": "arcesilaus",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:full:idle",
+     "seed": 69,
+     "t": 9,
+     "text": "heloris",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:full:idle",
+     "seed": 93,
+     "t": 10,
+     "text": "pharacidas",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:staged:idle",
+     "seed": 12,
+     "t": 12,
+     "text": "magius",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:norise:staged:idle",
+     "seed": 42,
+     "t": 12,
+     "text": "marsyas",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "damocles:rise:full:idle",
+     "seed": 93,
+     "t": 10,
+     "text": "pharacidas",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "damocles:rise:staged:idle",
+     "seed": 50,
+     "t": 10,
+     "text": "arcesilaus",
+     "where": "answering a scene (audience)"
+    }
+   ],
+   "byPlayer": {
+    "idle": 12,
+    "random": 3,
+    "autopilot": 5,
+    "chaos": 2,
+    "same": 46,
+    "first": 1,
+    "masher": 2
+   },
+   "byMode": {
+    "tyrant": 21,
+    "learn": 30,
+    "damocles": 20
+   },
+   "byRise": {
+    "rise": 26,
+    "norise": 45
+   },
+   "byStaged": {
+    "full": 54,
+    "staged": 17
+   }
+  },
+  "player-facing text shows a name in lower case, as its code id (in the story log)": {
+   "kind": "player-facing text shows a name in lower case, as its code id (in the story log)",
+   "games": 5217,
+   "hits": 6376,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:random",
+     "seed": 8,
+     "t": 0,
+     "text": "\"gela\" in \"You kept your word: the road to gela.\"",
+     "where": "the story log"
+    },
+    {
+     "spec": "tyrant:rise:staged:random",
+     "seed": 42,
+     "t": 4,
+     "text": "\"leontini\" in \"You kept your word: the road to leontini.\"",
+     "where": "the story log"
+    },
+    {
+     "spec": "tyrant:norise:full:random",
+     "seed": 6,
+     "t": 2,
+     "text": "\"leontini\" in \"You kept your word: the road to leontini.\"",
+     "where": "the story log"
+    },
+    {
+     "spec": "tyrant:norise:staged:random",
+     "seed": 20,
+     "t": 6,
+     "text": "\"leontini\" in \"You kept your word: the road to leontini.\"",
+     "where": "the story log"
+    },
+    {
+     "spec": "learn:rise:full:random",
+     "seed": 8,
+     "t": 0,
+     "text": "\"gela\" in \"You kept your word: the road to gela.\"",
+     "where": "the story log"
+    },
+    {
+     "spec": "learn:rise:staged:random",
+     "seed": 42,
+     "t": 4,
+     "text": "\"leontini\" in \"You kept your word: the road to leontini.\"",
+     "where": "the story log"
+    },
+    {
+     "spec": "learn:norise:full:random",
+     "seed": 6,
+     "t": 2,
+     "text": "\"leontini\" in \"You kept your word: the road to leontini.\"",
+     "where": "the story log"
+    },
+    {
+     "spec": "learn:norise:staged:random",
+     "seed": 10,
+     "t": 10,
+     "text": "\"catana\" in \"You kept your word: the road to catana.\"",
+     "where": "the story log"
+    }
+   ],
+   "byPlayer": {
+    "random": 154,
+    "autopilot": 1094,
+    "warpath": 1413,
+    "generous": 808,
+    "attentive": 793,
+    "watchful": 763,
+    "chaos": 84,
+    "same": 24,
+    "masher": 84
+   },
+   "byMode": {
+    "tyrant": 1722,
+    "learn": 1787,
+    "damocles": 1708
+   },
+   "byRise": {
+    "rise": 2538,
+    "norise": 2679
+   },
+   "byStaged": {
+    "full": 2774,
+    "staged": 2443
+   }
+  },
+  "an answer is taken, but the scene stays open with nothing to show (enemy)": {
+   "kind": "an answer is taken, but the scene stays open with nothing to show (enemy)",
+   "games": 107,
+   "hits": 983,
+   "firstT": 13,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:random",
+     "seed": 40,
+     "t": 13,
+     "text": "\"Antisthenes the Three-fingered is at the gate\", answer 3 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    },
+    {
+     "spec": "tyrant:rise:staged:random",
+     "seed": 17,
+     "t": 13,
+     "text": "\"Pancles the Horseman is at the gate\", answer 3 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    },
+    {
+     "spec": "tyrant:norise:full:random",
+     "seed": 1,
+     "t": 13,
+     "text": "\"Pancles the Lame is at the gate\", answer 3 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    },
+    {
+     "spec": "tyrant:norise:staged:random",
+     "seed": 109,
+     "t": 13,
+     "text": "\"Argeius is at the gate\", answer 2 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    },
+    {
+     "spec": "learn:rise:full:random",
+     "seed": 40,
+     "t": 13,
+     "text": "\"Antisthenes the Three-fingered is at the gate\", answer 3 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    },
+    {
+     "spec": "learn:rise:staged:random",
+     "seed": 6,
+     "t": 13,
+     "text": "\"Pancles the Burned is at the gate\", answer 3 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    },
+    {
+     "spec": "learn:norise:full:random",
+     "seed": 1,
+     "t": 13,
+     "text": "\"Pancles the Lame is at the gate\", answer 3 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    },
+    {
+     "spec": "learn:norise:staged:random",
+     "seed": 10,
+     "t": 13,
+     "text": "\"Antisthenes the Cropped is at the gate\", answer 3 \"Shoot him from the wall\"",
+     "where": "answering a scene (enemy)"
+    }
+   ],
+   "byPlayer": {
+    "random": 58,
+    "chaos": 48,
+    "last": 1
+   },
+   "byMode": {
+    "tyrant": 32,
+    "learn": 43,
+    "damocles": 32
+   },
+   "byRise": {
+    "rise": 55,
+    "norise": 52
+   },
+   "byStaged": {
+    "full": 68,
+    "staged": 39
+   }
+  },
+  "player-facing text shows a change of zero (+0 or −0) (in what an order does)": {
+   "kind": "player-facing text shows a change of zero (+0 or −0) (in what an order does)",
+   "games": 276,
+   "hits": 276,
+   "firstT": 2,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:random",
+     "seed": 57,
+     "t": 2,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    },
+    {
+     "spec": "tyrant:norise:full:random",
+     "seed": 18,
+     "t": 2,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    },
+    {
+     "spec": "tyrant:norise:staged:random",
+     "seed": 26,
+     "t": 10,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    },
+    {
+     "spec": "learn:rise:full:random",
+     "seed": 30,
+     "t": 7,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    },
+    {
+     "spec": "learn:rise:staged:random",
+     "seed": 27,
+     "t": 10,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    },
+    {
+     "spec": "learn:norise:full:random",
+     "seed": 18,
+     "t": 2,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    },
+    {
+     "spec": "learn:norise:staged:random",
+     "seed": 61,
+     "t": 9,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    },
+    {
+     "spec": "damocles:rise:full:random",
+     "seed": 57,
+     "t": 2,
+     "text": "\"Heart +0\" [ +0]",
+     "where": "what an order does"
+    }
+   ],
+   "byPlayer": {
+    "random": 37,
+    "warpath": 7,
+    "generous": 23,
+    "attentive": 52,
+    "watchful": 50,
+    "chaos": 19,
+    "same": 8,
+    "first": 61,
+    "masher": 19
+   },
+   "byMode": {
+    "tyrant": 85,
+    "learn": 105,
+    "damocles": 86
+   },
+   "byRise": {
+    "rise": 81,
+    "norise": 195
+   },
+   "byStaged": {
+    "full": 219,
+    "staged": 57
+   }
+  },
+  "a fallen man has a live ask (exile, put off)": {
+   "kind": "a fallen man has a live ask (exile, put off)",
+   "games": 27,
+   "hits": 27,
+   "firstT": 4,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:random",
+     "seed": 73,
+     "t": 10,
+     "text": "{\"who\":\"polyxenus\",\"want\":\"safety\",\"t\":9,\"due\":12,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:norise:full:random",
+     "seed": 73,
+     "t": 4,
+     "text": "{\"who\":\"aristotle\",\"want\":\"silver\",\"t\":3,\"due\":5,\"stage\":\"put off\",\"said\":\"no\"}",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "learn:rise:full:random",
+     "seed": 73,
+     "t": 10,
+     "text": "{\"who\":\"polyxenus\",\"want\":\"safety\",\"t\":9,\"due\":12,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:staged:random",
+     "seed": 65,
+     "t": 5,
+     "text": "{\"who\":\"philistus\",\"want\":\"respect\",\"t\":3,\"due\":5,\"stage\":\"put off\",\"said\":\"no\"}",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "learn:norise:full:random",
+     "seed": 73,
+     "t": 4,
+     "text": "{\"who\":\"aristotle\",\"want\":\"silver\",\"t\":3,\"due\":5,\"stage\":\"put off\",\"said\":\"no\"}",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "damocles:rise:full:random",
+     "seed": 73,
+     "t": 10,
+     "text": "{\"who\":\"polyxenus\",\"want\":\"safety\",\"t\":9,\"due\":12,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "damocles:norise:full:random",
+     "seed": 73,
+     "t": 4,
+     "text": "{\"who\":\"aristotle\",\"want\":\"silver\",\"t\":3,\"due\":5,\"stage\":\"put off\",\"said\":\"no\"}",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "tyrant:rise:full:chaos",
+     "seed": 101,
+     "t": 4,
+     "text": "{\"who\":\"dexippus\",\"want\":\"power\",\"t\":2,\"due\":5,\"stage\":\"put off\",\"said\":\"wait\"}",
+     "where": "answering a scene (loyal)"
+    }
+   ],
+   "byPlayer": {
+    "random": 13,
+    "chaos": 7,
+    "masher": 7
+   },
+   "byMode": {
+    "tyrant": 6,
+    "learn": 15,
+    "damocles": 6
+   },
+   "byRise": {
+    "rise": 16,
+    "norise": 11
+   },
+   "byStaged": {
+    "full": 20,
+    "staged": 7
+   }
+  },
+  "a man's plan is still aimed at a fallen man (ruin, exile)": {
+   "kind": "a man's plan is still aimed at a fallen man (ruin, exile)",
+   "games": 16,
+   "hits": 16,
+   "firstT": 4,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:random",
+     "seed": 124,
+     "t": 4,
+     "text": "damon against aristotle",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "learn:rise:full:random",
+     "seed": 135,
+     "t": 4,
+     "text": "leptines against damon",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "learn:norise:full:random",
+     "seed": 49,
+     "t": 5,
+     "text": "philistus against biton",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "damocles:rise:full:random",
+     "seed": 124,
+     "t": 4,
+     "text": "damon against aristotle",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "tyrant:rise:full:attentive",
+     "seed": 92,
+     "t": 8,
+     "text": "philistus against hipparinus",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:attentive",
+     "seed": 92,
+     "t": 8,
+     "text": "philistus against hipparinus",
+     "where": "the plan"
+    },
+    {
+     "spec": "damocles:rise:full:attentive",
+     "seed": 77,
+     "t": 22,
+     "text": "leptines against dexippus",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "tyrant:rise:full:watchful",
+     "seed": 34,
+     "t": 7,
+     "text": "theodorus against hipparinus",
+     "where": "answering a scene (enemy)"
+    }
+   ],
+   "byPlayer": {
+    "random": 6,
+    "attentive": 4,
+    "watchful": 3,
+    "last": 3
+   },
+   "byMode": {
+    "tyrant": 5,
+    "learn": 4,
+    "damocles": 7
+   },
+   "byRise": {
+    "rise": 15,
+    "norise": 1
+   },
+   "byStaged": {
+    "full": 16
+   }
+  },
+  "a man's plan is still aimed at a fallen man (chair, dead)": {
+   "kind": "a man's plan is still aimed at a fallen man (chair, dead)",
+   "games": 28,
+   "hits": 103,
+   "firstT": 9,
+   "examples": [
+    {
+     "spec": "learn:norise:full:random",
+     "seed": 66,
+     "t": 9,
+     "text": "aristotle against hipparinus",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "learn:rise:full:warpath",
+     "seed": 86,
+     "t": 11,
+     "text": "damon against leptines",
+     "where": "answering a scene (audience)"
+    },
+    {
+     "spec": "tyrant:rise:full:generous",
+     "seed": 129,
+     "t": 11,
+     "text": "archylus against hipparinus",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:rise:staged:generous",
+     "seed": 30,
+     "t": 26,
+     "text": "philistus against hipparinus",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:norise:staged:generous",
+     "seed": 74,
+     "t": 12,
+     "text": "zoippus against leptines",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:generous",
+     "seed": 88,
+     "t": 23,
+     "text": "andron against philistus",
+     "where": "answering a scene (loyal)"
+    },
+    {
+     "spec": "learn:rise:staged:generous",
+     "seed": 54,
+     "t": 19,
+     "text": "hipparinus against aristotle",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:norise:full:generous",
+     "seed": 114,
+     "t": 12,
+     "text": "crinippus against philistus",
+     "where": "answering a scene (break)"
+    }
+   ],
+   "byPlayer": {
+    "random": 1,
+    "warpath": 1,
+    "generous": 14,
+    "attentive": 12
+   },
+   "byMode": {
+    "learn": 13,
+    "tyrant": 10,
+    "damocles": 5
+   },
+   "byRise": {
+    "norise": 13,
+    "rise": 15
+   },
+   "byStaged": {
+    "full": 13,
+    "staged": 15
+   }
+  },
+  "the enemy at large is also sitting at your table": {
+   "kind": "the enemy at large is also sitting at your table",
+   "games": 45,
+   "hits": 1640,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:warpath",
+     "seed": 99,
+     "t": 2,
+     "text": "arcesilaus (out)",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:norise:full:warpath",
+     "seed": 66,
+     "t": 1,
+     "text": "theodorus (out)",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:warpath",
+     "seed": 99,
+     "t": 2,
+     "text": "arcesilaus (out)",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:norise:full:warpath",
+     "seed": 66,
+     "t": 1,
+     "text": "theodorus (out)",
+     "where": "the plan"
+    },
+    {
+     "spec": "damocles:rise:full:warpath",
+     "seed": 99,
+     "t": 2,
+     "text": "arcesilaus (out)",
+     "where": "the plan"
+    },
+    {
+     "spec": "damocles:norise:full:warpath",
+     "seed": 66,
+     "t": 1,
+     "text": "theodorus (out)",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:rise:full:same",
+     "seed": 128,
+     "t": 1,
+     "text": "arcesilaus (out)",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:same",
+     "seed": 128,
+     "t": 1,
+     "text": "arcesilaus (out)",
+     "where": "the plan"
+    }
+   ],
+   "byPlayer": {
+    "warpath": 6,
+    "same": 3,
+    "last": 36
+   },
+   "byMode": {
+    "tyrant": 15,
+    "learn": 15,
+    "damocles": 15
+   },
+   "byRise": {
+    "rise": 18,
+    "norise": 27
+   },
+   "byStaged": {
+    "full": 45
+   }
+  },
+  "a fallen man is the subject of an open scene (audience, B, dead)": {
+   "kind": "a fallen man is the subject of an open scene (audience, B, dead)",
+   "games": 1,
+   "hits": 3,
+   "firstT": 22,
+   "examples": [
+    {
+     "spec": "tyrant:rise:staged:generous",
+     "seed": 92,
+     "t": 22,
+     "text": "audience arc:tongue:beside \"Only Leptines will sit by Biton\": leptines",
+     "where": "answering a scene (fight)"
+    }
+   ],
+   "byPlayer": {
+    "generous": 1
+   },
+   "byMode": {
+    "tyrant": 1
+   },
+   "byRise": {
+    "rise": 1
+   },
+   "byStaged": {
+    "staged": 1
+   }
+  },
+  "a fallen man is the subject of an open scene (audience, A, dead)": {
+   "kind": "a fallen man is the subject of an open scene (audience, A, dead)",
+   "games": 1,
+   "hits": 3,
+   "firstT": 11,
+   "examples": [
+    {
+     "spec": "learn:rise:staged:generous",
+     "seed": 19,
+     "t": 11,
+     "text": "audience arc:ditch:leg \"Leptines saved a man he hates\": leptines",
+     "where": "answering a scene (fight)"
+    }
+   ],
+   "byPlayer": {
+    "generous": 1
+   },
+   "byMode": {
+    "learn": 1
+   },
+   "byRise": {
+    "rise": 1
+   },
+   "byStaged": {
+    "staged": 1
+   }
+  },
+  "a fallen man is the subject of an open scene (ask, B, dead)": {
+   "kind": "a fallen man is the subject of an open scene (ask, B, dead)",
+   "games": 1,
+   "hits": 3,
+   "firstT": 12,
+   "examples": [
+    {
+     "spec": "learn:rise:staged:generous",
+     "seed": 98,
+     "t": 12,
+     "text": "ask demand \"Exaenetus demands his money\": aristotle",
+     "where": "answering a scene (fight)"
+    }
+   ],
+   "byPlayer": {
+    "generous": 1
+   },
+   "byMode": {
+    "learn": 1
+   },
+   "byRise": {
+    "rise": 1
+   },
+   "byStaged": {
+    "staged": 1
+   }
+  },
+  "a fallen man is the subject of an open scene (loyal, who, exile)": {
+   "kind": "a fallen man is the subject of an open scene (loyal, who, exile)",
+   "games": 3,
+   "hits": 5,
+   "firstT": 9,
+   "examples": [
+    {
+     "spec": "damocles:rise:full:attentive",
+     "seed": 77,
+     "t": 21,
+     "text": "loyal  \"The hair holds\": dexippus",
+     "where": "answering a scene (fate)"
+    },
+    {
+     "spec": "learn:norise:full:chaos",
+     "seed": 106,
+     "t": 9,
+     "text": "loyal  \"The hair holds\": archylus",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 106,
+     "t": 9,
+     "text": "loyal  \"The hair holds\": archylus",
+     "where": "the plan"
+    }
+   ],
+   "byPlayer": {
+    "attentive": 1,
+    "chaos": 1,
+    "masher": 1
+   },
+   "byMode": {
+    "damocles": 1,
+    "learn": 2
+   },
+   "byRise": {
+    "rise": 1,
+    "norise": 2
+   },
+   "byStaged": {
+    "full": 3
+   }
+  },
+  "a fallen man is the subject of an open scene (rival, B, dead)": {
+   "kind": "a fallen man is the subject of an open scene (rival, B, dead)",
+   "games": 12,
+   "hits": 12,
+   "firstT": 6,
+   "examples": [
+    {
+     "spec": "tyrant:norise:staged:watchful",
+     "seed": 26,
+     "t": 11,
+     "text": "rival talk \"You've sent for Philistus\": damon",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:norise:staged:watchful",
+     "seed": 26,
+     "t": 11,
+     "text": "rival talk \"You've sent for Philistus\": damon",
+     "where": "the plan"
+    },
+    {
+     "spec": "damocles:norise:staged:watchful",
+     "seed": 26,
+     "t": 11,
+     "text": "rival talk \"You've sent for Philistus\": damon",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:norise:full:chaos",
+     "seed": 51,
+     "t": 9,
+     "text": "rival talk \"You've sent for Theodorus\": leptines",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:chaos",
+     "seed": 6,
+     "t": 6,
+     "text": "rival talk \"You've sent for Philistus\": damon",
+     "where": "the plan"
+    },
+    {
+     "spec": "damocles:norise:full:chaos",
+     "seed": 51,
+     "t": 9,
+     "text": "rival talk \"You've sent for Theodorus\": leptines",
+     "where": "the plan"
+    },
+    {
+     "spec": "tyrant:rise:full:same",
+     "seed": 93,
+     "t": 7,
+     "text": "rival talk \"You've sent for Damon\": leptines",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:same",
+     "seed": 93,
+     "t": 7,
+     "text": "rival talk \"You've sent for Damon\": leptines",
+     "where": "the plan"
+    }
+   ],
+   "byPlayer": {
+    "watchful": 3,
+    "chaos": 3,
+    "same": 3,
+    "masher": 3
+   },
+   "byMode": {
+    "tyrant": 4,
+    "learn": 4,
+    "damocles": 4
+   },
+   "byRise": {
+    "norise": 7,
+    "rise": 5
+   },
+   "byStaged": {
+    "staged": 3,
+    "full": 9
+   }
+  },
+  "a fallen man is the subject of an open scene (rival, B, exile)": {
+   "kind": "a fallen man is the subject of an open scene (rival, B, exile)",
+   "games": 1,
+   "hits": 1,
+   "firstT": 22,
+   "examples": [
+    {
+     "spec": "damocles:rise:full:watchful",
+     "seed": 77,
+     "t": 22,
+     "text": "rival talk \"You've sent for Leptines\": dexippus",
+     "where": "the plan"
+    }
+   ],
+   "byPlayer": {
+    "watchful": 1
+   },
+   "byMode": {
+    "damocles": 1
+   },
+   "byRise": {
+    "rise": 1
+   },
+   "byStaged": {
+    "full": 1
+   }
+  },
+  "a scene waits for an answer but offers none": {
+   "kind": "a scene waits for an answer but offers none",
+   "games": 54,
+   "hits": 2754,
+   "firstT": 6,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:chaos",
+     "seed": 49,
+     "t": 12,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    },
+    {
+     "spec": "tyrant:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    },
+    {
+     "spec": "learn:rise:full:chaos",
+     "seed": 2,
+     "t": 11,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    },
+    {
+     "spec": "learn:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    },
+    {
+     "spec": "learn:norise:full:chaos",
+     "seed": 30,
+     "t": 11,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    },
+    {
+     "spec": "damocles:rise:full:chaos",
+     "seed": 49,
+     "t": 12,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    },
+    {
+     "spec": "damocles:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    },
+    {
+     "spec": "tyrant:rise:full:same",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\" (work)",
+     "where": "a scene (work)"
+    }
+   ],
+   "byPlayer": {
+    "chaos": 20,
+    "same": 14,
+    "masher": 20
+   },
+   "byMode": {
+    "tyrant": 12,
+    "learn": 30,
+    "damocles": 12
+   },
+   "byRise": {
+    "rise": 43,
+    "norise": 11
+   },
+   "byStaged": {
+    "full": 26,
+    "staged": 28
+   }
+  },
+  "a scene takes an answer but does not close (work)": {
+   "kind": "a scene takes an answer but does not close (work)",
+   "games": 54,
+   "hits": 54,
+   "firstT": 6,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:chaos",
+     "seed": 49,
+     "t": 12,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "tyrant:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "learn:rise:full:chaos",
+     "seed": 2,
+     "t": 11,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "learn:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "learn:norise:full:chaos",
+     "seed": 30,
+     "t": 11,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "damocles:rise:full:chaos",
+     "seed": 49,
+     "t": 12,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "damocles:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "tyrant:rise:full:same",
+     "seed": 12,
+     "t": 12,
+     "text": "\"Who has charge of it?\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (work)"
+    }
+   ],
+   "byPlayer": {
+    "chaos": 20,
+    "same": 14,
+    "masher": 20
+   },
+   "byMode": {
+    "tyrant": 12,
+    "learn": 30,
+    "damocles": 12
+   },
+   "byRise": {
+    "rise": 43,
+    "norise": 11
+   },
+   "byStaged": {
+    "full": 26,
+    "staged": 28
+   }
+  },
+  "the game is stuck (nothing changes for 50 steps)": {
+   "kind": "the game is stuck (nothing changes for 50 steps)",
+   "games": 54,
+   "hits": 54,
+   "firstT": 6,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:chaos",
+     "seed": 49,
+     "t": 12,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "tyrant:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "learn:rise:full:chaos",
+     "seed": 2,
+     "t": 11,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "learn:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "learn:norise:full:chaos",
+     "seed": 30,
+     "t": 11,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "damocles:rise:full:chaos",
+     "seed": 49,
+     "t": 12,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "damocles:rise:staged:chaos",
+     "seed": 12,
+     "t": 12,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    },
+    {
+     "spec": "tyrant:rise:full:same",
+     "seed": 12,
+     "t": 12,
+     "text": "phase scene, scene work \"Who has charge of it?\"",
+     "where": "answering a scene (work)"
+    }
+   ],
+   "byPlayer": {
+    "chaos": 20,
+    "same": 14,
+    "masher": 20
+   },
+   "byMode": {
+    "tyrant": 12,
+    "learn": 30,
+    "damocles": 12
+   },
+   "byRise": {
+    "rise": 43,
+    "norise": 11
+   },
+   "byStaged": {
+    "full": 26,
+    "staged": 28
+   }
+  },
+  "the game crashes: Cannot read properties of undefined (reading '…')": {
+   "kind": "the game crashes: Cannot read properties of undefined (reading '…')",
+   "games": 12,
+   "hits": 12,
+   "firstT": 6,
+   "examples": [
+    {
+     "spec": "tyrant:norise:full:chaos",
+     "seed": 43,
+     "t": 9,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    },
+    {
+     "spec": "learn:rise:staged:chaos",
+     "seed": 103,
+     "t": 9,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    },
+    {
+     "spec": "learn:norise:full:chaos",
+     "seed": 29,
+     "t": 10,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    },
+    {
+     "spec": "damocles:norise:full:chaos",
+     "seed": 43,
+     "t": 9,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 43,
+     "t": 9,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 103,
+     "t": 9,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 29,
+     "t": 10,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    },
+    {
+     "spec": "damocles:norise:full:masher",
+     "seed": 43,
+     "t": 9,
+     "text": "Cannot read properties of undefined (reading 'name') short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "crash"
+    }
+   ],
+   "byPlayer": {
+    "chaos": 6,
+    "masher": 6
+   },
+   "byMode": {
+    "tyrant": 2,
+    "learn": 8,
+    "damocles": 2
+   },
+   "byRise": {
+    "norise": 10,
+    "rise": 2
+   },
+   "byStaged": {
+    "full": 10,
+    "staged": 2
+   }
+  },
+  "a fallen man is the subject of an open scene (enemy, who, dead)": {
+   "kind": "a fallen man is the subject of an open scene (enemy, who, dead)",
+   "games": 3,
+   "hits": 3,
+   "firstT": 13,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:same",
+     "seed": 128,
+     "t": 13,
+     "text": "enemy  \"Arcesilaus the Burned is at the gate\": arcesilaus",
+     "where": "the plan"
+    },
+    {
+     "spec": "learn:rise:full:same",
+     "seed": 128,
+     "t": 13,
+     "text": "enemy  \"Arcesilaus the Burned is at the gate\": arcesilaus",
+     "where": "the plan"
+    },
+    {
+     "spec": "damocles:rise:full:same",
+     "seed": 128,
+     "t": 13,
+     "text": "enemy  \"Arcesilaus the Burned is at the gate\": arcesilaus",
+     "where": "the plan"
+    }
+   ],
+   "byPlayer": {
+    "same": 3
+   },
+   "byMode": {
+    "tyrant": 1,
+    "learn": 1,
+    "damocles": 1
+   },
+   "byRise": {
+    "rise": 3
+   },
+   "byStaged": {
+    "full": 3
+   }
+  },
+  "a scene takes an answer but does not close (enemy)": {
+   "kind": "a scene takes an answer but does not close (enemy)",
+   "games": 1,
+   "hits": 1,
+   "firstT": 13,
+   "examples": [
+    {
+     "spec": "learn:norise:full:last",
+     "seed": 17,
+     "t": 13,
+     "text": "\"Pancles the Horseman is at the gate\": answered twelve times and still open; the answers given change the game each time",
+     "where": "answering a scene (enemy)"
+    }
+   ],
+   "byPlayer": {
+    "last": 1
+   },
+   "byMode": {
+    "learn": 1
+   },
+   "byRise": {
+    "norise": 1
+   },
+   "byStaged": {
+    "full": 1
+   }
+  },
+  "the reign has not ended after 900 steps": {
+   "kind": "the reign has not ended after 900 steps",
+   "games": 1,
+   "hits": 1,
+   "firstT": 13,
+   "examples": [
+    {
+     "spec": "learn:norise:full:last",
+     "seed": 17,
+     "t": 13,
+     "text": "season 14, phase scene, 0 reigns ruled on",
+     "where": "the end"
+    }
+   ],
+   "byPlayer": {
+    "last": 1
+   },
+   "byMode": {
+    "learn": 1
+   },
+   "byRise": {
+    "norise": 1
+   },
+   "byStaged": {
+    "full": 1
+   }
+  },
+  "nonsense input changes the game: give an order in the middle of a scene": {
+   "kind": "nonsense input changes the game: give an order in the middle of a scene",
+   "games": 1680,
+   "hits": 21741,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 5 against 3",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 8 against 6",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 12 against 10",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.silver: 13 against 11",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 5 against 3",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 8 against 6",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 12 against 10",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.silver: 13 against 11",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input throws an error: place an unknown man": {
+   "kind": "nonsense input throws an error: place an unknown man",
+   "games": 1680,
+   "hits": 12645,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'hurt') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:204:31)",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (post)": {
+   "kind": "nonsense input throws an error: place a man on a spot that does not exist (post)",
+   "games": 1680,
+   "hits": 12454,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'skill') at seatWork (file:///home/claude/sod-hunt/reign/core/engine.ts:176:17)",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (matter)": {
+   "kind": "nonsense input throws an error: place a man on a spot that does not exist (matter)",
+   "games": 1680,
+   "hits": 12054,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'id') at preview (file:///home/claude/sod-hunt/reign/core/engine.ts:217:78)",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (war)": {
+   "kind": "nonsense input throws an error: place a man on a spot that does not exist (war)",
+   "games": 1680,
+   "hits": 12054,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'need') at townNeed (file:///home/claude/sod-hunt/reign/core/engine.ts:186:66)",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (talk)": {
+   "kind": "nonsense input throws an error: place a man on a spot that does not exist (talk)",
+   "games": 1680,
+   "hits": 12054,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'near') at canMarch (file:///home/claude/sod-hunt/reign/core/engine.ts:183:66)",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: place a man on a spot that does not exist (camp)": {
+   "kind": "nonsense input changes the game: place a man on a spot that does not exist (camp)",
+   "games": 1680,
+   "hits": 12054,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.plan.leptines: undefined against \"camp\"",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input throws an error: order \"raise\" on a man who does not exist": {
+   "kind": "nonsense input throws an error: order \"raise\" on a man who does not exist",
+   "games": 1680,
+   "hits": 10100,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "Cannot read properties of undefined (reading 'lean') at makeMan (file:///home/claude/sod-hunt/reign/core/engine.ts:824:24)",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: order \"raise\" on a man already at the table": {
+   "kind": "nonsense input changes the game: order \"raise\" on a man already at the table",
+   "games": 1680,
+   "hits": 9969,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 5 against 4",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "s.silver: 10 against 9",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 12 against 11",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "s.silver: 12 against 11",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 5 against 4",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "s.silver: 10 against 9",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.silver: 12 against 11",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "s.silver: 12 against 11",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input throws an error: order \"odds\" with nobody named as the other man": {
+   "kind": "nonsense input throws an error: order \"odds\" with nobody named as the other man",
+   "games": 1680,
+   "hits": 9152,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "Cannot read properties of undefined (reading 'name') at short (file:///home/claude/sod-hunt/reign/core/engine.ts:46:68)",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: order \"odds\" with the same man twice": {
+   "kind": "nonsense input changes the game: order \"odds\" with the same man twice",
+   "games": 1680,
+   "hits": 9152,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.love: 2 against 0",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "s.men.leptines.love: 1 against -1",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.love: 2 against 0",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "s.men.leptines.love: -2 against -4",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.love: 2 against 0",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "s.men.leptines.love: 1 against -1",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.love: 2 against 0",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "s.men.leptines.love: -2 against -4",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: an order of a kind that does not exist": {
+   "kind": "nonsense input changes the game: an order of a kind that does not exist",
+   "games": 1680,
+   "hits": 12512,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.men.leptines.might: 3 against 2",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: watch a man who does not exist": {
+   "kind": "nonsense input changes the game: watch a man who does not exist",
+   "games": 1680,
+   "hits": 12645,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.watch: null against \"nobody\"",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: back a spot that does not exist": {
+   "kind": "nonsense input changes the game: back a spot that does not exist",
+   "games": 1680,
+   "hits": 12645,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.garbage: undefined against 2",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: back a spot with NaN": {
+   "kind": "nonsense input changes the game: back a spot with NaN",
+   "games": 1680,
+   "hits": 12645,
+   "firstT": 0,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 1,
+     "t": 0,
+     "text": "s.backing.post:door: undefined against null",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 1680
+   },
+   "byMode": {
+    "tyrant": 560,
+    "learn": 560,
+    "damocles": 560
+   },
+   "byRise": {
+    "rise": 840,
+    "norise": 840
+   },
+   "byStaged": {
+    "full": 840,
+    "staged": 840
+   }
+  },
+  "nonsense input changes the game: place a fallen man in a seat": {
+   "kind": "nonsense input changes the game: place a fallen man in a seat",
+   "games": 925,
+   "hits": 5691,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.posts.door: \"archylus\" against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.posts.door: \"archylus\" against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.posts.door: \"archylus\" against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.posts.door: \"archylus\" against \"leptines\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.posts.door: \"archylus\" against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.posts.door: \"archylus\" against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.posts.door: \"archylus\" against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.posts.door: \"archylus\" against \"leptines\"",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 925
+   },
+   "byMode": {
+    "tyrant": 294,
+    "learn": 337,
+    "damocles": 294
+   },
+   "byRise": {
+    "rise": 441,
+    "norise": 484
+   },
+   "byStaged": {
+    "full": 591,
+    "staged": 334
+   }
+  },
+  "nonsense input changes the game: send a fallen man to a job": {
+   "kind": "nonsense input changes the game: send a fallen man to a job",
+   "games": 918,
+   "hits": 5580,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.plan.hipparinus: undefined against \"matter:catapult-3\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.plan.hipparinus: undefined against \"matter:strike-1\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.plan.hipparinus: undefined against \"matter:catapult-1\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.plan.leptines: undefined against \"matter:selinusstone-3\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.plan.hipparinus: undefined against \"matter:catapult-3\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.plan.hipparinus: undefined against \"matter:strike-1\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.plan.hipparinus: undefined against \"matter:catapult-1\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.plan.leptines: undefined against \"matter:selinusstone-3\"",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 918
+   },
+   "byMode": {
+    "tyrant": 293,
+    "learn": 332,
+    "damocles": 293
+   },
+   "byRise": {
+    "rise": 436,
+    "norise": 482
+   },
+   "byStaged": {
+    "full": 585,
+    "staged": 333
+   }
+  },
+  "nonsense input changes the game: order \"raise\" on a fallen man": {
+   "kind": "nonsense input changes the game: order \"raise\" on a fallen man",
+   "games": 905,
+   "hits": 5086,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.silver: 2 against 1",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "s.silver: 10 against 9",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.silver: 9 against 8",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.silver: 24 against 23",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.silver: 2 against 1",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 2,
+     "text": "s.silver: 10 against 9",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.silver: 9 against 8",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.silver: 24 against 23",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 905
+   },
+   "byMode": {
+    "tyrant": 288,
+    "learn": 329,
+    "damocles": 288
+   },
+   "byRise": {
+    "rise": 438,
+    "norise": 467
+   },
+   "byStaged": {
+    "full": 580,
+    "staged": 325
+   }
+  },
+  "nonsense input changes the game: order \"odds\" against a fallen man": {
+   "kind": "nonsense input changes the game: order \"odds\" against a fallen man",
+   "games": 925,
+   "hits": 5357,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.men.leptines.love: 0 against -1",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "s.men.leptines.love: 1 against 0",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.men.leptines.love: 5 against 4",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 2,
+     "t": 4,
+     "text": "s.men.philistus.love: -4 against -5",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.men.leptines.love: 0 against -1",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 4,
+     "text": "s.men.leptines.love: 1 against 0",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.men.leptines.love: 5 against 4",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 2,
+     "t": 4,
+     "text": "s.men.philistus.love: -4 against -5",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 925
+   },
+   "byMode": {
+    "tyrant": 294,
+    "learn": 337,
+    "damocles": 294
+   },
+   "byRise": {
+    "rise": 441,
+    "norise": 484
+   },
+   "byStaged": {
+    "full": 591,
+    "staged": 334
+   }
+  },
+  "nonsense input changes the game: call in a debt from a fallen man": {
+   "kind": "nonsense input changes the game: call in a debt from a fallen man",
+   "games": 925,
+   "hits": 5691,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.men.hipparinus.wantKnown: false against true",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.men.hipparinus.wantKnown: false against true",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.men.hipparinus.seen: -9 against 1",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.men.leptines.seen: -9 against 3",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.men.hipparinus.wantKnown: false against true",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.men.hipparinus.wantKnown: false against true",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.men.hipparinus.seen: -9 against 1",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.men.leptines.seen: -9 against 3",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 925
+   },
+   "byMode": {
+    "tyrant": 294,
+    "learn": 337,
+    "damocles": 294
+   },
+   "byRise": {
+    "rise": 441,
+    "norise": 484
+   },
+   "byStaged": {
+    "full": 591,
+    "staged": 334
+   }
+  },
+  "nonsense input changes the game: watch a fallen man": {
+   "kind": "nonsense input changes the game: watch a fallen man",
+   "games": 925,
+   "hits": 5691,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.watch: null against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.watch: null against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.watch: null against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.watch: null against \"leptines\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 1,
+     "t": 3,
+     "text": "s.watch: null against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 1,
+     "t": 1,
+     "text": "s.watch: null against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.watch: null against \"hipparinus\"",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 2,
+     "t": 3,
+     "text": "s.watch: null against \"leptines\"",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 925
+   },
+   "byMode": {
+    "tyrant": 294,
+    "learn": 337,
+    "damocles": 294
+   },
+   "byRise": {
+    "rise": 441,
+    "norise": 484
+   },
+   "byStaged": {
+    "full": 591,
+    "staged": 334
+   }
+  },
+  "nonsense input changes the game: call in a debt of a kind that does not exist": {
+   "kind": "nonsense input changes the game: call in a debt of a kind that does not exist",
+   "games": 586,
+   "hits": 1686,
+   "firstT": 1,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 4,
+     "t": 8,
+     "text": "s.men.exaenetus.love: 1 against -1",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 3,
+     "t": 12,
+     "text": "s.men.aristotle.seen: 4 against 12",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.men.leptines.love: 5 against 3",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 10,
+     "t": 6,
+     "text": "s.men.leptines.love: -1 against -3",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 2,
+     "t": 6,
+     "text": "s.men.biton.love: 1 against -1",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 5,
+     "t": 6,
+     "text": "s.men.leptines.love: -4 against -5",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 2,
+     "t": 1,
+     "text": "s.men.leptines.love: 5 against 3",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 6,
+     "t": 8,
+     "text": "s.men.philistus.love: -2 against -5",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 586
+   },
+   "byMode": {
+    "tyrant": 183,
+    "learn": 220,
+    "damocles": 183
+   },
+   "byRise": {
+    "rise": 304,
+    "norise": 282
+   },
+   "byStaged": {
+    "full": 333,
+    "staged": 253
+   }
+  },
+  "nonsense input changes the game: lend soldiers to the army itself": {
+   "kind": "nonsense input changes the game: lend soldiers to the army itself",
+   "games": 182,
+   "hits": 310,
+   "firstT": 11,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 3,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 25,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 12,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 25,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":0,\"ships\":0,\"army\":null}",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 182
+   },
+   "byMode": {
+    "tyrant": 52,
+    "learn": 78,
+    "damocles": 52
+   },
+   "byRise": {
+    "rise": 101,
+    "norise": 81
+   },
+   "byStaged": {
+    "full": 118,
+    "staged": 64
+   }
+  },
+  "nonsense input changes the game: lend NaN soldiers": {
+   "kind": "nonsense input changes the game: lend NaN soldiers",
+   "games": 182,
+   "hits": 310,
+   "firstT": 11,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 3,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 25,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 12,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 4,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 25,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":null,\"ships\":0}",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 182
+   },
+   "byMode": {
+    "tyrant": 52,
+    "learn": 78,
+    "damocles": 52
+   },
+   "byRise": {
+    "rise": 101,
+    "norise": 81
+   },
+   "byStaged": {
+    "full": 118,
+    "staged": 64
+   }
+  },
+  "nonsense input changes the game: lend a huge number of soldiers": {
+   "kind": "nonsense input changes the game: lend a huge number of soldiers",
+   "games": 52,
+   "hits": 68,
+   "firstT": 12,
+   "examples": [
+    {
+     "spec": "tyrant:rise:full:masher",
+     "seed": 6,
+     "t": 13,
+     "text": "s.flags.lent: undefined against {\"walls\":3,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:rise:staged:masher",
+     "seed": 29,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":7,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:full:masher",
+     "seed": 39,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":3,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "tyrant:norise:staged:masher",
+     "seed": 25,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":7,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:full:masher",
+     "seed": 101,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":5,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:rise:staged:masher",
+     "seed": 29,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":7,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:full:masher",
+     "seed": 39,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":3,\"ships\":0}",
+     "where": "masher"
+    },
+    {
+     "spec": "learn:norise:staged:masher",
+     "seed": 25,
+     "t": 12,
+     "text": "s.flags.lent: undefined against {\"walls\":7,\"ships\":0}",
+     "where": "masher"
+    }
+   ],
+   "byPlayer": {
+    "masher": 52
+   },
+   "byMode": {
+    "tyrant": 15,
+    "learn": 22,
+    "damocles": 15
+   },
+   "byRise": {
+    "rise": 16,
+    "norise": 36
+   },
+   "byStaged": {
+    "full": 26,
+    "staged": 26
+   }
+  }
+ },
+ "shrunk": {
+  "player-facing text shows a double space (in a job's note)": {
+   "spec": "tyrant:norise:full:idle",
+   "seed": 1,
+   "t": 0
+  },
+  "player-facing text shows a change of zero (+0 or −0) (in the season report (seat), its changes)": {
+   "spec": "tyrant:rise:full:idle",
+   "seed": 5,
+   "t": 1
+  },
+  "a man at the table is offered as a new man to raise, while an order can still be given": {
+   "spec": "learn:rise:staged:idle",
+   "seed": 15,
+   "t": 10
+  },
+  "a fallen man has a live ask (exile, put off)": {
+   "spec": "tyrant:norise:full:random",
+   "seed": 73,
+   "t": -1
+  },
+  "a fallen man is the subject of an open scene (audience, B, dead)": {
+   "spec": "tyrant:rise:staged:generous",
+   "seed": 92,
+   "t": -1
+  },
+  "a fallen man is the subject of an open scene (rival, B, dead)": {
+   "spec": "tyrant:rise:full:same",
+   "seed": 93,
+   "t": -1
+  },
+  "the game is stuck (nothing changes for 50 steps)": {
+   "spec": "tyrant:rise:full:same",
+   "seed": 12,
+   "t": 12
+  },
+  "the reign has not ended after 900 steps": {
+   "spec": "learn:norise:full:last",
+   "seed": 17,
+   "t": -1
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (matter)": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input throws an error: order \"raise\" on a man who does not exist": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: an order of a kind that does not exist": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: place a fallen man in a seat": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 2,
+   "t": 1
+  },
+  "nonsense input changes the game: call in a debt from a fallen man": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 2,
+   "t": 1
+  },
+  "nonsense input changes the game: lend NaN soldiers": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 4,
+   "t": 12
+  },
+  "a man's plan is still aimed at a fallen man (ruin, dead)": {
+   "spec": "tyrant:norise:full:idle",
+   "seed": 12,
+   "t": 4
+  },
+  "player-facing text shows a change of zero (+0 or −0) (in what a job gives)": {
+   "spec": "tyrant:norise:full:idle",
+   "seed": 3,
+   "t": 0
+  },
+  "player-facing text shows a name in lower case, as its code id (in the story log)": {
+   "spec": "tyrant:norise:full:same",
+   "seed": 10,
+   "t": 1
+  },
+  "a man's plan is still aimed at a fallen man (ruin, exile)": {
+   "spec": "tyrant:rise:full:random",
+   "seed": 124,
+   "t": -1
+  },
+  "a fallen man is the subject of an open scene (audience, A, dead)": {
+   "spec": "learn:rise:staged:generous",
+   "seed": 19,
+   "t": -1
+  },
+  "a fallen man is the subject of an open scene (rival, B, exile)": {
+   "spec": "damocles:rise:full:watchful",
+   "seed": 77,
+   "t": -1
+  },
+  "the game crashes: Cannot read properties of undefined (reading '…')": {
+   "spec": "tyrant:norise:full:chaos",
+   "seed": 43,
+   "t": -1
+  },
+  "nonsense input changes the game: give an order in the middle of a scene": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (war)": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: order \"raise\" on a man already at the table": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: watch a man who does not exist": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: send a fallen man to a job": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 2,
+   "t": 1
+  },
+  "nonsense input changes the game: watch a fallen man": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 2,
+   "t": 1
+  },
+  "nonsense input changes the game: lend a huge number of soldiers": {
+   "spec": "tyrant:rise:full:masher",
+   "seed": 6,
+   "t": 13
+  },
+  "a fallen man has a live ask (dead, refused)": {
+   "spec": "tyrant:norise:staged:idle",
+   "seed": 15,
+   "t": 13
+  },
+  "after a reload, the year's goal and its copy among the year's choices are no longer the same object (no effect on play)": {
+   "spec": "tyrant:norise:full:idle",
+   "seed": 1,
+   "t": -1
+  },
+  "an answer is taken, but the scene stays open with nothing to show (enemy)": {
+   "spec": "tyrant:norise:full:random",
+   "seed": 1,
+   "t": 13
+  },
+  "a man's plan is still aimed at a fallen man (chair, dead)": {
+   "spec": "learn:norise:full:random",
+   "seed": 66,
+   "t": -1
+  },
+  "a fallen man is the subject of an open scene (ask, B, dead)": {
+   "spec": "learn:rise:staged:generous",
+   "seed": 98,
+   "t": -1
+  },
+  "a scene waits for an answer but offers none": {
+   "spec": "tyrant:rise:full:same",
+   "seed": 12,
+   "t": 12
+  },
+  "a fallen man is the subject of an open scene (enemy, who, dead)": {
+   "spec": "tyrant:rise:full:same",
+   "seed": 128,
+   "t": -1
+  },
+  "nonsense input throws an error: place an unknown man": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (talk)": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input throws an error: order \"odds\" with nobody named as the other man": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: back a spot that does not exist": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: order \"raise\" on a fallen man": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 2,
+   "t": 1
+  },
+  "nonsense input changes the game: call in a debt of a kind that does not exist": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 2,
+   "t": 1
+  },
+  "a fallen man has a live ask (dead, put off)": {
+   "spec": "tyrant:norise:full:idle",
+   "seed": 9,
+   "t": 9
+  },
+  "a man offered as a new man to raise is not among those who could be raised": {
+   "spec": "tyrant:norise:full:idle",
+   "seed": 7,
+   "t": 1
+  },
+  "player-facing text shows a change of zero (+0 or −0) (in what an order does)": {
+   "spec": "learn:norise:full:first",
+   "seed": 8,
+   "t": 9
+  },
+  "the enemy at large is also sitting at your table": {
+   "spec": "tyrant:norise:full:last",
+   "seed": 1,
+   "t": 1
+  },
+  "a fallen man is the subject of an open scene (loyal, who, exile)": {
+   "spec": "damocles:rise:full:attentive",
+   "seed": 77,
+   "t": -1
+  },
+  "a scene takes an answer but does not close (work)": {
+   "spec": "tyrant:rise:full:same",
+   "seed": 12,
+   "t": 12
+  },
+  "a scene takes an answer but does not close (enemy)": {
+   "spec": "learn:norise:full:last",
+   "seed": 17,
+   "t": -1
+  },
+  "nonsense input throws an error: place a man on a spot that does not exist (post)": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: place a man on a spot that does not exist (camp)": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: order \"odds\" with the same man twice": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: back a spot with NaN": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 1,
+   "t": 0
+  },
+  "nonsense input changes the game: order \"odds\" against a fallen man": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 2,
+   "t": 1
+  },
+  "nonsense input changes the game: lend soldiers to the army itself": {
+   "spec": "tyrant:norise:full:masher",
+   "seed": 4,
+   "t": 12
+  }
+ }
+}

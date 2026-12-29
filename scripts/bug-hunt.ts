@@ -57,6 +57,10 @@ export const AREAS: Record<string, string[]> = {
   carthage: ["carthageChronicle", "carthageHolds", "libyaSpared", "carthageStays", "carthageReturns", "friendsAbroad", "libyaCrossing", "aweNeedsMarch", "warFocus", "fleets", "falseRumors"],
   sea: ["convoys", "fleets", "libyaCrossing", "friendsAbroad", "carthageReturns", "armySupply"],
   purse: ["purseDry", "mintHabit", "greatWorks", "convoys", "petitionOffers", "variedOpening", "storyChronicle", "dinners"],
+  // Added 2026-12-29 for the switches made since the first hunt (conquest, the court and its ties, the cost of tyranny).
+  conquest: ["townFates", "newcomers", "payInLand", "scarredMap", "theodorusMirror", "cityBread", "citySeized", "nightAssault", "freedmen", "townCasts", "reckoning", "armySupply", "ownMan"],
+  court: ["ties", "patrons", "marriageHouses", "nemesisShown", "circle", "ownMan", "householdPays", "contestedBoard", "feud", "dinners", "wiseGuests", "plotsBreak"],
+  ruler: ["twoBonds", "strain", "scars", "yourTable", "beliefs", "yourNature", "wiseGuests", "tyrantsBook", "cityLife", "prophecy", "rosyReports", "reckoning", "householdPays", "theodorusMirror", "citySeized"],
 };
 for (const id of SW_IDS) if (!Object.values(AREAS).some((l) => l.includes(id))) throw new Error(`switch ${id} is in no area`);
 for (const l of Object.values(AREAS)) for (const id of l) if (!SW_IDS.includes(id)) throw new Error(`unknown switch ${id} in an area`);
