@@ -1,0 +1,606 @@
+{
+  "note": "Words of the time: the real places, peoples and things a player meets in the reign game's scenes, each with one line from an ancient writer. Taken from the glossary draft (docs/drafts/glossary.md, Duet job 13, PR 153), rewritten for this game. Every quote is copied from a saved text and checked word for word by tests/reign-words.test.ts. A file that starts ppw: is in the Phoenician-Punic World repo, read only. 'match' lists the exact spellings that get the tip, the first one on a screen only. 'echo' is a second line from a philosopher, where one fits. All are kind history; what the game does with them is ours.",
+  "words": [
+    {
+      "id": "syracuse",
+      "kind": "history",
+      "name": "Syracuse",
+      "match": [
+        "Syracuse"
+      ],
+      "text": "The great Greek city on the east coast of Sicily, founded from Corinth. When Dionysius took it, it was the largest city the Greeks had.",
+      "quote": "had become tyrant of the largest city in the Greek world",
+      "source": "Diodorus 13.96.4",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "sicily",
+      "kind": "history",
+      "name": "Sicily",
+      "match": [
+        "Sicily"
+      ],
+      "text": "The big island south of Italy. In these years Greek cities, the native Sicels and Carthage each held part of it, and the peace of 405 wrote down who held what.",
+      "quote": "To the Carthaginians shall belong, together with their original colonists, the Elymi and Sicani",
+      "source": "Diodorus 13.114.1",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "tyrant",
+      "kind": "history",
+      "name": "Tyrant",
+      "match": [
+        "tyrant",
+        "tyranny"
+      ],
+      "text": "The Greek word for a man who rules a city alone, outside its laws. It did not have to mean a cruel man. Diodorus calls Dionysius one from the day he moved into the naval station.",
+      "quote": "he took up his quarters in the naval station, having openly proclaimed himself tyrant",
+      "source": "Diodorus 13.96.2",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt",
+      "echo": {
+        "quote": "he is always stirring up some war so that the people may be in need of a leader",
+        "source": "Plato, Republic 8.566e",
+        "file": "docs/research/saved-texts/plato-republic-8-565-569.shorey.txt"
+      }
+    },
+    {
+      "id": "cavalry",
+      "kind": "history",
+      "name": "The horsemen",
+      "match": [
+        "the cavalry",
+        "horsemen"
+      ],
+      "text": "Syracuse's cavalry: the sons of men rich enough to keep a horse. In 405 they rode home from Gela ahead of the army, meaning to kill Dionysius on the road, and broke into his house instead.",
+      "quote": "the Syracusan cavalry at first kept watch in the hope that they might be able to slay the tyrant along the road",
+      "source": "Diodorus 13.112.3",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "aetna",
+      "kind": "history",
+      "name": "Aetna",
+      "match": [
+        "Aetna"
+      ],
+      "text": "A strong fort on the slopes of the volcano, north of Syracuse. The horsemen who escaped Dionysius in 405 held it against him, and the exiles gathered there.",
+      "quote": "The main body of the cavalry which was left fled from the city and occupied Aetnê, as it is now called",
+      "source": "Diodorus 13.113.3",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "carthage",
+      "kind": "history",
+      "name": "Carthage",
+      "match": [
+        "Carthage"
+      ],
+      "text": "The great Phoenician city in Africa, in what is now Tunisia, and Syracuse's rival for Sicily for two hundred years. Dionysius called its people the strongest in Europe.",
+      "quote": "he was entering a struggle with the most powerful people of Europe",
+      "source": "Diodorus 14.41.2",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "plague",
+      "kind": "history",
+      "name": "Plague",
+      "match": [
+        "plague"
+      ],
+      "text": "Sickness in an army camp. It struck Carthage's army in Sicily in 405, and again in its camp by the marshes of Syracuse in 396. The first time, it brought the peace.",
+      "quote": "having lost more than half their soldiers from the plague",
+      "source": "Diodorus 13.114.2",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "citadel",
+      "kind": "history",
+      "name": "The citadel",
+      "match": [
+        "citadel",
+        "the fortress"
+      ],
+      "text": "The stronghold Dionysius built on the Island after the peace, walled off from the rest of the city, with the dockyards inside it. Whoever held it held Syracuse.",
+      "quote": "He also constructed on the Island at great expense a fortified acropolis as a place of refuge",
+      "source": "Diodorus 14.7.3",
+      "file": "ppw:sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+    },
+    {
+      "id": "talent",
+      "kind": "history",
+      "name": "Talent",
+      "match": [
+        "talents",
+        "talent"
+      ],
+      "text": "A great weight of silver, the unit for the largest sums. In 396 Carthage's general bought a way home for three hundred of them.",
+      "quote": "Himilcon during the night conveyed the three hundred talents to the acropolis",
+      "source": "Diodorus 14.75.4",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "mercenaries",
+      "kind": "history",
+      "name": "Mercenaries",
+      "match": [
+        "mercenaries",
+        "Mercenaries"
+      ],
+      "text": "Soldiers who fight for pay, from Greece, Italy and beyond. Dionysius' first act as sole general was to double their pay, and they were the root of his power.",
+      "quote": "he proposed a decree that the pay of the mercenaries be doubled",
+      "source": "Diodorus 13.95.1",
+      "file": "ppw:sources/diodorus/english/book13-1-42-91-96.loeb.txt"
+    },
+    {
+      "id": "assembly",
+      "kind": "history",
+      "name": "The assembly",
+      "match": [
+        "assembly"
+      ],
+      "text": "The meeting of the citizens, where speeches were made and hands raised. Dionysius rose there, by speaking when nobody else dared to, and it went on meeting under him.",
+      "quote": "even though an assembly of the people was held in Syracuse and great fears hung over them, not a man would venture to offer any counsel respecting the war",
+      "source": "Diodorus 13.91.3",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "exile",
+      "kind": "history",
+      "name": "Exile",
+      "match": [
+        "exiles",
+        "exile",
+        "exiled"
+      ],
+      "text": "Banishment from the city, and the loss of everything in it. Greek cities were full of exiles waiting for a change of masters at home. Dionysius once sent heralds to Aetna to bring his back on his word.",
+      "quote": "dispatched ambassadors to Aetnê, asking the exiles to accept terms and return to their native land",
+      "source": "Diodorus 14.9.6",
+      "file": "ppw:sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+    },
+    {
+      "id": "agora",
+      "kind": "history",
+      "name": "The market-place",
+      "match": [
+        "market-place"
+      ],
+      "text": "The agora, the open square at the heart of a Greek city, where people bought, sold, argued and met. In 405 the horsemen who fought Dionysius were cornered and shot down there.",
+      "quote": "They were gathered in the market-place, and there they were surrounded by the mercenaries and shot down to a man",
+      "source": "Diodorus 13.113.2",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "achradina",
+      "kind": "history",
+      "name": "Achradina",
+      "match": [
+        "Achradina"
+      ],
+      "text": "The big quarter of Syracuse on the mainland, beside the Island, where most of the city lived. In 405 Dionysius came to its gate at midnight and burned it.",
+      "quote": "arrived at the gates of Achradinê about the middle of the night",
+      "source": "Diodorus 13.113.1",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "seer",
+      "kind": "history",
+      "name": "Seers and signs",
+      "match": [
+        "seers",
+        "seer",
+        "liver"
+      ],
+      "text": "Men who read the gods' will in the liver of a sacrificed animal, in birds and in the sky. No army marched without one. At Acragas Carthage's seers forbade a thing, and plague followed.",
+      "quote": "certain soothsayers, presaging what might happen, forbade it, and at once a plague broke out in the army",
+      "source": "Diodorus 13.86.2",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "sparta",
+      "kind": "history",
+      "name": "Sparta",
+      "match": [
+        "Sparta",
+        "Spartans",
+        "Lacedaemonians"
+      ],
+      "text": "The first power in Greece after it beat Athens in 404. It sent Aristus to Syracuse, as if to free the city, and he left the tyrant stronger than he found him.",
+      "quote": "they dispatched Aristus, one of their distinguished men, to Syracuse, ostensibly pretending that they would overthrow the government",
+      "source": "Diodorus 14.10.2",
+      "file": "ppw:sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+    },
+    {
+      "id": "herald",
+      "kind": "history",
+      "name": "Heralds and envoys",
+      "match": [
+        "herald",
+        "heralds",
+        "envoy",
+        "envoys",
+        "embassy"
+      ],
+      "text": "A herald carried a city's words under a sacred staff, and an envoy went to argue its case. In 396 Dionysius sent his brother-in-law to Italy and Greece, begging for ships.",
+      "quote": "sent his brother-in-law Polyxenus as ambassador both to the Greeks in Italy and to the Lacedaemonians",
+      "source": "Diodorus 14.62.1",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "corinth",
+      "kind": "history",
+      "name": "Corinth",
+      "match": [
+        "Corinth",
+        "Corinthians"
+      ],
+      "text": "The Greek city on the Isthmus that founded Syracuse, and called itself its mother. In 396 Dionysius asked it for help.",
+      "quote": "as well as the Corinthians, begging them to come to his aid",
+      "source": "Diodorus 14.62.1",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "epipolae",
+      "kind": "history",
+      "name": "Epipolae",
+      "match": [
+        "Epipolae"
+      ],
+      "text": "The high plateau above Syracuse, from which an enemy could look down into the city. Dionysius walled its edge in twenty days, with sixty thousand men from the countryside.",
+      "quote": "he decided that he must fortify Epipolae at the point where there stands now the Wall with the Six Gates",
+      "source": "Diodorus 14.18.3",
+      "file": "ppw:sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+    },
+    {
+      "id": "leontini",
+      "kind": "history",
+      "name": "Leontini",
+      "match": [
+        "Leontini"
+      ],
+      "text": "A Greek city in the plain north-west of Syracuse. The peace of 405 left it free. It had long been a Syracusan outpost, full of exiles and foreigners.",
+      "quote": "This city was at that time an outpost of the Syracusans, being full of exiles and foreigners",
+      "source": "Diodorus 13.95.3",
+      "file": "ppw:sources/diodorus/english/book13-1-42-91-96.loeb.txt"
+    },
+    {
+      "id": "catana",
+      "kind": "history",
+      "name": "Catana",
+      "match": [
+        "Catana"
+      ],
+      "text": "A Greek city under the volcano, north of Syracuse. In 403 its own general sold it to Dionysius, who sold its people as slaves and gave the city to his Campanian horsemen.",
+      "quote": "for Arcesilaüs, the general of the Catanians, had offered to betray the city to him",
+      "source": "Diodorus 14.15.1",
+      "file": "ppw:sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+    },
+    {
+      "id": "messana",
+      "kind": "history",
+      "name": "Messana",
+      "match": [
+        "Messana"
+      ],
+      "text": "The Greek city on the strait to Italy, with the best harbour in the north. Carthage took it in 396 to close the strait to any help from Greece.",
+      "quote": "by getting possession of the straits he would be able to bar any aid from the Italian Greeks",
+      "source": "Diodorus 14.56.1",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "acragas",
+      "kind": "history",
+      "name": "Acragas",
+      "match": [
+        "Acragas"
+      ],
+      "text": "The rich Greek city on the south coast, modern Agrigento. Carthage sacked it in 406, and after the peace it paid Carthage tribute.",
+      "quote": "the inhabitants of Selinus, Acragas, and Himera",
+      "source": "Diodorus 13.114.1",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "gela",
+      "kind": "history",
+      "name": "Gela",
+      "match": [
+        "Gela"
+      ],
+      "text": "A Greek city on the south coast, where Dionysius lost his first battle against Carthage in 405. After the peace it had no walls and paid tribute, and in 397 it sent him its levy all the same.",
+      "quote": "He received first the levy from Camarina, then those of Gela and Acragas",
+      "source": "Diodorus 14.47.6",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "tribute",
+      "kind": "history",
+      "name": "The tribute towns",
+      "match": [
+        "Selinus",
+        "Himera",
+        "Camarina"
+      ],
+      "text": "Under the peace of 405, Selinus, Acragas, Himera, Gela and Camarina kept their people but lost their walls, and paid tribute to Carthage.",
+      "quote": "may dwell in their cities, which shall be unfortified, but shall pay tribute to the Carthaginians",
+      "source": "Diodorus 13.114.1",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "panormus",
+      "kind": "history",
+      "name": "Panormus",
+      "match": [
+        "Panormus"
+      ],
+      "text": "A Phoenician city on the north coast, modern Palermo, and one of Carthage's three old towns in Sicily. Himilcon landed his army there in 396.",
+      "quote": "After Himilcon had put in at Panormus and disembarked his army",
+      "source": "Diodorus 14.55.4",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "motya",
+      "kind": "history",
+      "name": "Motya",
+      "match": [
+        "Motya"
+      ],
+      "text": "A Phoenician town on a small island off the west coast: Carthage's main base in Sicily. Dionysius besieged it and stormed it in 397.",
+      "quote": "the city of Motyê , a Carthaginian colony, which they used as their chief base of operations against Sicily",
+      "source": "Diodorus 14.47.4",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "rhegium",
+      "kind": "history",
+      "name": "Rhegium",
+      "match": [
+        "Rhegium"
+      ],
+      "text": "A Greek city on the Italian side of the strait, and an old enemy. When Dionysius asked its assembly for a bride, it voted no.",
+      "quote": "the Rhegians voted not to accept the marriage connection",
+      "source": "Diodorus 14.44.5",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "locri",
+      "kind": "history",
+      "name": "Locri",
+      "match": [
+        "Locri"
+      ],
+      "text": "A Greek city in the toe of Italy, and Dionysius' friend. It gave him Doris, daughter of its first citizen, for a wife.",
+      "quote": "Dionysius sued for the hand of Doris, the daughter of Xenetus, who at that time was their most esteemed citizen",
+      "source": "Diodorus 14.44.6",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "naxos",
+      "kind": "history",
+      "name": "Naxos",
+      "match": [
+        "Naxos"
+      ],
+      "text": "The oldest Greek town in Sicily, beyond Catana. In 403 its commander sold it to Dionysius, who pulled it down and gave its land to the Sicels.",
+      "quote": "Procles, the commander of the Naxians, on being won over by great promises, delivered over his native city to Dionysius",
+      "source": "Diodorus 14.15.2",
+      "file": "ppw:sources/diodorus/english/book14-1-18-97-117.loeb.txt"
+    },
+    {
+      "id": "tauromenium",
+      "kind": "history",
+      "name": "Tauromenium",
+      "match": [
+        "Tauromenium"
+      ],
+      "text": "A town on the steep hill of Taurus above old Naxos. The Sicels built it and named it for staying there, and Dionysius was given it by the treaty with Magon.",
+      "quote": "since those who gathered remained ( menein ) upon Taurus, they named the city Tauromenium",
+      "source": "Diodorus 14.59.2",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "hundred",
+      "kind": "history",
+      "name": "The Hundred and Four",
+      "match": [
+        "the Hundred and Four",
+        "Hundred and Four"
+      ],
+      "text": "A council of Carthage. Aristotle compares it to Sparta's ephors. No writer names it in Dionysius' years, so the game borrows it from a generation later and makes it the court a general answers to when he comes home.",
+      "quote": "the election by these boards of the supreme magistracy of the Hundred",
+      "source": "Aristotle, Politics 2.11, 1273a",
+      "file": "ppw:sources/governance/aristotle-politics-2.11.txt"
+    },
+    {
+      "id": "harbour",
+      "kind": "history",
+      "name": "The Great Harbour",
+      "match": [
+        "Great Harbour"
+      ],
+      "text": "Syracuse's wide bay south of the Island, where the Athenians lost their fleet in 413 and Carthage anchored in 396. Dionysius built ship-sheds all round it.",
+      "quote": "he also constructed about the Great Harbour, as it is now called",
+      "source": "Diodorus 14.42.5",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "libyans",
+      "kind": "history",
+      "name": "The Libyans",
+      "match": [
+        "Libyans",
+        "Libyan"
+      ],
+      "text": "Carthage's African subjects, who farmed its land and filled its armies. When plague came to the camp before Syracuse in 396, it took them first.",
+      "quote": "Now the plague first attacked the Libyans",
+      "source": "Diodorus 14.71.1",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "punic",
+      "kind": "history",
+      "name": "Punic",
+      "match": [
+        "Punic",
+        "Phoenician"
+      ],
+      "text": "Carthaginian. Punic is the Romans' word; the Greeks said Phoenician, since Carthage was founded from Tyre and spoke its language. Theodorus called the war of 396 the Phoenician war.",
+      "quote": "to put an end not only to the Phoenician war but to the tyrant within our walls",
+      "source": "Diodorus 14.65.3",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "catapult",
+      "kind": "history",
+      "name": "The catapult",
+      "match": [
+        "catapults",
+        "catapult"
+      ],
+      "text": "A great bow on a stand that threw bolts over walls. Diodorus says it was first made in Syracuse, in the workshops Dionysius filled with craftsmen before the war of 397.",
+      "quote": "In fact the catapult was invented at this time in Syracuse",
+      "source": "Diodorus 14.42.1",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "trireme",
+      "kind": "history",
+      "name": "Trireme",
+      "match": [
+        "triremes",
+        "trireme"
+      ],
+      "text": "The warship of the day: long and narrow, rowed in three banks, with a bronze ram at the bow. In 396 Carthage's general fled on forty of them.",
+      "quote": "manned forty triremes during the night with the citizens of Carthage and began his flight",
+      "source": "Diodorus 14.75.4",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "italians",
+      "kind": "history",
+      "name": "The Italian Greeks",
+      "match": [
+        "Italian Greeks"
+      ],
+      "text": "The Greek cities of southern Italy, such as Rhegium, Locri and Croton. They fought beside Syracuse at Gela in 405, and later joined together against Dionysius.",
+      "quote": "summoning aid from the Greeks of Italy and his other allies, led forth his army",
+      "source": "Diodorus 13.109.1",
+      "file": "ppw:sources/diodorus/english/book13.loeb.txt"
+    },
+    {
+      "id": "campanians",
+      "kind": "history",
+      "name": "The Campanians",
+      "match": [
+        "Campanians",
+        "Campanian"
+      ],
+      "text": "Hired horsemen from Campania, round the bay of Naples. They served whoever paid. Dionysius gave them Catana, and in 396 they kept faith only because he held their hostages.",
+      "quote": "since the Campanians had given hostages to Dionysius and had sent their choicest troops to Syracuse",
+      "source": "Diodorus 14.61.6",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "hostages",
+      "kind": "history",
+      "name": "Hostages",
+      "match": [
+        "hostages",
+        "hostage"
+      ],
+      "text": "Sons and kin handed over as a pledge. They lived well at court, and they died if their fathers changed sides.",
+      "quote": "they were compelled to maintain the alliance with Dionysius, although they would gladly have joined the Carthaginians",
+      "source": "Diodorus 14.61.6",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "agyrium",
+      "kind": "history",
+      "name": "Agyrium",
+      "match": [
+        "Agyrium"
+      ],
+      "text": "A town in the hills of the interior. Its lord, Agyris, held the forts all round it and was the strongest ruler in Sicily after Dionysius.",
+      "quote": "This man possessed the strongest armament of any of the tyrants of Sicily at that time after Dionysius",
+      "source": "Diodorus 14.95.4",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "freedmen",
+      "kind": "history",
+      "name": "Freed slaves",
+      "match": [
+        "New Citizens",
+        "freed slaves"
+      ],
+      "text": "Dionysius made citizens of freed slaves to have men who owed everything to him, and the old citizens called them New Citizens. In 396 he freed more to row his ships.",
+      "quote": "In Syracuse Dionysius set free the slaves and manned sixty ships from their numbers",
+      "source": "Diodorus 14.58.1",
+      "file": "ppw:sources/diodorus/english/book14.loeb.txt"
+    },
+    {
+      "id": "asclepius",
+      "kind": "history",
+      "name": "Asclepius",
+      "match": [
+        "Asclepius"
+      ],
+      "text": "The god of healing. The story goes that Dionysius took the gold from his temple, sold the gifts in the market, and then ordered the buyers to give them back.",
+      "quote": "whoever had sacrilegiously bought any of the offerings from the temple of Asclepius, should on pain of death immediately return them to the temple",
+      "source": "Polyaenus, Stratagems 5.2.19",
+      "file": "ppw:sources/sicily-tyrants/polyaenus-book5.shepherd.txt"
+    },
+    {
+      "id": "demeter",
+      "kind": "history",
+      "name": "Demeter and Kore",
+      "match": [
+        "Demeter",
+        "Kore"
+      ],
+      "text": "The goddess of the grain and her daughter, the island's great goddesses. The great oath was sworn in their shrine. Himilcon robbed their temple in Achradina in 396, and his army sickened after.",
+      "quote": "declared that Demeter had appeared to him, and bade him convey all the women’s ornaments into her temple",
+      "source": "Pseudo-Aristotle, Oeconomica 2.2.20",
+      "file": "ppw:sources/sicily-tyrants/pseudo-aristotle-oeconomica-2-2.armstrong.txt"
+    },
+    {
+      "id": "quarries",
+      "kind": "history",
+      "name": "The Quarries",
+      "match": [
+        "the Quarries",
+        "quarries",
+        "quarry"
+      ],
+      "text": "The deep stone pits outside Syracuse, used as a prison. The Athenians taken in 413 were left in them, and Dionysius sent the poet Philoxenus there for finding fault with his verses (Diodorus 15.6).",
+      "quote": "the Athenians were consigned to the quarries",
+      "source": "Diodorus 13.33.1",
+      "file": "ppw:sources/diodorus/english/book13-1-42-91-96.loeb.txt"
+    },
+    {
+      "id": "spies",
+      "kind": "history",
+      "name": "Informers",
+      "match": [
+        "informers",
+        "informer",
+        "spymaster"
+      ],
+      "text": "A tyrant's ears in the city. Aristotle says the tyrants of Syracuse kept women who drew men out and listeners sent to every gathering, so that people learned to hold their tongues.",
+      "quote": "the sharp-ears that used to be sent out by Hiero wherever there was any gathering or conference",
+      "source": "Aristotle, Politics 5.1313b",
+      "file": "docs/research/saved-texts/aristotle-politics-5-1313a-1314b.rackham.txt"
+    },
+    {
+      "id": "tax",
+      "kind": "history",
+      "name": "The tax",
+      "match": [
+        "the tax",
+        "taxes"
+      ],
+      "text": "Aristotle names Dionysius' taxes as a tyrant's way of keeping men poor and busy.",
+      "quote": "in the reign of Dionysius the result of taxation used to be that in five years men had contributed the whole of their substance",
+      "source": "Aristotle, Politics 5.1313b",
+      "file": "docs/research/saved-texts/aristotle-politics-5-1313a-1314b.rackham.txt"
+    }
+  ]
+}

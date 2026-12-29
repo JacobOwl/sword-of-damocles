@@ -1,5 +1,7 @@
 # Glossary for new players (draft)
 
+**2026-12-29:** 47 of the history words are now in the reign game as "Words of the time": a tip on the word in a scene, and a page that lists them. They were rewritten for the reign game and checked against their saved texts again. Data: `reign/data/words.json`. The game's own words here describe the older game, so they weren't taken.
+
 119 words a new player meets in The Sword of Damocles, in the order a player first meets them, each with what it was, what it does in the game, and one passage from a saved text where a text supports it. 94 are history (quoted), 25 are the game's own words (invention). Data: `docs/drafts/glossary.json`. Not wired into the game.
 
 ## How it was made

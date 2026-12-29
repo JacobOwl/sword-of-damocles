@@ -28,6 +28,7 @@ import { icon } from "../../ui/components/icons.ts";
 import { mapSvg, paint, W, H } from "./map.ts";
 import { esc, tip } from "./tips.ts";
 import { chipTip, gloss, tips } from "./gloss.ts";
+import { words, wordsPage } from "./words.ts";
 import { battleView, mountBattle } from "./battle.ts";
 import { ambience, sfx, toggleSound, soundOn } from "../sound/sound.ts";
 import * as T_ from "../core/ties.ts";
@@ -41,7 +42,7 @@ const $ = (q: string, el: ParentNode = document) => el.querySelector<HTMLElement
 const app = $("#app"), over = $("#scenes"), tipEl = $("#tip");
 
 // ---------- what the page remembers ----------
-interface Ui { told?: number; shown?: number; prev?: State | null; peek?: boolean; lead?: { text: string; fx?: string[] }; sel: { k: "man" | "spot" | "chair" | "enemy"; id: string; by?: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; queue?: Step[]; other: boolean; log: boolean; sure: string; feast: boolean; endTab: "hearts" | "plans" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
+interface Ui { words?: boolean; told?: number; shown?: number; prev?: State | null; peek?: boolean; lead?: { text: string; fx?: string[] }; sel: { k: "man" | "spot" | "chair" | "enemy"; id: string; by?: string } | null; tab: "bind" | "pull" | "break"; way: "war" | "talk"; seen: number; moment: Step | null; queue?: Step[]; other: boolean; log: boolean; sure: string; feast: boolean; endTab: "hearts" | "plans" | "story"; verdict: ReturnType<typeof G.judge> & { who: string } | null }
 let s: State | null = null;
 let ui: Ui = fresh();
 function fresh(): Ui { return { sel: null, tab: "bind", way: "war", seen: 0, moment: null, other: false, log: false, sure: "", feast: false, endTab: "hearts", verdict: null }; }
@@ -109,7 +110,7 @@ addEventListener("resize", () => { hang(); requestAnimationFrame(chains); });
 
 // ---------- the board ----------
 /** Something is waiting for an answer, and you may put it down and look round first. Not on the way up: there's no table yet. */
-const canPeek = () => !!s && !settling() && !s.over && !ui.log && s.scenes[0]?.kind !== "rise" && !!covering();
+const canPeek = () => !!s && !settling() && !s.over && !ui.log && !ui.words && s.scenes[0]?.kind !== "rise" && !!covering();
 const covering = () => (!s ? "" : ui.moment ? ui.moment.title : ui.verdict ? "The verdict" : !waiting() && s.steps.length > ui.seen ? "What the season did" : s.trial ? "The trial" : s.scenes[0]?.fight ? "The battle" : s.scenes[0]?.title ?? "");
 const asideBtn = () => (canPeek() ? `<button class="peek${ui.peek ? " on" : ""}" data-do="peek" ${T(`text|${ui.peek ? "Go back to what was waiting for you." : "Put this down, look at the map and your men, and come back to it. Nothing happens meanwhile."}`)}>${ui.peek ? "Go back" : "Look at the city"}</button>` : "");
 function top() {
@@ -386,7 +387,7 @@ function endBar() {
 const wide = () => innerWidth > 980;
 /** While a season is still being decided (a battle, a taken town), its report waits: one season, one report. */
 const waiting = () => !!s && !!s.flags.pending && s.scenes.length > 0 && !s.over;
-const settling = () => !!s && !waiting() && wide() && !ui.log && !ui.moment && !ui.verdict && s.steps.length > ui.seen;
+const settling = () => !!s && !waiting() && wide() && !ui.log && !ui.words && !ui.moment && !ui.verdict && s.steps.length > ui.seen;
 let clock = 0;
 function settle() { clearTimeout(clock); if (!settling()) return; const n = settledRows(s!.steps.slice(ui.seen)).length; if ((ui.shown ?? 0) >= n) return; const quick = matchMedia("(prefers-reduced-motion:reduce)").matches; clock = window.setTimeout(() => { if (!settling()) return; ui.shown = quick ? n : (ui.shown ?? 0) + 1; draw(); const el = $("#panel").querySelectorAll(".rows li"); if (ui.shown < n) el[el.length - 1]?.scrollIntoView({ block: "nearest" }); else $("#panel").scrollTop = 0; settle(); }, quick ? 0 : 420); }
 /** The things that move your numbers, in the order of your list: jobs and marches first, then the seats. */
@@ -405,6 +406,7 @@ function reportPanel() {
 ${all && news.length ? `<section class="news"><ul>${news.map(line).join("")}</ul></section>` : ""}${all && mood.length && !st.over ? `<section class="took"><h3>How they took it</h3><ul>${mood.slice(0, 7).map((x) => `<li class="${x.n < 0 ? "down" : "up"}">${face(x.id)}<span><b>${esc(nm(x.id))} ${G.sgn(x.n)}</b> ${say(x.why.replace(/^./, (c) => c.toUpperCase()))}.</span></li>`).join("")}</ul></section>` : ""}<ul class="rows">${rows.slice(0, n).map(line).join("")}</ul>${all && small.length ? `<details class="small"><summary>Smaller news: ${small.length}</summary><ul class="rows">${small.map(line).join("")}</ul></details>` : ""}</div>`;
 }
 function overlay(): string {
+  if (ui.words) return wordsPage();
   if (!s) return title();
   if (ui.log) return logView();
   if (ui.peek) return "";
@@ -422,7 +424,7 @@ function title() {
   const old = stored();
   return `<div class="screen title"><div class="titleart"><i class="hairline"></i><img class="bigsword" src="${swordArt}" alt="">${face(YOU, "free")}</div><div class="titletext"><h1>The Sword of Damocles</h1><p class="epi">The tyrant of Syracuse used to say he had fastened his rule with adamantine bonds: fear, and force, and ships, and guards.<small>Plutarch, Dion 7 and 10</small></p>
 <p>You were a clerk, and now you rule Syracuse. The men at your table can keep you alive or kill you. Hold them by what they owe you, what they swore, and what they're afraid of. In three years Carthage lands. Be alive when she goes home.</p>
-<div class="starts">${old && !old.s.over ? `<button class="go" data-do="resume"><b>Go back to your reign</b><span>${dateOf(old.s.t)}</span></button>` : ""}<button class="${old && !old.s.over ? "" : "go"}" data-do="start|learn"><b>A first reign</b><span>Starts small, and adds one thing at a time. A little easier.</span></button><button data-do="start|tyrant"><b>Tyrant</b><span>Everything from the first day.</span></button><button data-do="start|damocles"><b>Under the sword</b><span>For people who've won.</span></button></div>${box()}<p class="small">About an hour. Hover over anything, or hold it on a phone, to see what it means.</p></div></div>`;
+<div class="starts">${old && !old.s.over ? `<button class="go" data-do="resume"><b>Go back to your reign</b><span>${dateOf(old.s.t)}</span></button>` : ""}<button class="${old && !old.s.over ? "" : "go"}" data-do="start|learn"><b>A first reign</b><span>Starts small, and adds one thing at a time. A little easier.</span></button><button data-do="start|tyrant"><b>Tyrant</b><span>Everything from the first day.</span></button><button data-do="start|damocles"><b>Under the sword</b><span>For people who've won.</span></button></div>${box()}<p class="small">About an hour. Hover over anything, or hold it on a phone, to see what it means. <button class="link" data-do="words">Words of the time</button></p></div></div>`;
 }
 /** Under a man's name when he's on stage: how he stands with you, so that nobody has to remember it. */
 /** What he shows you, unless you know it for certain. */
@@ -486,7 +488,7 @@ function storyMark(line: string) {
 }
 function logView() {
   const st = s!, by = new Map<number, typeof st.story>(); st.story.forEach((x) => by.set(x.t, [...(by.get(x.t) ?? []), x]));
-  return `<div class="screen steps"><div class="scroll"><button class="x" data-do="log" aria-label="Close">×</button><h2>Your reign so far</h2>${[...by].reverse().map(([t, xs]) => `${seasonBand(t, dateOf(t))}<ul class="story">${xs.map((x) => { const m = storyMark(say(x.text)); return `<li class="${x.big ? "big" : ""}${m ? " marked" : ""}">${m}<span>${say(x.text)}</span></li>`; }).join("")}</ul>`).join("")}<div class="foot"><button data-do="copy">Copy my game</button><button data-do="quit">Leave this reign</button></div></div></div>`;
+  return `<div class="screen steps"><div class="scroll"><button class="x" data-do="log" aria-label="Close">×</button><h2>Your reign so far</h2>${[...by].reverse().map(([t, xs]) => `${seasonBand(t, dateOf(t))}<ul class="story">${xs.map((x) => { const m = storyMark(say(x.text)); return `<li class="${x.big ? "big" : ""}${m ? " marked" : ""}">${m}<span>${say(x.text)}</span></li>`; }).join("")}</ul>`).join("")}<div class="foot"><button data-do="words">Words of the time</button><button data-do="copy">Copy my game</button><button data-do="quit">Leave this reign</button></div></div></div>`;
 }
 const HEART = ["#7c1717", "#8d2a22", "#a2483a", "#b77560", "#c9a184", "#d9c9a3", "#c5c594", "#9fb07a", "#7c9a62", "#5a834e", "#3a6b3f"];
 function ending() {
@@ -519,7 +521,7 @@ function why(st: State): string[] {
   const o = st.over!, out: string[] = [];
   if (o.how === "sword") {
     for (const id of o.killers ?? []) { const m = st.men[id], ls = G.links(st, id), worst = [...m.log].filter((x) => x.love < 0 && x.why !== "gratitude fades").reduce<Record<string, number>>((a, x) => { a[x.why] = (a[x.why] ?? 0) - x.love; return a; }, {}), top = Object.entries(worst).sort((a, b) => b[1] - a[1])[0]; out.push(`<b>${esc(nm(id))}</b>${st.plot?.free === id ? " loved you, and wanted the city to be free" : m.want === "power" ? (st.flags.outgrown?.includes(id) ? " grew great under you, and began to want your chair" : " wanted your chair from the start") : top ? `: ${esc(top[0])}` : ""}. ${(() => { const d = st.plot?.drew?.[id]; return d ? `${esc(nm(d.by))} brought him in, ${d.kind === "debt" ? "for the money he owed" : "for the marriage between them"}. ` : ""; })()}${ls.length ? `Only ${esc(ls.map((l) => l.name.toLowerCase()).join(" and "))} held him.` : "Nothing held him at all."} Might ${m.might}.${id === chief(st) ? "" : ` ${G.between(st, id).map(esc).join(" ")}`}`); }
-    const first = st.story.find((x) => x.text.startsWith("A plot began") && x.t >= (st.plot?.born ?? 0)); if (first && st.plot) out.push(`The plot was ${st.t - st.plot.born} season${st.t - st.plot.born === 1 ? "" : "s"} old. ${st.plot.clues.length} clue${st.plot.clues.length === 1 ? "" : "s"} pointed at it.`);
+    const first = st.story.find((x) => (x.k === "plotBegan" || x.text.startsWith("A plot began")) && x.t >= (st.plot?.born ?? 0)); if (first && st.plot) out.push(`The plot was ${st.t - st.plot.born} season${st.t - st.plot.born === 1 ? "" : "s"} old. ${st.plot.clues.length} clue${st.plot.clues.length === 1 ? "" : "s"} pointed at it.`);
     if (st.dread >= 4) out.push(`Dread was ${st.dread}, so nobody would tell you how he felt.`);
     if (G.away(st, YOU) && !st.flags.sayings?.includes("archytas")) out.push("You were outside the walls that night.");
   } else { const def = (["walls", "ships", "army"] as const).map((k) => [k, st[k]] as const).sort((a, b) => a[1] - b[1])[0]; out.push(`Your weakest arm was the ${def[0]}, at ${def[1]}.`, `${G.foe(st)} landed ${st.cycle ? "" : "in 396 "}and still had ${st.storm} at the end.`); const h = Object.values(st.towns).filter((t) => t.holder === "you" && t.id !== "syracuse").length; if (st.people <= 4) out.unshift(`The people were at ${st.people}. When he lands, allies leave you if they're under 6, and towns you've spared open their gates to him if they're under 5.`); if (st.silver <= 1) out.unshift(`You had ${st.silver ? "1 silver" : "no silver"} left. Seats that aren't paid for do no work.`); if (h < 2) out.push("Hardly a town stood in his way. Every one you hold when he lands makes him weaker."); }
@@ -546,7 +548,7 @@ function draw() {
   document.body.classList.toggle("covered", !!o); document.body.classList.toggle("rising", s?.scenes[0]?.kind === "rise"); { const m = app.querySelector<HTMLElement>("main"); if (m) m.inert = !!o; } document.body.classList.toggle("settling", settling()); bar();
   ambience(!s ? "sea" : s.over ? "" : s.landed ? "siege" : "hall");
   if (s?.over) remember(s);
-  gloss(document, RULES); hideTip(); save(); settle();
+  gloss(document, RULES); words(document, HISTORY); hideTip(); save(); settle();
 }
 
 /** The numbers stay on screen above whatever is happening, except on the title page, on the way up and at the end. */
@@ -565,6 +567,7 @@ function act(verb: string, a: string, b: string, c: string) {
   if (verb === "start") { s = G.newGame(Math.floor(Math.random() * 1e9), a as Mode, true, a === "learn"); s.flags.stale = seenBefore(); ui = fresh(); sfx("coin"); return draw(); }
   if (verb === "resume") { const o = stored(); if (o) { s = o.s; ui = { ...fresh(), ...o.ui }; } return draw(); }
   if (verb === "sound") { toggleSound(); return draw(); }
+  if (verb === "words") { ui.words = !ui.words; sfx("tap"); return draw(); }
   if (!s) return;
   const st = s;
   if (ui.peek && !LOOKING.includes(verb)) return;
@@ -625,7 +628,7 @@ function send(id: string, sp: string, stay = false) { const e = G.place(s!, id, 
 const run = (el: HTMLElement) => { const [v, a = "", b = "", c = ""] = el.dataset.do!.split("|"); act(v, a, b, c); };
 document.addEventListener("click", (e) => { if (dragged) { dragged = false; return; } const el = (e.target as HTMLElement).closest<HTMLElement>("[data-do]"); if (el && !(el as HTMLButtonElement).disabled) run(el); else if ((e.target as HTMLElement).closest("#board") && ui.sel) { ui.sel = null; draw(); } });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { if (ui.log) act("log", "", "", ""); else if (ui.sel) act("back", "", "", ""); else if (canPeek()) act("peek", "", "", ""); }
+  if (e.key === "Escape") { if (ui.words) act("words", "", "", ""); else if (ui.log) act("log", "", "", ""); else if (ui.sel) act("back", "", "", ""); else if (canPeek()) act("peek", "", "", ""); }
   if ((e.key === "Enter" || e.key === " ") && (document.activeElement === document.body || !document.activeElement)) { const n = over.querySelector<HTMLElement>(".next, [data-do=verdict]"); if (n) { e.preventDefault(); run(n); } }
   if (/^[1-5]$/.test(e.key) && over.querySelector(".opts")) over.querySelectorAll<HTMLButtonElement>(".opt")[+e.key - 1]?.click();
 });
@@ -653,6 +656,8 @@ function manTip(id: string) { const st = s!, m = st.men[id], r = G.reading(st, i
 const tipHtml = (key: string) => { const x: string = key.startsWith("who|") ? whoTip(key.split("|")[1], key.split("|").slice(2).join("|")) : key.startsWith("man|") ? manTip(key.slice(4)) : tip(s, key); return s ? x.replace(/Himilcon/g, G.foe(s)) : x; };
 const TIPS = tips(tipEl, tipHtml, () => !!drag?.ghost), hideTip = () => TIPS.hide();
 /** Where rule words get their dotted lines. Never in the stories. */
+/** Where the words of the time get their underline: the story itself, not the rules under it. */
+const HISTORY = ".scene .words > p:not(.kick):not(.src), .scene .after p, .lead p, .story li span, .moment p, .steps li p";
 const RULES = ".hint, .need, .note, .lede, .opt small, .arms li, .year p, .works p, .job + small";
 
 // ---------- start, keeping a game across a new version of the page ----------

@@ -1,5 +1,7 @@
 # Fresh wordings for the lines players see most
 
+**2026-12-29:** these wordings were written for the older game's log lines, which the reign game doesn't have. The reign game already sends its everyday lines round (`reign/data/lines.json`). Its story lines that still came back two or three times a reign now go round too, in the voice this draft asked for: the keys from `tieWed` on in `reign/data/lines.json`.
+
 Draft for Jacob, job 11 of the round 3 Duet jobs, 2026-12-19. Nothing here is wired into the game: the wordings are in [wordings-variants.json](wordings-variants.json), in data/wordings.json's shape, and the scripts that counted the lines are in [wordings-variants/](wordings-variants/).
 
 Jacob's two tests were "too much text, glazed over" and "same actions over and over". This draft answers both: four new wordings each for the 60 lines a player sees most (so they stop reading the same sentence), one shorter rewrite each for the 20 hardest lines (so there is less to read), and a list of places where the game says the same thing twice in one season (so a builder can cut lines, not only reword them).

@@ -1,5 +1,5 @@
 {
- "note": "What a season's ordinary work looked like. All invention. The engine walks through each list so that no line comes twice in a year.",
+ "note": "What a season's ordinary work looked like. All invention. The engine walks through each list so that no line comes twice in a year. The keys from tieWed on are story lines that came round too often, with names to fill: {A} and {B} men, {T} a town, {W} where Carthage attacked ({Wc} with a capital), {F} Carthage's general. The first of each is the line the game used before.",
  "treasury": [
   "The tax was collected. A man in the potters' street paid it all in the smallest coins there are, and made them count it.",
   "The collectors went round with an escort this time.",
@@ -158,5 +158,87 @@
   "army:coward": "{A} has taught them an excellent retreat. The officers think that it's the best they've ever seen.",
   "army:greedy": "The army is larger by two hundred men than it was. Fifty of them, on the pay-list, have the same name.",
   "army:modest": "{A} sleeps in the lines with the soldiers. It took the new men a week to find out who he was."
- }
+ },
+ "tieWed": [
+  "{A} gave his daughter to {B}'s son.",
+  "{A}'s daughter was married to {B}'s son, and the two houses dined together afterwards.",
+  "There was a wedding between {A}'s daughter and {B}'s son, at {A}'s house.",
+  "{A} betrothed his daughter to {B}'s son. The two families sacrificed together for it.",
+  "{A} and {B} are kin now. {A}'s daughter went to {B}'s son, with a dowry in silver."
+ ],
+ "tieDebt": [
+  "{A} paid {B}'s debts.",
+  "{B}'s creditors were paid, and it was {A}'s silver that paid them.",
+  "{A} took {B}'s debts on himself.",
+  "{A} lent {B} what he needed, and had it written down.",
+  "{A} settled what {B} owed in the agora."
+ ],
+ "tieDebtHidden": [
+  "Somebody paid {B}'s debts.",
+  "{B}'s creditors have been paid, and nobody will say by whom.",
+  "The money-changers say that {B}'s debts are settled. They won't say who settled them.",
+  "{B} owes nobody in the agora any more. Somebody paid it all at once."
+ ],
+ "plotBegan": [
+  "A plot began at your own table.",
+  "Men at your own table began to meet at night.",
+  "A plot was begun against you by men who eat at your table.",
+  "Men from your table swore an oath to one another, and a plot began.",
+  "A conspiracy was formed among the men at your table."
+ ],
+ "plotEnded": [
+  "The plot fell apart.",
+  "The plot came to nothing, and the men in it stopped meeting.",
+  "There was nobody left to carry the plot on, and it ended.",
+  "The conspiracy broke up before it came to anything."
+ ],
+ "held": [
+  "You held {W}.",
+  "They came at {W} and were driven back.",
+  "The attack on {W} failed.",
+  "They were beaten off at {W}, and asked for a truce to take up their dead.",
+  "{Wc} held."
+ ],
+ "breach": [
+  "{F} broke through {W}.",
+  "{Wc} gave way, and {F}'s men came through.",
+  "{F} made a breach at {W}.",
+  "There was a breach at {W}, and {F}'s men held it until dark."
+ ],
+ "wed": [
+  "{A} married into your house.",
+  "{A} married a girl of your family. You gave the wedding feast.",
+  "{A} took a wife from your house, and his sons will be your kin.",
+  "{A} is your kinsman now, by marriage."
+ ],
+ "seated": [
+  "{A} took a chair at your table.",
+  "{A} was given a place at your table.",
+  "{A} came to sit with the men who rule the city.",
+  "You made a place at your table for {A}."
+ ],
+ "outgrownStory": [
+  "{A} had grown great, and he began to want your chair.",
+  "{A} was great now, and men went to his door before they came to yours. He began to want your chair.",
+  "{A} had grown too great to be anybody's second, and he began to want your place.",
+  "{A} had grown great in your service. Now he began to look at your chair."
+ ],
+ "townLost": [
+  "{T} left you for Carthage's silver.",
+  "{T} took Carthage's silver and left you.",
+  "{T} sent your envoys home and went over to Carthage.",
+  "{T} went over to Carthage, which paid better."
+ ],
+ "townTalked": [
+  "{A} talked {T} into an alliance.",
+  "{A} went to {T} and came back with a treaty of alliance.",
+  "{A} spoke in the assembly at {T}, and they voted to be your allies.",
+  "{T} swore alliance with you. {A} had persuaded them."
+ ],
+ "yearAsks": [
+  "The assembly has asked what you mean to do with this year.",
+  "The assembly has met, and asks what this year is for.",
+  "In the assembly they want to know what you mean to do before the ships come.",
+  "The citizens have gathered to hear what you mean to do with this year."
+ ]
 }

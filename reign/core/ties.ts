@@ -45,7 +45,7 @@ export function season(s: State, add: (x: Step) => void) {
   all(s).push({ a, b, kind, t: s.t, known });
   if (kind === "debt") G.grow(s, a, 1);
   add({ kind: "tie", who: known ? a : b, other: known ? b : undefined, title: say(tiesJ[kind].title[known ? 0 : 1] ?? tiesJ[kind].title[0], a, b), text: say(known ? pick(s, tiesJ[kind].text) : tiesJ.hidden, a, b), delta: known ? [kind === "debt" ? `${G.short(b)} owes ${G.short(a)}` : "Two houses, one side", ...(kind === "debt" ? [`${G.short(a)}: might +1`] : [])] : ["You don't know who paid"], good: false });
-  G.story(s, known ? (kind === "debt" ? `${G.name(a)} paid ${G.short(b)}'s debts.` : `${G.name(a)} gave his daughter to ${G.short(b)}'s son.`) : `Somebody paid ${G.name(b)}'s debts.`);
+  G.story(s, known ? G.lineOf(s, kind === "debt" ? "tieDebt" : "tieWed", { A: G.name(a), B: G.short(b) }) : G.lineOf(s, "tieDebtHidden", { B: G.name(b) }));
 }
 /** What you do to one of them reaches the others. */
 export function harm(s: State, id: string, how: Harm) {
